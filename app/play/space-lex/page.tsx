@@ -14,7 +14,7 @@ const SLUG = "space-lex";
 export const metadata = gameMetadata(
   SLUG,
   "Jeu de vocabulaire anglais par thème · Lexicon Blaster",
-  "Pilote ton vaisseau et vise les mots anglais de la bonne famille, des aliments aux voyages. Un jeu de vocabulaire gratuit, sans inscription, sur mobile ou ordinateur.",
+  "Pilote avec Maya, esquive les météores et tire sur les objets ou les traductions qui descendent. Un jeu d’anglais gratuit de A1 à B2+.",
 );
 
 export const dynamic = "force-dynamic";
@@ -43,7 +43,7 @@ const getDefaultShipSkinImageUrl = unstable_cache(
   { revalidate: 3600, tags: ["shop-catalogue"] }
 );
 
-async function loadShipSkinImageUrl(userId: string | null): Promise<string | null> {
+async function loadShipSkin(userId: string | null) {
   try {
     if (userId) {
       const adminClient = createSupabaseAdminClient();
@@ -56,12 +56,12 @@ async function loadShipSkinImageUrl(userId: string | null): Promise<string | nul
         ? equipped.equipped_ship_skin[0]
         : equipped?.equipped_ship_skin;
       if (skin?.image_url) {
-        return skin.image_url;
+        return { imageUrl: skin.image_url as string, equipped: true };
       }
     }
-    return await getDefaultShipSkinImageUrl();
+    return { imageUrl: await getDefaultShipSkinImageUrl(), equipped: false };
   } catch {
-    return null;
+    return { imageUrl: null, equipped: false };
   }
 }
 
@@ -73,10 +73,10 @@ export default async function SpaceLexPage() {
 
   const user = await getServerUser();
   const userId = user?.id ?? null;
-  const [mission, suggestedLevel, initialShipSkinImageUrl] = await Promise.all([
+  const [mission, suggestedLevel, ship] = await Promise.all([
     getMissionForGame(userId, SLUG),
     getPlayerGameLevel(userId),
-    loadShipSkinImageUrl(userId),
+    loadShipSkin(userId),
   ]);
 
   return (
@@ -89,7 +89,8 @@ export default async function SpaceLexPage() {
       <SpaceLexGame
         isLoggedIn={Boolean(user)}
         missionTarget={mission && mission.quizPassed && !mission.alreadyReached ? mission.scoreTarget : null}
-        initialShipSkinImageUrl={initialShipSkinImageUrl}
+        initialShipSkinImageUrl={ship.imageUrl}
+        initialShipIsEquipped={ship.equipped}
         suggestedLevel={suggestedLevel}
       />
     </GameShell>

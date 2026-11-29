@@ -89,6 +89,7 @@ async function readyChoices(page) {
 (async () => {
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined });
   const slugs = ['wordfall', 'enigma-scroll', 'space-lex', 'flash-translation', 'flashback', 'speed-verb-challenge', 'grammar-rush', 'spell-strike', 'echo-signal'];
+  await require('./browser-patrol.cjs')({ scenario, open, start, shot, assert, engine });
   await scenario('all-routes-desktop-mobile', async page => {
     for (const slug of slugs) {
       await open(page, slug);
@@ -96,6 +97,7 @@ async function readyChoices(page) {
       await page.setViewportSize({ width: 390, height: 844 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, slug + ' mobile overflow');
       if (slug === 'space-lex') {
+        await page.getByRole('button', { name: /Arcade classique/ }).click();
         const rules = page.locator('.eq-rules-disclosure summary');
         await rules.click();
         await page.getByText('Touche le mot que tu choisis pour tirer dessus.', { exact: true }).waitFor();
@@ -572,6 +574,7 @@ async function readyChoices(page) {
   });
   await scenario('space-pause-resume-controls', async page => {
     await open(page, 'space-lex');
+    await page.getByRole('button', { name: /Arcade classique/ }).click();
     await start(page);
     assert.match(await page.getByTestId('mission-example').innerText(), /exemple de cible/i);
     await page.keyboard.press('Escape');

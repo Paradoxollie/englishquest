@@ -12,8 +12,9 @@
 
 import type { GameLevel } from "./levels";
 import { preferFresh } from "./recent-items";
-import { concreteDistractors, EASY_WORD_FAMILIES, themeDistractors, WORD_FAMILIES } from "./space-lex-families";
-export { EASY_WORD_FAMILIES, WORD_FAMILIES } from "./space-lex-families";
+import { concreteDistractors, EASY_WORD_FAMILIES, THEME_LABELS, themeDistractors, WORD_FAMILIES } from "./space-lex-families";
+import { knownFrench } from "./blaster-glosses";
+export { EASY_WORD_FAMILIES, THEME_LABELS, WORD_FAMILIES } from "./space-lex-families";
 
 export type MissionType = "WORD_FAMILY" | "CONNECTORS" | "SYNONYMS" | "BOSS";
 
@@ -199,37 +200,6 @@ export function isBeginnerLevel(level: GameLevel): boolean {
 }
 
 
-/** Noms des thèmes : affichage anglais et traduction française. */
-export const THEME_LABELS: Record<string, { en: string; fr: string }> = {
-  TRAVEL: { en: "TRAVEL", fr: "le voyage" },
-  FOOD: { en: "FOOD", fr: "la nourriture" },
-  SPORTS: { en: "SPORTS", fr: "le sport" },
-  NATURE: { en: "NATURE", fr: "la nature" },
-  TECHNOLOGY: { en: "TECHNOLOGY", fr: "la technologie" },
-  EDUCATION: { en: "EDUCATION", fr: "l'école" },
-  ENVIRONMENT_ISSUES: { en: "THE ENVIRONMENT", fr: "l'environnement" },
-  SOCIAL_MEDIA: { en: "SOCIAL MEDIA", fr: "les réseaux sociaux" },
-  FEELINGS: { en: "FEELINGS", fr: "les sentiments" },
-  CITY_LIFE: { en: "CITY LIFE", fr: "la vie en ville" },
-  FUTURE_JOBS: { en: "WORK AND JOBS", fr: "le travail" },
-  SPACE_MISSION: { en: "SPACE", fr: "l'espace" },
-  DIPLOMACY: { en: "DIPLOMACY", fr: "la diplomatie" },
-  "HEALTH & MEDICINE": { en: "HEALTH & MEDICINE", fr: "la santé" },
-  "ART & CULTURE": { en: "ART & CULTURE", fr: "l'art et la culture" },
-  "BUSINESS & ECONOMY": { en: "BUSINESS & ECONOMY", fr: "l'économie" },
-  "CRIME & JUSTICE": { en: "CRIME & JUSTICE", fr: "la justice" },
-  COOKING: { en: "COOKING", fr: "la cuisine" },
-  CLOTHES: { en: "CLOTHES", fr: "les vêtements" },
-  "HOUSE & HOME": { en: "HOUSE & HOME", fr: "la maison" },
-  FAMILY: { en: "FAMILY", fr: "la famille" },
-  "BODY PARTS": { en: "BODY PARTS", fr: "le corps" },
-  ANIMALS: { en: "ANIMALS", fr: "les animaux" },
-  WEATHER: { en: "WEATHER", fr: "la météo" },
-  COLOURS: { en: "COLOURS", fr: "les couleurs" },
-  MUSIC: { en: "MUSIC", fr: "la musique" }, GARDEN: { en: "THE GARDEN", fr: "le jardin" },
-  SEASIDE: { en: "THE SEASIDE", fr: "le bord de mer" }, CAMPING: { en: "CAMPING", fr: "le camping" },
-  TIME: { en: "TIME AND THE CALENDAR", fr: "le temps et le calendrier" }, WORKSHOP: { en: "THE WORKSHOP", fr: "l’atelier" },
-};
 
 export const CONNECTORS: Record<string, string[]> = {
   CONTRAST: [
@@ -508,8 +478,7 @@ function generateId(): string {
 /**
  * Create initial game state
  */
-export function createGameState(vocabLevel: GameLevel = DEFAULT_VOCAB_LEVEL): GameState {
-  const now = Date.now();
+export function createGameState(vocabLevel: GameLevel = DEFAULT_VOCAB_LEVEL, now = Date.now()): GameState {
   return {
     mission: null,
     vocabulary: freshVocabulary(),
@@ -790,7 +759,7 @@ export function spawnEnemy(state: GameState, mission: Mission | null): EnemyWord
  * Update enemy positions with varied movement patterns
  * Ensures smooth, continuous movement that never teleports or goes out of bounds
  */
-export function updateEnemies(state: GameState, deltaTime: number, wordWidths?: ReadonlyMap<string, number>): GameState {
+export function updateEnemies(state: GameState, deltaTime: number, wordWidths?: ReadonlyMap<string, number>, wordHeights?: ReadonlyMap<string, number>): GameState {
   if (state.waveStatus !== "playing") return state; // Only move if playing
 
   // Normalize deltaTime to 60fps (16.67ms per frame)
@@ -917,7 +886,7 @@ export function updateEnemies(state: GameState, deltaTime: number, wordWidths?: 
   }).filter((enemy) => enemy.y < 1.2); // remove enemies that are off-screen
 
   // Check and resolve collisions between enemies (with smooth resolution)
-  enemies = resolveEnemyCollisions(enemies, MIN_X, MAX_X, wordWidths);
+  enemies = resolveEnemyCollisions(enemies, MIN_X, MAX_X, wordWidths, wordHeights);
 
   return { ...newState, enemies };
 }
@@ -926,14 +895,14 @@ export function updateEnemies(state: GameState, deltaTime: number, wordWidths?: 
  * Check and resolve collisions between enemies to prevent overlap
  * Uses smooth, gradual separation to avoid teleportation
  */
-function resolveEnemyCollisions(enemies: EnemyWord[], minX: number, maxX: number, wordWidths?: ReadonlyMap<string, number>): EnemyWord[] {
+function resolveEnemyCollisions(enemies: EnemyWord[], minX: number, maxX: number, wordWidths?: ReadonlyMap<string, number>, wordHeights?: ReadonlyMap<string, number>): EnemyWord[] {
   const resolvedEnemies: EnemyWord[] = [];
   const COLLISION_BUFFER = 0.015; // 1.5% buffer between enemies
   const MAX_SEPARATION_PER_FRAME = 0.002; // Maximum separation per frame (very small to prevent teleportation)
 
   for (let i = 0; i < enemies.length; i++) {
     const enemy = enemies[i];
-    const enemyDims = getEnemyDimensions(enemy.text, wordWidths?.get(enemy.id));
+    const enemyDims = getEnemyDimensions(enemy.text, wordWidths?.get(enemy.id), wordHeights?.get(enemy.id));
     let adjustedX = enemy.x; // Start from current position
     let adjustedY = enemy.y;
 
@@ -942,7 +911,7 @@ function resolveEnemyCollisions(enemies: EnemyWord[], minX: number, maxX: number
       const otherEnemy = resolvedEnemies[j];
 
       // Get dimensions for both enemies
-      const otherDims = getEnemyDimensions(otherEnemy.text, wordWidths?.get(otherEnemy.id));
+      const otherDims = getEnemyDimensions(otherEnemy.text, wordWidths?.get(otherEnemy.id), wordHeights?.get(otherEnemy.id));
 
       // Calculate bounding boxes
       const enemyLeft = enemy.x - enemyDims.width / 2;
@@ -1041,14 +1010,14 @@ function resolveEnemyCollisions(enemies: EnemyWord[], minX: number, maxX: number
  * Exported for use in UI to match hitbox
  * Dimensions are calculated to match the actual rendered size
  */
-export function getEnemyDimensions(text: string, measuredWidth?: number): { width: number; height: number } {
+export function getEnemyDimensions(text: string, measuredWidth?: number, measuredHeight?: number): { width: number; height: number } {
   const BASE_WIDTH = 0.082;
   const BASE_HEIGHT = 0.068;
   const CHAR_WIDTH = 0.013;
 
   const textLength = text.length;
   const width = measuredWidth ?? Math.min(0.26, BASE_WIDTH + Math.max(0, textLength - 4) * CHAR_WIDTH);
-  const height = BASE_HEIGHT;
+  const height = measuredHeight ?? BASE_HEIGHT;
 
   return { width, height };
 }
@@ -1062,6 +1031,12 @@ function generateFeedbackExplanation(word: string, isTarget: boolean, mission: M
   const wordLower = word.toLowerCase();
   const themeEn = mission.theme ? THEME_LABELS[mission.theme]?.en ?? mission.theme : "";
   const themeFr = mission.theme ? THEME_LABELS[mission.theme]?.fr ?? themeEn : "";
+  const gloss = knownFrench(word, isTarget ? mission.theme : undefined);
+  if (mission.type === "WORD_FAMILY" && gloss) {
+    const group = mission.lang === "fr" ? themeFr : themeEn;
+    if (isTarget) return "✓ " + gloss + " · " + group;
+    return mission.lang === "fr" ? "✗ " + gloss + " · Cherche : " + group : "✗ " + gloss + " · Look for: " + group;
+  }
 
   if (mission.lang === "fr") {
     switch (mission.type) {
@@ -1110,8 +1085,8 @@ function generateFeedbackExplanation(word: string, isTarget: boolean, mission: M
   }
 }
 
-function crossesWord(bullet: Bullet, enemy: EnemyWord, measuredWidth?: number): boolean {
-  const { width, height } = getEnemyDimensions(enemy.text, measuredWidth);
+function crossesWord(bullet: Bullet, enemy: EnemyWord, measuredWidth?: number, measuredHeight?: number): boolean {
+  const { width, height } = getEnemyDimensions(enemy.text, measuredWidth, measuredHeight);
   const previousY = bullet.previousY ?? bullet.y;
   // Include the full distance travelled since the last frame, even on a slow device.
   return Math.abs(bullet.x - enemy.x) < width / 2 + 0.005
@@ -1119,7 +1094,7 @@ function crossesWord(bullet: Bullet, enemy: EnemyWord, measuredWidth?: number): 
     && Math.max(bullet.y, previousY) + 0.015 > enemy.y - height / 2;
 }
 
-export function checkCollisions(state: GameState, mission: Mission | null, wordWidths?: ReadonlyMap<string, number>): GameState {
+export function checkCollisions(state: GameState, mission: Mission | null, wordWidths?: ReadonlyMap<string, number>, wordHeights?: ReadonlyMap<string, number>): GameState {
   if (state.gameOver || state.waveStatus !== "playing" || !state.bullets.length) return state;
 
   let newState = { ...state, boss: state.boss ? { ...state.boss } : null };
@@ -1135,7 +1110,7 @@ export function checkCollisions(state: GameState, mission: Mission | null, wordW
       if (enemiesToRemove.has(enemy.id)) continue;
       const collision = bullet.targetId
         ? bullet.targetId === enemy.id
-        : crossesWord(bullet, enemy, wordWidths?.get(enemy.id));
+        : crossesWord(bullet, enemy, wordWidths?.get(enemy.id), wordHeights?.get(enemy.id));
 
       if (collision) {
         bulletsToRemove.add(bullet.id);
@@ -1376,17 +1351,14 @@ export function spawnEnemiesIfNeeded(state: GameState, mission: Mission | null):
 
   const now = Date.now();
 
-  // Accélération progressive (comme Tetris) - encore plus rapide
-  // Niveau 1: 4000ms, niveau 10: 2500ms, niveau 20: 1500ms, niveau 30: 1000ms
-  // Formule: base - (level * réduction progressive)
-  const baseSpawnInterval = 4000;
-  const minSpawnInterval = 900; // Minimum atteint vers le niveau 35
+  const baseSpawnInterval = 2200;
+  const minSpawnInterval = 900;
   const spawnInterval = Math.max(
     minSpawnInterval,
     baseSpawnInterval - (state.level - 1) * 90 // Réduction de 90ms par niveau (encore plus rapide)
   );
 
-  const PREVIEW_DURATION = 2000; // Show upcoming enemy 2 seconds before it spawns
+  const PREVIEW_DURATION = 850;
 
   // Nombre d'ennemis maximum augmente progressivement (comme Tetris)
   // Niveau 1: 3, niveau 5: 5, niveau 10: 7, niveau 15: 9, niveau 20: 12

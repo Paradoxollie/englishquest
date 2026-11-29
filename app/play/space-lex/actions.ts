@@ -17,6 +17,7 @@ import { syncBadgesSafely, type NewBadge } from "@/lib/profile/badges-server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { gameAuthFailure, interruptedGameSave, saveGameScore } from "@/lib/games/score-settlement";
 import { checkLexiconBlaster } from "@/lib/games/score-plausibility";
+import { validSalvoScore, type SalvoCounts } from "@/lib/games/blaster-salvo-rules";
 
 // Default difficulty for all Lexicon Blaster scores (no difficulty selection in this game)
 const DEFAULT_DIFFICULTY = "medium" as const;
@@ -39,6 +40,7 @@ export async function submitLexiconBlasterScore(params: {
     wordsMissed: number;
     durationMs: number;
     sessionId?: string | null;
+    salvo?: SalvoCounts;
 }): Promise<{
     success: boolean;
     retryable?: boolean;
@@ -73,7 +75,9 @@ export async function submitLexiconBlasterScore(params: {
             params.wordsMissed > 20_000 || params.durationMs > 2 * 60 * 60 * 1000) {
             return { success: false, error: "Score Space Lex invalide" };
         }
-        if (!checkLexiconBlaster(params).ok) {
+        const plausible = params.salvo === undefined ? checkLexiconBlaster(params).ok :
+          validSalvoScore(params.salvo, params.score, params.wave, params.maxCombo, params.wordsMastered, params.wordsMissed, params.durationMs);
+        if (!plausible) {
             return { success: false, error: "Score Space Lex invraisemblable" };
         }
         const supabase = await createSupabaseServerClient();

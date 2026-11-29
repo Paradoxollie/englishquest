@@ -1,0 +1,23 @@
+// Short associations the player can recognise in flight. Keys are the existing thematic entries.
+export const flightClues: Record<string,Record<string,string>> = {
+  TRAVEL: {"passport":"your photo at the border", ferry:"a boat carrying passengers", luggage:"bags for a journey", departure:"leaving a station", stopover:"a break between flights", "hand luggage":"a bag in the cabin", "excess baggage":"bags over the weight limit", "travel insurance":"cover for travel problems"},
+  FOOD: {porridge:"oats in a breakfast bowl", jam:"fruit spread for toast", crunchy:"crisps make this sound", raw:"not cooked"},
+  SPORTS: {archery:"a bow and arrows", rowing:"oars in the water", goalkeeper:"protects the goal", referee:"enforces the rules", substitute:"a replacement player", "team captain":"the team’s leader"},
+  NATURE: {island:"water on every side", waterfall:"water falling from a height", bark:"a tree’s outer skin", root:"usually below the soil", estuary:"where river meets sea"},
+  EDUCATION: {timetable:"lessons and their times", "school trip":"an outing with your class", paragraph:"a block of related sentences", deadline:"the last date to finish", feedback:"comments on your work", counterargument:"a reason against a claim"},
+  "HOUSE & HOME": {attic:"under the roof", cellar:"below the house", toaster:"makes bread crisp", kettle:"boils water for tea", freezer:"keeps food frozen"},
+  ANIMALS: {hedgehog:"a small animal with spines", squirrel:"a bushy tail and nuts"},
+  MUSIC: {choir:"a group of singers", conductor:"leads an orchestra", tempo:"the speed of the music", pitch:"how high a note sounds", improvisation:"music invented as you play"},
+  SPACE_MISSION: {moon:"Earth’s natural satellite", gravity:"the pull towards Earth", trajectory:"the path of a spacecraft", constellation:"a pattern of stars"},
+  TECHNOLOGY: {charger:"powers up your phone", sensor:"detects a physical change", bandwidth:"data capacity per second"},
+  FUTURE_JOBS: {plumber:"fixes leaking pipes", carpenter:"makes things from wood", vacancy:"a job to fill", recruitment:"finding new staff"},
+  "ART & CULTURE": {canvas:"cloth stretched for painting", sculptor:"an artist who carves", manuscript:"an author’s original text"},
+  CAMPING: {compass:"find north", "first-aid kit":"bandages for small injuries", poncho:"a loose rain cape", trailhead:"where a hiking trail begins"},
+  "HEALTH & MEDICINE": {fever:"a high body temperature", rash:"a patch of irritated skin", recovery:"getting well again", diagnosis:"identifying an illness"},
+  "CRIME & JUSTICE": {verdict:"the jury’s decision", witness:"someone who saw an event", defendant:"the person on trial"},
+  "BUSINESS & ECONOMY": {invoice:"a bill asking for payment", expenditure:"money spent"},
+  WEATHER: {windy:"the trees are swaying", cloudy:"clouds cover the sky", visibility:"how far you can see", precipitation:"rain, sleet or snow"},
+  TIME: {century:"a hundred years", decade:"ten years"},
+  COOKING: {peel:"remove the skin", sift:"pass flour through a sieve", marinate:"soak in a seasoned liquid"},
+  DIPLOMACY: {mediation:"an outsider helps both sides", amendment:"a formal change to a text"},
+};

@@ -23,7 +23,14 @@ type GameShellProps = {
  */
 export function GameShell({ game, mission, isLoggedIn, aside, children }: GameShellProps) {
   const presentation = getGamePresentation(game);
-  const art = resolveArt(presentation.artworkSrc);
+  const art = game.slug === "space-lex" ? null : resolveArt(presentation.artworkSrc);
+
+  const guestNote = !isLoggedIn ? (
+    <p className={game.slug === "space-lex" ? "eq-game-guest pt-guest-note" : "eq-game-guest"}>
+      En solo sans compte, ton score reste sur l’écran de fin. Pour retrouver tes scores et tes récompenses, tu peux{" "}
+      <Link href="/auth/signup" className="eq-text-link">créer un compte</Link>.
+    </p>
+  ) : null;
 
   return (
     <div className="eq-game" style={{ ["--game-accent" as string]: presentation.primary }}>
@@ -61,19 +68,12 @@ export function GameShell({ game, mission, isLoggedIn, aside, children }: GameSh
               </div>
             </ResponsiveDetails>
           ) : null}
-          {!isLoggedIn ? (
-            <p className="eq-game-guest">
-              En solo sans compte, ton score reste sur l’écran de fin. Pour retrouver tes scores et tes récompenses, tu peux{" "}
-              <Link href="/auth/signup" className="eq-text-link">
-                créer un compte
-              </Link>.
-            </p>
-          ) : null}
+          {game.slug !== "space-lex" && guestNote}
         </div>
       </header>
 
       <div className={`eq-container eq-game-grid ${aside ? "" : "eq-game-grid-solo"}`}>
-        <div className="eq-game-main">{children}</div>
+        <div className="eq-game-main">{children}{game.slug === "space-lex" && guestNote}</div>
         {aside ? <aside className="eq-game-aside">{aside}</aside> : null}
       </div>
     </div>

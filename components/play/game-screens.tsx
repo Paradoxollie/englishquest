@@ -322,6 +322,9 @@ export function GameStart({
   onStart,
   startLabel = "Lancer la partie",
   startDisabled = false,
+  settingsBeforeStart = false,
+  guideLabel,
+  startScroll = "smooth",
 }: {
   title: string;
   intro: string;
@@ -331,6 +334,9 @@ export function GameStart({
   startLabel?: string;
   /** Bouton inactif, par exemple pendant le chargement d'un dictionnaire. */
   startDisabled?: boolean;
+  settingsBeforeStart?: boolean;
+  guideLabel?: string;
+  startScroll?: ScrollBehavior;
 }) {
   const introId = useId();
   const classActivity = useClassActivity();
@@ -343,16 +349,18 @@ export function GameStart({
   }, [classActivity, startDisabled, onStart]);
   if (classActivity) return <p role="status" className="eq-muted">Le jeu se prépare…</p>;
   const introduction = <p id={introId} className="eq-game-start-intro">{intro}</p>;
+  const guide = <>{children ? introduction : null}<ul className="eq-game-rules">{rules.map(rule => <li key={rule}>{rule}</li>)}</ul></>;
   return (
     <div className="eq-game-start eq-slam">
       {games.some((game) => game.name === title) ? null : <h2 className="eq-h2">{title}</h2>}
+      {settingsBeforeStart ? children : null}
       <button
         type="button"
         onClick={() => {
           onStart();
           if (typeof window !== "undefined") {
             window.requestAnimationFrame(() => {
-              const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+              const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : startScroll;
               document.querySelector(".eq-game-main")?.scrollIntoView({ block: "start", behavior });
             });
           }
@@ -366,13 +374,10 @@ export function GameStart({
         {startLabel}
       </button>
       {!children ? introduction : null}
-      <ResponsiveDetails className="eq-rules-disclosure" summary="Règles du jeu">
-        {children ? introduction : null}
-        <ul className="eq-game-rules">
-          {rules.map(rule => <li key={rule}>{rule}</li>)}
-        </ul>
-      </ResponsiveDetails>
-      {children}
+      {guideLabel
+        ? <details className="eq-rules-disclosure"><summary>{guideLabel}</summary>{guide}</details>
+        : <ResponsiveDetails className="eq-rules-disclosure" summary="Règles du jeu">{guide}</ResponsiveDetails>}
+      {settingsBeforeStart ? null : children}
     </div>
   );
 }

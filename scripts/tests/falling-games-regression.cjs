@@ -569,6 +569,269 @@ check("Enigma multiplier reaches up to 2.5x across winning streak", () => {
   assert.ok(laterPoints > firstPoints * 2, `${laterPoints} should surpass 2x of ${firstPoints}`);
 });
 
+const salvos = loadEngine("lib/games/blaster-salvos.ts");
+const salvoCards = loadEngine("lib/games/blaster-cards.ts");
+const salvoRules = loadEngine("lib/games/blaster-salvo-rules.ts");
+const patrol = loadEngine("lib/games/blaster-patrol.ts");
+
+check("Patrol deliveries reward interceptions and each pickup has a separate physical effect", () => {
+  const w=patrol.createPatrol(1,1,()=>.5), input=patrol.neutralPatrolInput();
+  w.rockIn=1000;
+  function hit(slot) {
+    patrol.startPatrolWave(w,1,false);w.age=2;patrol.placePatrolMarks(w);
+    const m=w.marks[slot];w.bolts.push({x:m.x,y:m.y+.03,wave:w.serial});
+    assert.ok(patrol.tickPatrol(w,input,.02).some(e=>e.kind==="hit" && e.slot===slot));
+  }
+  function collect(kind) {
+    assert.equal(w.capsule.kind,kind);w.shipX=w.capsule.x;w.shipY=w.capsule.y;
+    assert.deepEqual(patrol.tickPatrol(w,input,.02),[]);assert.equal(w.capsule,null);
+  }
+  hit(0);assert.equal(w.hitsToDrop,2);
+  hit(1);assert.equal(w.capsule,null);hit(1);
+  patrol.startPatrolWave(w,2,false);collect("slow");assert.equal(w.slow,8);
+  const normal=patrol.createPatrol(1,1,()=>.5);patrol.startPatrolWave(normal,2,false);
+  Object.assign(normal,{shipX:w.shipX,shipY:w.shipY,age:w.age,rockIn:1000});
+  const start=w.age;input.dx=1;
+  for(let i=0;i<6;i++){patrol.tickPatrol(w,input,.05);patrol.tickPatrol(normal,input,.05);}
+  assert.ok(Math.abs((w.age-start)*2-(normal.age-start))<1e-8);assert.equal(w.shipX,normal.shipX);
+  input.dx=0;for(let i=0;i<3;i++)hit(1);collect("triple");assert.equal(w.triple,8);
+  for(let i=0;i<3;i++)hit(1);collect("shield");assert.ok(w.shield);
+  patrol.startPatrolWave(w,2,false);
+  w.rocks.push({x:w.shipX,y:w.shipY,dx:0,dy:0,size:32,angle:0,spin:0,variant:0});
+  assert.deepEqual(patrol.tickPatrol(w,input,.02),[]);assert.equal(w.shield,false);assert.ok(w.immunity>0);
+});
+
+check("Cannon energy recovers after a long burst; wing bolts clear meteors without marking words", () => {
+  const w=patrol.createPatrol(1,1,()=>.3);patrol.startPatrolWave(w,1,false);w.rockIn=999;
+  const input={...patrol.neutralPatrolInput(),firing:true};
+  w.triple=8;patrol.tickPatrol(w,input,.02);assert.equal(w.bolts.filter(b=>b.drift).length,2);
+  assert.equal(w.energy,85);input.firing=false;w.bolts=[];
+  w.age=2;patrol.placePatrolMarks(w);const m=w.marks[0];
+  w.bolts.push({x:m.x,y:m.y+.04,wave:w.serial,drift:1});
+  assert.ok(!patrol.tickPatrol(w,input,.05).some(e=>e.kind==="hit"));assert.equal(m.gone,false);
+  w.bolts=[];w.rocks.push({x:.7,y:.7,dx:0,dy:0,size:32,angle:0,spin:0,variant:0});
+  w.bolts.push({x:.7,y:.72,wave:w.serial,drift:1});
+  assert.deepEqual(patrol.tickPatrol(w,input,.05),[]);assert.equal(w.rocks.length,0);
+  input.firing=true;
+  for(let i=0;i<120&&!w.recharging;i++)patrol.tickPatrol(w,input,.05);
+  assert.ok(w.recharging && w.energy<15);assert.ok(!patrol.tickPatrol(w,input,.05).some(e=>e.kind==="shot"));
+  input.firing=false;for(let i=0;i<85;i++)patrol.tickPatrol(w,input,.05);
+  assert.equal(w.energy,100);assert.equal(w.recharging,false);
+});
+
+check("Successive patrol sorties rotate actual vocabulary and the twelve A1 opening objects", () => {
+  assert.ok(salvoCards.vocabularySize>2400);
+  const storage=new Map(), oldWindow=global.window;
+  global.window={localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}};
+  try {
+    const images=new Set();
+    for(let i=0;i<12;i++){
+      const first=salvos.launchSalvo(1,salvos.patrolHistory()).rounds[0].target;
+      assert.ok(!images.has(first.word.en));images.add(first.word.en);salvos.rememberPatrolTarget(first);
+    }
+    for(const {value:level} of salvoCards.SALVO_LEVELS) {
+      storage.clear();const seen=new Set();
+      for(let i=0;i<5;i++) {
+        const state=salvos.launchSalvo(level,salvos.patrolHistory());
+        const unique=[...new Map(state.rounds.map(r=>[r.target.word.en,r.target])).values()];
+        assert.equal(unique.length,5);assert.ok(new Set(unique.map(t=>t.pack.theme??t.pack.id)).size>=4);
+        for(const target of unique) {
+          assert.ok(!seen.has(target.word.en),target.word.en);seen.add(target.word.en);salvos.rememberPatrolTarget(target);
+        }
+      }
+    }
+  } finally {if(oldWindow===undefined)delete global.window;else global.window=oldWindow;}
+});
+
+check("A missed word returns across sorties until two clean English retrievals", () => {
+  const storage=new Map(), oldWindow=global.window;
+  global.window={localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}};
+  try {
+    const original=salvos.launchSalvo(1,[]).rounds[0];
+    salvos.recordPatrolRecall(original,"miss");
+    assert.equal(salvos.duePatrolWord(2),undefined);
+    const retry=salvos.launchSalvo(1,[],undefined,salvos.duePatrolWord(1)).rounds[2];
+    assert.equal(retry.kind,"english");assert.equal(retry.target.word,original.target.word);
+    salvos.recordPatrolRecall(original,"clean");
+    salvos.recordPatrolRecall(retry,"clean");
+    assert.equal(salvos.duePatrolWord(1).word,original.target.word);
+    salvos.recordPatrolRecall(retry,"clean");
+    assert.equal(salvos.duePatrolWord(1),undefined);
+  } finally {if(oldWindow===undefined)delete global.window;else global.window=oldWindow;}
+});
+
+check("Descent allows reading in every sector and speeds up progressively on both layouts", () => {
+  for(const [width,height,stacked] of [[320,420,true],[990,520,false],[667,205,true]]) {
+    for(const level of [1,4,7]) {
+      const times=[1,2,3].map(sector=>{
+        const w=patrol.createPatrol(level,sector,()=>.5);
+        w.width=width;w.height=height;patrol.startPatrolWave(w,0,stacked);w.rockIn=1000;
+        const input=patrol.neutralPatrolInput();
+        for(let count=1;count<=700;count++)if(patrol.tickPatrol(w,input,.05).some(e=>e.kind==="escape"))return count*.05;
+        throw Error("No intercept deadline");
+      });
+      assert.ok(times[0]>17 && times[2]>14 && times[0]>times[1] && times[1]>times[2],JSON.stringify(times));
+    }
+  }
+});
+
+check("Patrol flight moves in two axes and a physical bolt hits only its own lane after travelling",() => {
+  const w=patrol.createPatrol(1,1,()=>.4);
+  patrol.startPatrolWave(w,0,false);w.rockIn=1000;
+  const input=patrol.neutralPatrolInput(), startY=w.marks[0].y;
+  input.dx=-1;input.dy=-1;
+  for(let i=0;i<12;i++)patrol.tickPatrol(w,input,1/60);
+  assert.ok(w.shipX<.45 && w.shipY<.8 && w.marks[0].y>=startY);
+  for(let i=0;i<65;i++)patrol.tickPatrol(w,patrol.neutralPatrolInput(),1/60);
+  input.dx=0;input.dy=0;w.shipX=w.marks[0].x;input.firing=true;
+  const first=patrol.tickPatrol(w,input,1/60);assert.ok(first.some(e=>e.kind==="shot"));
+  assert.equal(w.bolts.length,1);assert.ok(w.marks.every(m=>!m.gone));
+  input.firing=false;let event;
+  for(let i=0;i<70 && !event;i++)event=patrol.tickPatrol(w,input,1/60).find(e=>e.kind==="hit");
+  assert.equal(event.slot,0);assert.ok(w.marks[0].gone);assert.ok(!w.marks[1].gone && !w.marks[2].gone);
+});
+check("Patrol checks meteor contact, dodge, damage immunity and language answers separately",() => {
+  function run(dx){
+    const w=patrol.createPatrol(1,1,()=>.4);patrol.startPatrolWave(w,1,false);w.rockIn=1000;
+    w.rocks.push({x:w.shipX,y:w.shipY-.2,dx:0,dy:.22,size:32,angle:0,spin:1,variant:0});
+    const input=patrol.neutralPatrolInput();input.dx=dx;const events=[];
+    for(let i=0;i<75;i++)events.push(...patrol.tickPatrol(w,input,1/60));
+    if(dx===0){assert.ok(w.immunity>0);w.rocks.push({x:w.shipX,y:w.shipY,dx:0,dy:0,size:32,angle:0,spin:1,variant:0});
+      assert.ok(!patrol.tickPatrol(w,input,.02).some(e=>e.kind==="damage"));}
+    return events;
+  }
+  assert.equal(run(0).filter(e=>e.kind==="damage").length,1);
+  assert.equal(run(1).filter(e=>e.kind==="damage").length,0);
+  const initial=salvos.launchSalvo(1,[]), damaged=salvos.hitByMeteor(initial);
+  assert.equal(damaged.lives,2);assert.deepEqual(initial.counts,damaged.counts);
+  const lost=salvos.escapeSalvo(damaged,80);assert.equal(lost.lives,1);assert.equal(lost.counts.escaped,1);
+  assert.equal(salvos.escapeSalvo(lost,82),lost);assert.equal(salvos.fireSalvo(lost,0,95),lost);
+  const next=salvos.advanceSalvo(lost,80+salvoRules.IMPACT_MS);assert.equal(next.step,1);assert.ok(next.pending.length);
+  const end=salvos.escapeSalvo(next,1400);assert.equal(end.lives,0);assert.equal(salvos.advanceSalvo(end,3000),end);
+  assert.ok(salvoRules.validSalvoScore(end.counts,0,1,0,0,2,18000));
+});
+check("A missed cargo leaves the bottom once and never awards a correct interception",() => {
+  const w=patrol.createPatrol(7,1,()=>.5);patrol.startPatrolWave(w,1,true);w.rockIn=1000;
+  const input=patrol.neutralPatrolInput();const events=[];
+  for(let i=0;i<700;i++)events.push(...patrol.tickPatrol(w,input,.05));
+  assert.equal(events.filter(e=>e.kind==="escape").length,1);assert.equal(events.filter(e=>e.kind==="hit").length,0);
+  const s=salvos.launchSalvo(1,[]);let state=s;
+  for(let i=0;i<6;i++){
+    const round=state.rounds[i],t=1000*i;
+    state=i===1?salvos.escapeSalvo(state,t):salvos.fireSalvo(state,round.choices.indexOf(round.target.word),t);
+    state=salvos.advanceSalvo(state,t+salvoRules.IMPACT_MS);
+  }
+  assert.equal(state.rounds[state.step].kind,"association");assert.equal(state.counts.hits,5);
+  assert.ok(salvoRules.validSalvoScore(state.counts,150,1,state.maxCombo,3,1,18000));
+});
+
+check("Blaster offers seven levels, real picture assets and distinct English and French choices", () => {
+  for (const pack of salvoCards.blasterPacks) {
+    assert.ok(new Set(pack.words.map(w => w.fr)).size >= 3, pack.id);
+    for (const word of pack.words) {
+      assert.ok(word.en && word.fr, pack.id);
+      if (word.art) assert.ok(fs.existsSync(path.join(root, "public", word.art)), word.en);
+      if (pack.level >= 6 || word.art) assert.ok(word.clue && !word.clue.includes("___") && word.clue !== word.en,word.en);
+    }
+  }
+  for (const tier of salvoCards.SALVO_LEVELS) {
+    const s = salvos.launchSalvo(tier.value, []);
+    assert.equal(s.rounds.length, 6);
+    assert.equal(new Set(s.rounds.map(r => r.target.word.en)).size, 5);
+    s.rounds.forEach((r,i) => {
+      assert.equal(r.choices.length, 3);
+      assert.equal(new Set(r.choices.map(w => w.en)).size, 3);
+      assert.equal(new Set(r.choices.map(w => w.fr)).size, 3);
+      assert.equal(r.choices.filter(w => w.en === r.target.word.en).length, 1);
+      assert.equal(r.kind, [1,3,4].includes(i) ? "english" : i===0 && tier.value===1 ? "picture" : "french");
+      if (i === 4) assert.equal(r.target.word, s.rounds[0].target.word);
+    });
+  }
+});
+
+check("Patrol reuses missed words in flight, keeps first attempts and changes sector without a menu", () => {
+  let state = salvos.launchSalvo(1, []);
+  const first = state.rounds[0].target.word;
+  let time = 0;
+  for (let step = 0; step < 8; step++) {
+    const round = state.rounds[state.step];
+    const slot = round.choices.indexOf(round.target.word);
+    if (step === 0 || step === 6) {
+      const wrong = (slot + 1) % 3;
+      state = salvos.fireSalvo(state, wrong, time);
+      assert.ok(state.message.includes(round.choices[wrong].en + " = " + round.choices[wrong].fr));
+      assert.equal(salvos.fireSalvo(state, wrong, time), state);
+    }
+    if (step === 6) {
+      assert.equal(round.kind, "association");
+      assert.equal(round.target.word, first);
+      assert.equal(salvos.patrolOrder(round).text,first.clue);
+    }
+    state = salvos.fireSalvo(state, slot, time);
+    assert.equal(salvos.fireSalvo(state, slot, time), state);
+    assert.equal(salvos.advanceSalvo(state, time + 100), state);
+    time += salvoRules.IMPACT_MS;
+    state = salvos.advanceSalvo(state, time);
+  }
+  assert.equal(state.sector, 2);
+  assert.equal(state.step, 0);
+  assert.equal(state.rounds[2].target.word, first);
+  assert.ok(!state.rounds[0].target.word.art && !state.rounds[1].target.word.art);
+  assert.deepEqual(state.counts, {format:"patrol",hits:8,cleanHits:6,escaped:0,associations:2,cleanAssociations:1});
+  assert.equal(salvoRules.salvoPoints(state.counts), 220);
+  assert.ok(salvoRules.validSalvoScore(state.counts,220,2,state.maxCombo,3,1,time));
+  assert.ok(!salvoRules.validSalvoScore({...state.counts, associations:1},220,2,state.maxCombo,3,1,time));
+});
+
+check("Blaster releases a hit at the exact fractional browser-clock deadline", () => {
+  const initial = salvos.launchSalvo(1, []);
+  const round = initial.rounds[0];
+  const slot = round.choices.findIndex(w => w === round.target.word);
+  const hitAt = 504.004;
+  const hit = salvos.fireSalvo(initial, slot, hitAt);
+  const due = hitAt + salvoRules.IMPACT_MS;
+  assert.equal(salvos.advanceSalvo(hit, due - 0.01), hit);
+  assert.equal(salvos.advanceSalvo(hit, due).step, 1);
+});
+
+check("Every theme has unambiguous bilingual distractors and the third sector ends in flight", () => {
+  const { themeDistractors, WORD_FAMILIES, THEME_LABELS } = loadEngine("lib/games/space-lex-families.ts");
+  const { knownFrench } = loadEngine("lib/games/blaster-glosses.ts");
+  const beginnerWords = new Set(salvoCards.blasterPacks.filter(p => p.level===1).flatMap(p => p.words.map(w => w.en)));
+  for (const pack of salvoCards.blasterPacks.filter(p => p.theme)) {
+    assert.ok(THEME_LABELS[pack.theme], pack.id);
+    const valid = themeDistractors(pack.theme,pack.level<=2).filter(en => !WORD_FAMILIES[pack.theme].includes(en) && knownFrench(en));
+    assert.ok(new Set(valid.map(en => knownFrench(en))).size >= 3, pack.id);
+    if (pack.level===1) assert.ok(valid.every(en=>beginnerWords.has(en)), pack.id);
+  }
+  for (const tier of salvoCards.SALVO_LEVELS) {
+    let state = salvos.launchSalvo(tier.value, []);
+    for (let n = 0; n < 24; n++) {
+      const round = state.rounds[state.step];
+      assert.ok(round && round.choices.length === 3);
+      const cue = salvos.patrolOrder(round);
+      if (round.kind === "family") {
+        const pack = round.target.pack;
+        const family = new Set([...WORD_FAMILIES[pack.theme], ...pack.words.map(w=>w.en.toLowerCase())]);
+        assert.equal(round.choices.filter(w => family.has(w.en.toLowerCase())).length, 1);
+      } else if (round.kind === "association") assert.equal(cue.text,round.target.word.clue);
+      assert.ok(cue.text && !cue.text.includes("___"));
+      const time = (n + 1) * 1100;
+      state = salvos.fireSalvo(state, round.choices.indexOf(round.target.word), time);
+      state = salvos.advanceSalvo(state, time + salvoRules.IMPACT_MS);
+      const memory = Object.values(state.memory);
+      assert.ok(salvoRules.validSalvoScore(state.counts, salvoRules.salvoPoints(state.counts), state.sector, state.maxCombo,
+        memory.filter(w => w.hit).length, memory.filter(w => w.missed).length, time), tier.cefr);
+    }
+    assert.equal(state.sector, 3);
+    assert.equal(state.rounds[state.step], undefined);
+    assert.equal(salvoRules.salvoPoints(state.counts), 840);
+  }
+  const historical = {hits:6,cleanHits:5,recalls:2,recalled:1};
+  assert.ok(salvoRules.validSalvoScore(historical,210,1,3,3,1,10000));
+  assert.ok(!salvoRules.validSalvoScore({...historical,recalls:0},210,1,3,3,1,10000));
+});
+
 async function validateScoreGuards() {
   const actions = [
     { name: "Wordfall", submit: loadEngine("app/play/wordfall/actions.ts", true).submitWordfallScore, valid: { mode: "free", score: 10, wordsCompleted: 1, durationMs: 1_000 }, invalid: [{ mode: "invalid" }, { score: NaN }, { score: -1 }, { wordsCompleted: -1 }, { durationMs: 9_000_000 }] },

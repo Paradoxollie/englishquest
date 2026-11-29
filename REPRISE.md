@@ -1,6 +1,34 @@
 # Reprendre English Quest Omega
 
-**Mise à jour du samedi 28 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. Vérifier la révision desservie par l’alias pour identifier la version en ligne. [English Quest Omega](https://englishquest-omega.vercel.app)
+**Mise à jour du dimanche 29 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+
+## Lexicon Blaster · Patrouille orbitale, 29 novembre
+
+La patrouille validée par Pierre ouvre sur une couverture BD avec Maya et Sam, les deux modes de jeu et le nombre de mots disponibles au niveau choisi. [Ouvrir Lexicon Blaster](https://englishquest-omega.vercel.app/play/space-lex).
+
+Une sortie comporte trois secteurs de huit vagues. Chaque secteur présente cinq mots de plusieurs thèmes, les fait traduire dans les deux sens au fil des vagues et se termine par deux associations à intercepter. Les indices anglais sont courts. En A1, l’un des douze objets illustrés ouvre la partie. Ensuite, les thèmes alternent. Le tirage tient compte des mots effectivement montrés sur cet appareil et réserve une place au rappel d’un mot manqué. Les 2 476 entrées anglaises distinctes couvrent sept niveaux, avec respectivement 469, 611, 473, 360, 329, 120 et 120 entrées de A1 à B2+. Certains mots figurent à plusieurs niveaux. Le tableau de fin réunit l’anglais, le français et le résultat pour chaque mot rencontré.
+
+Le pilote dirige son appareil avec la souris et tire par clic gauche ou maintien du clic. Les flèches, ZQSD et Espace fonctionnent aussi. Sur écran tactile, le manche ou le glissement dans le ciel et la commande Tirer acceptent deux doigts en même temps. La consigne bilingue reste sous le champ de vol. Les soucoupes entrent en décalé. Les trois réponses sont visibles avant qu’un tir puisse compter. Une erreur affiche la traduction de la cible touchée et permet une nouvelle tentative. Un météore ou une bonne cible qui s’échappe coûte une vie.
+
+La jauge du canon se recharge et impose une courte récupération après une longue rafale. Une capsule apparaît après deux bonnes interceptions, puis toutes les trois. Le vaisseau la ramasse au contact. Le ralenti divise par deux la vitesse des soucoupes et des météores pendant huit secondes. Le tir triple ajoute deux tirs défensifs pendant huit secondes. Le bouclier absorbe un impact de météore. Seul le tir central répond à la consigne. Le bilan et le suivi de classe distinguent les réponses linguistiques des actions de pilotage. Le vaisseau équipé du vestiaire apparaît au départ et en vol.
+
+La compilation de production complète du site a abouti sur une copie locale avec les polices en cache. Le parcours invité de cette compilation a affiché la couverture, chargé les dessins, décollé et ouvert la pause dans Chromium. Les régressions et le contrôle TypeScript passent. Un essai de 175 sorties a parcouru 4 200 consignes sur les sept niveaux. Les essais sur Chromium et WebKit couvrent le clic, le tir maintenu, les capsules, la pause, les trois secteurs, la perte des vies, le bilan et le redécollage. Les formats vérifiés vont de 320 à 1 280 pixels, dont 667 en paysage. L’essai tactile a intercepté des cibles et récupéré le ralenti avec deux contacts simultanés. Le fichier HTML de 2,30 Mo s’exécute hors ligne. Les essais connecté et classe emploient des services simulés et le vaisseau Comète équipé a été vérifié. Le confort sur un téléphone physique et la mémorisation en classe restent à évaluer.
+
+La consigne et la dernière paire anglais–français occupent deux lignes distinctes. La descente laisse davantage de temps pour les expressions longues, puis accélère de secteur en secteur. Un mot manqué revient dans une prochaine sortie du même niveau sur cet appareil et quitte la liste après deux reconnaissances en anglais du premier coup. Le bilan propose aussi de retrouver les mots à voix haute, traduction anglaise cachée et sans chronomètre. Les essais automatisés vérifient le délai de lecture et le rappel entre deux sorties.
+
+## Lexicon Blaster · Salves bilingues, 29 novembre
+
+La branche `lexicon-salves-bd` contient la nouvelle version de `/play/space-lex`. L’alias public Omega servait encore la révision `8a09f5a` pendant les essais. Pierre souhaite essayer le Blaster avant l’étude graphique de la course de côté, puis du jeu de lettres.
+
+Un secteur travaille trois mots. Après six tirs dans les deux sens, l’élève restitue deux réponses en anglais. Les douze objets du niveau A1 pèsent ensemble 189 ko. Aux niveaux B2 et B2+, les phrases situent le sens à reconnaître et le rappel utilise une autre phrase. Une erreur signale les deux traductions et peut faire revenir le mot au secteur suivant. Le mode Arcade classique reste disponible depuis les réglages.
+
+Une partie invitée complète sur l’aperçu Vercel a donné 210 points après une erreur de tir, un rappel réussi et une réponse révélée. Les essais de navigateur ont couvert 320 et 390 pixels en portrait, 667 en paysage et 1 280 sur ordinateur. Un contrôle vérifie les limites des cibles, leur taille tactile et la place des numéros devant les réponses longues. Les essais sur Chromium et WebKit couvrent aussi la pause et les commandes du mode classique. Les parcours connecté et de classe ont été exercés avec des services simulés. Aucun résultat d’élève n’a servi au test. Il reste à essayer le clavier sur un téléphone physique et à observer si les élèves retrouvent les mots le lendemain.
+
+## Le Quai de givre · Essai de jeu indépendant, 29 novembre
+
+Le [carnet et sa maquette jouable](output/etude-hillcrest-20261129/English-Quest-Quai-de-givre.html) réunissent l’examen du premier niveau des onze jeux de Hillcrest et trois propositions pour Omega. Dans Le Quai de givre, l’élève fait pivoter une jetée dessinée, brise la glace qui entoure l’objet décrit par Maya et indique à Sam où se trouve sa cloche. La cabine de bruitage prolonge le Cinéma des marées. Dernier service sur la jetée reprend l’ancienne idée de Pierre, Brew Your Words. Le catalogue public compte toujours neuf jeux. [Jeux d’Omega](https://englishquest-omega.vercel.app/play)
+
+Le parcours de la maquette, les retours après erreur, l’ordre des deux cloches, la transmission finale et la rejouabilité ont été vérifiés localement. Les contrôles de rendu au format de la scène couvrent 296, 366 et 1 000 pixels de large. Il reste à essayer la prise en main sur un téléphone physique et à observer en classe si l’élève réemploie la préposition pour situer un objet sur une table.
 
 ## Chapitre 5 de l’Atlas · Le cinéma des marées, 28 novembre
 

@@ -103,7 +103,6 @@ function playTone(
   gainPeak = 0.08,
   delaySec = 0
 ) {
-  if (isSoundMuted()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
 
@@ -127,8 +126,8 @@ function playTone(
   }
 }
 
-export function playSoundEffect(effect: "correct" | "wrong" | "combo" | "victory" | "tick") {
-  if (isSoundMuted()) return;
+export function playSoundEffect(effect: "correct" | "wrong" | "combo" | "victory" | "tick", enabled = !isSoundMuted()) {
+  if (!enabled) return;
   switch (effect) {
     case "correct":
       playTone(523.25, 0.11, "triangle", 0.075, 0);

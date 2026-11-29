@@ -2,6 +2,38 @@
 // used as a target in French-guided missions (levels 1 and 2).
 import { vocabularyTopics } from "./words/vocabulary-topics";
 
+/** Noms des thèmes : affichage anglais et traduction française. */
+export const THEME_LABELS: Record<string, { en: string; fr: string }> = {
+  TRAVEL: { en: "TRAVEL", fr: "le voyage" },
+  FOOD: { en: "FOOD", fr: "la nourriture" },
+  SPORTS: { en: "SPORTS", fr: "le sport" },
+  NATURE: { en: "NATURE", fr: "la nature" },
+  TECHNOLOGY: { en: "TECHNOLOGY", fr: "la technologie" },
+  EDUCATION: { en: "EDUCATION", fr: "l'école" },
+  ENVIRONMENT_ISSUES: { en: "THE ENVIRONMENT", fr: "l'environnement" },
+  SOCIAL_MEDIA: { en: "SOCIAL MEDIA", fr: "les réseaux sociaux" },
+  FEELINGS: { en: "FEELINGS", fr: "les sentiments" },
+  CITY_LIFE: { en: "CITY LIFE", fr: "la vie en ville" },
+  FUTURE_JOBS: { en: "WORK AND JOBS", fr: "le travail" },
+  SPACE_MISSION: { en: "SPACE", fr: "l'espace" },
+  DIPLOMACY: { en: "DIPLOMACY", fr: "la diplomatie" },
+  "HEALTH & MEDICINE": { en: "HEALTH & MEDICINE", fr: "la santé" },
+  "ART & CULTURE": { en: "ART & CULTURE", fr: "l'art et la culture" },
+  "BUSINESS & ECONOMY": { en: "BUSINESS & ECONOMY", fr: "l'économie" },
+  "CRIME & JUSTICE": { en: "CRIME & JUSTICE", fr: "la justice" },
+  COOKING: { en: "COOKING", fr: "la cuisine" },
+  CLOTHES: { en: "CLOTHES", fr: "les vêtements" },
+  "HOUSE & HOME": { en: "HOUSE & HOME", fr: "la maison" },
+  FAMILY: { en: "FAMILY", fr: "la famille" },
+  "BODY PARTS": { en: "BODY PARTS", fr: "le corps" },
+  ANIMALS: { en: "ANIMALS", fr: "les animaux" },
+  WEATHER: { en: "WEATHER", fr: "la météo" },
+  COLOURS: { en: "COLOURS", fr: "les couleurs" },
+  MUSIC: { en: "MUSIC", fr: "la musique" }, GARDEN: { en: "THE GARDEN", fr: "le jardin" },
+  SEASIDE: { en: "THE SEASIDE", fr: "le bord de mer" }, CAMPING: { en: "CAMPING", fr: "le camping" },
+  TIME: { en: "TIME AND THE CALENDAR", fr: "le temps et le calendrier" }, WORKSHOP: { en: "THE WORKSHOP", fr: "l’atelier" },
+};
+
 interface Family {
   guided?: string[];
   extra: string[];
@@ -305,6 +337,13 @@ const byTheme: Record<string, (keyof typeof contrasts)[]> = {
 };
 
 export const concreteDistractors = Object.values(contrasts).flat();
-export function themeDistractors(theme: string): string[] {
-  return (byTheme[theme] ?? []).flatMap(key => contrasts[key]);
+const beginnerContrasts: Record<keyof typeof contrasts, string[]> = {
+  kin: ["mother", "father", "child", "grandfather"], sport: ["racket", "medal", "whistle"],
+  animals: ["rabbit", "duck", "fox", "frog"], anatomy: ["nose", "ear", "knee", "thumb"],
+  clothing: ["coat", "shoe", "glove", "dress"], food: ["potato", "onion", "pear", "banana"],
+  kitchen: ["teapot", "plate", "bowl", "jug"], landscape: ["hill", "lake", "river"],
+};
+export function themeDistractors(theme: string, beginner = false): string[] {
+  const vocabulary = beginner ? beginnerContrasts : contrasts;
+  return (byTheme[theme] ?? []).flatMap(key => vocabulary[key]);
 }

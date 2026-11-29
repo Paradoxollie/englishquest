@@ -54,7 +54,7 @@ export const games: GameConfig[] = [
     slug: "space-lex",
     name: "Lexicon Blaster",
     description:
-      "Pilote ton vaisseau et tire sur les mots de la bonne famille. Un mode arcade pour le lexique.",
+      "Pilote ton vaisseau, esquive les météores et intercepte les images, les traductions ou les mots qui vont ensemble.",
     difficulty: "medium",
     tags: ["Vocabulaire", "Arcade", "Shoot'em up"],
     icon: "LB",
