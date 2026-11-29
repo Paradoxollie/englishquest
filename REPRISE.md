@@ -2,6 +2,14 @@
 
 **Mise à jour du samedi 28 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. Vérifier la révision desservie par l’alias pour identifier la version en ligne. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Lexicon Blaster · Salves bilingues, 29 novembre
+
+La branche `lexicon-salves-bd` contient la nouvelle version de `/play/space-lex`. L’alias public Omega servait encore la révision `8a09f5a` pendant les essais. Pierre souhaite essayer le Blaster avant l’étude graphique de la course de côté, puis du jeu de lettres.
+
+Un secteur travaille trois mots. Après six tirs dans les deux sens, l’élève restitue deux réponses en anglais. Les douze objets du niveau A1 pèsent ensemble 189 ko. Aux niveaux B2 et B2+, les phrases situent le sens à reconnaître et le rappel utilise une autre phrase. Une erreur signale les deux traductions et peut faire revenir le mot au secteur suivant. Le mode Arcade classique reste disponible depuis les réglages.
+
+Une partie invitée complète sur l’aperçu Vercel a donné 210 points après une erreur de tir, un rappel réussi et une réponse révélée. Les essais de navigateur ont couvert 320 et 390 pixels en portrait, 667 en paysage et 1 280 sur ordinateur. Un contrôle vérifie les limites des cibles, leur taille tactile et la place des numéros devant les réponses longues. Les essais sur Chromium et WebKit couvrent aussi la pause et les commandes du mode classique. Les parcours connecté et de classe ont été exercés avec des services simulés. Aucun résultat d’élève n’a servi au test. Il reste à essayer le clavier sur un téléphone physique et à observer si les élèves retrouvent les mots le lendemain.
+
 ## Chapitre 5 de l’Atlas · Le cinéma des marées, 28 novembre
 
 La révision fonctionnelle est `3b965fc`. Le lien public vers la carte fonctionne pour un nouvel invité. Un joueur qui a terminé le refuge rejoint le cinéma avec « Reprendre l’aventure ». Sur l’ordinateur de Pierre, une [partie de lecture au début du chapitre 5](http://cinema.localhost:4332/) permet d’essayer les cinq escales directement. Elle utilise sa propre progression invitée. Son point d’entrée est `output/playwright/atlas-coast/ouvrir-le-cinema.cjs`. Le compte rendu du dernier essai sur l’alias public se trouve sur le poste dans `output/playwright/atlas-coast/verification-omega.md`.

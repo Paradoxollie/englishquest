@@ -72,7 +72,7 @@ export function fireSalvo(s: SalvoFlight, slot: number, now: number): SalvoFligh
   if (!correct) {
     return { ...s, impact, wrongSlots: [...s.wrongSlots, slot], combo: 0,
       message: pair(chosen) + ". À viser : " + pair(round.target.word) + ".",
-      pending: queueReview(s, round.target), memory: remember(s, round.target, { missed: true }) };
+      pending: queueReview(s, round.target), memory: remember(s, round.target, { missed: true, recalled: false }) };
   }
   const clean = s.wrongSlots.length === 0;
   const combo = clean ? s.combo + 1 : 0;
@@ -107,7 +107,7 @@ export function answerRecall(s: SalvoFlight, input: string | null): SalvoFlight 
   return { ...s, recallResult: correct, message: pair(w),
     counts: { ...s.counts, recalls: s.counts.recalls + 1, recalled: s.counts.recalled + Number(correct) },
     pending: correct ? s.pending.filter(t => keyOf(t) !== keyOf(target)) : queueReview(s, target),
-    memory: remember(s, target, correct ? { recalled: true } : { missed: true }) };
+    memory: remember(s, target, correct ? { recalled: true } : { missed: true, recalled: false }) };
 }
 export function nextRecall(s: SalvoFlight): SalvoFlight {
   return currentRecall(s) && s.recallResult !== null ? { ...s, step: s.step + 1, recallResult: null, message: "" } : s;

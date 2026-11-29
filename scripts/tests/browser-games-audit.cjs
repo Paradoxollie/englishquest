@@ -106,10 +106,19 @@ async function readyChoices(page) {
           const text = b.querySelector('.eq-salvo-cargo > span');
           return text && (text.scrollWidth > text.clientWidth + 1 || text.scrollHeight > text.clientHeight + 1);
         }),
+        coveredLetters: buttons.some(b => {
+          const text = b.querySelector('.eq-salvo-cargo > span');
+          if (!text) return false;
+          const digit = rect(b.querySelector('small'));
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          return [...range.getClientRects()].some(line => line.left < digit.right && digit.left < line.right &&
+            line.top < digit.bottom && digit.top < line.bottom);
+        }),
         pageOverflows: document.documentElement.scrollWidth > innerWidth + 1,
       };
     });
-    assert.deepEqual(layout, { count: 3, onScreen: true, overlap: false, clipped: false, pageOverflows: false });
+    assert.deepEqual(layout, { count: 3, onScreen: true, overlap: false, clipped: false, coveredLetters: false, pageOverflows: false });
   }
   await scenario('blaster-salvos-phone-bilingual-recall', async page => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -149,6 +158,8 @@ async function readyChoices(page) {
     assert.equal(await page.locator('.eq-salvo-notebook li').count(), 3);
     await page.getByRole('button', { name: 'Terminer la sortie' }).click();
     await page.getByTestId('game-end').waitFor();
+    await page.getByRole('button', { name: 'Changer de niveau ou de mode' }).click();
+    await page.getByLabel('Niveau de la sortie').waitFor();
   });
   await scenario('blaster-salvos-long-choices-320-rotated-desktop', async page => {
     await page.setViewportSize({ width: 320, height: 568 });

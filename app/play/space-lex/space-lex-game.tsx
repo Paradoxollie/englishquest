@@ -918,6 +918,7 @@ export function SpaceLexGame({
     return (
       <GameStart
         title="Lexicon Blaster"
+        settingsBeforeStart
         intro={mode === "salves" ? "Vise parmi trois cibles, retrouve leurs traductions, puis écris deux mots de mémoire au retour à bord." :
           "Des vagues de mots descendent vers ton secteur. Détruis uniquement les cibles qui correspondent à la mission en cours."}
         startLabel="Décoller"
@@ -982,8 +983,8 @@ export function SpaceLexGame({
         scoreLabel="points"
         lines={debrief ? [
           "Secteur " + debrief.sector + " · " + SALVO_LEVELS.find(t => t.value === debrief.level)?.cefr,
-          debrief.counts.cleanHits + " tirs justes du premier coup sur " + debrief.counts.hits + " cibles touchées",
-          debrief.counts.recalled + " rappels sans aide sur " + debrief.counts.recalls,
+          "Cibles trouvées du premier coup · " + debrief.counts.cleanHits + " sur " + debrief.counts.hits,
+          "Rappels réussis sans aide · " + debrief.counts.recalled + " sur " + debrief.counts.recalls,
         ] : [
           `Vague atteinte : ${gameState.waveNumber}`,
           `${learnedUnique.length} ${learnedUnique.length > 1 ? "mots différents reconnus" : "mot reconnu"}`,
@@ -996,11 +997,12 @@ export function SpaceLexGame({
         missionReached={missionTarget !== null ? gameState.score >= missionTarget : null}
         onReplay={handleStartGame}
       >
-        {debrief && <ul className="eq-salvo-notebook" aria-label="Lexique de la sortie">
+        {debrief && <><ul className="eq-salvo-notebook" aria-label="Lexique de la sortie">
           {Object.entries(debrief.memory).map(([key, item]) => <li key={key}>
             <b lang="en">{item.word.en}</b><span>{item.word.fr} · {item.recalled ? "retrouvé sans aide" : item.missed ? "à revoir" : "reconnu"}</span>
           </li>)}
-        </ul>}
+        </ul><button type="button" className="eq-btn eq-btn-ghost" disabled={submitStatus === "saving"}
+          onClick={handleResetToSetup}>Changer de niveau ou de mode</button></>}
         {!debrief && (learnedUnique.length > 0 || missedUnique.length > 0) && (
           <div className="eq-space-review-grid">
             {learnedUnique.length > 0 && (

@@ -22,11 +22,11 @@ export interface BlasterPack {
   words: BlasterWord[];
 }
 
-function illustrated(id: string, entries: readonly (readonly [string, string?])[]): BlasterPack {
-  return { id, level: 1, words: entries.map(([en, gloss]) => {
+function illustrated(id: string, entries: readonly (readonly [string, string?, string[]?])[]): BlasterPack {
+  return { id, level: 1, words: entries.map(([en, gloss, alternatives]) => {
     const fr = gloss ?? knownFrench(en);
     if (!fr) throw new Error("Traduction manquante pour " + en);
-    return { en, fr, art: "/art/blaster/" + en + ".webp" };
+    return { en, fr, art: "/art/blaster/" + en + ".webp", alternatives };
   }) };
 }
 
@@ -36,9 +36,9 @@ function dossier(id: string, level: SalvoLevel, entries: Entry[]): BlasterPack {
 }
 
 const beginner = [
-  illustrated("Vestiaire", [["whistle"], ["racket", "raquette de tennis"], ["helmet", "casque de vélo"], ["medal"]]),
+  illustrated("Vestiaire", [["whistle"], ["racket", "raquette de tennis", ["racquet", "tennis racket", "tennis racquet"]], ["helmet", "casque de vélo", ["bike helmet", "bicycle helmet", "cycling helmet"]], ["medal"]]),
   illustrated("Bagages", [["ticket", "billet de transport"], ["map", "carte géographique"], ["suitcase"], ["compass", "boussole"]]),
-  illustrated("Atelier", [["paintbrush"], ["ruler", "règle graduée"], ["scissors", "ciseaux"], ["pencil", "crayon à papier"]]),
+  illustrated("Atelier", [["paintbrush", "pinceau", ["paint brush"]], ["ruler", "règle graduée"], ["scissors", "ciseaux", ["a pair of scissors"]], ["pencil", "crayon à papier"]]),
 ];
 
 const topics = vocabularyTopics.flatMap(([theme, level, entries], index): BlasterPack[] =>

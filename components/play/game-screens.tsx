@@ -322,6 +322,7 @@ export function GameStart({
   onStart,
   startLabel = "Lancer la partie",
   startDisabled = false,
+  settingsBeforeStart = false,
 }: {
   title: string;
   intro: string;
@@ -331,6 +332,7 @@ export function GameStart({
   startLabel?: string;
   /** Bouton inactif, par exemple pendant le chargement d'un dictionnaire. */
   startDisabled?: boolean;
+  settingsBeforeStart?: boolean;
 }) {
   const introId = useId();
   const classActivity = useClassActivity();
@@ -346,6 +348,7 @@ export function GameStart({
   return (
     <div className="eq-game-start eq-slam">
       {games.some((game) => game.name === title) ? null : <h2 className="eq-h2">{title}</h2>}
+      {settingsBeforeStart ? children : null}
       <button
         type="button"
         onClick={() => {
@@ -372,7 +375,7 @@ export function GameStart({
           {rules.map(rule => <li key={rule}>{rule}</li>)}
         </ul>
       </ResponsiveDetails>
-      {children}
+      {settingsBeforeStart ? null : children}
     </div>
   );
 }
