@@ -1,19 +1,14 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#18383d"><title>Roofline Relay · English Quest</title>
+<meta name="theme-color" content="#18383d"><title>Le Courrier des toits · English Quest</title>
 <link rel="stylesheet" href="game.css">
 </head>
 <body><main class="album" id="album">
 <header class="mast"><div class="imprint"><span class="monogram" aria-hidden="true">EQ</span><span>ENGLISH QUEST</span></div><span class="edition">Les aventures de Maya</span></header>
 <section id="home" aria-labelledby="title">
-  <div class="cover">
-    <div class="cover-sky" aria-hidden="true"></div><div class="cover-shade" aria-hidden="true"></div>
-    <div class="cover-type"><div class="serial">LE COURRIER DES TOITS</div><h1 id="title" lang="en">Roofline<br><em>Relay</em></h1>
-      <p>Une dépêche en anglais. Un colis à remettre. Et toute une ville à traverser par les toits.</p></div>
-    <img id="coverMaya" class="cover-maya" alt="Maya, l’héroïne d’English Quest, sur la couverture du Courrier des toits.">
-  </div>
-  <div class="dispatch"><div><span class="smallcap">BUREAU DES DÉPARTS</span><h2>Ta prochaine livraison</h2><p id="objective"></p></div>
+  <div class="cover"><img id="coverMaya" src="art/couverture.webp" width="1450" height="816" alt="Maya, en combinaison rouge et cape dorée, bondit au-dessus des toits du port, une enveloppe à la main."><div class="cover-type"><p class="serial" lang="en">Roofline Relay</p><h1 id="title">Le courrier<br><em>des toits</em></h1></div></div>
+  <div class="dispatch"><div><span class="smallcap">BUREAU DES DÉPARTS</span><h2>Ta prochaine livraison</h2><p class="cover-intro">Sam t’envoie une dépêche en anglais. Traverse le port avec Maya, choisis le colis et livre-le à la bonne adresse.</p><p id="objective"></p></div>
     <div class="dispatch-go"><label for="level">Niveau d’anglais</label><select id="level"><option value="1">A1 · Premiers pas</option><option value="2">A2 · En route</option><option value="3">A2+ · Autonome</option><option value="4">B1 · Intermédiaire</option><option value="5">B1+ · Confirmé</option><option value="6">B2 · Avancé</option><option value="7">B2+ · Extrême</option></select>
     <button class="primary" id="start">Prendre la dépêche <span aria-hidden="true">➜</span></button></div></div>
 </section>
@@ -21,10 +16,8 @@
   <div class="game-head"><div><span class="smallcap" id="runLevel"></span><h2 id="runTitle"></h2></div><button class="quiet" id="pause" aria-label="Mettre la course en pause">Ⅱ <span>Pause</span></button></div>
   <div class="route" aria-label="Étapes de la livraison"><span>Départ</span><span>Colis</span><span>Adresse</span><span>Reçu</span></div>
   <div id="field" class="field" aria-label="Toits de la ville, course automatique vers la droite" tabindex="0">
-    <div class="sky" id="sky"></div><div class="parapets" id="parapets" aria-hidden="true"></div>
-    <div class="stationmark" id="stationmark"><canvas id="stationIcon" width="116" height="94" aria-hidden="true"></canvas><span id="stationLabel"></span></div>
-    <div class="ground" id="ground"></div><div class="things" id="things"></div><div class="runner-shadow" id="shadow"></div>
-    <div id="runner" class="runner"><img id="figure" alt="Maya"><i id="parcel-tag" hidden aria-label="Colis en sacoche">✉</i></div>
+    <div class="horizon" id="horizon" aria-hidden="true"></div><canvas id="city" aria-hidden="true"></canvas>
+    <span id="parcel-tag" class="parcel-tag" hidden>✉ Colis en sacoche</span>
     <div id="collection" class="collection" aria-label="Timbres de parcours"><span aria-hidden="true">★</span> <b id="stamps">0</b></div>
     <div class="callout" id="callout" hidden></div>
   </div>
@@ -40,4 +33,4 @@
   <hr><strong>Ce que tu peux réutiliser</strong><p id="takeaway"></p><div class="results" id="results"></div>
   <details id="transfer"><summary>Réessayer sans modèle</summary><p>Dis le reçu en anglais à partir de sa traduction.</p><p id="transferFr"></p><button class="quiet" id="reveal">Vérifier ma phrase</button><p id="transferEn" lang="en" hidden></p></details>
   <div class="end-actions"><button class="primary" id="again">Une autre livraison ➜</button><button class="quiet" id="menu">Changer de niveau</button></div></div></section>
-</main><script src="missions.js"></script><script src="art.js"></script><script src="game.js"></script></body></html>
+</main><script src="missions.js"></script><script src="courier.js"></script></body></html>

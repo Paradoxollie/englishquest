@@ -849,4 +849,40 @@ async function validateScoreGuards() {
   }
   console.log(`${checks} falling-game regression scenarios passed.`);
 }
+check("Each Blaster formation has explicit bilingual members and outsiders at all seven levels", () => {
+  const {familyCatalog} = loadEngine("lib/games/blaster-family-catalog.ts");
+  const {launchFamilyFlight, advanceFamilyFormation, markFamilyEncounter} = loadEngine("lib/games/blaster-family-flight.ts");
+  const {validSalvoScore, salvoPoints} = loadEngine("lib/games/blaster-salvo-rules.ts");
+  const expectScore = f => {
+    const words = Object.values(f.memory);
+    assert.ok(validSalvoScore(f.counts, salvoPoints(f.counts), f.sector, f.maxCombo,
+      words.filter(x=>x.hit).length, words.filter(x=>x.missed).length, 120000));
+  };
+  for (const group of familyCatalog) {
+    assert.ok(group.members.length>=4 && group.outsiders.length>=2);
+    const english=new Set(group.members.map(w=>w.en));
+    assert.ok(group.outsiders.every(w=>!english.has(w.en)));
+    assert.ok([...group.members,...group.outsiders].every(w=>w.fr.trim() && w.en.trim()));
+    let f=launchFamilyFlight(group.level, "mix", group.id);
+    assert.equal(f.rounds.length,12); assert.equal(f.rounds[0].group.id,group.id);
+    assert.equal(new Set(f.rounds.map(r=>r.group.kind)).size,3);
+    for (let i=0;i<12;i++) {
+      const r=f.rounds[i], [first,second]=r.correctSlots;
+      assert.equal(new Set(r.choices.map(w=>w.en)).size,3);
+      if(i%4) assert.equal(r.group,f.rounds[i-1].group);
+      f=markFamilyEncounter(f,first);assert.equal(f.resolved,second===undefined);
+      assert.equal(markFamilyEncounter(f,first),f);expectScore(f);
+      if(second!==undefined)f=markFamilyEncounter(f,second);
+      expectScore(f); f=advanceFamilyFormation(f);
+    }
+    assert.equal(salvoPoints(f.counts),705);
+    assert.equal(validSalvoScore({...f.counts,cleanFormations:13},720,3,21,10,0,120000),false);
+  }
+  const f=launchFamilyFlight(1,"theme"), r=f.rounds[0];
+  const outsider=[0,1,2].find(n=>!r.correctSlots.includes(n));
+  let wrong=markFamilyEncounter(f,outsider);
+  for (const n of r.correctSlots)wrong=markFamilyEncounter(wrong,n,true);
+  assert.equal(wrong.lives,2);assert.equal(wrong.counts.escaped,2);
+  assert.equal(wrong.counts.cleanFormations,0);assert.equal(wrong.counts.intruders,1);expectScore(wrong);
+});
 validateScoreGuards().catch(error => { console.error(error); process.exitCode = 1; });

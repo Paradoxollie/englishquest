@@ -2,6 +2,14 @@
 
 **Mise à jour du dimanche 29 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Deux aperçus à valider avec Pierre · 29 novembre 2026
+
+La branche `relecture-blaster-courrier` réunit les essais de Lexicon Blaster et du Courrier des toits. Pour situer ces essais, l’alias Omega sert la révision `eea0dca` de la patrouille précédente. Parcours de la branche d’aperçu : `/play/space-lex` et `/essais/roofline-relay/index.html`.
+
+Dans le Blaster, chaque secteur demande de reconnaître tous les membres d’un groupe sur quatre vagues. Le catalogue réunit 107 champs lexicaux, 28 familles de mots et 28 fonctions de connecteurs, soit 1 359 formes anglaises cibles distinctes sur sept niveaux. Les cibles sont écrites en anglais. La consigne reste bilingue pendant le vol et la radio traduit le mot touché ou échappé. Le carnet en pause donne quatre exemples. Le bilan distingue les mots du groupe et les intrus et propose un rappel sans chronomètre. Le contrôle du catalogue parcourt chaque groupe et ses douze formations en mode mixte. Les essais de pilotage couvrent les tirs à la souris, les cibles multiples, les formats de 320 à 1 280 pixels, les bonus, les vies, la pause, la sortie complète et le bilan. Le vaisseau équipé et les réponses de classe ont aussi été essayés avec les services de test.
+
+Dans le Courrier des toits, Maya, les toitures, les cheminées et la ville sont construits en 3D. Le rendu léger utilise des vues issues des mêmes modèles. Les 21 dépêches, de A1 à B2+, font choisir un colis puis son adresse et assembler le reçu. La course s’arrête aux décisions de langue. Saut, pause et cadrage ont été vérifiés en WebGL sous Chromium, en portrait et en paysage. Le parcours illustré a été joué jusqu’au reçu dans Chromium et WebKit. Le rendu et la fluidité sur les téléphones des élèves, la difficulté réelle des groupes et le rappel en classe attendent un essai humain. Les sources de la course se trouvent dans `prototypes/courrier-des-toits` et sa version navigateur dans `public/essais/roofline-relay`.
+
 ## Lexicon Blaster · Patrouille orbitale, 29 novembre
 
 La révision fonctionnelle `237458f` a été poussée sur `main` et vérifiée le 29 novembre sur l’alias public Omega. Une sortie en invité a démarré en A1. Le clic maintenu a intercepté *ticket* pour 30 points. À la vague suivante, *femme* et la paire *ticket = billet de transport* étaient visibles ensemble. Le bilan a compté une interception du premier coup, puis a caché l’anglais à la demande de l’élève.

@@ -14,7 +14,7 @@ const SLUG = "space-lex";
 export const metadata = gameMetadata(
   SLUG,
   "Jeu de vocabulaire anglais par thème · Lexicon Blaster",
-  "Pilote avec Maya, esquive les météores et tire sur les objets ou les traductions qui descendent. Un jeu d’anglais gratuit de A1 à B2+.",
+  "Pilote avec Maya et intercepte les mots d’un même thème, les membres d’une famille de mots ou les connecteurs d’une même fonction. Un jeu d’anglais gratuit de A1 à B2+.",
 );
 
 export const dynamic = "force-dynamic";

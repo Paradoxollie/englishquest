@@ -4,18 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useClassActivity } from "@/components/classes/live-activity-context";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
 import { playSoundEffect } from "@/lib/games/audio";
-import { SALVO_LEVELS } from "@/lib/games/blaster-cards";
+import { SALVO_LEVELS } from "@/lib/games/blaster-levels";
 import { patrolArt } from "@/lib/games/blaster-patrol-art";
 import type { PatrolEvent } from "@/lib/games/blaster-patrol";
-import { IMPACT_MS, SECTORS_PER_FLIGHT, WAVES_PER_SECTOR, salvoPoints } from "@/lib/games/blaster-salvo-rules";
-import { advanceSalvo, escapeSalvo, fireSalvo, hitByMeteor, patrolHistory, patrolOrder, recordPatrolRecall, rememberPatrolTarget, type SalvoFlight } from "@/lib/games/blaster-salvos";
+import { FORMATIONS_PER_GROUP, SECTORS_PER_FLIGHT, salvoPoints } from "@/lib/games/blaster-salvo-rules";
+import { advanceFamilyFormation, focusLabels, markFamilyEncounter, rememberAnswer, rememberGroup, type FamilyFlight } from "@/lib/games/blaster-family-flight";
 import { PatrolStage } from "./patrol-stage";
 
 interface Props {
-  initial: SalvoFlight;
+  initial: FamilyFlight;
   shipImage: string | null;
   missionTarget: number | null;
-  onFinish: (flight: SalvoFlight) => void;
+  onFinish: (flight: FamilyFlight) => void;
   onLeave: () => void;
 }
 
@@ -28,17 +28,17 @@ export function BlasterSalvoFlight({ initial, shipImage, missionTarget, onFinish
   const finishRef = useRef(onFinish);
   const classActivity = useClassActivity();
   const tier = SALVO_LEVELS.find(t => t.value === flight.level)!;
-  const round = flight.rounds[flight.step];
+  const round = flight.rounds[flight.index];
 
   useEffect(() => { finishRef.current = onFinish; }, [onFinish]);
-  useEffect(() => { if (round) rememberPatrolTarget(round.target); }, [round]);
+  useEffect(() => { rememberGroup(round.group); }, [round.group]);
 
   const finish = useCallback(() => {
     if (ended.current) return;
     ended.current = true;
     finishRef.current(live.current);
   }, []);
-  const put = useCallback((next: SalvoFlight) => {
+  const put = useCallback((next: FamilyFlight) => {
     live.current = next;
     setFlight(next);
   }, []);
@@ -50,19 +50,19 @@ export function BlasterSalvoFlight({ initial, shipImage, missionTarget, onFinish
       return;
     }
     if (event.kind === "damage") {
-      put(hitByMeteor(before));
+      put({...before, lives: Math.max(0, before.lives - 1)});
       if (sound) playSoundEffect("wrong", true);
       return;
     }
-    const now = performance.now();
-    const next = event.kind === "hit" ? fireSalvo(before, event.slot, now) : escapeSalvo(before, now);
+    if (!("slot" in event)) return;
+    const current = before.rounds[before.index];
+    const next = markFamilyEncounter(before, event.slot, event.kind === "escape");
     if (next === before) return;
-    if (before.wrongSlots.length === 0) {
-      recordClassAnswer(Boolean(next.impact?.correct));
-      recordPatrolRecall(before.rounds[before.step], next.impact?.correct ? "clean" : "miss");
-    }
+    const correct = next.counts.hits > before.counts.hits;
+    recordClassAnswer(correct);
+    rememberAnswer(current.group, current.choices[event.slot], correct);
     put(next);
-    if (sound) playSoundEffect(next.impact?.correct ? "correct" : "wrong", true);
+    if (sound) playSoundEffect(correct ? "correct" : "wrong", true);
   }, [put, paused, sound]);
 
   useEffect(() => {
@@ -71,16 +71,14 @@ export function BlasterSalvoFlight({ initial, shipImage, missionTarget, onFinish
       const timer = window.setTimeout(finish, 640);
       return () => clearTimeout(timer);
     }
-    const impact = flight.impact;
-    if (!impact || (!impact.correct && !impact.escaped)) return;
+    if (!flight.resolved) return;
     const timer = window.setTimeout(() => {
-      if (live.current.impact !== impact) return;
-      const next = advanceSalvo(live.current, Math.max(impact.time + IMPACT_MS, performance.now()), patrolHistory());
-      put(next);
-      if (next.step === WAVES_PER_SECTOR) finish();
-    }, IMPACT_MS);
+      const before = live.current;
+      if (before.index === before.rounds.length - 1) finish();
+      else put(advanceFamilyFormation(before));
+    }, 1050);
     return () => clearTimeout(timer);
-  }, [flight.impact, flight.lives, paused, finish, put]);
+  }, [flight.resolved, flight.lives, paused, finish, put]);
 
   useEffect(() => {
     function escape(event: KeyboardEvent) {
@@ -99,29 +97,29 @@ export function BlasterSalvoFlight({ initial, shipImage, missionTarget, onFinish
   }, []);
 
   if (!round) return null;
-  const cue = patrolOrder(round);
-  const orders = <div className="pt-brief" data-order-kind={round.kind}>
+  const remaining = round.correctSlots.filter(slot => !flight.handled.includes(slot)).length;
+  const orders = <div className="pt-brief" data-order-kind={round.group.kind}>
     <div className="pt-orders" id="pt-order" aria-live="polite" aria-atomic="true">
       <img src={patrolArt.pilot} width="46" height="49" alt="" />
       <div>
-        <small>{cue.instruction}</small>
-        <h2 lang={cue.lang} data-testid="game-prompt">{cue.text}</h2>
-        {cue.detail && <p lang={cue.detailLang}>{cue.detail}</p>}
+        <small>Vise tous les mots du groupe · {focusLabels[round.group.kind]}</small>
+        <h2 lang="fr" data-testid="game-prompt">{round.group.titleFr}</h2>
+        <p lang="en">{round.group.titleEn}</p>
       </div>
-      <span className="pt-language" aria-hidden="true">{cue.lang === "en" ? "EN" : "FR"}</span>
+      <span className="pt-remaining">{remaining ? <><b>{remaining}</b> à trouver</> : "Vague terminée"}</span>
     </div>
     <div className="pt-radio" role="status" aria-live="polite">
-      {flight.feedback ? <>
-        <b>{flight.feedback.kind === "correct" ? "Bien vu" : flight.feedback.kind === "other" ? "Autre cible" : "À retenir"}</b>
-        <span className="pt-pair"><strong lang="en">{flight.feedback.word.en}</strong><i aria-hidden="true"> = </i><span lang="fr">{flight.feedback.word.fr}</span></span>
-      </> : flight.message || null}
+      {flight.radio.length ? flight.radio.map((item,i) => <span className="pt-radio-item" key={i}>
+        <b>{item.result === "hit" ? "✓" : item.result === "intruder" ? "Hors groupe" : "Échappé"}</b>{" "}
+        <strong lang="en">{item.word.en}</strong> · <span lang="fr">{item.word.fr}</span>
+      </span>) : <span>Les mots interceptés et leur traduction apparaissent ici.</span>}
     </div>
   </div>;
 
   return <section className="eq-game-play pt-flight">
     <header className="pt-hud">
       <div className="pt-callsign"><b>Lexicon Blaster</b>
-        <small>{tier.cefr} · Secteur {flight.sector}/{SECTORS_PER_FLIGHT} · <span data-testid="flight-progress">Vague {flight.step + 1}/{WAVES_PER_SECTOR}</span></small>
+        <small>{tier.cefr} · Secteur {flight.sector}/{SECTORS_PER_FLIGHT} · <span data-testid="flight-progress">Vague {flight.index % FORMATIONS_PER_GROUP + 1}/{FORMATIONS_PER_GROUP}</span></small>
       </div>
       <div className="pt-meters">
         <span className="pt-life" aria-label={flight.lives + " vies"}><small>Coque</small><span aria-hidden="true">{[1,2,3].map(n => <i key={n} data-full={n <= flight.lives}>♥</i>)}</span></span>
@@ -134,13 +132,19 @@ export function BlasterSalvoFlight({ initial, shipImage, missionTarget, onFinish
     {paused && <div className="pt-curtain"><section className="pt-card" role="dialog" aria-label="Vol en pause" aria-modal="true"
       onKeyDown={event => {
         if (event.key !== "Tab") return;
-        const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)");
+        const buttons = event.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled),summary");
         const first = buttons[0], last = buttons[buttons.length - 1];
         if (event.shiftKey && event.target === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && event.target === last) { event.preventDefault(); first.focus(); }
       }}>
       <h2>Vol en pause</h2>
-      <p>Trois vies pour trois secteurs. Une collision ou une bonne cible qui s’échappe coûte une vie.</p>
+      <p>Groupe en cours · {round.group.titleFr}. {round.group.tip}</p>
+      <details className="pt-carnet"><summary>Carnet du secteur · quatre exemples</summary>
+        <ul>{round.group.members.slice(0,4).map(word => <li key={word.en}>
+          <strong lang="en">{word.en}</strong> · <span lang="fr">{word.fr}</span>
+        </li>)}</ul>
+      </details>
+      <p>Une collision coûte une vie. Si des mots du groupe s’échappent, tu perds au maximum une vie pour la vague.</p>
       {missionTarget && <p>Objectif de la mission · {missionTarget} points</p>}
       <div className="pt-actions">
         <button autoFocus className="eq-btn eq-btn-primary" onClick={() => setPaused(false)}>Reprendre le vol</button>

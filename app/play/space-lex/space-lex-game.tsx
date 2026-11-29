@@ -1,11 +1,11 @@
 "use client";
 import { recordClassHits } from "@/components/classes/live-activity-events";
 import { recentGameItems, rememberGameItem } from "@/lib/games/recent-items";
-import { SALVO_LEVELS, wordsPerLevel, type SalvoLevel } from "@/lib/games/blaster-cards";
+import { SALVO_LEVELS, type SalvoLevel } from "@/lib/games/blaster-levels";
 import { patrolArt } from "@/lib/games/blaster-patrol-art";
 import { knownFrench } from "@/lib/games/blaster-glosses";
-import { duePatrolWord, launchSalvo, patrolHistory, type SalvoFlight } from "@/lib/games/blaster-salvos";
-import { SHOTS_PER_SECTOR, salvoPoints } from "@/lib/games/blaster-salvo-rules";
+import { focusLabels, groupsAt, launchFamilyFlight, type FamilyFlight, type SortieFocus } from "@/lib/games/blaster-family-flight";
+import { salvoPoints } from "@/lib/games/blaster-salvo-rules";
 import { BlasterSalvoFlight } from "./salvo-flight";
 import { PatrolReview } from "./patrol-review";
 import "./salvo.css";
@@ -283,8 +283,11 @@ export function SpaceLexGame({
   const [level, setLevel] = useState<GameLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
   const [mode, setMode] = useState<"salves" | "arcade">("salves");
   const [salvoLevel, setSalvoLevel] = useState<SalvoLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
-  const [flight, setFlight] = useState<SalvoFlight | null>(null);
-  const [debrief, setDebrief] = useState<SalvoFlight | null>(null);
+  const [focus, setFocus] = useState<SortieFocus>("mix");
+  const [firstGroup, setFirstGroup] = useState("");
+  const [flight, setFlight] = useState<FamilyFlight | null>(null);
+  const [debrief, setDebrief] = useState<FamilyFlight | null>(null);
+  const groupChoices = groupsAt(salvoLevel, focus);
   const [gameState, setGameState] = useState(() => createGameState(suggestedLevel ?? DEFAULT_GAME_LEVEL, 0));
   const theme = gameState?.isRunning ? gameState.mission?.theme : null;
   useEffect(() => { if (theme) rememberGameItem("space-lex", theme); }, [theme]);
@@ -599,7 +602,7 @@ export function SpaceLexGame({
     const recent = recentGameItems("space-lex");
     const newState = mode === "arcade" ? startGame(createGameState(level), recent) : createGameState(level);
     setDebrief(null);
-    setFlight(mode === "salves" ? launchSalvo(salvoLevel, patrolHistory(), undefined, duePatrolWord(salvoLevel)) : null);
+    setFlight(mode === "salves" ? launchFamilyFlight(salvoLevel, focus, firstGroup) : null);
     gameStateRef.current = newState;
     setGameState(newState);
     setIsPaused(false);
@@ -613,9 +616,9 @@ export function SpaceLexGame({
     setScoreResult(null);
     setRewardError(null);
     setSubmitStatus("idle");
-  }, [gameSession, level, mode, salvoLevel]);
+  }, [gameSession, level, mode, salvoLevel, focus, firstGroup]);
 
-  function finishSalvos(result: SalvoFlight) {
+  function finishSalvos(result: FamilyFlight) {
     const words = Object.values(result.memory);
     const end = { ...createGameState(level), gameOver: true, lives: result.lives, score: salvoPoints(result.counts),
       waveNumber: result.sector, maxCombo: result.maxCombo,
@@ -913,7 +916,7 @@ export function SpaceLexGame({
         settingsBeforeStart
         startScroll="instant"
         guideLabel={mode === "salves" ? "Commandes et bonus" : "Commandes de l’arcade"}
-        intro={mode === "salves" ? "Lis la consigne sous ton vaisseau, aligne-toi et tire. Retrouve les traductions dans les deux sens, puis associe les mots en vol." :
+        intro={mode === "salves" ? "Un groupe de mots par secteur. Pilote ton vaisseau et intercepte tous les mots anglais qui en font partie." :
           "Des vagues de mots descendent vers ton secteur. Détruis uniquement les cibles qui correspondent à la mission en cours."}
         startLabel="Décoller"
         onStart={handleStartGame}
@@ -922,7 +925,7 @@ export function SpaceLexGame({
           "Sur ordinateur, bouge la souris pour piloter. Clique dans le ciel pour tirer et maintiens le clic pour une rafale. Les flèches ou ZQSD et la barre d’espace fonctionnent aussi.",
           "Le canon se recharge entre les tirs. Après une longue rafale, laisse remonter la jauge.",
           "Après deux bonnes interceptions, puis toutes les trois, une capsule descend. Touche-la avec le vaisseau. Le flocon ralentit les ennemis pendant huit secondes. Le tir triple protège tes flancs pendant huit secondes. Le bouclier absorbe un météore.",
-          "Seul le tir central intercepte les mots. Tu as trois vies pour trois secteurs de huit vagues. Une cible erronée révèle sa traduction et tu peux réessayer. Retrouve tes mots dans le bilan final.",
+          "Le tir central intercepte les mots. Le même groupe revient sur quatre vagues. Chaque cible du groupe rapporte 25 points. Trouve-les toutes et laisse passer les intrus pour gagner 15 points de précision.",
           ...(missionTarget ? ["Objectif de mission : " + missionTarget + " points."] : []),
         ] : [
           isMobile ? "Touche le mot que tu choisis pour tirer dessus." : "Clique sur le mot que tu choisis pour tirer dessus.",
@@ -939,21 +942,26 @@ export function SpaceLexGame({
             <h1 className="pt-masthead" aria-label="Lexicon Blaster"><span>Lexicon</span><strong>Blaster</strong></h1>
           </div>
         </div>
-        <div className="pt-launch-brief"><p className="pt-launch-order">{mode === "salves" ? "Lis l’ordre de Maya, pilote et tire sur la bonne cargaison." : "Pilote ton vaisseau et vise les mots de la famille demandée."}</p>
+        <div className="pt-launch-brief"><p className="pt-launch-order">{mode === "salves" ? "Maya annonce le groupe. À toi de retrouver tous ses mots dans la flotte !" : "Pilote ton vaisseau et vise les mots de la famille demandée."}</p>
           {mode === "salves" && <div className="pt-kit" aria-label="Capsules à attraper avec le vaisseau">
             <b>À attraper en vol</b><span><i aria-hidden="true">❄</i>Ralenti</span><span><i aria-hidden="true">⋔</i>Tir triple</span><span><i aria-hidden="true">⬟</i>Bouclier</span>
           </div>}
         </div>
         <div className="eq-salvo-setup">
           <div className="eq-salvo-modes" role="group" aria-label="Type de vol">
-            <button type="button" aria-pressed={mode === "salves"} onClick={() => setMode("salves")}><b>Patrouille orbitale</b><small>Traductions et associations</small></button>
+            <button type="button" aria-pressed={mode === "salves"} onClick={() => setMode("salves")}><b>Patrouille orbitale</b><small>Thèmes, familles et liens logiques</small></button>
             <button type="button" aria-pressed={mode === "arcade"} onClick={() => setMode("arcade")}><b>Arcade classique</b><small>Familles de mots</small></button>
           </div>
-          {mode === "salves" && <label className="eq-salvo-level"><span>Niveau de la sortie <small>{wordsPerLevel[salvoLevel]} mots et expressions</small></span>
-            <select aria-label="Niveau de la sortie" value={salvoLevel} onChange={e => setSalvoLevel(Number(e.target.value) as SalvoLevel)}>
+          {mode === "salves" && <><label className="eq-salvo-level"><span>Niveau de la sortie <small>{new Set(groupChoices.flatMap(g => g.members.map(w => w.en.toLowerCase()))).size} mots et expressions cibles</small></span>
+            <select aria-label="Niveau de la sortie" value={salvoLevel} onChange={e => {setSalvoLevel(Number(e.target.value) as SalvoLevel); setFirstGroup("");}}>
               {SALVO_LEVELS.map(t => <option value={t.value} key={t.value}>{t.label} · {t.cefr}</option>)}
             </select>
-          </label>}
+          </label>
+          <label className="eq-salvo-level"><span>Entraînement</span><select value={focus} onChange={e => {setFocus(e.target.value as SortieFocus); setFirstGroup("");}}>
+            {Object.entries(focusLabels).map(([id,title]) => <option key={id} value={id}>{title}</option>)}</select></label>
+          <label className="eq-salvo-level"><span>Premier groupe <small>{groupChoices.length} groupes disponibles</small></span>
+            <select value={firstGroup} onChange={e => setFirstGroup(e.target.value)}><option value="">Surprise à chaque sortie</option>
+            {groupChoices.map(g => <option value={g.id} key={g.id}>{g.titleFr}</option>)}</select></label></>}
         </div>
         {mode === "salves" && isLoggedIn && <div className="pt-hangar">
           <img src={shipIsEquipped && shipSkinImageUrl ? shipSkinImageUrl : patrolArt.ship} width="42" height="42" alt="" />
@@ -986,8 +994,6 @@ export function SpaceLexGame({
   if (gameState.gameOver) {
     const learnedUnique = gameState.learnedWords;
     const missedUnique = gameState.missedWords;
-    const unfinishedAttempt = Boolean(debrief?.wrongSlots.length && !debrief.impact?.correct && !debrief.impact?.escaped);
-    const unfinishedAssociation = unfinishedAttempt && (debrief?.step ?? 0) >= SHOTS_PER_SECTOR;
 
     return (
       <GameEnd
@@ -997,8 +1003,9 @@ export function SpaceLexGame({
         scoreLabel="points"
         lines={debrief ? [
           "Secteur " + debrief.sector + " · " + SALVO_LEVELS.find(t => t.value === debrief.level)?.cefr,
-          "Interceptions du premier coup · " + debrief.counts.cleanHits + " sur " + (debrief.counts.hits + debrief.counts.escaped + Number(unfinishedAttempt)),
-          "Associations du premier coup · " + debrief.counts.cleanAssociations + " sur " + (debrief.counts.associations + Number(unfinishedAssociation)),
+          "Bonnes cibles interceptées · " + debrief.counts.hits + " sur " + (debrief.counts.hits + debrief.counts.escaped),
+          "Tirs sur des intrus · " + debrief.counts.intruders,
+          "Vagues sans erreur · " + debrief.counts.cleanFormations + " sur " + debrief.counts.formations,
         ] : [
           `Vague atteinte : ${gameState.waveNumber}`,
           `${learnedUnique.length} ${learnedUnique.length > 1 ? "mots différents reconnus" : "mot reconnu"}`,
@@ -1013,10 +1020,10 @@ export function SpaceLexGame({
       >
         {debrief && Object.keys(debrief.memory).length > 0 && <div className="pt-debrief">
           <PatrolReview memory={debrief.memory} />
-          <table><caption>Ton lexique de vol</caption><thead><tr><th>Anglais</th><th>Français</th><th>Bilan</th></tr></thead><tbody>
+          <table><caption>Ton lexique de vol</caption><thead><tr><th>Anglais</th><th>Français</th><th>Groupe visé</th><th>Bilan</th></tr></thead><tbody>
             {Object.entries(debrief.memory).sort(([,a],[,b]) => Number(b.missed && !b.associated) - Number(a.missed && !a.associated)).map(([key, item]) =>
-              <tr key={key}><th scope="row" lang="en">{item.word.en}</th><td lang="fr">{item.word.fr}</td>
-                <td>{item.associated ? "Associé" : item.missed ? "À revoir" : "Reconnu"}</td></tr>)}
+              <tr key={key}><th scope="row" lang="en">{item.word.en}</th><td lang="fr">{item.word.fr}</td><td>{item.group}</td>
+                <td>{!item.belongs ? "Hors groupe" : item.associated ? "Retrouvé" : item.missed ? "À revoir" : "Reconnu"}</td></tr>)}
           </tbody></table>
         </div>}
         {!debrief && (learnedUnique.length > 0 || missedUnique.length > 0) && (

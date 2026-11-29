@@ -1,15 +1,12 @@
-import { GAME_LEVELS, type GameLevel } from "./levels";
+import { SALVO_LEVELS, type SalvoLevel } from "./blaster-levels";
+import { GAME_LEVELS } from "./levels";
+export { SALVO_LEVELS, type SalvoLevel } from "./blaster-levels";
 import { vocabularyTopics } from "./words/vocabulary-topics";
 import { ENIGMA_TARGETS } from "./enigma-scroll-targets";
 import { expressionSets } from "./words/blaster-expressions";
 import { flightClues } from "./words/blaster-clues";
 import { knownFrench } from "./blaster-glosses";
 
-export type SalvoLevel = GameLevel | 6 | 7;
-export const SALVO_LEVELS = [...GAME_LEVELS,
-  { value: 6, label: "Avancé", cefr: "B2" },
-  { value: 7, label: "Extrême", cefr: "B2+" },
-] as const;
 
 export interface BlasterWord { en: string; fr: string; art?: string; clue?: string }
 export interface BlasterPack {

@@ -1,8 +1,6 @@
 // Play with the same keyboard, mouse, stage, targets and pause button as a pupil.
 module.exports = async function auditPatrol({ scenario, open, start, shot, assert, engine }) {
-  const packs = engine('blaster-cards').blasterPacks;
-  const cards = packs.flatMap(p => p.words);
-  const { THEME_LABELS, WORD_FAMILIES } = engine('space-lex-families');
+  const catalog=engine('blaster-family-catalog').familyCatalog;
   async function pilotClock(page) {
     await page.clock.install({time:new Date('2026-11-29T10:00:00Z')});
     await page.clock.pauseAt(new Date('2026-11-29T10:00:02Z'));
@@ -20,22 +18,18 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
         }))};
     });
   }
-  async function goal(page) {
-    const kind = await page.locator('.pt-brief').getAttribute('data-order-kind');
-    const prompt = (await page.getByTestId('game-prompt').innerText()).trim();
-    const {marks} = await positions(page);
-    let options;
-    if (kind === 'family') {
-      const theme = Object.keys(THEME_LABELS).find(key => THEME_LABELS[key].en.toLowerCase() === prompt);
-      const family=new Set([...WORD_FAMILIES[theme], ...packs.filter(p=>p.theme===theme).flatMap(p=>p.words.map(w=>w.en.toLowerCase()))]);
-      options = marks.filter(m => family.has(m.label.toLowerCase())).map(m => m.label);
-    } else if (kind === 'association') options = cards.filter(w => w.clue === prompt).map(w => w.en);
-    else if (kind === 'english') options = cards.filter(w => w.fr === prompt).map(w => w.en);
-    else options = cards.filter(w => w.en === prompt).map(w => w.fr);
-    const target = marks.filter(m => options.includes(m.label));
-    assert.equal(target.length, 1, 'one visible answer for '+prompt);
-    return target[0].label;
+  async function choices(page) {
+    const prompt=await page.getByTestId('game-prompt').innerText();
+    const kind=await page.locator('.pt-brief').getAttribute('data-order-kind');
+    const groups=catalog.filter(g=>g.kind===kind && g.titleFr===prompt);
+    const visible=(await positions(page)).marks;
+    const group=groups.find(g=>visible.every(m=>[...g.members,...g.outsiders].some(w=>w.en===m.label)));
+    assert.ok(group,'Unknown group '+prompt);
+    const wanted=visible.filter(m=>!m.gone && group.members.some(w=>w.en===m.label));
+    const others=visible.filter(m=>!m.gone && group.outsiders.some(w=>w.en===m.label));
+    return {wanted,others,group};
   }
+  async function goal(page){return (await choices(page)).wanted[0].label;}
   async function aim(page, label) {
     for(let i=0;i<12;i++) {
       const {ship,marks,board}=await positions(page), target=marks.find(m=>m.label===label && !m.gone);
@@ -83,8 +77,8 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
   });
   await scenario('blaster-patrol-collect-and-pause',async page=>{
     await open(page,'space-lex');await page.setViewportSize({width:960,height:760});await pilotClock(page);await start(page);
-    await page.clock.runFor(1200);await fire(page,await goal(page));await page.clock.runFor(1500);
-    await fire(page,await goal(page));await page.clock.runFor(660);
+    await page.clock.runFor(1200);await fire(page,await goal(page));await page.clock.runFor(320);
+    await fire(page,await goal(page));await page.clock.runFor(360);
     const cap=page.getByRole('img',{name:'Capsule Ralenti'});await cap.waitFor();
     const before=await page.locator('.pt-score b').innerText(), box=await cap.boundingBox();
     await page.mouse.move(box.x+box.width/2,box.y+box.height/2+26);await page.clock.runFor(900);
@@ -98,7 +92,7 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
   await scenario('blaster-patrol-mouse-and-associations',async page=>{
     await page.addInitScript(()=>{let n=73;Math.random=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};});
     await page.setViewportSize({width:1120,height:800});await open(page,'space-lex');
-    await pilotClock(page);await start(page);
+    await page.getByLabel('Premier groupe',{exact:false}).selectOption({label:'Moyens de transport'});await pilotClock(page);await start(page);
     await page.clock.runFor(32);
     const entering=await positions(page);
     assert.ok(entering.marks.some(m=>m.top<entering.board.top),'formation enters through the edge');
@@ -106,7 +100,7 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
     const later=await positions(page);
     assert.ok(later.marks.every((m,i)=>m.y>entering.marks[i].y+15));
     assert.ok(later.orders.top>=later.board.bottom-1,'the order is attached below the flight field');
-    const correct=await goal(page),wrong=later.marks.find(m=>m.label!==correct);
+    const {wanted:targets,others}=await choices(page);assert.equal(targets.length,2);const correct=targets[0].label, wrong=others[0];
     // Click on empty sky below an aligned target, release immediately, and let the bolt travel.
     await page.mouse.move(wrong.x,later.ship.y-18);await page.clock.runFor(560);
     const aligned=await positions(page);
@@ -120,22 +114,18 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
     const wanted=(await positions(page)).marks.find(m=>m.label===correct);
     await page.mouse.move(wanted.x,aligned.ship.y);await page.clock.runFor(650);
     await page.mouse.down();await page.clock.runFor(530);await page.mouse.up();
-    assert.equal(await page.locator('.pt-score b').innerText(),'0010','held left button scores a real interception');
-    await page.clock.runFor(700);
-    for(let step=1;step<8;step++){
-      const kind=await page.locator('.pt-brief').getAttribute('data-order-kind');
-      assert.equal(kind,['picture','english','french','english','english','french','association','family'][step]);
-      assert.equal(await page.locator('.pt-flight input,.pt-flight [role=dialog]').count(),0);
-      await fire(page,await goal(page));await bankAfterHit(page);await page.clock.runFor(850);
-    }
-    assert.match(await page.locator('.pt-callsign').innerText(),/Secteur 2\/3/i);
-    assert.match(await page.getByTestId('flight-progress').innerText(),/1\/8/);
-    assert.equal(await page.locator('.pt-score b').innerText(),'0260');
+    assert.equal(await page.locator('.pt-score b').innerText(),'0025');
+    assert.match(await page.locator('.pt-remaining').innerText(),/1\s+à trouver/);
+    assert.match(await page.getByTestId('flight-progress').innerText(),/Vague 1\/4/i);
+    await fire(page,targets[1].label);await page.clock.runFor(1200);
+    assert.equal(await page.locator('.pt-score b').innerText(),'0050','An intruder forfeits the perfect wave bonus');
+    assert.equal(await page.getByTestId('game-prompt').innerText(),'Moyens de transport');
+    assert.match(await page.getByTestId('flight-progress').innerText(),/Vague 2\/4/i);
     await page.keyboard.press('Escape');await page.getByRole('button',{name:'Terminer et voir le bilan'}).click();
-    const end=page.getByTestId('game-end');
-    assert.match(await end.innerText(),/260 points/);
+    const end=page.getByTestId('game-end');assert.match(await end.innerText(),/50 points/);
     await end.getByRole('table',{name:'Ton lexique de vol'}).waitFor();
-    assert.deepEqual(await end.locator('thead th').allTextContents(),['Anglais','Français','Bilan']);
+    assert.deepEqual(await end.locator('thead th').allTextContents(),['Anglais','Français','Groupe visé','Bilan']);
+    assert.match(await end.locator('table').innerText(),/Hors groupe/);
     await end.getByText('Me tester sans chronomètre').click();
     assert.equal(await end.locator('table').isVisible(),false);
     await end.getByRole('button',{name:'Voir l’anglais'}).click();
@@ -147,7 +137,7 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
   });
   await scenario('blaster-patrol-long-words-and-cockpit',async page=>{
     await page.setViewportSize({width:320,height:568});await open(page,'space-lex');
-    await page.getByLabel('Niveau de la sortie').selectOption('7');await pilotClock(page);await start(page);await page.clock.runFor(1250);
+    await page.getByLabel('Niveau de la sortie').selectOption('7');await page.getByLabel('Entraînement').selectOption('connector');await pilotClock(page);await start(page);await page.clock.runFor(1250);
     const before=await positions(page);
     await page.mouse.move(before.ship.x+56,before.ship.y-68);await page.clock.runFor(420);
     const moved=await positions(page);
@@ -167,7 +157,10 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
       await shot(page,'blaster-cockpit-'+size.width);
     }
     await page.keyboard.press('Escape');await page.getByRole('dialog',{name:'Vol en pause'}).waitFor();
+    await page.keyboard.press('Shift+Tab');assert.match(await page.locator(':focus').innerText(),/Carnet du secteur/);
+    await page.keyboard.press('Enter');assert.equal(await page.locator('.pt-carnet li').count(),4);
     await page.keyboard.press('Shift+Tab');assert.equal(await page.locator(':focus').innerText(),'Retour aux réglages');
+    await page.keyboard.press('Tab');assert.match(await page.locator(':focus').innerText(),/Carnet du secteur/);
     await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').innerText(),'Reprendre le vol');
     const still=await positions(page);await page.clock.runFor(1400);
     assert.deepEqual((await positions(page)).marks,still.marks);
@@ -176,24 +169,23 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
   });
   await scenario('blaster-patrol-three-sectors-to-debrief',async page=>{
     await page.addInitScript(()=>{
-      // Place wandering meteors along the far left for this test of all 24 language orders.
+      // Place wandering meteors along the far left for this test of all twelve formations.
       // Aimed meteors still follow the player's position. Collision and defeat have separate tests.
       let seed=1987;
       Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return .005+.03*seed/4294967296;};
     });
     await page.setViewportSize({width:390,height:844});await open(page,'space-lex');await pilotClock(page);await start(page);
     const kinds=new Set();
-    for(let wave=0;wave<24;wave++){
-      await page.clock.runFor(800);
+    for(let wave=0;wave<12;wave++){
+      await page.clock.runFor(1200);
       kinds.add(await page.locator('.pt-brief').getAttribute('data-order-kind'));
-      assert.equal(await page.locator('input,.pt-flight [role=dialog]').filter({visible:true}).count(),0);
-      await fire(page,await goal(page));
-      await bankAfterHit(page);await page.clock.runFor(220);
+      assert.equal(await page.locator('.pt-flight input,.pt-parcel').count(),0);
+      const {wanted}=await choices(page);assert.equal(wanted.length,wave%4===2?1:2);
+      for(const target of wanted)await fire(page,target.label);
+      await bankAfterHit(page);await page.clock.runFor(850);
     }
-    const end=page.getByTestId('game-end');
-    assert.match(await end.innerText(),/840 points/);
-    assert.match(await end.innerText(),/6 sur 6/);
-    assert.ok(kinds.has('picture') && kinds.has('association') && kinds.has('family') && kinds.has('french') && kinds.has('english'));
+    const end=page.getByTestId('game-end');assert.match(await end.innerText(),/705 points/);
+    assert.match(await end.innerText(),/21 sur 21/);assert.deepEqual([...kinds],['theme','family','connector']);
     assert.ok(await end.locator('tbody tr').count()>=6,'bilingual review of the flown sectors');
   });
   await scenario('blaster-patrol-lives-and-replay',async page=>{
