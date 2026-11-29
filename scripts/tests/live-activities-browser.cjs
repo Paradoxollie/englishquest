@@ -116,22 +116,23 @@ async function run() {
         await frame.getByTestId("game-choice").first().click({ timeout: 45000 });
       }
       if (slug === "space-lex") {
-        await frame.getByRole("button", { name: "Passer", exact: true }).click();
-        const stage = frame.getByTestId("space-stage");
         await page.waitForFunction(() => {
-          const word = document.querySelector("iframe").contentDocument.querySelector("[data-enemy-id]");
-          return word && parseFloat(word.style.top) > 26;
+          const doc = document.querySelector("iframe").contentDocument;
+          const board = doc.querySelector(".pt-field")?.getBoundingClientRect();
+          const marks = [...doc.querySelectorAll(".pt-contact")];
+          return board && marks.length === 3 && marks.every(el => el.getBoundingClientRect().top >= board.top);
         }, undefined, { timeout: 20000 });
         await page.screenshot({ path: path.join(screenshots, "blaster-mobile.png") });
-        const word = frame.locator("[data-enemy-id]").first();
-        const text = await word.textContent();
-        const box = await word.boundingBox();
-        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
-        const feedback = stage.locator(".eq-space-feedback-chip").filter({ hasText: text });
-        await feedback.waitFor();
-        const correct = await feedback.evaluate(el => Number(el.classList.contains("is-success")));
+        const fireButton = frame.getByRole("button", { name: "Tirer", exact: true });
+        for (let attempt = 0; attempt < 3 && (await frame.locator(".pt-radio-item").count()) === 0; attempt++) {
+          await fireButton.tap();
+          await page.waitForTimeout(650);
+        }
+        const radio = frame.locator(".pt-radio-item").first();
+        await radio.waitFor({ timeout: 10000 });
+        const correct = Number((await radio.textContent()).includes("✓"));
         const progress = await didAnswer(slug);
-        assert.equal(progress.answered, 1, "one tap counts as one answer for the teacher");
+        assert.equal(progress.answered, 1, "one interception counts as one answer for the teacher");
         assert.equal(progress.correct, correct);
       }
       const result = await didAnswer(slug);

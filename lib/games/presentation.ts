@@ -33,7 +33,7 @@ const manualPresentations: Record<string, GamePresentation> = {
     mark: "LB",
     emblem: "crosshair",
     skill: "Vocabulaire",
-    hook: "Pilote dans le champ de météores, intercepte les traductions et associe les mots anglais. De A1 à B2+.",
+    hook: "Pilote dans le champ de météores et intercepte les mots d’un même thème, d’une famille de mots ou d’un lien logique. De A1 à B2+.",
     duration: "5 min",
     primary: "#f472b6",
     secondary: "#fbcfe8",

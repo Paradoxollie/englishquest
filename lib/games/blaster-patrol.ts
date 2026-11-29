@@ -9,11 +9,11 @@ export type PatrolBonus = "slow" | "triple" | "shield";
 export const BONUS_LABELS: Record<PatrolBonus,string> = {slow:"Ralenti", triple:"Tir triple", shield:"Bouclier"};
 const supplyOrder: PatrolBonus[] = ["slow", "triple", "shield"];
 interface Capsule { kind: PatrolBonus; x: number; y: number }
-export type PatrolEvent = {kind: "shot" | "damage" | "escape"} | {kind: "hit"; slot: number};
+export type PatrolEvent = {kind: "shot" | "damage"} | {kind: "hit" | "escape"; slot: number};
 export interface PatrolWorld {
   width: number; height: number; level: number; sector: number; shipX: number; shipY: number; bank: number;
   time: number; age: number; cooldown: number; immunity: number; rockIn: number; rockIndex: number; serial: number;
-  correct: number; stacked: boolean; settled: boolean; departure: number; marks: PatrolMark[];
+  correct: number; wanted: number[]; stacked: boolean; settled: boolean; departure: number; marks: PatrolMark[];
   bolts: PatrolBolt[]; rocks: PatrolRock[]; sparks: PatrolSpark[];
   energy: number; recharging: boolean; slow: number; triple: number; shield: boolean;
   hitsToDrop: number; deliveries: number; dropsDue: number; capsule: Capsule | null;
@@ -25,7 +25,7 @@ export function createPatrol(level: number, sector: number, random: () => number
   return {width: 360, height: 480, level, sector, shipX: .5, shipY: .83, bank: 0,
     time: 0, age: 0, cooldown: 0, immunity: 0, rockIn: level <= 2 ? 2.6 : 1.9, rockIndex: 0, serial: 0,
     energy:100, recharging:false, slow:0, triple:0, shield:false, hitsToDrop:2, deliveries:0, dropsDue:0, capsule:null,
-    correct: 0, stacked: false, settled: false, departure: 0, marks: [], bolts: [], rocks: [], sparks: [], bursts:[], random};
+    correct: 0, wanted: [], stacked: false, settled: false, departure: 0, marks: [], bolts: [], rocks: [], sparks: [], bursts:[], random};
 }
 export function patrolShipWidth(w: PatrolWorld) {
   return Math.min(94, Math.max(57, w.width * .159), w.height * .255);
@@ -54,8 +54,9 @@ export function placePatrolMarks(w: PatrolWorld) {
     m.y = base + (i === 1 ? 0 : stagger);
   });
 }
-export function startPatrolWave(w: PatrolWorld, correct: number, stacked: boolean) {
-  w.serial++; w.correct = correct; w.stacked = stacked; w.age = 0; w.settled = false; w.departure = 0;
+export function startPatrolWave(w: PatrolWorld, targets: number | number[], stacked: boolean) {
+  w.wanted = typeof targets === "number" ? [targets] : targets;
+  w.serial++; w.correct = w.wanted[0]; w.stacked = stacked; w.age = 0; w.settled = false; w.departure = 0;
   w.marks = Array.from({length:3}, () => ({x:0, y:0, width:60, height:55, gone:false}));
   placePatrolMarks(w);
 }
@@ -90,7 +91,7 @@ function moveShip(w: PatrolWorld, input: PatrolInput, dt: number) {
   const edge = patrolShipWidth(w)*.5/w.width;
   const bottom = 1 - (patrolShipWidth(w)*.53+4)/w.height;
   w.shipX = bounded(w.shipX + dx*speed*dt/(norm*w.width),edge,1-edge);
-  w.shipY = bounded(w.shipY + dy*speed*dt/(norm*w.height),.34,bottom);
+  w.shipY = bounded(w.shipY + dy*speed*dt/(norm*w.height),.46,bottom);
   w.bank += (dx/norm - w.bank)*Math.min(1,dt*10);
 }
 function moveBolts(w: PatrolWorld, dt: number, events: PatrolEvent[]) {
@@ -115,12 +116,14 @@ function moveBolts(w: PatrolWorld, dt: number, events: PatrolEvent[]) {
     if (stone>=0) {
       const [rock] = w.rocks.splice(stone,1); patrolBurst(w,rock.x,rock.y,2,10);
     } else if (slot>=0) {
-      const m=w.marks[slot]; m.gone=true; w.settled=slot===w.correct;
-      if (w.settled && --w.hitsToDrop === 0) {
+      const m=w.marks[slot]; m.gone=true;
+      const good=w.wanted.includes(slot);
+      w.settled=w.wanted.every(i=>w.marks[i].gone);
+      if (good && --w.hitsToDrop === 0) {
         w.hitsToDrop = 3;
         w.dropsDue++;
       }
-      patrolBurst(w,m.x,m.y,w.settled?0:1,w.settled?22:12); events.push({kind:"hit",slot});
+      patrolBurst(w,m.x,m.y,good?0:1,good?22:12); events.push({kind:"hit",slot});
     } else if (b.y>-.05) continue;
     w.bolts.splice(i,1);
   }
@@ -144,7 +147,7 @@ function moveCapsule(w: PatrolWorld, dt: number) {
   if (!w.capsule && w.dropsDue > 0) {
     const kind = supplyOrder[w.deliveries % supplyOrder.length];
     const side = w.shipX >= .5 ? -1 : 1;
-    w.capsule = {kind, x:bounded(w.shipX + side * Math.min(.15, 76 / w.width), .11, .89), y:.38};
+    w.capsule = {kind, x:bounded(w.shipX + side * Math.min(.15, 76 / w.width), .11, .89), y:.46};
     w.deliveries++;
     w.dropsDue--;
   }
@@ -183,9 +186,14 @@ export function tickPatrol(w: PatrolWorld, input: PatrolInput, seconds: number):
       else events.push({kind:"damage"});
     } else if (r.y>1.14 || r.x<-.12 || r.x>1.12) w.rocks.splice(i,1);
   }
-  const wanted=w.marks[w.correct];
-  if (wanted && !w.settled && wanted.y-wanted.height*.5/w.height>1) {
-    w.settled=true;events.push({kind:"escape"});
+  if (!w.settled && w.marks.length) {
+    for (const slot of w.wanted) {
+      const mark=w.marks[slot];
+      if (!mark.gone && mark.y-mark.height*.5/w.height>1) {
+        mark.gone=true; events.push({kind:"escape",slot});
+      }
+    }
+    w.settled=w.wanted.every(i=>w.marks[i].gone);
   }
   for(let i=w.sparks.length-1;i>=0;i--) {
     const s=w.sparks[i];s.age+=dt;s.x+=s.dx*dt/w.width;s.y+=s.dy*dt/w.height;

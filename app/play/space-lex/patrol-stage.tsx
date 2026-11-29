@@ -4,10 +4,10 @@ import { useEffect, useLayoutEffect, useRef, type PointerEvent as ReactPointer, 
 import { patrolArt } from "@/lib/games/blaster-patrol-art";
 import { createPatrol, neutralPatrolInput, patrolShipWidth, patrolTargetWidth, placePatrolMarks, startPatrolWave,
   tickPatrol, BONUS_LABELS, type PatrolBonus, type PatrolEvent, type PatrolWorld } from "@/lib/games/blaster-patrol";
-import { englishCargos, type SalvoRound } from "@/lib/games/blaster-salvos";
+import type { FamilyRound } from "@/lib/games/blaster-family-flight";
 
 interface Props {
-  round: SalvoRound; level: number; sector: number; paused: boolean; shipImage: string | null;
+  round: FamilyRound; level: number; sector: number; paused: boolean; shipImage: string | null;
   orders: ReactNode;
   onEvent: (event: PatrolEvent) => void;
 }
@@ -97,9 +97,7 @@ export function PatrolStage({round,level,sector,paused,shipImage,orders,onEvent}
   const keys=useRef(new Set<string>()), input=useRef(neutralPatrolInput());
   const controls=useRef({ drag:-1, stick:-1, fire:-1, tap:false, fromX:0, fromY:0, shipX:0, shipY:0 });
   const active=useRef(!paused), listener=useRef(onEvent);
-  const picture=round.kind==="picture";
-  const label=(i:number)=>englishCargos(round)?round.choices[i].en:round.choices[i].fr;
-  const long=!picture && round.choices.some((_,i)=>label(i).length>17);
+  const long=round.choices.some(word=>word.en.length>15);
 
   useLayoutEffect(()=>{listener.current=onEvent;active.current=!paused;},[onEvent,paused]);
   useLayoutEffect(()=>{
@@ -108,7 +106,7 @@ export function PatrolStage({round,level,sector,paused,shipImage,orders,onEvent}
     const w=world.current ?? createPatrol(level,sector);
     world.current=w;
     w.sector=sector;
-    startPatrolWave(w,round.choices.indexOf(round.target.word),false);
+    startPatrolWave(w,round.correctSlots,false);
     function size(){
       if(!element||!surface)return;
       w.width=element.clientWidth||1;w.height=element.clientHeight||1;
@@ -119,7 +117,7 @@ export function PatrolStage({round,level,sector,paused,shipImage,orders,onEvent}
       surface.getContext("2d")?.setTransform(bw/w.width,0,0,bh/w.height,0,0);
       contacts.current.forEach((el,i)=>{
         if(!el||!w.marks[i])return;
-        el.style.width=patrolTargetWidth(w,long,picture)+"px";
+        el.style.width=patrolTargetWidth(w,long,false)+"px";
         w.marks[i].width=el.offsetWidth;w.marks[i].height=el.offsetHeight;
       });
       if(plane.current)plane.current.style.width=patrolShipWidth(w)+"px";
@@ -196,7 +194,7 @@ export function PatrolStage({round,level,sector,paused,shipImage,orders,onEvent}
     }
     frame=requestAnimationFrame(loop);
     return()=>{observer.disconnect();cancelAnimationFrame(frame);};
-  },[round,level,sector,long,picture]);
+  },[round,level,sector,long]);
 
   useEffect(()=>{
     const bindings:Record<string,string>={ArrowLeft:"left",KeyA:"left",KeyQ:"left",ArrowRight:"right",KeyD:"right",
@@ -263,9 +261,9 @@ export function PatrolStage({round,level,sector,paused,shipImage,orders,onEvent}
       <canvas className="pt-effects" ref={canvas} aria-hidden="true"/>
       <div className="pt-traffic" role="list" aria-label="Cargaisons en approche">
         {round.choices.map((word,i)=><div role="listitem" key={word.en} data-slot={i} ref={el=>{contacts.current[i]=el;}}
-          className={picture?"pt-contact pt-picture":"pt-contact pt-word"} aria-label={picture?word.fr:undefined}>
+          className="pt-contact pt-word">
           <img className="pt-saucer" src={patrolArt.courier} alt="" draggable={false}/>
-          {picture?<img className="pt-parcel" src={word.art} alt="" draggable={false}/>:<span lang={englishCargos(round)?"en":"fr"}>{label(i)}</span>}
+          <span lang="en">{word.en}</span>
         </div>)}
       </div>
       <div className="pt-capsule" role="img" ref={capRef} hidden><i aria-hidden="true" className="pt-chip-slow">❄</i><i aria-hidden="true" className="pt-chip-triple">⋔</i><i aria-hidden="true" className="pt-chip-shield">⬟</i></div>

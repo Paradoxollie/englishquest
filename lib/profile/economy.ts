@@ -175,6 +175,9 @@ export const gamePerformance = {
   lexiconBlaster(wordsMastered: number, wave: number) {
     return wordsMastered / 25 + Math.max(0, wave - 1) * 0.05;
   },
+  lexiconBlasterPatrol(hits: number, cleanFormations: number) {
+    return hits / 21 + cleanFormations * 0.02;
+  },
   spellStrike(correctWords: number, totalRounds: number) {
     return totalRounds > 0 ? correctWords / totalRounds : 0;
   },

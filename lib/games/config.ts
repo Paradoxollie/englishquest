@@ -54,7 +54,7 @@ export const games: GameConfig[] = [
     slug: "space-lex",
     name: "Lexicon Blaster",
     description:
-      "Pilote ton vaisseau, esquive les météores et intercepte les images, les traductions ou les mots qui vont ensemble.",
+      "Pilote ton vaisseau, esquive les météores et intercepte les mots d’un même thème, les membres d’une famille de mots ou les connecteurs logiques.",
     difficulty: "medium",
     tags: ["Vocabulaire", "Arcade", "Shoot'em up"],
     icon: "LB",

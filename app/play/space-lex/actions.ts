@@ -19,8 +19,9 @@ import { gameAuthFailure, interruptedGameSave, saveGameScore } from "@/lib/games
 import { checkLexiconBlaster } from "@/lib/games/score-plausibility";
 import { validSalvoScore, type SalvoCounts } from "@/lib/games/blaster-salvo-rules";
 
-// Default difficulty for all Lexicon Blaster scores (no difficulty selection in this game)
-const DEFAULT_DIFFICULTY = "medium" as const;
+// Arcade classique conserve "medium" (records historiques) ; Patrouille orbitale utilise "hard" (barème plafonné à 705 pts).
+const ARCADE_DIFFICULTY = "medium" as const;
+const PATROL_DIFFICULTY = "hard" as const;
 
 /**
  * Submit a Lexicon Blaster game score and update user rewards.
@@ -92,10 +93,17 @@ export async function submitLexiconBlasterScore(params: {
             return gameAuthFailure(userError);
         }
 
+        const isPatrol = params.salvo !== undefined;
+        const performance = isPatrol
+          ? "format" in params.salvo! && params.salvo.format === "families"
+            ? gamePerformance.lexiconBlasterPatrol(params.salvo.hits, params.salvo.cleanFormations)
+            : gamePerformance.lexiconBlasterPatrol(params.salvo!.hits, 0)
+          : gamePerformance.lexiconBlaster(params.wordsMastered, params.wave);
         const saved = await saveGameScore({
           userId: user.id, slug: "space-lex", sessionId: params.sessionId,
           score: params.score, maxScore: params.wave, durationMs: params.durationMs,
-          difficulty: DEFAULT_DIFFICULTY, performance: gamePerformance.lexiconBlaster(params.wordsMastered, params.wave),
+          difficulty: isPatrol ? PATROL_DIFFICULTY : ARCADE_DIFFICULTY,
+          performance,
           recordEligible: params.score > 0,
         });
         if (!saved.ok) return { success: false, error: saved.error, retryable: saved.retryable };

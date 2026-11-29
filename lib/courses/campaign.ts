@@ -57,8 +57,8 @@ export const MISSION_TARGETS: Record<
   "enigma-scroll": { base: 80, perPalier: 40, perCourse: 4 },
   // Points : 10 à 15 points par mot attrapé, combos jusqu'à ×3.
   wordfall: { base: 100, perPalier: 50, perCourse: 5 },
-  // Points : 10 × niveau par mot, bonus de vague.
-  "space-lex": { base: 250, perPalier: 120, perCourse: 12 },
+  // Points : Patrouille plafonnée à 705 pts (21 cibles × 25 + 12 vagues propres × 15).
+  "space-lex": { base: 200, perPalier: 100, perCourse: 10 },
   // Mots : nombre de bonnes décisions avant 3 erreurs.
   flashback: { base: 10, perPalier: 4, perCourse: 0.5 },
   // Temps total (ms) pour 10 manches, le plus bas possible.

@@ -41,11 +41,14 @@ const GAME_LEADERBOARD_META: Record<string, GameLeaderboardMeta> = {
   },
   "space-lex": {
     slug: "space-lex",
-    hasDifficultyTabs: false,
+    hasDifficultyTabs: true,
     scoreOrder: "desc",
     format: "points",
     boardTitle: "Classement",
-    buckets: SINGLE_BUCKET,
+    buckets: [
+      { key: "patrol", label: "Patrouille", difficulty: "hard" },
+      { key: "arcade", label: "Arcade", difficulty: "medium" },
+    ],
   },
   "speed-verb-challenge": {
     slug: "speed-verb-challenge",

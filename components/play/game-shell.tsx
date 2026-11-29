@@ -41,7 +41,9 @@ export function GameShell({ game, mission, isLoggedIn, aside, children }: GameSh
           </Link>
           <div className="eq-game-title-row">
             <div>
-              <h1 className="eq-game-title">{game.name}</h1>
+              {game.slug === "space-lex"
+                ? <p className="eq-game-title" role="heading" aria-level={2}>{game.name}</p>
+                : <h1 className="eq-game-title">{game.name}</h1>}
               <p className="eq-game-sub">
                 <b>{presentation.skill}</b>
                 <span className="eq-muted"> · {presentation.duration} · {presentation.hook}</span>

@@ -569,8 +569,6 @@ check("Enigma multiplier reaches up to 2.5x across winning streak", () => {
   assert.ok(laterPoints > firstPoints * 2, `${laterPoints} should surpass 2x of ${firstPoints}`);
 });
 
-const salvos = loadEngine("lib/games/blaster-salvos.ts");
-const salvoCards = loadEngine("lib/games/blaster-cards.ts");
 const salvoRules = loadEngine("lib/games/blaster-salvo-rules.ts");
 const patrol = loadEngine("lib/games/blaster-patrol.ts");
 
@@ -619,47 +617,6 @@ check("Cannon energy recovers after a long burst; wing bolts clear meteors witho
   assert.equal(w.energy,100);assert.equal(w.recharging,false);
 });
 
-check("Successive patrol sorties rotate actual vocabulary and the twelve A1 opening objects", () => {
-  assert.ok(salvoCards.vocabularySize>2400);
-  const storage=new Map(), oldWindow=global.window;
-  global.window={localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}};
-  try {
-    const images=new Set();
-    for(let i=0;i<12;i++){
-      const first=salvos.launchSalvo(1,salvos.patrolHistory()).rounds[0].target;
-      assert.ok(!images.has(first.word.en));images.add(first.word.en);salvos.rememberPatrolTarget(first);
-    }
-    for(const {value:level} of salvoCards.SALVO_LEVELS) {
-      storage.clear();const seen=new Set();
-      for(let i=0;i<5;i++) {
-        const state=salvos.launchSalvo(level,salvos.patrolHistory());
-        const unique=[...new Map(state.rounds.map(r=>[r.target.word.en,r.target])).values()];
-        assert.equal(unique.length,5);assert.ok(new Set(unique.map(t=>t.pack.theme??t.pack.id)).size>=4);
-        for(const target of unique) {
-          assert.ok(!seen.has(target.word.en),target.word.en);seen.add(target.word.en);salvos.rememberPatrolTarget(target);
-        }
-      }
-    }
-  } finally {if(oldWindow===undefined)delete global.window;else global.window=oldWindow;}
-});
-
-check("A missed word returns across sorties until two clean English retrievals", () => {
-  const storage=new Map(), oldWindow=global.window;
-  global.window={localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}};
-  try {
-    const original=salvos.launchSalvo(1,[]).rounds[0];
-    salvos.recordPatrolRecall(original,"miss");
-    assert.equal(salvos.duePatrolWord(2),undefined);
-    const retry=salvos.launchSalvo(1,[],undefined,salvos.duePatrolWord(1)).rounds[2];
-    assert.equal(retry.kind,"english");assert.equal(retry.target.word,original.target.word);
-    salvos.recordPatrolRecall(original,"clean");
-    salvos.recordPatrolRecall(retry,"clean");
-    assert.equal(salvos.duePatrolWord(1).word,original.target.word);
-    salvos.recordPatrolRecall(retry,"clean");
-    assert.equal(salvos.duePatrolWord(1),undefined);
-  } finally {if(oldWindow===undefined)delete global.window;else global.window=oldWindow;}
-});
-
 check("Descent allows reading in every sector and speeds up progressively on both layouts", () => {
   for(const [width,height,stacked] of [[320,420,true],[990,520,false],[667,205,true]]) {
     for(const level of [1,4,7]) {
@@ -675,13 +632,15 @@ check("Descent allows reading in every sector and speeds up progressively on bot
   }
 });
 
-check("Patrol flight moves in two axes and a physical bolt hits only its own lane after travelling",() => {
+check("Patrol flight moves in two axes, respects upper ceiling and hits only its own lane",() => {
   const w=patrol.createPatrol(1,1,()=>.4);
   patrol.startPatrolWave(w,0,false);w.rockIn=1000;
   const input=patrol.neutralPatrolInput(), startY=w.marks[0].y;
   input.dx=-1;input.dy=-1;
   for(let i=0;i<12;i++)patrol.tickPatrol(w,input,1/60);
   assert.ok(w.shipX<.45 && w.shipY<.8 && w.marks[0].y>=startY);
+  for(let i=0;i<120;i++)patrol.tickPatrol(w,input,1/60);
+  assert.ok(w.shipY>=.46-1e-9, "ship stays below upper target zone");
   for(let i=0;i<65;i++)patrol.tickPatrol(w,patrol.neutralPatrolInput(),1/60);
   input.dx=0;input.dy=0;w.shipX=w.marks[0].x;input.firing=true;
   const first=patrol.tickPatrol(w,input,1/60);assert.ok(first.some(e=>e.kind==="shot"));
@@ -690,7 +649,8 @@ check("Patrol flight moves in two axes and a physical bolt hits only its own lan
   for(let i=0;i<70 && !event;i++)event=patrol.tickPatrol(w,input,1/60).find(e=>e.kind==="hit");
   assert.equal(event.slot,0);assert.ok(w.marks[0].gone);assert.ok(!w.marks[1].gone && !w.marks[2].gone);
 });
-check("Patrol checks meteor contact, dodge, damage immunity and language answers separately",() => {
+
+check("Patrol checks meteor contact, dodge and damage immunity separately",() => {
   function run(dx){
     const w=patrol.createPatrol(1,1,()=>.4);patrol.startPatrolWave(w,1,false);w.rockIn=1000;
     w.rocks.push({x:w.shipX,y:w.shipY-.2,dx:0,dy:.22,size:32,angle:0,spin:1,variant:0});
@@ -702,134 +662,41 @@ check("Patrol checks meteor contact, dodge, damage immunity and language answers
   }
   assert.equal(run(0).filter(e=>e.kind==="damage").length,1);
   assert.equal(run(1).filter(e=>e.kind==="damage").length,0);
-  const initial=salvos.launchSalvo(1,[]), damaged=salvos.hitByMeteor(initial);
-  assert.equal(damaged.lives,2);assert.deepEqual(initial.counts,damaged.counts);
-  const lost=salvos.escapeSalvo(damaged,80);assert.equal(lost.lives,1);assert.equal(lost.counts.escaped,1);
-  assert.equal(salvos.escapeSalvo(lost,82),lost);assert.equal(salvos.fireSalvo(lost,0,95),lost);
-  const next=salvos.advanceSalvo(lost,80+salvoRules.IMPACT_MS);assert.equal(next.step,1);assert.ok(next.pending.length);
-  const end=salvos.escapeSalvo(next,1400);assert.equal(end.lives,0);assert.equal(salvos.advanceSalvo(end,3000),end);
-  assert.ok(salvoRules.validSalvoScore(end.counts,0,1,0,0,2,18000));
 });
-check("A missed cargo leaves the bottom once and never awards a correct interception",() => {
+
+check("A missed cargo leaves the bottom once and historical salvo payloads remain validated",() => {
   const w=patrol.createPatrol(7,1,()=>.5);patrol.startPatrolWave(w,1,true);w.rockIn=1000;
   const input=patrol.neutralPatrolInput();const events=[];
   for(let i=0;i<700;i++)events.push(...patrol.tickPatrol(w,input,.05));
   assert.equal(events.filter(e=>e.kind==="escape").length,1);assert.equal(events.filter(e=>e.kind==="hit").length,0);
-  const s=salvos.launchSalvo(1,[]);let state=s;
-  for(let i=0;i<6;i++){
-    const round=state.rounds[i],t=1000*i;
-    state=i===1?salvos.escapeSalvo(state,t):salvos.fireSalvo(state,round.choices.indexOf(round.target.word),t);
-    state=salvos.advanceSalvo(state,t+salvoRules.IMPACT_MS);
-  }
-  assert.equal(state.rounds[state.step].kind,"association");assert.equal(state.counts.hits,5);
-  assert.ok(salvoRules.validSalvoScore(state.counts,150,1,state.maxCombo,3,1,18000));
-});
-
-check("Blaster offers seven levels, real picture assets and distinct English and French choices", () => {
-  for (const pack of salvoCards.blasterPacks) {
-    assert.ok(new Set(pack.words.map(w => w.fr)).size >= 3, pack.id);
-    for (const word of pack.words) {
-      assert.ok(word.en && word.fr, pack.id);
-      if (word.art) assert.ok(fs.existsSync(path.join(root, "public", word.art)), word.en);
-      if (pack.level >= 6 || word.art) assert.ok(word.clue && !word.clue.includes("___") && word.clue !== word.en,word.en);
-    }
-  }
-  for (const tier of salvoCards.SALVO_LEVELS) {
-    const s = salvos.launchSalvo(tier.value, []);
-    assert.equal(s.rounds.length, 6);
-    assert.equal(new Set(s.rounds.map(r => r.target.word.en)).size, 5);
-    s.rounds.forEach((r,i) => {
-      assert.equal(r.choices.length, 3);
-      assert.equal(new Set(r.choices.map(w => w.en)).size, 3);
-      assert.equal(new Set(r.choices.map(w => w.fr)).size, 3);
-      assert.equal(r.choices.filter(w => w.en === r.target.word.en).length, 1);
-      assert.equal(r.kind, [1,3,4].includes(i) ? "english" : i===0 && tier.value===1 ? "picture" : "french");
-      if (i === 4) assert.equal(r.target.word, s.rounds[0].target.word);
-    });
-  }
-});
-
-check("Patrol reuses missed words in flight, keeps first attempts and changes sector without a menu", () => {
-  let state = salvos.launchSalvo(1, []);
-  const first = state.rounds[0].target.word;
-  let time = 0;
-  for (let step = 0; step < 8; step++) {
-    const round = state.rounds[state.step];
-    const slot = round.choices.indexOf(round.target.word);
-    if (step === 0 || step === 6) {
-      const wrong = (slot + 1) % 3;
-      state = salvos.fireSalvo(state, wrong, time);
-      assert.ok(state.message.includes(round.choices[wrong].en + " = " + round.choices[wrong].fr));
-      assert.equal(salvos.fireSalvo(state, wrong, time), state);
-    }
-    if (step === 6) {
-      assert.equal(round.kind, "association");
-      assert.equal(round.target.word, first);
-      assert.equal(salvos.patrolOrder(round).text,first.clue);
-    }
-    state = salvos.fireSalvo(state, slot, time);
-    assert.equal(salvos.fireSalvo(state, slot, time), state);
-    assert.equal(salvos.advanceSalvo(state, time + 100), state);
-    time += salvoRules.IMPACT_MS;
-    state = salvos.advanceSalvo(state, time);
-  }
-  assert.equal(state.sector, 2);
-  assert.equal(state.step, 0);
-  assert.equal(state.rounds[2].target.word, first);
-  assert.ok(!state.rounds[0].target.word.art && !state.rounds[1].target.word.art);
-  assert.deepEqual(state.counts, {format:"patrol",hits:8,cleanHits:6,escaped:0,associations:2,cleanAssociations:1});
-  assert.equal(salvoRules.salvoPoints(state.counts), 220);
-  assert.ok(salvoRules.validSalvoScore(state.counts,220,2,state.maxCombo,3,1,time));
-  assert.ok(!salvoRules.validSalvoScore({...state.counts, associations:1},220,2,state.maxCombo,3,1,time));
-});
-
-check("Blaster releases a hit at the exact fractional browser-clock deadline", () => {
-  const initial = salvos.launchSalvo(1, []);
-  const round = initial.rounds[0];
-  const slot = round.choices.findIndex(w => w === round.target.word);
-  const hitAt = 504.004;
-  const hit = salvos.fireSalvo(initial, slot, hitAt);
-  const due = hitAt + salvoRules.IMPACT_MS;
-  assert.equal(salvos.advanceSalvo(hit, due - 0.01), hit);
-  assert.equal(salvos.advanceSalvo(hit, due).step, 1);
-});
-
-check("Every theme has unambiguous bilingual distractors and the third sector ends in flight", () => {
-  const { themeDistractors, WORD_FAMILIES, THEME_LABELS } = loadEngine("lib/games/space-lex-families.ts");
-  const { knownFrench } = loadEngine("lib/games/blaster-glosses.ts");
-  const beginnerWords = new Set(salvoCards.blasterPacks.filter(p => p.level===1).flatMap(p => p.words.map(w => w.en)));
-  for (const pack of salvoCards.blasterPacks.filter(p => p.theme)) {
-    assert.ok(THEME_LABELS[pack.theme], pack.id);
-    const valid = themeDistractors(pack.theme,pack.level<=2).filter(en => !WORD_FAMILIES[pack.theme].includes(en) && knownFrench(en));
-    assert.ok(new Set(valid.map(en => knownFrench(en))).size >= 3, pack.id);
-    if (pack.level===1) assert.ok(valid.every(en=>beginnerWords.has(en)), pack.id);
-  }
-  for (const tier of salvoCards.SALVO_LEVELS) {
-    let state = salvos.launchSalvo(tier.value, []);
-    for (let n = 0; n < 24; n++) {
-      const round = state.rounds[state.step];
-      assert.ok(round && round.choices.length === 3);
-      const cue = salvos.patrolOrder(round);
-      if (round.kind === "family") {
-        const pack = round.target.pack;
-        const family = new Set([...WORD_FAMILIES[pack.theme], ...pack.words.map(w=>w.en.toLowerCase())]);
-        assert.equal(round.choices.filter(w => family.has(w.en.toLowerCase())).length, 1);
-      } else if (round.kind === "association") assert.equal(cue.text,round.target.word.clue);
-      assert.ok(cue.text && !cue.text.includes("___"));
-      const time = (n + 1) * 1100;
-      state = salvos.fireSalvo(state, round.choices.indexOf(round.target.word), time);
-      state = salvos.advanceSalvo(state, time + salvoRules.IMPACT_MS);
-      const memory = Object.values(state.memory);
-      assert.ok(salvoRules.validSalvoScore(state.counts, salvoRules.salvoPoints(state.counts), state.sector, state.maxCombo,
-        memory.filter(w => w.hit).length, memory.filter(w => w.missed).length, time), tier.cefr);
-    }
-    assert.equal(state.sector, 3);
-    assert.equal(state.rounds[state.step], undefined);
-    assert.equal(salvoRules.salvoPoints(state.counts), 840);
-  }
   const historical = {hits:6,cleanHits:5,recalls:2,recalled:1};
   assert.ok(salvoRules.validSalvoScore(historical,210,1,3,3,1,10000));
   assert.ok(!salvoRules.validSalvoScore({...historical,recalls:0},210,1,3,3,1,10000));
+  const prevPatrol = {format:"patrol",hits:8,cleanHits:6,escaped:0,associations:2,cleanAssociations:1};
+  assert.ok(salvoRules.validSalvoScore(prevPatrol,220,1,3,3,1,10000));
+  assert.ok(!salvoRules.validSalvoScore({...prevPatrol,associations:1},220,1,3,3,1,10000));
+});
+
+check("Patrol assets exist, economy scales full runs and leaderboards separate Patrol from Arcade", () => {
+  const { patrolArt } = loadEngine("lib/games/blaster-patrol-art.ts");
+  for (const asset of [patrolArt.sky, patrolArt.ship, patrolArt.courier, patrolArt.cover, patrolArt.pilot, ...patrolArt.rocks]) {
+    assert.ok(fs.existsSync(path.join(root, "public", asset)), "Missing asset " + asset);
+  }
+  const { computeGameRewards, gamePerformance } = loadEngine("lib/profile/economy.ts");
+  const perfect = computeGameRewards({
+    performance: gamePerformance.lexiconBlasterPatrol(21, 12),
+    difficulty: "hard", playsToday: 0, isNewPersonalBest: false, isNewGlobalBest: false,
+  });
+  const solid = computeGameRewards({
+    performance: gamePerformance.lexiconBlasterPatrol(15, 7),
+    difficulty: "hard", playsToday: 0, isNewPersonalBest: false, isNewGlobalBest: false,
+  });
+  assert.equal(perfect.xpEarned, 40);
+  assert.equal(perfect.goldEarned, 3);
+  assert.ok(solid.xpEarned >= 25 && solid.goldEarned >= 2, JSON.stringify(solid));
+  const { getGameLeaderboardMeta } = loadEngine("lib/games/leaderboard-config.ts");
+  const meta = getGameLeaderboardMeta("space-lex");
+  assert.deepEqual(meta.buckets.map(b => [b.key, b.difficulty]), [["patrol", "hard"], ["arcade", "medium"]]);
 });
 
 async function validateScoreGuards() {
@@ -849,4 +716,44 @@ async function validateScoreGuards() {
   }
   console.log(`${checks} falling-game regression scenarios passed.`);
 }
+check("Each Blaster formation has explicit bilingual members and outsiders at all seven levels", () => {
+  const {familyCatalog} = loadEngine("lib/games/blaster-family-catalog.ts");
+  const {launchFamilyFlight, advanceFamilyFormation, markFamilyEncounter} = loadEngine("lib/games/blaster-family-flight.ts");
+  const {validSalvoScore, salvoPoints} = loadEngine("lib/games/blaster-salvo-rules.ts");
+  const expectScore = f => {
+    const words = Object.values(f.memory);
+    assert.ok(validSalvoScore(f.counts, salvoPoints(f.counts), f.sector, f.maxCombo,
+      words.filter(x=>x.hit).length, words.filter(x=>x.missed).length, 120000));
+  };
+  for (const group of familyCatalog) {
+    assert.ok(group.members.length>=4 && group.outsiders.length>=2);
+    const english=new Set(group.members.map(w=>w.en));
+    assert.ok(group.outsiders.every(w=>!english.has(w.en)));
+    assert.ok([...group.members,...group.outsiders].every(w=>w.fr.trim() && w.en.trim()));
+    let f=launchFamilyFlight(group.level, "mix", group.id);
+    assert.equal(f.rounds.length,12); assert.equal(f.rounds[0].group.id,group.id);
+    assert.equal(new Set(f.rounds.map(r=>r.group.kind)).size,3);
+    for (let i=0;i<12;i++) {
+      const r=f.rounds[i], [first,second]=r.correctSlots;
+      assert.equal(new Set(r.choices.map(w=>w.en)).size,3);
+      if(i%4) assert.equal(r.group,f.rounds[i-1].group);
+      f=markFamilyEncounter(f,first);assert.equal(f.resolved,second===undefined);
+      assert.equal(markFamilyEncounter(f,first),f);expectScore(f);
+      if(second!==undefined)f=markFamilyEncounter(f,second);
+      expectScore(f); f=advanceFamilyFormation(f);
+    }
+    assert.equal(salvoPoints(f.counts),705);
+    assert.equal(validSalvoScore({...f.counts,cleanFormations:13},720,3,21,10,0,120000),false);
+  }
+  const f=launchFamilyFlight(1,"theme"), r=f.rounds[0];
+  const outsider=[0,1,2].find(n=>!r.correctSlots.includes(n));
+  let wrong=markFamilyEncounter(f,outsider);
+  for (const n of r.correctSlots)wrong=markFamilyEncounter(wrong,n,true);
+  assert.equal(wrong.lives,2);assert.equal(wrong.counts.escaped,2);
+  assert.equal(wrong.counts.cleanFormations,0);assert.equal(wrong.counts.intruders,1);expectScore(wrong);
+  const choiceConnector = familyCatalog.find(g => g.id === "1-connector-choice");
+  assert.ok(choiceConnector.outsiders.some(w => w.en.includes("?")), "choice connector outsiders avoid ? giveaway");
+  const contrastConnector = familyCatalog.find(g => g.id === "1-connector-contrast");
+  assert.ok(!/\bBUT\b/.test(contrastConnector.titleFr), "contrast connector title avoids giving away BUT");
+});
 validateScoreGuards().catch(error => { console.error(error); process.exitCode = 1; });
