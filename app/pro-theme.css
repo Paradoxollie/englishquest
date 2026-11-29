@@ -1300,7 +1300,7 @@ html[data-theme="dark"] .eq-issues li:nth-child(3) .eq-issue-meta { color: #a78b
   line-height: 1.45;
 }
 
-/* ---------- Grille de jeux symétrique (zéro trou orphelin pour 7 jeux) ---------- */
+/* ---------- Catalogue de jeux ---------- */
 
 .eq-games-grid {
   display: grid;
@@ -1308,47 +1308,20 @@ html[data-theme="dark"] .eq-issues li:nth-child(3) .eq-issue-meta { color: #a78b
   grid-template-columns: minmax(0, 1fr);
 }
 
+.eq-games-grid .eq-game-poster {
+  aspect-ratio: 3 / 2;
+}
+
 @media (min-width: 640px) {
   .eq-games-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .eq-games-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  /* Par défaut (3, 6, 9...) : 3 cartes équilibrées par ligne */
-  .eq-games-grid > * {
-    grid-column: span 4;
-  }
-
-  .eq-games-grid:has(> :nth-child(10):last-child) > :nth-child(n + 7) {
-    grid-column: span 3;
-  }
-
-  /* 7 jeux : 3 cartes en haut + 4 cartes en bas (100 % plein sans case vide) */
-  .eq-games-grid:has(> :nth-child(7):last-child) > :nth-child(-n + 3) {
-    grid-column: span 4;
-  }
-  .eq-games-grid:has(> :nth-child(7):last-child) > :nth-child(n + 4) {
-    grid-column: span 3;
-  }
-
-  /* 5 jeux : 2 cartes en haut + 3 cartes en bas */
-  .eq-games-grid:has(> :nth-child(5):last-child) > :nth-child(-n + 2) {
-    grid-column: span 6;
-  }
-
-  /* 4 jeux : 4 cartes sur une ligne */
-  .eq-games-grid:has(> :nth-child(4):last-child) > * {
-    grid-column: span 3;
-  }
-
-  /* 2 jeux : 2 cartes sur une ligne */
-  .eq-games-grid:has(> :nth-child(2):last-child) > * {
-    grid-column: span 6;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -1425,24 +1398,11 @@ html[data-theme="dark"] .eq-game-card .eq-game-poster {
 }
 
 .eq-game-card .eq-game-skill {
-  position: absolute;
-  z-index: 2;
-  top: 10px !important;
-  left: 10px;
-  right: auto !important;
-  padding: 4px 9px !important;
-  background: rgba(255, 255, 255, 0.96) !important;
-  border: 1.5px solid #141a29 !important;
-  border-radius: 6px !important;
-  box-shadow: 2px 2px 0 rgba(20, 26, 41, 0.34) !important;
-  font-family: var(--font-body) !important;
-  font-size: 0.71rem !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.02em !important;
-  text-transform: uppercase !important;
-  color: #141a29 !important;
-  transform: none !important;
-  animation: none !important;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pro-muted);
 }
 
 /* Bandeau profs : bloc d'encre marine structurant pour ancrer la fin de page */

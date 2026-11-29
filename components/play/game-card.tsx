@@ -57,9 +57,6 @@ export function GameCard({
       className={`eq-game-card eq-card-link ${highlighted ? "is-highlighted" : ""}`}
       aria-label={`${game.name} : ${presentation.hook}`}
     >
-      <span className="eq-game-skill" aria-hidden="true">
-        {presentation.skill}
-      </span>
       <GamePoster priority={priority || !artSrc}>
         {artSrc ? (
           <Image
@@ -68,7 +65,7 @@ export function GameCard({
             fill
             priority={priority}
             loading={priority ? "eager" : "lazy"}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(min-width: 1200px) 214px, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
         ) : (
@@ -76,6 +73,7 @@ export function GameCard({
         )}
       </GamePoster>
       <div className="eq-game-card-body">
+        <span className="eq-game-skill">{presentation.skill}</span>
         <h3 className="eq-h3">{game.name}</h3>
         <p className="eq-game-card-hook text-sm text-[var(--muted)]">{presentation.hook}</p>
         {missionLabel ? <p className="eq-chip eq-chip-gold w-fit">{missionLabel}</p> : null}

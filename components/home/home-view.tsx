@@ -10,7 +10,7 @@ import type { Chapter } from "@/lib/courses/chapters";
 import type { MissionSummary } from "@/lib/courses/mission-summary";
 import type { CourseRoadmapEntry } from "@/lib/courses/progress";
 import { PRACTICE_STAR_TARGET, type MissionStars } from "@/lib/courses/stars";
-import type { GameConfig } from "@/lib/games/config";
+import { games, type GameConfig } from "@/lib/games/config";
 import { getBadgeDefinition, type BadgeTier } from "@/lib/profile/badges";
 import type { DailyChallengeState } from "@/lib/profile/daily-challenge";
 import type { getLevelProgress } from "@/lib/profile/economy";
@@ -39,7 +39,6 @@ type HomeViewProps = {
   chapter: Chapter | null;
   mission: MissionSummary | null;
   dailyGames: GameConfig[];
-  otherGames: GameConfig[];
   nextDailyGame: GameConfig | null;
   /** Nouveau joueur sans mission validée et sans test de niveau. */
   suggestPlacement?: boolean;
@@ -73,7 +72,6 @@ export function HomeView({
   chapter,
   mission,
   dailyGames,
-  otherGames,
   nextDailyGame,
   suggestPlacement = false,
   welcomeGold = null,
@@ -313,26 +311,24 @@ export function HomeView({
         </div>
       </div>
 
-      {otherGames.length > 0 ? (
-        <section className="eq-home-games" aria-labelledby="home-games">
-          <div className="eq-section-head">
-            <div>
-              <span className="eq-caption eq-caption-blue">Entraînement libre</span>
-              <h2 id="home-games" className="eq-h2">
-                Les jeux
-              </h2>
-            </div>
-            <Link href="/play" className="eq-text-link">
-              Tous les jeux
-            </Link>
+      <section className="eq-home-games" aria-labelledby="home-games">
+        <div className="eq-section-head">
+          <div>
+            <span className="eq-caption eq-caption-blue">Entraînement libre</span>
+            <h2 id="home-games" className="eq-h2">
+              Les jeux
+            </h2>
           </div>
-          <div className="eq-games-grid">
-            {otherGames.map((game) => (
-              <GameCard key={game.slug} game={game} artSrc={resolveArt(getGamePresentation(game).artworkSrc)} />
-            ))}
-          </div>
-        </section>
-      ) : null}
+          <Link href="/play" className="eq-text-link">
+            Tous les jeux
+          </Link>
+        </div>
+        <div className="eq-games-grid">
+          {games.map((game) => (
+            <GameCard key={game.slug} game={game} artSrc={resolveArt(getGamePresentation(game).artworkSrc)} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

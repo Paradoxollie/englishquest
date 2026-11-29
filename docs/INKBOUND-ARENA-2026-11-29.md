@@ -15,3 +15,9 @@ Une partie inachevée rapporte selon la proportion de points de vie retirés sur
 Le 29 novembre, les contrôles sur Supabase ont confirmé les gains de six fins de partie, les records par difficulté et le versement unique lors d’un nouvel envoi du même résultat. Sur écran de téléphone, une victoire en Beginner a pris cinq actes et vingt mots. En direct, un mot accepté a inscrit une réponse correcte et 100 points au tableau de classe. Un essai avec des élèves permettra de mesurer la durée réelle des parcours.
 
 Le même jour, la révision `b7f722a` a été vérifiée sur le domaine public. En invité, deux mots saisis au clavier puis au clic ont rapporté 24 points. Avec un compte de test, une victoire en Beginner a demandé 19 mots pour vaincre les cinq boss. Le bilan a affiché 309 points, 15 XP et une pièce. Le lien du bilan a ouvert Beginner et le classement a affiché exactement 309 points pour une partie.
+
+## Illustration et catalogue du 29 novembre
+
+La couverture du jeu montre Maya, Sam et Ollie face à un dragon de papier. Elle apparaît sur la carte du catalogue et dans l’en-tête du jeu. Le décor de combat et le dessin de Sam ont été retouchés. Le mur du théâtre reste visible à travers l’ouverture du bras levé.
+
+Le catalogue et les accueils public et connecté proposent les dix jeux dans le même ordre. À partir de 1 200 pixels de large, ils tiennent sur deux rangées de cinq. Entre 640 et 1 199 pixels, les cartes sont disposées par deux. Sur les écrans plus étroits, elles se lisent sur une colonne.

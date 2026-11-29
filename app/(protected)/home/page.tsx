@@ -10,7 +10,7 @@ import { buildMissionSummary } from "@/lib/courses/mission-summary";
 import { getUserCoursePractice } from "@/lib/courses/practice-server";
 import { getCachedUserCourseRoadmap } from "@/lib/courses/roadmap-cache";
 import { STARS_PER_MISSION, getMissionStars, sumStars } from "@/lib/courses/stars";
-import { games, getGameBySlug } from "@/lib/games/config";
+import { getGameBySlug } from "@/lib/games/config";
 import { getPlacementStatus } from "@/lib/placement/placement";
 import { loadBadgesWithSync } from "@/lib/profile/badges-server";
 import { getDailyChallengeState } from "@/lib/profile/daily-challenge";
@@ -93,7 +93,6 @@ export default async function HomePage() {
     .map((slug) => getGameBySlug(slug))
     .filter((game): game is NonNullable<typeof game> => Boolean(game));
   const nextDailyGame = dailyGames.find((game) => !daily.dailyPlayedGames.includes(game.slug)) ?? null;
-  const otherGames = games.filter((game) => !daily.requiredGames.includes(game.slug)).slice(0, 3);
 
   const playedMissions = roadmap.entries.filter(
     (entry) => entry.status === "completed" && !isCoursePlacementSkip(entry.missionTelemetry)
@@ -124,7 +123,6 @@ export default async function HomePage() {
         chapter={chapter}
         mission={mission}
         dailyGames={dailyGames}
-        otherGames={otherGames}
         nextDailyGame={nextDailyGame}
         suggestPlacement={roadmap.completedCount === 0 && !placement.taken}
         welcomeGold={showWelcomeGold ? WELCOME_GOLD : null}

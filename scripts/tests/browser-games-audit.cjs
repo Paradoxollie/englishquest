@@ -657,7 +657,20 @@ async function readyChoices(page) {
     }
     assert.equal(await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Classements' }).isVisible(), true);
     await page.goto(base + '/play');
-    assert.equal(await page.locator('.eq-games-grid a[href^="/play/"]').count(), 10, 'all 10 games listed on /play');
+    const cards = page.locator('.eq-games-grid a[href^="/play/"]');
+    assert.equal(await cards.count(), 10, 'all 10 games listed on /play');
+    for (const [width, columns] of [[320, 1], [768, 2], [1024, 2], [1200, 5], [1440, 5]]) {
+      await page.setViewportSize({ width, height: 900 });
+      const rowSizes = await cards.evaluateAll(links => {
+        const rows = new Map();
+        for (const link of links) {
+          const top = link.offsetTop;
+          rows.set(top, (rows.get(top) ?? 0) + 1);
+        }
+        return [...rows.values()];
+      });
+      assert.deepEqual(rowSizes, Array(10 / columns).fill(columns), 'full, regular rows at ' + width);
+    }
     assert.deepEqual(errors, [], 'browser errors on valid routes');
     const errorCountBeforeNotFound = errors.length;
     const unknown = await page.goto(base + '/play/unknown-game-audit');
