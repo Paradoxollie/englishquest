@@ -1,0 +1,1 @@
+(()=>{const images=["art/ville-imprimee.webp","art/foulee-bd-0.webp","art/foulee-bd-1.webp","art/foulee-bd-2.webp","art/foulee-bd-3.webp","art/bond-bd.webp","art/maya-depeche.webp"];window.RELAY_ART={sky:images[0],jump:images[5],cover:images[6],frames:[1,2,3,4].map(i=>images[i])};})();
