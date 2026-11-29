@@ -84,7 +84,7 @@ import { createGameView } from "./view.mjs";
       if(e.done)continue;const gap=e.x-distance;
       if(e.kind==="vent"&&Math.abs(gap)<9.5&&height<.43){
         e.done=true;stumble=.75;call("Oups !",.7);
-      }else if(e.kind==="stamp"&&Math.abs(gap)<17&&Math.abs(height+.96-e.y)<.78){
+      }else if(e.kind==="stamp"&&Math.abs(gap)<15&&e.y>=height+.10&&e.y<=height+1.48){
         e.done=true;stamps++;by("stamps").textContent=String(stamps);call("+1 timbre",.6);
       }
     }
