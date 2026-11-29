@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ece9e1">
+  <meta name="robots" content="noindex">
+  <title>Inkbound Arena | English Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="battle-scene.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <nav aria-label="Navigation du jeu">
+    <button type="button" id="comfort" aria-pressed="false">Confort</button>
+    <button type="button" id="rules">Règles</button>
+  </nav>
+</div></header>
+<main>
+  <div>
+  <section class="arena" id="arena" tabindex="-1" aria-label="Arène du théâtre">
+    <div id="stage-frame">
+      <div class="hud">
+        <p id="chapter" lang="en"></p>
+        <div class="actor-hud troupe-hud">
+          <div class="hud-line"><strong lang="en">Maya &amp; Sam</strong><b class="hp"><span class="sr-only">Points de vie de la troupe </span><span aria-hidden="true" class="heart">♥</span> <span id="player-hp"></span></b></div>
+          <progress id="player-bar" aria-label="Vie de la troupe" value="1" max="1"></progress>
+        </div>
+        <div class="actor-hud boss-hud">
+          <div class="hud-line"><strong id="boss-name" lang="en"></strong><b class="hp"><span class="sr-only">Points de vie de l’adversaire </span><span aria-hidden="true" class="heart">♥</span> <span id="boss-hp"></span></b></div>
+          <progress id="boss-bar" aria-label="Vie de l’adversaire" value="1" max="1"></progress>
+        </div>
+      </div>
+      <div id="artboard" role="img" aria-label="Maya et Sam affrontent une créature de papier sur la scène du théâtre.">
+        <img id="backdrop" src="art/theatre.webp" alt="">
+        <img id="sam-actor" src="/art/bd/heros/sam-oups.webp" alt="">
+        <img id="maya-actor" src="/art/bd/heros/maya-explique.webp" alt="">
+        <img id="sterne-actor" src="art/sterne.webp" alt="" hidden>
+        <img id="ollie-actor" src="art/ollie.webp" alt="" hidden>
+        <img id="boss-actor" alt="">
+        <div id="impact" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="combat-log">
+        <div class="turn-stats"><span>Score <b id="score">0</b></span><span>Temps <b id="timer">0:00</b></span></div>
+        <p id="threat"></p>
+    </div>
+    <section id="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title" lang="en">Choose your challenge</h2>
+      <p class="setup-intro">Huit tuiles par tirage. Le minimum pour porter le dernier coup augmente au fil des actes.</p>
+      <fieldset class="difficulty-picker">
+        <legend class="sr-only">Choisis ton niveau</legend>
+        <label class="difficulty-option">
+          <input type="radio" name="difficulty" value="beginner" checked>
+          <strong lang="en">Beginner</strong>
+          <span><span class="boss-count"></span> <span class="finish-range"></span></span>
+        </label>
+        <label class="difficulty-option">
+          <input type="radio" name="difficulty" value="intermediate">
+          <strong lang="en">Intermediate</strong>
+          <span><span class="boss-count"></span> <span class="finish-range"></span></span>
+        </label>
+        <label class="difficulty-option">
+          <input type="radio" name="difficulty" value="advanced">
+          <strong lang="en">Advanced</strong>
+          <span><span class="boss-count"></span> <span class="finish-range"></span></span>
+        </label>
+      </fieldset>
+      <button id="start-run" type="button" class="primary" disabled>Entrer dans l’arène <span aria-hidden="true">→</span></button>
+      <p id="start-status" role="status"></p>
+      <noscript>Active JavaScript pour jouer à Inkbound Arena.</noscript>
+    </section>
+    <section id="battle-controls" aria-label="Jeu de lettres" hidden>
+      <div class="desk">
+        <p class="objective" id="instruction">Compose un mot anglais.</p>
+        <p id="finisher-rule"></p>
+        <p id="weak-rule" hidden></p>
+        <div class="play-mat">
+          <div id="tiles" role="group" aria-label="Lettres du tirage"></div>
+          <p class="score-rule">Mot refusé par le lexique · jusqu’à 2 points de score en moins.</p>
+          <div class="cast-row">
+            <div id="word" aria-label="Ton mot anglais" lang="en"></div>
+            <button id="erase" type="button" class="quiet" title="Effacer" aria-label="Effacer"><svg viewBox="0 0 24 18" width="22" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 2h12v14H9L2 9zM11 6l6 6m0-6-6 6"/></svg><span>Effacer</span></button>
+            <button id="attack" type="button" class="primary">Lancer le mot</button>
+          </div>
+        </div>
+        <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="bonus-row"><p id="bonus"></p></div>
+        <div class="tool-row">
+          <button id="shuffle" type="button">Mélanger</button>
+          <button id="draw" type="button">Changer le tirage</button>
+          <button id="hint" type="button" aria-controls="hint-text">Indice</button>
+        </div>
+        <p id="hint-text" role="status"></p>
+        <details class="played" id="played"><summary>Mots déjà joués <span id="word-count"></span></summary><ul id="words" aria-label="Mots déjà joués"></ul></details>
+      </div>
+    </section>
+    <section id="review" hidden aria-labelledby="review-title">
+      <div class="review-head"><h2 id="review-title" lang="en">Word review</h2><p id="review-rack" lang="en" aria-label="Lettres du tirage terminé"></p></div>
+      <p id="review-note"></p>
+      <div class="review-grid"><div><p class="group-label">Ton mot</p><ul id="review-words" aria-label="Mot joué"></ul></div>
+        <div><p class="group-label">Autres mots possibles</p><ul id="review-suggestions" aria-label="Exemples de mots et leur sens"></ul></div></div>
+      <p id="mini-lesson" aria-live="polite"></p>
+      <aside id="next-act" hidden><strong id="next-heading"></strong><p id="next-tactic"></p></aside>
+      <button id="continue" type="button" class="primary">Tirage suivant <span aria-hidden="true">→</span></button>
+    </section>
+    <section id="ending" hidden aria-labelledby="end-title">
+      <h2 id="end-title" lang="en">Curtain Call</h2>
+      <p id="end-progress"></p>
+      <dl class="end-values"><div><dt>Score</dt><dd id="end-score"></dd></div><div><dt>Temps</dt><dd id="end-time"></dd></div><div><dt>Or</dt><dd id="end-gold"></dd></div><div><dt>XP</dt><dd id="end-xp"></dd></div></dl>
+      <p id="reward-note"></p><p id="record"></p><p id="wallet" role="status"></p>
+      <button id="retry-save" type="button" class="secondary" hidden>Renvoyer le résultat</button>
+      <a id="ranking-link" target="_parent" hidden>Voir le classement de ce niveau</a>
+      <details id="collection-wrap">
+        <summary><b lang="en">Bestiary</b> · Boss rencontrés <span id="collection-count"></span></summary>
+        <p id="collection-scope"></p>
+        <ul id="collection-list" aria-label="Portraits des boss rencontrés"></ul>
+      </details>
+      <div class="end-actions">
+        <button id="again" type="button" class="primary">Rejouer ce niveau</button>
+        <button id="change-level" type="button" class="secondary">Changer de niveau</button>
+      </div>
+    </section>
+  </section>
+  </div>
+</main>
+<dialog id="rules-dialog" aria-labelledby="rules-title">
+  <h2 id="rules-title" lang="en">How to play</h2>
+  <p>Compose un mot anglais d’au moins deux lettres avec les huit tuiles du tirage. Touche les lettres ou tape au clavier, puis choisis <b>Lancer le mot</b>. Les lettres rares et les mots longs frappent plus fort.</p>
+  <p>Chaque boss vaincu ouvre un nouvel acte. Pour enlever son dernier point de vie, cherche un mot de la longueur indiquée sous la scène, ou plus long. Cette longueur augmente au fil des actes. Un mot trop court peut affaiblir le boss. S’il est déjà à 1 PV, ce coup rapporte zéro point.</p>
+  <p>Chaque mot accepté donne un nouveau tirage. Il peut servir une seule fois dans la partie. Si tu proposes un mot absent du lexique, tu perds 2 points de score. Le score démarre à zéro et reste au minimum à zéro. Chaque orthographe coûte des points une seule fois par tirage. Tu gardes tes lettres et tes points de vie pour réessayer.</p>
+  <p><b>Mélanger</b> déplace les mêmes lettres gratuitement. <b>Renouveler</b> change les lettres et déclenche une riposte immédiate.</p>
+  <p>Le compte à rebours sous la scène annonce la prochaine riposte. Si ton mot atteint la longueur indiquée au moment où le boss riposte, Ollie bloque jusqu’à deux points de dégâts.</p>
+  <p>Au fil des actes, un point faible se dévoile juste avant la riposte. En <span lang="en">Beginner</span> et <span lang="en">Intermediate</span>, utilise la lettre <b>◆</b> dans un mot d’au moins trois lettres. En <span lang="en">Advanced</span>, traduis l’indice français en t’aidant de l’initiale <b>◆</b>. Ces parades peuvent bloquer jusqu’à deux dégâts ou porter le dernier coup.</p>
+  <p>Le bilan propose trois autres mots possibles avec leur traduction. Touche un exemple pour retrouver ses lettres dans le tirage. Le chrono reste en pause jusqu’à ce que tu continues.</p>
+  <p>En solo avec un compte, l’or et l’expérience dépendent de la vie retirée aux boss. Une victoire à plein tarif rapporte 1 pièce et 15 XP en <span lang="en">Beginner</span>, 2 pièces et 25 XP en <span lang="en">Intermediate</span> ou 3 pièces et 39 XP en <span lang="en">Advanced</span>. Après cinq parties de l’arène terminées dans la journée, les XP passent au quart et l’or reprend le lendemain.</p>
+  <p>Ton meilleur score enregistré sur ton compte entre dans le classement du niveau joué.</p>
+  <p id="dictionary-info"></p>
+  <button id="close-rules" type="button" class="primary">Fermer les règles</button>
+</dialog>
+<template id="boss-art">
+  <img data-boss-id="moth" src="art/arena-moth.webp" alt="">
+  <img data-boss-id="crab" src="art/arena-crab.webp" alt="">
+  <img data-boss-id="dragon" src="art/arena-dragon.webp" alt="">
+  <img data-boss-id="fox" src="art/arena-fox.webp" alt="">
+  <img data-boss-id="frog" src="art/arena-frog.webp" alt="">
+  <img data-boss-id="hedgehog" src="art/arena-hedgehog.webp" alt="">
+  <img data-boss-id="hare" src="art/arena-hare.webp" alt="">
+  <img data-boss-id="bat" src="art/arena-bat.webp" alt="">
+  <img data-boss-id="turtle" src="art/arena-turtle.webp" alt="">
+  <img data-boss-id="owl" src="art/arena-owl.webp" alt="">
+  <img data-boss-id="octopus" src="art/arena-octopus.webp" alt="">
+  <img data-boss-id="stag" src="art/arena-stag.webp" alt="">
+  <img data-boss-id="serpent" src="art/arena-serpent.webp" alt="">
+  <img data-boss-id="griffin" src="art/arena-griffin.webp" alt="">
+  <img data-boss-id="whale" src="art/arena-whale.webp" alt="">
+</template>
+<script type="module" src="arena.mjs"></script>
+</body>
+</html>

@@ -1324,6 +1324,10 @@ html[data-theme="dark"] .eq-issues li:nth-child(3) .eq-issue-meta { color: #a78b
     grid-column: span 4;
   }
 
+  .eq-games-grid:has(> :nth-child(10):last-child) > :nth-child(n + 7) {
+    grid-column: span 3;
+  }
+
   /* 7 jeux : 3 cartes en haut + 4 cartes en bas (100 % plein sans case vide) */
   .eq-games-grid:has(> :nth-child(7):last-child) > :nth-child(-n + 3) {
     grid-column: span 4;

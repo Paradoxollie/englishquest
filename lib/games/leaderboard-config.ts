@@ -27,6 +27,18 @@ const DEFAULT_DIFFICULTY_BUCKETS: GameLeaderboardBucketConfig[] = [
 const SINGLE_BUCKET: GameLeaderboardBucketConfig[] = [{ key: "all", label: "Tous" }];
 
 const GAME_LEADERBOARD_META: Record<string, GameLeaderboardMeta> = {
+  "inkbound-arena": {
+    slug: "inkbound-arena",
+    hasDifficultyTabs: true,
+    scoreOrder: "desc",
+    format: "points",
+    boardTitle: "Classement",
+    buckets: [
+      { key: "easy", label: "Beginner", difficulty: "easy" },
+      { key: "medium", label: "Intermediate", difficulty: "medium" },
+      { key: "hard", label: "Advanced", difficulty: "hard" },
+    ],
+  },
   "enigma-scroll": {
     slug: "enigma-scroll",
     hasDifficultyTabs: true,

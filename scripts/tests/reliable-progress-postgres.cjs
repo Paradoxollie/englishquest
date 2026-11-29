@@ -91,7 +91,7 @@ async function setup() {
     create schema auth; create table auth.users (id uuid primary key);
     create table profiles(id uuid primary key, username text, role text default 'student', placement_chapter integer, placement_at timestamptz, xp integer default 0,
       gold integer default 0, level integer default 1, updated_at timestamptz default now(), created_at timestamptz default now());
-    create table games(id uuid primary key default gen_random_uuid(), slug text unique);
+    create table games(id uuid primary key default gen_random_uuid(), slug text unique, name text, description text, difficulty text);
     create table game_scores(id uuid primary key default gen_random_uuid(), user_id uuid references auth.users,
       game_id uuid references games, score integer not null, max_score integer, duration_ms integer, difficulty text,
       created_at timestamptz default now());
@@ -106,6 +106,10 @@ async function setup() {
   await db.exec(read("supabase/migrations/2026-10-13_02_atomic_course_rewards.sql"));
   await db.exec(migration);
   await db.exec(migration); // A resumed deployment is safe.
+  const arenaMigration = read("supabase/migrations/20261129195359_inkbound_arena.sql");
+  await db.exec(arenaMigration);
+  await db.exec(arenaMigration);
+  assert.equal((await first("select public_game_slug('inkbound-arena') as visible")).visible,true);
   await db.exec(read("supabase/migrations/20261119185629_retain_verified_placement.sql"));
   await db.exec("grant select,insert,update,delete on all tables in schema public to service_role");
   for (const row of await query("select oid from pg_proc where proname in ('finish_game_score','import_guest_quiz_results','admin_dashboard_summary','apply_verified_placement')")) {
@@ -120,7 +124,7 @@ async function setup() {
   await db.exec("insert into courses(course_number,reward_xp,reward_gold) select i,80,6 from generate_series(1,50) i");
   await db.query("insert into user_course_progress(course_id,user_id,status) select id,$1,case when course_number=1 then 'unlocked' else 'locked' end from courses", [guestId]);
   for (const slug of load("lib/games/game-session-rules.ts").GAME_SESSION_SLUGS) {
-    await db.query("insert into games(slug) values($1)", [slug === "flashback" ? "echo-lex" : slug]);
+    await db.query("insert into games(slug) values($1) on conflict(slug) do nothing", [slug === "flashback" ? "echo-lex" : slug]);
   }
   await db.exec("set role service_role");
 }
@@ -197,6 +201,56 @@ async function scoreTests() {
   const wordfall = load("app/play/wordfall/actions.ts").submitWordfallScore;
   const otherMode = await wordfall({ mode: "free", score: 10, wordsCompleted: 1, durationMs: 30_000, sessionId: await start("wordfall") });
   assert.equal(otherMode.isNewGlobalBest, true, "Wordfall records use separate difficulties");
+}
+
+async function arenaTests() {
+  const { createRun, availableHints, nextBoss, redraw, submitWord } = await import("../../public/inkbound-arena/battle.mjs");
+  const { arenaSessionRng } = await import("../../public/inkbound-arena/session-rng.mjs");
+  overrides["@/lib/games/inkbound-arena-replay.mjs"] = await import("../../lib/games/inkbound-arena-replay.mjs");
+  const submit = load("app/play/inkbound-arena/actions.ts").submitInkboundArenaScore;
+  const slug = "inkbound-arena";
+  const initial = { recentBossIds:["fox","dragon"], recentRackKeys:["AABCENST"], recentSuggestions:["ANT","EAR"] };
+  async function play(difficulty, stopAfterWords = Infinity) {
+    const sessionId = await start(slug);
+    const game = createRun({ difficulty, rng:arenaSessionRng(sessionId), ...initial });
+    const moves = [];
+    while (game.status === "playing") {
+      const word = moves.length < stopAfterWords ? availableHints(game).find(word => word.length >= game.boss.goalLength) : null;
+      moves.push({word,penalty:0});
+      if (word === null) redraw(game);
+      else assert.equal(submitWord(game,word).kind,"hit");
+      if (game.status === "boss-cleared") nextBoss(game);
+    }
+    return { payload:{sessionId,difficulty,initial,ms:45_000,score:game.score,moves}, game };
+  }
+  const before = await profile(userId);
+  let xp = 0, gold = 0;
+  for (const [difficulty,active,expectedXp,expectedGold] of [
+    ["beginner",Infinity,15,1], ["intermediate",Infinity,25,2], ["advanced",Infinity,39,3],
+    ["beginner",0,0,0], ["beginner",1,null,0], ["advanced",Infinity,10,0],
+  ]) {
+    const { payload,game } = await play(difficulty,active);
+    assert.equal(game.status, active === Infinity ? "won" : "lost");
+    assert.equal((await submit({...payload,score:payload.score+1})).success,false);
+    if (game.usedWords.size) assert.equal((await submit({...payload,ms:0})).success,false);
+    assert.equal((await submit({...payload,moves:payload.moves.slice(0,-1)})).success,false);
+    assert.equal((await submit({...payload,moves:[...payload.moves,{word:null,penalty:0}]})).success,false);
+    const [result,repeat] = await Promise.all([submit(payload), submit(payload)]);
+    assert.ok(result.success && repeat.success,difficulty + " " + (result.error ?? repeat.error));
+    assert.deepEqual(repeat.rewards,result.rewards);
+    assert.equal(result.bestBosses,game.bosses.length);
+    assert.equal(result.fastestWinMs,45_000);
+    assert.equal(result.rewards.goldEarned,expectedGold);
+    if (expectedXp === null) assert.ok(result.rewards.xpEarned>0 && result.rewards.xpEarned<15);
+    else assert.equal(result.rewards.xpEarned,expectedXp);
+    if (result.rewards.playsUsedToday <= 3) assert.ok(result.isNewPersonalBest && result.isNewGlobalBest);
+    assert.equal(result.rewards.reduced,result.rewards.playsUsedToday === 6);
+    xp+=result.rewards.xpEarned; gold+=result.rewards.goldEarned;
+  }
+  const after = await profile(userId);
+  assert.deepEqual([after.xp-before.xp,after.gold-before.gold],[xp,gold]);
+  const scores = await query("select s.difficulty,s.score,s.max_score from game_scores s join games g on g.id=s.game_id where g.slug=$1 order by s.created_at",[slug]);
+  assert.deepEqual(scores.map(r=>[r.difficulty,r.max_score]),[["easy",5],["medium",6],["hard",7],["easy",0],["easy",0],["hard",7]]);
 }
 
 async function guestTests() {
@@ -461,6 +515,8 @@ async function retryControlsTest() {
     await setup();
     await scoreTests();
     console.log("PASS Nine actual score actions, repeated delivery, rollback, rewards and records on PostgreSQL");
+    await arenaTests();
+    console.log("PASS Arena server replay, capped record awards, partial and zero finishes, three ranking buckets, retries and one daily quota");
     await retryControlsTest();
     console.log("PASS Transient start failure, lost result, manual retry, double click and rapid restart controls");
     await guestTests();

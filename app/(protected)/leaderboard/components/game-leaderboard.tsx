@@ -16,11 +16,13 @@ export function GameLeaderboard({
   games,
   currentUserId,
   initialSlug,
+  initialDifficulty,
   initialData,
 }: {
   games: LeaderboardGameInfo[];
   currentUserId?: string;
   initialSlug?: string;
+  initialDifficulty?: string;
   initialData?: LeaderboardData;
 }) {
   const initialGame =
@@ -30,32 +32,16 @@ export function GameLeaderboard({
   const selectedGame = games.find((game) => game.slug === selectedSlug) ?? games[0] ?? null;
 
   const meta = getGameLeaderboardMeta(selectedGame?.slug ?? "");
-  const [selectedBucketKey, setSelectedBucketKey] = useState<string>(meta.buckets[0]?.key ?? "all");
+  const [selectedBucketKey, setSelectedBucketKey] = useState<string>(
+    meta.buckets.find((bucket) => bucket.difficulty === initialDifficulty)?.key ?? meta.buckets[0]?.key ?? "all"
+  );
   const [cache, setCache] = useState<Record<string, LeaderboardData>>(() =>
     initialData && initialData.slug ? { [initialData.slug]: initialData } : {}
   );
-  const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
-
   useEffect(() => {
-    if (!selectedGame) return;
-    const nextMeta = getGameLeaderboardMeta(selectedGame.slug);
-    setSelectedBucketKey(nextMeta.buckets[0]?.key ?? "all");
-
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      if (url.searchParams.get("game") !== selectedGame.slug) {
-        url.searchParams.set("game", selectedGame.slug);
-        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-      }
-    }
-
-    if (cache[selectedGame.slug]) {
-      setLoadingSlug(null);
-      return;
-    }
+    if (!selectedGame || cache[selectedGame.slug]) return;
 
     let cancelled = false;
-    setLoadingSlug(selectedGame.slug);
     getGameLeaderboard(selectedGame.slug)
       .then((data) => {
         if (!cancelled) {
@@ -66,17 +52,22 @@ export function GameLeaderboard({
         if (!cancelled) {
           setCache((prev) => ({ ...prev, [selectedGame.slug]: { slug: selectedGame.slug, buckets: {} } }));
         }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoadingSlug((current) => (current === selectedGame.slug ? null : current));
-        }
       });
 
     return () => {
       cancelled = true;
     };
   }, [selectedGame, cache]);
+
+  useEffect(() => {
+    if (!selectedGame) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("game", selectedGame.slug);
+    const bucket = meta.buckets.find((entry) => entry.key === selectedBucketKey);
+    if (bucket?.difficulty) url.searchParams.set("difficulty", bucket.difficulty);
+    else url.searchParams.delete("difficulty");
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }, [selectedGame, meta.buckets, selectedBucketKey]);
 
   if (games.length === 0) {
     return (
@@ -90,7 +81,7 @@ export function GameLeaderboard({
   const activeBucket = meta.buckets.find((bucket) => bucket.key === selectedBucketKey) ?? meta.buckets[0];
   const standings = activeBucket ? activeData?.buckets[activeBucket.key] : undefined;
   const entries = standings?.entries ?? [];
-  const loading = selectedGame ? loadingSlug === selectedGame.slug && !activeData : false;
+  const loading = Boolean(selectedGame && !activeData);
   const myRank = standings?.myRank ?? null;
   const totalPlayers = standings?.totalPlayers ?? 0;
   const personalBest = standings?.personalBest ?? null;
@@ -104,7 +95,12 @@ export function GameLeaderboard({
             type="button"
             role="tab"
             aria-selected={selectedGame?.slug === game.slug}
-            onClick={() => setSelectedSlug(game.slug)}
+            onClick={() => {
+              if (game.slug !== selectedSlug) {
+                setSelectedSlug(game.slug);
+                setSelectedBucketKey(getGameLeaderboardMeta(game.slug).buckets[0]?.key ?? "all");
+              }
+            }}
             className={`eq-board-tab${selectedGame?.slug === game.slug ? " is-active" : ""}`}
           >
             {game.name}

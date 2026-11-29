@@ -1,0 +1,175 @@
+/* The 16:9 stage and its HUD are laid out by style.css. All effects here
+   belong to the paper cutouts and use percentages of the painted stage. */
+#artboard { container-type:inline-size; }
+#artboard > img:not(#backdrop) {
+  position:absolute; display:block; height:auto; max-width:none;
+  filter:drop-shadow(1px 2px 1px #211b22a6);
+  transform-origin:50% 92%; pointer-events:none; user-select:none;
+}
+#artboard > img[hidden] { display:none!important; }
+#sam-actor   { left:8%; bottom:19%; width:24%; z-index:2; }
+#maya-actor  { left:20.5%; bottom:13%; width:26%; z-index:3; }
+#sterne-actor{ left:35.5%; bottom:60%; width:12.2%; z-index:4; }
+#ollie-actor { left:37%; bottom:13%; width:13%; z-index:4; }
+#artboard > #boss-actor {
+  right:10%; bottom:16%; z-index:3;
+  width:30%;height:53%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(1px 2px 1px #211723c7);
+}
+#stage-frame:is([data-boss="moth"],[data-boss="bat"],[data-boss="owl"]) #boss-actor {width:26%;height:43%;bottom:28%}
+#stage-frame:is([data-boss="frog"],[data-boss="hedgehog"]) #boss-actor {width:25%;height:41%}
+#stage-frame:is([data-boss="dragon"],[data-boss="stag"],[data-boss="griffin"]) #boss-actor {width:31%;height:59%}
+#stage-frame[data-boss="whale"] #boss-actor {width:36%;height:48%;bottom:24%;right:8%}
+#stage-frame[data-boss="serpent"] #boss-actor {width:32%;height:55%}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.comfort) #stage-frame:is([data-boss="moth"],[data-boss="bat"],[data-boss="whale"]):not([data-fx]) #boss-actor {
+    animation:arena-float 3.8s ease-in-out infinite;
+  }
+  @keyframes arena-float { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-4%)} }
+}
+#artboard::before {
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 11% 2.25% at 33% 87%, #392b29a1, transparent 75%),
+    radial-gradient(ellipse 10% 1.55% at 20% 81%, #392b298a, transparent 76%),
+    radial-gradient(ellipse 12% 2% at 76% 84%, #392b2975, transparent 78%);
+}
+#stage-frame[data-boss="moth"] #artboard::before {
+  background:
+    radial-gradient(ellipse 11% 2.25% at 33% 87%, #392b29a1, transparent 75%),
+    radial-gradient(ellipse 10% 1.55% at 20% 81%, #392b298a, transparent 76%),
+    radial-gradient(ellipse 9.5% 1.6% at 76% 84%, #392b295c, transparent 80%);
+}
+/* The syllable leaves Maya as a strip of folded type. The physical reaction
+   of the opponent stays legible even with the damage text switched off. */
+#impact {
+  --burst-paper:#ffe8a6; --burst-ink:#985129;
+  position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;
+  justify-content:center;padding-top:6%;pointer-events:none;user-select:none;
+  font:800 clamp(1.15rem,4.4cqw,2.4rem)/1.12 var(--show,system-ui);
+  letter-spacing:.02em;color:#fff3bd;text-shadow:0 2px #202238,1px 0 #202238,-1px 0 #202238;
+}
+#impact::before, #impact::after {position:absolute;content:"";opacity:0;pointer-events:none;}
+#impact::before {
+  left:0;top:0;width:7%;height:4%;transform-origin:30% 50%;
+  clip-path:polygon(0 16%,48% 25%,97% 0,70% 64%,48% 70%,35% 100%,23% 83%,30% 62%);
+  background:linear-gradient(163deg,#ffe9aa 0 40%,#d5974b 41% 54%,#fff1bd 55% 73%,#ad6240 74%);
+  filter:drop-shadow(1px 2px #23233a);
+}
+#impact::after {
+  left:66%;top:39%;width:16%;aspect-ratio:1;
+  clip-path:polygon(50% 0,55% 33%,74% 9%,67% 37%,91% 26%,73% 46%,100% 54%,71% 58%,91% 80%,63% 68%,63% 100%,50% 70%,36% 95%,39% 66%,13% 76%,30% 56%,0 48%,30% 44%,12% 24%,42% 35%);
+  background:radial-gradient(ellipse at 45% 46%,#fffbe4 0 21%,var(--burst-paper) 23% 48%,var(--burst-ink) 49% 56%,var(--burst-paper) 58%);
+}
+#stage-frame:is([data-fx="hit"],[data-fx="critical"],[data-fx="clear"]) #impact::before {
+  left:36%;top:59%;animation:arena-cast .48s cubic-bezier(.35,0,.74,.81) both;
+}
+#stage-frame:is([data-fx="hit"],[data-fx="critical"],[data-fx="clear"]) #impact::after {
+  animation:arena-inkburst .38s .30s ease-out both;
+}
+#stage-frame[data-fx="hit"] img[id^="boss-"] {
+  animation:arena-recoil .48s .25s ease-out both;
+}
+#stage-frame:is([data-fx="hit"],[data-fx="critical"],[data-fx="clear"]) #maya-actor {
+  animation:arena-throw .49s ease-out both;
+}
+#stage-frame[data-fx="critical"] #impact::before { width:10%; height:5.7%; }
+#stage-frame[data-fx="critical"] #impact::after {
+  width:24%;left:61%;top:28%;--burst-paper:#ffd56b;--burst-ink:#9c4b72;
+}
+#stage-frame[data-fx="critical"] img[id^="boss-"] {
+  animation:arena-hard-recoil .60s .24s cubic-bezier(.2,.66,.35,1) both;
+}
+#stage-frame[data-fx="counter"] img[id^="boss-"],
+#stage-frame[data-fx="loss"] img[id^="boss-"] {
+  animation:arena-lunge .56s ease-out both;
+}
+#stage-frame:is([data-fx="counter"],[data-fx="loss"]) #impact::before {
+  left:66%;top:44%;width:5.6%;height:7%;
+  background:linear-gradient(125deg,#9d83ba 0 40%,#483d71 42% 63%,#7e91b4 66%);
+  clip-path:polygon(47% 0,64% 16%,74% 43%,94% 58%,100% 79%,82% 90%,49% 94%,28% 86%,11% 100%,12% 76%,0 66%,14% 45%,35% 37%);
+  animation:arena-spill .43s .08s ease-in both;
+}
+#stage-frame:is([data-fx="counter"],[data-fx="loss"]) #impact::after {
+  left:24%;top:47%;width:18%;--burst-paper:#bacbe7;--burst-ink:#614067;
+  animation:arena-inkburst .38s .39s ease-out both;
+}
+#stage-frame[data-fx="counter"] :is(#sam-actor,#maya-actor) {
+  animation:arena-hit-troupe .49s .36s ease-out both;
+}
+#stage-frame[data-fx="clear"] img[id^="boss-"] {
+  animation:arena-fold .88s .22s cubic-bezier(.28,.06,.31,1) both;
+}
+#stage-frame[data-fx="clear"] #sterne-actor { animation:arena-cheer .5s .30s ease both; }
+#stage-frame[data-fx="loss"] :is(#maya-actor,#sam-actor) {
+  transform:rotate(-8deg) scaleY(.88);
+  animation:arena-kneel .65s .31s ease-out both;
+}
+#stage-frame[data-fx="loss"] #artboard > #backdrop {filter:saturate(.76) brightness(.85);}
+@keyframes arena-cast {
+  0%{opacity:0;transform:translate(0,0) rotate(-15deg) scale(.45)}
+  12%{opacity:1}
+  77%{opacity:1}
+  100%{opacity:0;transform:translate(34cqw,-3cqw) rotate(6deg) scale(1)}
+}
+@keyframes arena-spill {
+  0%{opacity:0;transform:scale(.45)}
+  13%{opacity:1}
+  80%{opacity:1}
+  100%{opacity:0;transform:translate(-32cqw,7cqw) rotate(125deg) scale(.8)}
+}
+@keyframes arena-inkburst {
+  0% {opacity:0;transform:scale(.24) rotate(-12deg)}
+  26% {opacity:.94;transform:scale(1.04) rotate(0)}
+  100% {opacity:0;transform:scale(1.16) rotate(6deg)}
+}
+@keyframes arena-throw {
+  0%,100%{transform:none}
+  27%{transform:rotate(-6deg) translateX(-1%)}
+  55%{transform:rotate(6deg) translateX(3%)}
+}
+@keyframes arena-recoil {
+  0%,100%{transform:none}
+  36%{transform:translate(8%,-4%) rotate(5deg)}
+  75%{transform:translate(-1%,0) rotate(-1deg)}
+}
+@keyframes arena-hard-recoil {
+  0%,100%{transform:none}
+  32%{transform:translate(15%,-9%) rotate(11deg) scale(1.01,.96)}
+  69%{transform:translate(-3%,0) rotate(-3deg)}
+}
+@keyframes arena-lunge {
+  0%,100%{transform:none}
+  36%{transform:translate(-11%,-3%) rotate(-5deg)}
+  65%{transform:translate(1%,0) rotate(2deg)}
+}
+@keyframes arena-hit-troupe {
+  0%,100%{transform:none}
+  32%{transform:translate(-4%,-3%) rotate(-6deg)}
+}
+@keyframes arena-fold {
+  0%{transform:none;opacity:1}
+  25%{transform:translate(5%,-4%) rotate(8deg)}
+  62%{transform:translateY(5%) skewX(-10deg) scaleY(.66);opacity:1}
+  100%{transform:translateY(9%) skewX(-16deg) scaleY(.16);opacity:.48}
+}
+@keyframes arena-cheer {
+  0%,100%{transform:none}
+  50%{transform:translateY(-14%) rotate(-7deg)}
+}
+@keyframes arena-kneel {
+  0%{transform:none}
+  44%{transform:translateX(-3%) rotate(-13deg) scaleY(.83)}
+  100%{transform:rotate(-8deg) scaleY(.88)}
+}
+@media(prefers-reduced-motion:reduce){
+  #stage-frame[data-fx] #impact::before {animation:none;opacity:0}
+  #stage-frame[data-fx] #impact::after {animation:none;opacity:0}
+  #stage-frame:is([data-fx="hit"],[data-fx="critical"],[data-fx="counter"]) #impact::after {opacity:.48;transform:scale(.74)}
+  #stage-frame[data-fx] img:not(#backdrop){animation:none!important}
+  #stage-frame[data-fx="hit"] img[id^="boss-"]{transform:rotate(3deg)}
+  #stage-frame[data-fx="critical"] img[id^="boss-"]{transform:rotate(8deg) scale(.97);filter:drop-shadow(2px 2px #d1a25d)}
+  #stage-frame[data-fx="clear"] img[id^="boss-"]{transform:skewX(-16deg) scaleY(.18);opacity:.55}
+  #stage-frame:is([data-fx="clear"],[data-fx="loss"]) #impact::after{opacity:0}
+  #stage-frame[data-fx="counter"] :is(#sam-actor,#maya-actor){transform:rotate(-4deg)}
+}

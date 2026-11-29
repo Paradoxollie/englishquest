@@ -657,7 +657,7 @@ async function readyChoices(page) {
     }
     assert.equal(await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Classements' }).isVisible(), true);
     await page.goto(base + '/play');
-    assert.equal(await page.locator('.eq-games-grid a[href^="/play/"]').count(), 9, 'all 9 games listed on /play');
+    assert.equal(await page.locator('.eq-games-grid a[href^="/play/"]').count(), 10, 'all 10 games listed on /play');
     assert.deepEqual(errors, [], 'browser errors on valid routes');
     const errorCountBeforeNotFound = errors.length;
     const unknown = await page.goto(base + '/play/unknown-game-audit');

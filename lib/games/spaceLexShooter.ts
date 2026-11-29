@@ -1743,12 +1743,12 @@ export function getDialogueForWave(waveNumber: number, vocabLevel: GameLevel = D
         ? [
             { speaker: "COMMANDER", text: "Hello, pilot! Words are coming. Get ready!", subtitle: "Bonjour, pilote ! Des mots arrivent. Prépare-toi !" },
             { speaker: "COMMANDER", text: "Read the mission. Shoot the right words only.", subtitle: "Lis la mission. Tire seulement sur les bons mots." },
-            { speaker: "AI GUIDE", text: "When the EMP bar is full, press E or tap the EMP button.", subtitle: "Quand la barre EMP est pleine, appuie sur E ou clique sur EMP." },
+            { speaker: "NAVIGATOR", text: "When the EMP bar is full, press E or tap the EMP button.", subtitle: "Quand la barre EMP est pleine, appuie sur E ou clique sur EMP." },
           ]
         : [
             { speaker: "COMMANDER", text: "Welcome to Sector 7, Recruit. We have a lexical breach!" },
             { speaker: "COMMANDER", text: "Your mission is simple: shoot the words that match your mission profile." },
-            { speaker: "AI GUIDE", text: "I will assist you. Press E or tap EMP once the bar reaches 100%." },
+            { speaker: "NAVIGATOR", text: "I will assist you. Press E or tap EMP once the bar reaches 100%." },
           ]
     };
   }
@@ -1758,12 +1758,12 @@ export function getDialogueForWave(waveNumber: number, vocabLevel: GameLevel = D
       id: "wave_5_boss",
       lines: beginner
         ? [
-            { speaker: "AI GUIDE", text: "Warning! A big boss is coming.", subtitle: "Attention ! Un gros boss arrive." },
+            { speaker: "NAVIGATOR", text: "Warning! A big boss is coming.", subtitle: "Attention ! Un gros boss arrive." },
             { speaker: "COMMANDER", text: "Shoot the synonyms to hit the boss.", subtitle: "Tire sur les synonymes pour toucher le boss." },
             { speaker: "COMMANDER", text: "Do not shoot the other words!", subtitle: "Ne tire pas sur les autres mots !" },
           ]
         : [
-            { speaker: "AI GUIDE", text: "WARNING: High power lexical entity detected ahead." },
+            { speaker: "NAVIGATOR", text: "WARNING: High power lexical entity detected ahead." },
             { speaker: "COMMANDER", text: "That's the Centurion X-1! Don't let its distractors confuse you." },
             { speaker: "COMMANDER", text: "Focus fire on the core by shooting the required synonyms!" },
           ]

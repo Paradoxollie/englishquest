@@ -40,6 +40,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     pathname.startsWith("/api") ||
     pathname.startsWith("/audio/") ||
     pathname.startsWith("/art/") ||
+    pathname.startsWith("/inkbound-arena/") ||
     pathname === "/sitemap.xml" ||
     pathname.startsWith("/favicon.ico") ||
     pathname === "/ads.txt" ||

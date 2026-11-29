@@ -100,7 +100,7 @@ export default async function TryPage(props: PageProps) {
       </section>
       <footer className={styles.footer}>
         <CopyTrialLink key={tab.id} url={new URL(tab.href, SITE_URL).href} />
-        <Link href="/play" className="eq-text-link">Découvrir les neuf jeux</Link>
+        <Link href="/play" className="eq-text-link">Découvrir les dix jeux</Link>
       </footer>
     </div>
   );

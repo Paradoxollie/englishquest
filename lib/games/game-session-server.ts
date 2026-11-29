@@ -19,7 +19,7 @@ const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 export type StartGameSessionResult = { ok: true; sessionId: string } | { ok: false; error: string; retryable?: boolean };
 
 /** Démarre une partie pour le joueur connecté et renvoie l'identifiant de session. */
-export async function startGameSession(slug: string): Promise<StartGameSessionResult> {
+export async function startGameSession(slug: string, expectedUserId?: string): Promise<StartGameSessionResult> {
   if (!isGameSessionSlug(slug)) {
     return { ok: false, error: "Jeu inconnu." };
   }
@@ -30,6 +30,9 @@ export async function startGameSession(slug: string): Promise<StartGameSessionRe
     } = await supabase.auth.getUser();
     if (!user) {
       return { ok: false, error: "Connecte-toi pour enregistrer tes parties." };
+    }
+    if (expectedUserId !== undefined && expectedUserId !== user.id) {
+      return { ok: false, error: "Le compte a changé. Actualise la page pour jouer avec le compte ouvert." };
     }
 
     const admin = createSupabaseAdminClient();

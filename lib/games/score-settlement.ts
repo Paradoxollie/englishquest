@@ -14,6 +14,7 @@ type GameResult = {
   difficulty: Difficulty;
   performance: number;
   recordEligible: boolean;
+  arenaActs?: number;
   focus?: { course: number | null; correct: number };
 };
 
@@ -21,6 +22,8 @@ type ScoreReceipt = {
   rewards: GameRewardResult;
   playsToday: number;
   previousBest: number | null;
+  bestBosses?: number;
+  fastestWinMs?: number | null;
   isNewPersonalBest: boolean;
   isNewGlobalBest: boolean;
   level: number;
@@ -48,8 +51,11 @@ export async function saveGameScore(game: GameResult): Promise<
   if (!isSessionId(game.sessionId)) return { ok: false, error: sessionRejectionMessage("missing") };
   function variants(playsToday: number) {
     const base = { playsToday, difficulty: game.difficulty, performance: game.performance };
+    const standard = computeGameRewards({ ...base, isNewPersonalBest: false, isNewGlobalBest: false });
+    // Arena records are visible achievements. Their gold and XP depend only on effective damage.
+    if (game.slug === "inkbound-arena") return { standard, personal: standard, global: standard };
     return {
-      standard: computeGameRewards({ ...base, isNewPersonalBest: false, isNewGlobalBest: false }),
+      standard,
       personal: computeGameRewards({ ...base, isNewPersonalBest: true, isNewGlobalBest: false }),
       global: computeGameRewards({ ...base, isNewPersonalBest: true, isNewGlobalBest: true }),
     };
@@ -62,7 +68,8 @@ export async function saveGameScore(game: GameResult): Promise<
       p_difficulty: game.difficulty, p_record_eligible: game.recordEligible,
       p_reward_options: { full: variants(0), reduced: variants(FULL_REWARD_PLAYS_PER_DAY) },
       p_full_plays: FULL_REWARD_PLAYS_PER_DAY, p_xp_level: XP_PER_LEVEL,
-      p_context: { performance: game.performance, focus: game.focus ?? null },
+      p_context: { performance: game.performance, focus: game.focus ?? null,
+        ...(game.arenaActs === undefined ? {} : { arenaActs: game.arenaActs }) },
     });
     if (error || !data) {
       console.error("Game score transaction failed", error?.code);

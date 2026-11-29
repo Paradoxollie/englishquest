@@ -1,7 +1,7 @@
 # English Quest
 
 Site gratuit d'apprentissage de l'anglais par le jeu, créé par Pierre Marienne, professeur
-d'anglais. Parcours de 50 cours avec quiz, neuf mini-jeux, progression par XP et or,
+d'anglais. Parcours de 50 cours avec quiz, dix jeux, progression par XP et or,
 quatre albums illustrés, douze personnages à collectionner et classements. L’Atlas des
 passages compte 25 escales en BD dans cette version du projet. L’espace professeur permet de donner des devoirs
 et de lancer une séance synchronisée sur les téléphones de sa classe. Les élèves peuvent utiliser un code
@@ -96,6 +96,8 @@ niveau du joueur et 30 % au niveau inférieur.
 - Speed Verb Challenge : `lib/games/speed-verb-challenge.ts` (`VERBS`)
 
 ## Sessions de partie et scores
+
+Dans [Inkbound Arena](https://englishquest-omega.vercel.app/play/inkbound-arena), les invités peuvent jouer les trois parcours. Un compte permet d’inscrire un résultat dans le classement du niveau choisi et de recevoir les gains de la partie. Une victoire complète vaut 15, 25 ou 39 XP et 1, 2 ou 3 pièces. Les cinq premières parties d’arène terminées dans la journée de Paris comptent à plein tarif, tous niveaux confondus. Ensuite, les XP passent au quart et l’or reprend le lendemain. Le classement conserve le meilleur score de chaque joueur à chaque difficulté. [Classements](https://englishquest-omega.vercel.app/leaderboard?game=inkbound-arena)
 
 Un joueur connecté ouvre une session côté serveur au lancement de chaque partie
 (`lib/games/game-session-server.ts`, table `game_sessions`). L'action de score exige cette

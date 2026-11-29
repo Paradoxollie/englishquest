@@ -19,7 +19,7 @@ export const fetchCache = "force-no-store";
 export default async function LeaderboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ game?: string | string[] }>;
+  searchParams: Promise<{ game?: string | string[]; difficulty?: string | string[] }>;
 }) {
   const params = await searchParams;
   const user = await getServerUser();
@@ -32,6 +32,7 @@ export default async function LeaderboardPage({
   const requestedGame = requestedSlugRaw ? gameCatalog.find((game) => game.slug === requestedSlugRaw) : undefined;
   const initialSlug = requestedGame?.slug ?? gameCatalog[0]?.slug ?? "";
   const initialMeta = getGameLeaderboardMeta(initialSlug);
+  const difficulty = Array.isArray(params.difficulty) ? params.difficulty[0] : params.difficulty;
 
   const [league, initialBuckets] = await Promise.all([
     getWeeklyLeague(user.id),
@@ -75,13 +76,14 @@ export default async function LeaderboardPage({
             </div>
           </div>
           <p className="eq-muted eq-records-note">
-            Un classement pour chacun des neuf jeux. Seul ton meilleur score compte, et une partie enregistrée suffit
+            Un classement pour chacun des dix jeux. Seul ton meilleur score compte, et une partie enregistrée suffit
             pour y figurer.
           </p>
           <GameLeaderboard
             games={games}
             currentUserId={user.id}
             initialSlug={initialSlug}
+            initialDifficulty={difficulty}
             initialData={{ slug: initialSlug, buckets: initialBuckets }}
           />
         </section>

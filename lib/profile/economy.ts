@@ -178,6 +178,10 @@ export const gamePerformance = {
   lexiconBlasterPatrol(hits: number, cleanFormations: number) {
     return hits / 21 + cleanFormations * 0.02;
   },
+  inkboundArena(damage: number, totalHp: number, difficulty: Difficulty) {
+    const victoryPerformance = { easy: 0.75, medium: 1, hard: 1.2 };
+    return totalHp > 0 ? clamp(damage / totalHp, 0, 1) * victoryPerformance[difficulty] : 0;
+  },
   spellStrike(correctWords: number, totalRounds: number) {
     return totalRounds > 0 ? correctWords / totalRounds : 0;
   },

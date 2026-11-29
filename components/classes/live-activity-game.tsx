@@ -5,6 +5,7 @@ import type { RushQuestion } from "@/lib/games/grammar-rush";
 import type { GameSessionSlug } from "@/lib/games/game-session-rules";
 
 const load = {
+  "inkbound-arena": () => import("@/app/play/inkbound-arena/inkbound-arena-game").then(m => m.InkboundArenaGame),
   "enigma-scroll": () => import("@/app/play/enigma-scroll/enigma-scroll-game").then(m => m.EnigmaScrollGame),
   "space-lex": () => import("@/app/play/space-lex/space-lex-game").then(m => m.SpaceLexGame),
   "speed-verb-challenge": () => import("@/app/play/speed-verb-challenge/speed-verb-game").then(m => m.SpeedVerbGame),
@@ -27,6 +28,7 @@ const Grammar = dynamic(load["grammar-rush"]);
 const Flashback = dynamic(load.flashback);
 const Spelling = dynamic(load["spell-strike"]);
 const Echo = dynamic(load["echo-signal"]);
+const Arena = dynamic(load["inkbound-arena"]);
 
 // Class progress is recorded by the surrounding session. Ordinary game scores and rewards are separate.
 const options = { isLoggedIn: false, missionTarget: null, suggestedLevel: 1 } as const;
@@ -35,6 +37,7 @@ export function LiveGameActivity({ slug, questions, audioMap, lineStarts }: {
   slug: GameSessionSlug; questions?: RushQuestion[]; audioMap?: Record<string, string>; lineStarts?: Record<string, number[]>;
 }) {
   switch (slug) {
+    case "inkbound-arena": return <Arena userId={null} classroom />;
     case "enigma-scroll": return <Enigma {...options} />;
     case "space-lex": return <Blaster {...options} />;
     case "speed-verb-challenge": return <Verbs {...options} />;

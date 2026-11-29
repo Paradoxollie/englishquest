@@ -51,6 +51,17 @@ export const games: GameConfig[] = [
     iconColor: "text-emerald-400",
   },
   {
+    slug: "inkbound-arena",
+    name: "Inkbound Arena",
+    description: "Compose des mots anglais avec huit lettres. Affronte les créatures du théâtre dans un parcours de cinq à sept actes.",
+    difficulty: "medium",
+    tags: ["Vocabulaire", "Jeux de mots", "Stratégie"],
+    icon: "IB",
+    gradient: "linear-gradient(135deg, rgba(151, 90, 47, 0.2), rgba(240, 191, 89, 0.2))",
+    iconBg: "bg-gradient-to-br from-amber-500 to-orange-700",
+    iconColor: "text-amber-400",
+  },
+  {
     slug: "space-lex",
     name: "Lexicon Blaster",
     description:

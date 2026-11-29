@@ -538,7 +538,8 @@ async function main() {
   for (const slug of sessionRules.GAME_SESSION_SLUGS) {
     const source = fs.readFileSync(path.resolve(__dirname, "..", "app/play", slug, "actions.ts"), "utf8");
     assert.match(source, /saveGameScore\(/, `${slug} must save the score and rewards in one transaction`);
-    assert.match(source, /score-plausibility/, `${slug} submit action must check plausibility`);
+    const scoreCheck = slug === "inkbound-arena" ? /replayArenaRun\(input\)/ : /score-plausibility/;
+    assert.match(source, scoreCheck, `${slug} submit action must validate the played result`);
     assert.match(source, /eligible:\s*rewards\.xpEarned\s*>\s*0/, `${slug} daily challenge must require positive XP`);
     assert.match(source, /dailyChallenge(?:Result)?\.newLevel/, `${slug} must propagate daily challenge level-up`);
   }

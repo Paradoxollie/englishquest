@@ -26,16 +26,16 @@ export function useGameSession(slug: GameSessionSlug, isLoggedIn: boolean) {
   const [retryScore, setRetryScore] = useState<(() => void) | null>(null);
   useEffect(() => () => { generation.current += 1; }, []);
 
-  const begin = useCallback(() => {
+  const begin = useCallback((expectedUserId?: string) => {
     generation.current += 1;
     setRetryScore(null);
     if (!isLoggedIn) {
       countedGuestStart.current = countGuestRound(slug, "started");
       pendingRef.current = null;
-      return;
+      return Promise.resolve(null);
     }
     const pending: PendingSession = { promise: Promise.resolve(null), resolvedAt: null };
-    const open = () => startGameSession(slug).catch(() => ({ ok: false as const, retryable: true }));
+    const open = () => startGameSession(slug, expectedUserId).catch(() => ({ ok: false as const, retryable: true }));
     pending.promise = open()
       .then((result) => !result.ok && result.retryable ? open() : result)
       .then((result) => {
@@ -47,6 +47,7 @@ export function useGameSession(slug: GameSessionSlug, isLoggedIn: boolean) {
         return null;
       });
     pendingRef.current = pending;
+    return pending.promise;
   }, [slug, isLoggedIn]);
 
   const finishGuest = useCallback(() => {
