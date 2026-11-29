@@ -2,6 +2,18 @@
 
 **Mise à jour du dimanche 29 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Ligne libre · Course de survie en roller · 29 novembre 2026
+
+Pierre souhaite une course latérale continue dont on cherche à battre le temps de survie. L’essai `essai-ligne-libre` ouvre sur `/essais/ligne-libre/index.html`. Il conserve le Blaster par familles sur `/play/space-lex`. Les deux essais attendent sa validation avant une mise en ligne pour les élèves.
+
+Maya roule sur deux voies du port. Le joueur saute les caisses, glisse sous les barres, change de voie et peut grinder sur une rampe pour enchaîner les figures. La vitesse passe progressivement d’environ 12 à 24 km/h. Le casque absorbe un choc. Six gouttes de pigment déclenchent une peinture aimantée. Le record de survie s’enregistre sur l’appareil pour chaque niveau d’anglais. Le jeu et les modèles 3D s’exécutent dans le navigateur. Le rendu léger emploie des vues des mêmes modèles.
+
+Les 42 commandes de fresque couvrent sept niveaux de A1 à B2+. Le choix d’une voie traduit la compréhension de la commande en un motif peint pendant la course. Selon le niveau, la lecture occupe entre 7 et 9,5 secondes sur un tronçon dégagé. L’aide donne le sens en français. Une erreur revient après une autre fresque. Le bilan garde la consigne, le motif, la traduction et l’explication. Deux fresques justes consécutives peuvent rendre la protection.
+
+Le contrôle du moteur (`node prototypes/ligne-libre/verify.mjs`) a joué quatre minutes à chacun des sept niveaux et vérifié les collisions, le changement de voie, le grind, les bonus, l’accélération et le rappel des consignes manquées. Le fichier HTML autonome pèse 1,97 Mo. Le confort des gestes et la fluidité sur les téléphones physiques des élèves, ainsi que la progression en compréhension après plusieurs parties, attendent un essai en classe.
+
+Dans Chromium, une partie filmée en 3D enchaîne le saut des caisses, la glissade sous les portiques, un grind et une fresque comprise. L’essai hors ligne sous WebKit, à 320 × 568 et à 667 × 375, a vérifié les commandes tactiles, l’aide française, la pause, le choix de voie, le bilan et le record après la seconde chute. Chromium a aussi terminé cette séquence en rendu léger automatique lorsque WebGL était désactivé.
+
 ## Deux aperçus à valider avec Pierre · 29 novembre 2026
 
 La branche `relecture-blaster-courrier` réunit les essais de Lexicon Blaster et du Courrier des toits. Pour situer ces essais, l’alias Omega sert la révision `eea0dca` de la patrouille précédente. Parcours de la branche d’aperçu : `/play/space-lex` et `/essais/roofline-relay/index.html`.

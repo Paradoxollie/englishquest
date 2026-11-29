@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#193b42"><title>Ligne libre · English Quest</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="album">
+<header class="mast"><span><b class="monogram">EQ</b> ENGLISH QUEST</span><i>Les aventures de Maya</i></header>
+<section id="home" aria-labelledby="title">
+  <div class="cover"><img src="art/couverture.webp" width="1400" height="788" alt="Maya, casque turquoise et rollers aux pieds, glisse sur un rail du port devant une fresque marine.">
+    <div class="cover-type"><h1 id="title">Ligne<br><em>libre</em></h1></div></div>
+  <div class="dispatch"><div><h2>Bats ton record de survie</h2><p>Le port défile de plus en plus vite. Saute les caisses, passe sous les barres et glisse sur les rails. Aux murs à peindre, l’anglais te donne la bonne voie.</p></div>
+    <div class="start-box"><label for="level">Niveau d’anglais</label><select id="level"><option value="1">A1 · Débutant</option><option value="2">A2 · Élémentaire</option><option value="3">A2+ · Pré-intermédiaire</option><option value="4">B1 · Intermédiaire</option><option value="5">B1+ · Confirmé</option><option value="6">B2 · Avancé</option><option value="7">B2+ · Extrême</option></select><button id="start" class="primary">Lancer la course</button></div></div>
+  <details class="guide"><summary>Commandes, rails et bonus</summary><p><b>Au clavier</b> · Espace ou ↑ pour sauter, ↓ pour glisser, ← pour la voie du quai et → pour celle de l’atelier. La touche C change de voie.</p><p><b>Sur téléphone</b> · Utilise les trois boutons ou balaie le terrain vers le haut, le bas ou le côté. Pour grinder, saute puis retombe sur le rail, ou appuie sur Glisser à son entrée.</p><p>Le casque absorbe un choc. La bombe de peinture attire les bonus et double le pigment de la prochaine fresque pendant huit secondes. Deux fresques justes à la suite rendent une protection.</p></details>
+</section>
+<section id="play" aria-label="Course de roller" hidden>
+  <div class="hud"><div class="callsign"><b>Ligne libre</b><span id="runLevel">A1</span></div><div class="numbers"><span><small>Survie</small><b id="time">0:00</b></span><span><small>Distance</small><b id="distance">0 m</b></span><span><small>Vitesse</small><b id="speed">12 km/h</b></span></div><button id="pause" class="quiet" aria-label="Mettre en pause">Ⅱ</button></div>
+  <div id="field" tabindex="0" aria-label="Piste de roller à deux voies"><div id="sky" aria-hidden="true"></div><canvas id="scene" aria-hidden="true"></canvas>
+    <div id="traffic" class="traffic"><b id="trafficIcon" aria-hidden="true">↗</b><span><strong id="trafficEn" lang="en">Free ride</strong><small id="trafficFr">Piste libre</small></span></div>
+    <div class="gear"><span id="guard">◈ Protection</span><span id="drops">◆ 0 / 6</span><span id="pigment" hidden>✦ Peinture vive</span></div>
+    <div id="flair" class="flair" hidden></div></div>
+  <div id="routeBox" class="route-box"><div id="cruise"><div><span class="eyebrow">Sur la piste</span><h2 id="laneText">Voie de l’atelier</h2></div><p id="riderNote">Tiens le plus longtemps possible.</p></div>
+    <div id="mission" hidden><div class="mission-top"><span class="eyebrow">Fresque · choisis ta voie</span><button id="hint" aria-expanded="false">Aide FR</button></div>
+      <h2 id="order" lang="en"></h2><p id="gloss" hidden></p>
+      <div class="destinations"><button data-lane="0"><canvas aria-hidden="true" width="58" height="58"></canvas><span><small>← Quai</small><b lang="en"></b></span></button><button data-lane="1"><canvas aria-hidden="true" width="58" height="58"></canvas><span><small>Atelier →</small><b lang="en"></b></span></button></div>
+    </div></div>
+  <div class="controls" aria-label="Commandes de glisse"><button id="switch"><strong>⇄</strong><span>Changer de voie</span></button><button id="jump"><strong>↑</strong><span>Sauter</span></button><button id="slide"><strong>↓</strong><span>Glisser</span></button></div>
+  <div id="pauseBox" hidden class="modal" role="dialog" aria-labelledby="pausedTitle" aria-modal="true"><div><h2 id="pausedTitle">Course en pause</h2><p>Le chrono et le port sont arrêtés.</p><button id="resume" class="primary">Reprendre</button><button id="quit" class="quiet">Terminer cette course</button></div></div>
+</section>
+<section id="end" hidden class="receipt" aria-labelledby="endTitle"><span class="eyebrow">Carnet de glisse</span><h1 id="endTitle" tabindex="-1">Fin du run</h1><p id="cause"></p><div id="record"></div>
+  <div id="results"></div><section id="words" hidden><h2>Tes fresques en anglais</h2><div id="recall"></div></section>
+  <div class="end-actions"><button class="primary" id="again">Repartir en roller</button><button class="quiet" id="menu">Changer de niveau</button></div>
+</section>
+</main><script src="skate.js" defer></script></body></html>
