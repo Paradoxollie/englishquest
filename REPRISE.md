@@ -18,6 +18,12 @@ La compilation de production complète du site a abouti sur une copie locale ave
 
 La consigne et la dernière paire anglais–français occupent deux lignes distinctes. La descente laisse davantage de temps pour les expressions longues, puis accélère de secteur en secteur. Un mot manqué revient dans une prochaine sortie du même niveau sur cet appareil et quitte la liste après deux reconnaissances en anglais du premier coup. Le bilan propose aussi de retrouver les mots à voix haute, traduction anglaise cachée et sans chronomètre. Les essais automatisés vérifient le délai de lecture et le rappel entre deux sorties.
 
+## Le courrier des toits · Premier parcours jouable, 29 novembre
+
+La branche `essai-courrier-des-toits` contient l’aperçu indépendant de Roofline Relay, révision jouable `c92d628`. L’alias Omega sert la patrouille de Lexicon Blaster, révision de documentation `eea0dca`. [Sources de la course](https://github.com/Paradoxollie/englishquest/tree/essai-courrier-des-toits/public/essais/roofline-relay) · [Version autonome sur ce poste](output/roofline-relay/Roofline-Relay.html) · [Présentation des 7 planches](output/roofline-relay/presentation/Le-Courrier-des-toits.pptx).
+
+Maya traverse les toits, transporte un colis, choisit l’adresse indiquée dans une dépêche de Sam et assemble le reçu. Les 21 livraisons vont de A1 à B2+. Les trois décisions de chaque mission ont été vérifiées, ainsi que le saut, la collecte de timbres, la pause, les indices, le reçu et la rotation des missions. Les formats simulés couvrent 320 et 390 pixels en portrait, 667 et 844 en paysage et 1 070 sur ordinateur. La version autonome pèse environ 493 ko et s’exécute hors ligne. Sur l’aperçu hébergé, l’essai A2 a affiché la dépêche, lancé la course et ouvert la pause. Le prototype attend un essai sur téléphone physique et un rappel le lendemain en classe avec une adresse et un colis nouveaux.
+
 ## Lexicon Blaster · Salves bilingues, 29 novembre
 
 La branche `lexicon-salves-bd` contient la nouvelle version de `/play/space-lex`. L’alias public Omega servait encore la révision `8a09f5a` pendant les essais. Pierre souhaite essayer le Blaster avant l’étude graphique de la course de côté, puis du jeu de lettres.
