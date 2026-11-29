@@ -9,6 +9,8 @@ et un pseudo ou un prénom, sans inscription. Le professeur retrouve le bilan pe
 
 [Ouvrir le site public](https://englishquest-omega.vercel.app) · [Reprendre le projet dans une autre conversation](REPRISE.md) · [Bilan de fréquentation des 22 et 23 novembre](docs/FREQUENTATION-2026-11-23.md)
 
+La [fiche de mise en ligne d’Inkbound Arena](docs/INKBOUND-ARENA-2026-11-29.md) donne le barème, le fonctionnement des classements et les résultats des essais sur le site publié.
+
 **Aventure** suit Maya et Sam jusqu’au cinquième chapitre, **Le cinéma des marées**. Le journal restitue l’histoire des escales terminées. Les carnets des chapitres 4 et 5 montrent les objectifs écrits réussis. **Cours** propose une bibliothèque par notion et l’ancienne carte guidée des 50 missions, avec ses acquis et examens. [Ouvrir l’épopée](https://englishquest-omega.vercel.app/quest/atlas) · [Ouvrir le parcours guidé](https://englishquest-omega.vercel.app/tous-les-cours/parcours) · [Progression pédagogique vers 250 escales](docs/PROGRESSION-ATLAS.md)
 
 ## Pile technique
