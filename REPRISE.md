@@ -4,6 +4,8 @@
 
 ## Lexicon Blaster · Patrouille orbitale, 29 novembre
 
+La révision fonctionnelle `237458f` a été poussée sur `main` et vérifiée le 29 novembre sur l’alias public Omega. Une sortie en invité a démarré en A1. Le clic maintenu a intercepté *ticket* pour 30 points. À la vague suivante, *femme* et la paire *ticket = billet de transport* étaient visibles ensemble. Le bilan a compté une interception du premier coup, puis a caché l’anglais à la demande de l’élève.
+
 La patrouille validée par Pierre ouvre sur une couverture BD avec Maya et Sam, les deux modes de jeu et le nombre de mots disponibles au niveau choisi. [Ouvrir Lexicon Blaster](https://englishquest-omega.vercel.app/play/space-lex).
 
 Une sortie comporte trois secteurs de huit vagues. Chaque secteur présente cinq mots de plusieurs thèmes, les fait traduire dans les deux sens au fil des vagues et se termine par deux associations à intercepter. Les indices anglais sont courts. En A1, l’un des douze objets illustrés ouvre la partie. Ensuite, les thèmes alternent. Le tirage tient compte des mots effectivement montrés sur cet appareil et réserve une place au rappel d’un mot manqué. Les 2 476 entrées anglaises distinctes couvrent sept niveaux, avec respectivement 469, 611, 473, 360, 329, 120 et 120 entrées de A1 à B2+. Certains mots figurent à plusieurs niveaux. Le tableau de fin réunit l’anglais, le français et le résultat pour chaque mot rencontré.
