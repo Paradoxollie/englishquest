@@ -634,6 +634,17 @@ check("Blaster corrects a first miss, counts a double tap once, tests unaided re
   assert.ok(salvoRules.validSalvoScore(next.counts,210,2,s.maxCombo,3,1,time));
 });
 
+check("Blaster releases a hit at the exact fractional browser-clock deadline", () => {
+  const initial = salvos.launchSalvo(1, []);
+  const round = initial.rounds[0];
+  const slot = round.choices.findIndex(w => w === round.target.word);
+  const hitAt = 504.004;
+  const hit = salvos.fireSalvo(initial, slot, hitAt);
+  const due = hitAt + salvoRules.IMPACT_MS;
+  assert.equal(salvos.advanceSalvo(hit, due - 0.01), hit);
+  assert.equal(salvos.advanceSalvo(hit, due).step, 1);
+});
+
 check("Blaster accepts equivalents that fit the advanced sentence and keeps required articles", () => {
   const pack = salvoCards.blasterPacks.find(p => p.id === "Enquête");
   const word = pack.words.find(w => w.en === "an account");

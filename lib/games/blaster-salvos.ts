@@ -81,7 +81,7 @@ export function fireSalvo(s: SalvoFlight, slot: number, now: number): SalvoFligh
     message: pair(chosen), memory: remember(s, round.target, { hit: true }) };
 }
 export function advanceSalvo(s: SalvoFlight, now: number): SalvoFlight {
-  if (!s.impact?.correct || now - s.impact.time < IMPACT_MS) return s;
+  if (!s.impact?.correct || now < s.impact.time + IMPACT_MS) return s;
   const step = s.step + 1;
   let recallList = s.recallList;
   if (step === SHOTS_PER_SECTOR) {
