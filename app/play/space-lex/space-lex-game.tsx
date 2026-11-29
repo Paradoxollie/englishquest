@@ -1,6 +1,12 @@
 "use client";
 import { recordClassHits } from "@/components/classes/live-activity-events";
 import { recentGameItems, rememberGameItem } from "@/lib/games/recent-items";
+import { SALVO_LEVELS, type SalvoLevel } from "@/lib/games/blaster-cards";
+import { knownFrench } from "@/lib/games/blaster-glosses";
+import { launchSalvo, type SalvoFlight } from "@/lib/games/blaster-salvos";
+import { salvoPoints } from "@/lib/games/blaster-salvo-rules";
+import { BlasterSalvoFlight } from "./salvo-flight";
+import "./salvo.css";
 
 import { useRefreshAfterScore } from "@/components/play/use-refresh-after-score";
 
@@ -271,6 +277,10 @@ export function SpaceLexGame({
   suggestedLevel: GameLevel | null;
 }) {
   const [level, setLevel] = useState<GameLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
+  const [mode, setMode] = useState<"salves" | "arcade">("salves");
+  const [salvoLevel, setSalvoLevel] = useState<SalvoLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
+  const [flight, setFlight] = useState<SalvoFlight | null>(null);
+  const [debrief, setDebrief] = useState<SalvoFlight | null>(null);
   const [gameState, setGameState] = useState<GameState | null>(null);
   const theme = gameState?.isRunning ? gameState.mission?.theme : null;
   useEffect(() => { if (theme) rememberGameItem("space-lex", theme); }, [theme]);
@@ -300,6 +310,7 @@ export function SpaceLexGame({
   const pausedAtRef = useRef<number>(0);
   const gameAreaRef = useRef<HTMLDivElement>(null);
   const wordWidthsRef = useRef(new Map<string, number>());
+  const wordHeightsRef = useRef(new Map<string, number>());
   const flashTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shakeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const comboTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -318,7 +329,7 @@ export function SpaceLexGame({
     autoFireRef.current = autoFire;
   }, [autoFire]);
 
-  useGameFocusMode(Boolean(gameState?.isRunning && !gameState.gameOver));
+  useGameFocusMode(Boolean(flight || (gameState?.isRunning && !gameState.gameOver)));
 
   // Measure on a new word or resize. The whole label stays on screen and a
   // tap on either end of a long expression uses the same width as the target.
@@ -327,11 +338,15 @@ export function SpaceLexGame({
     const stage = gameAreaRef.current;
     if (!stage || !visibleWordIds) {
       wordWidthsRef.current.clear();
+      wordHeightsRef.current.clear();
       return;
     }
     const labels = Array.from(stage.querySelectorAll<HTMLElement>("[data-enemy-id]"));
     const measure = () => {
-      if (!stage.clientWidth) return;
+      if (!stage.clientWidth || !stage.clientHeight) return;
+      wordHeightsRef.current = new Map(labels.map(label => [
+        label.dataset.enemyId!, label.offsetHeight / stage.clientHeight,
+      ]));
       wordWidthsRef.current = new Map(labels.map(label => [
         label.dataset.enemyId!, label.offsetWidth / stage.clientWidth,
       ]));
@@ -425,11 +440,11 @@ export function SpaceLexGame({
   }, []);
 
   useEffect(() => {
-    if (!gameState?.gameOver) return;
+    if (!gameState?.gameOver || debrief) return;
     if (endSfxSessionRef.current === sessionRef.current) return;
     endSfxSessionRef.current = sessionRef.current;
     playSoundEffect(gameState.score > 0 ? "victory" : "wrong");
-  }, [gameState?.gameOver, gameState?.score]);
+  }, [gameState?.gameOver, gameState?.score, debrief]);
 
   const triggerFlash = useCallback((color: "green" | "red") => {
     setBackgroundFlash(color);
@@ -533,9 +548,9 @@ export function SpaceLexGame({
         next = updatePowerUps(next, clampedDelta);
         next = collectPowerUp(next);
         next = updateBullets(next, clampedDelta);
-        next = updateEnemies(next, clampedDelta, wordWidthsRef.current);
+        next = updateEnemies(next, clampedDelta, wordWidthsRef.current, wordHeightsRef.current);
         const beforeHits = next.enemies;
-        next = checkCollisions(next, next.mission, wordWidthsRef.current);
+        next = checkCollisions(next, next.mission, wordWidthsRef.current, wordHeightsRef.current);
         recordClassHits(beforeHits, next.enemies);
         next = checkEnemiesReachedBottom(next, next.mission);
         next = spawnEnemiesIfNeeded(next, next.mission);
@@ -581,7 +596,10 @@ export function SpaceLexGame({
   const handleStartGame = useCallback(() => {
     sessionRef.current += 1;
     gameSession.begin();
-    const newState = startGame(createGameState(level), recentGameItems("space-lex"));
+    const recent = recentGameItems("space-lex");
+    const newState = mode === "arcade" ? startGame(createGameState(level), recent) : createGameState(level);
+    setDebrief(null);
+    setFlight(mode === "salves" ? launchSalvo(salvoLevel, recent) : null);
     gameStateRef.current = newState;
     setGameState(newState);
     setIsPaused(false);
@@ -595,7 +613,19 @@ export function SpaceLexGame({
     setScoreResult(null);
     setRewardError(null);
     setSubmitStatus("idle");
-  }, [gameSession, level]);
+  }, [gameSession, level, mode, salvoLevel]);
+
+  function finishSalvos(result: SalvoFlight) {
+    const words = Object.values(result.memory);
+    const end = { ...createGameState(level), gameOver: true, score: salvoPoints(result.counts),
+      waveNumber: result.sector, maxCombo: result.maxCombo,
+      learnedWords: words.filter(w => w.hit).map(w => w.word.en),
+      missedWords: words.filter(w => w.missed).map(w => w.word.en) };
+    gameStateRef.current = end;
+    setGameState(end);
+    setDebrief(result);
+    setFlight(null);
+  }
 
   const handlePauseToggle = useCallback(() => {
     const current = gameStateRef.current;
@@ -624,6 +654,8 @@ export function SpaceLexGame({
   const handleResetToSetup = useCallback(() => {
     sessionRef.current += 1;
     gameSession.cancel();
+    setFlight(null);
+    setDebrief(null);
     const fresh = resetGame(createGameState(level));
     gameStateRef.current = fresh;
     setGameState(fresh);
@@ -802,6 +834,7 @@ export function SpaceLexGame({
           maxCombo: gameState.maxCombo,
           wordsMastered: gameState.learnedWords.length,
           wordsMissed: gameState.missedWords.length,
+          salvo: debrief?.counts,
           durationMs,
           sessionId,
         }))
@@ -825,7 +858,7 @@ export function SpaceLexGame({
       setScoreResult(mapScoreResultToRewards(res));
       setSubmitStatus("saved");
     }
-  }, [gameSession, gameState, isLoggedIn]);
+  }, [gameSession, gameState, isLoggedIn, debrief]);
 
   const handleStagePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     const current = gameStateRef.current;
@@ -877,15 +910,24 @@ export function SpaceLexGame({
     );
   }
 
+  if (flight) return <BlasterSalvoFlight initial={flight} shipImage={shipSkinImageUrl}
+    missionTarget={missionTarget} onFinish={finishSalvos} onLeave={handleResetToSetup} />;
+
   // Start screen
   if (!gameState.isRunning && !gameState.gameOver) {
     return (
       <GameStart
         title="Lexicon Blaster"
-        intro="Des vagues de mots descendent vers ton secteur. Détruis uniquement les cibles qui correspondent à la mission en cours."
+        intro={mode === "salves" ? "Vise parmi trois cibles, retrouve leurs traductions, puis écris deux mots de mémoire au retour à bord." :
+          "Des vagues de mots descendent vers ton secteur. Détruis uniquement les cibles qui correspondent à la mission en cours."}
         startLabel="Décoller"
         onStart={handleStartGame}
-        rules={[
+        rules={mode === "salves" ? [
+          "Touche une cible, clique dessus ou utilise les touches 1, 2 et 3. Les trois cibles restent disponibles pendant la lecture.",
+          "Chaque mot revient dans l’autre sens. En cas d’erreur, la radio donne la traduction et tu peux corriger ton tir.",
+          "Deux rappels écrits terminent le secteur. À l’escale, garde ton score ou repars vers trois mots.",
+          ...(missionTarget ? ["Objectif de mission : " + missionTarget + " points."] : []),
+        ] : [
           isMobile ? "Touche le mot que tu choisis pour tirer dessus." : "Clique sur le mot que tu choisis pour tirer dessus.",
           isMobile ? "Tu peux aussi déplacer le vaisseau avec les flèches et appuyer sur Tirer pour tirer droit devant." : "Au clavier, déplace le viseur avec les flèches ou Q et D. Appuie sur Espace pour tirer droit devant.",
           "Suis la consigne de la vague. Une cible que tu laisses passer peut revenir quelques mots plus tard.",
@@ -894,7 +936,18 @@ export function SpaceLexGame({
             : isMobile ? "À pleine charge, touche EMP pour éliminer les distracteurs." : "À pleine charge, appuie sur E ou sur le bouton EMP pour éliminer les distracteurs.",
         ]}
       >
-        <LevelPicker
+        <div className="eq-salvo-setup">
+          <div className="eq-salvo-modes" role="group" aria-label="Type de vol">
+            <button type="button" aria-pressed={mode === "salves"} onClick={() => setMode("salves")}><b>Salves bilingues</b><small>Objets, traductions et rappels</small></button>
+            <button type="button" aria-pressed={mode === "arcade"} onClick={() => setMode("arcade")}><b>Arcade classique</b><small>Vagues de mots en mouvement</small></button>
+          </div>
+          {mode === "salves" && <label className="eq-salvo-level">Niveau de la sortie
+            <select value={salvoLevel} onChange={e => setSalvoLevel(Number(e.target.value) as SalvoLevel)}>
+              {SALVO_LEVELS.map(t => <option value={t.value} key={t.value}>{t.label} · {t.cefr}</option>)}
+            </select>
+          </label>}
+        </div>
+        {mode === "arcade" && <><LevelPicker
           value={level}
           onChange={(next) => {
             setLevel(next);
@@ -911,7 +964,7 @@ export function SpaceLexGame({
           ) : (
             <span>Missions en anglais • Boss toutes les 5 vagues</span>
           )}
-        </div>
+        </div></>}
       </GameStart>
     );
   }
@@ -927,7 +980,11 @@ export function SpaceLexGame({
         title={gameState.lives <= 0 ? "Vaisseau neutralisé" : "Mission terminée"}
         score={gameState.score.toLocaleString("fr-FR")}
         scoreLabel="points"
-        lines={[
+        lines={debrief ? [
+          "Secteur " + debrief.sector + " · " + SALVO_LEVELS.find(t => t.value === debrief.level)?.cefr,
+          debrief.counts.cleanHits + " tirs justes du premier coup sur " + debrief.counts.hits + " cibles touchées",
+          debrief.counts.recalled + " rappels sans aide sur " + debrief.counts.recalls,
+        ] : [
           `Vague atteinte : ${gameState.waveNumber}`,
           `${learnedUnique.length} ${learnedUnique.length > 1 ? "mots différents reconnus" : "mot reconnu"}`,
           `Meilleur combo : ${gameState.maxCombo}x • Niveau ${getGameLevelLabel(level)}`,
@@ -939,7 +996,12 @@ export function SpaceLexGame({
         missionReached={missionTarget !== null ? gameState.score >= missionTarget : null}
         onReplay={handleStartGame}
       >
-        {(learnedUnique.length > 0 || missedUnique.length > 0) && (
+        {debrief && <ul className="eq-salvo-notebook" aria-label="Lexique de la sortie">
+          {Object.entries(debrief.memory).map(([key, item]) => <li key={key}>
+            <b lang="en">{item.word.en}</b><span>{item.word.fr} · {item.recalled ? "retrouvé sans aide" : item.missed ? "à revoir" : "reconnu"}</span>
+          </li>)}
+        </ul>}
+        {!debrief && (learnedUnique.length > 0 || missedUnique.length > 0) && (
           <div className="eq-space-review-grid">
             {learnedUnique.length > 0 && (
               <div>
@@ -949,7 +1011,7 @@ export function SpaceLexGame({
                     {learnedUnique.map((word) => (
                       <li key={word}>
                         <div>
-                          <b>{word}</b>
+                          <b>{word}</b>{knownFrench(word) && <small>{knownFrench(word)}</small>}
                         </div>
                         <SpeakButton text={word} label="Audio" />
                       </li>
@@ -967,7 +1029,7 @@ export function SpaceLexGame({
                     {missedUnique.map((word) => (
                       <li key={word} className="is-hard">
                         <div>
-                          <b>{word}</b>
+                          <b>{word}</b>{knownFrench(word) && <small>{knownFrench(word)}</small>}
                         </div>
                         <SpeakButton text={word} label="Audio" />
                       </li>
@@ -1342,6 +1404,10 @@ export function SpaceLexGame({
           </div>
         )}
       </motion.div>
+
+      {isMobile && <div className="eq-space-touch-feedback" role="status">
+        {gameState.feedbackMessages.at(-1)?.text} {gameState.feedbackMessages.at(-1)?.explanation}
+      </div>}
 
       {/* Controls Bar below Stage */}
       <div className="eq-space-controls">

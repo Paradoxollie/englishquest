@@ -14,7 +14,7 @@ const SLUG = "space-lex";
 export const metadata = gameMetadata(
   SLUG,
   "Jeu de vocabulaire anglais par thème · Lexicon Blaster",
-  "Pilote ton vaisseau et vise les mots anglais de la bonne famille, des aliments aux voyages. Un jeu de vocabulaire gratuit, sans inscription, sur mobile ou ordinateur.",
+  "Vise les objets, traduis les mots dans les deux sens et entraîne ta mémoire de A1 à B2+. Un jeu de vocabulaire gratuit sur téléphone et ordinateur.",
 );
 
 export const dynamic = "force-dynamic";

@@ -33,7 +33,7 @@ const manualPresentations: Record<string, GamePresentation> = {
     mark: "LB",
     emblem: "crosshair",
     skill: "Vocabulaire",
-    hook: "Révise le vocabulaire anglais par thème dans un jeu de tir gratuit. Quand la mission demande un aliment, vise « apple » !",
+    hook: "Vise les objets, retrouve leur traduction et rappelle les mots de mémoire. Les salves vont de A1 à B2+.",
     duration: "5 min",
     primary: "#f472b6",
     secondary: "#fbcfe8",

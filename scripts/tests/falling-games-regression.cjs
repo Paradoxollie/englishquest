@@ -569,6 +569,79 @@ check("Enigma multiplier reaches up to 2.5x across winning streak", () => {
   assert.ok(laterPoints > firstPoints * 2, `${laterPoints} should surpass 2x of ${firstPoints}`);
 });
 
+const salvos = loadEngine("lib/games/blaster-salvos.ts");
+const salvoCards = loadEngine("lib/games/blaster-cards.ts");
+const salvoRules = loadEngine("lib/games/blaster-salvo-rules.ts");
+
+check("Blaster offers seven levels, real picture assets and distinct English and French choices", () => {
+  for (const pack of salvoCards.blasterPacks) {
+    assert.ok(new Set(pack.words.map(w => w.fr)).size >= 3, pack.id);
+    for (const word of pack.words) {
+      assert.ok(word.en && word.fr, pack.id);
+      if (pack.level === 1) assert.ok(fs.existsSync(path.join(root, "public", word.art)), word.en);
+      if (pack.level >= 6) { assert.match(word.example, /\[[^\]]+\]/); assert.match(word.gap, /___/); }
+    }
+  }
+  for (const tier of salvoCards.SALVO_LEVELS) {
+    const s = salvos.launchSalvo(tier.value, []);
+    assert.equal(s.rounds.length, 6);
+    assert.equal(new Set(s.rounds.map(r => r.target.word.en)).size, 3);
+    s.rounds.forEach((r,i) => {
+      assert.equal(r.choices.length, 3);
+      assert.equal(new Set(r.choices.map(w => w.en)).size, 3);
+      assert.equal(new Set(r.choices.map(w => w.fr)).size, 3);
+      assert.equal(r.choices.filter(w => w.en === r.target.word.en).length, 1);
+      assert.equal(r.kind, i >= 3 ? "english" : tier.value === 1 ? "picture" : "french");
+      if (i >= 3) assert.equal(r.target.word, s.rounds[i-3].target.word);
+    });
+  }
+});
+
+check("Blaster corrects a first miss, counts a double tap once, tests unaided recall and revisits failed words", () => {
+  let s = salvos.launchSalvo(1, []);
+  let time = 0;
+  const first = s.rounds[0].target.word;
+  for (let i = 0; i < 6; i++) {
+    const r = s.rounds[i];
+    const slot = r.choices.findIndex(w => w.en === r.target.word.en);
+    if (i === 0) {
+      const wrong = (slot+1)%3;
+      s = salvos.fireSalvo(s, wrong, time);
+      assert.ok(s.message.includes(first.fr) && s.message.includes(r.choices[wrong].fr));
+      assert.equal(salvos.fireSalvo(s, wrong, time), s);
+    }
+    s = salvos.fireSalvo(s, slot, time);
+    assert.equal(salvos.fireSalvo(s, slot, time), s);
+    assert.equal(salvos.advanceSalvo(s, time+100), s);
+    time += salvoRules.IMPACT_MS;
+    s = salvos.advanceSalvo(s, time);
+  }
+  assert.deepEqual(s.counts, {hits:6,cleanHits:5,recalls:0,recalled:0});
+  assert.equal(salvos.currentRecall(s).word, first);
+  assert.equal(salvos.answerRecall(s, "   "), s);
+  s = salvos.answerRecall(s, null);
+  assert.equal(salvos.answerRecall(s, first.en), s);
+  s = salvos.nextRecall(s);
+  s = salvos.answerRecall(s, "  " + salvos.currentRecall(s).word.en.toUpperCase() + "! ");
+  assert.equal(s.recallResult, true);
+  s = salvos.nextRecall(s);
+  assert.equal(salvoRules.salvoPoints(s.counts), 210);
+  assert.ok(salvoRules.validSalvoScore(s.counts,210,1,s.maxCombo,3,1,time));
+  assert.ok(!salvoRules.validSalvoScore(s.counts,310,1,s.maxCombo,3,1,time));
+  const next = salvos.launchSalvo(1,[s.packKey],s);
+  assert.equal(next.rounds[0].target.word, first);
+  assert.notEqual(next.packKey, s.packKey);
+  assert.ok(salvoRules.validSalvoScore(next.counts,210,2,s.maxCombo,3,1,time));
+});
+
+check("Blaster accepts equivalents that fit the advanced sentence and keeps required articles", () => {
+  const pack = salvoCards.blasterPacks.find(p => p.id === "Enquête");
+  const word = pack.words.find(w => w.en === "an account");
+  const recalling = { ...salvos.launchSalvo(6, []), step: 6, recallList: [{ pack, word }] };
+  for (const answer of ["An account!", "a description"]) assert.equal(salvos.answerRecall(recalling, answer).recallResult, true);
+  for (const answer of ["account", "an account of events"]) assert.equal(salvos.answerRecall(recalling, answer).recallResult, false);
+});
+
 async function validateScoreGuards() {
   const actions = [
     { name: "Wordfall", submit: loadEngine("app/play/wordfall/actions.ts", true).submitWordfallScore, valid: { mode: "free", score: 10, wordsCompleted: 1, durationMs: 1_000 }, invalid: [{ mode: "invalid" }, { score: NaN }, { score: -1 }, { wordsCompleted: -1 }, { durationMs: 9_000_000 }] },

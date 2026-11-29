@@ -89,6 +89,89 @@ async function readyChoices(page) {
 (async () => {
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined });
   const slugs = ['wordfall', 'enigma-scroll', 'space-lex', 'flash-translation', 'flashback', 'speed-verb-challenge', 'grammar-rush', 'spell-strike', 'echo-signal'];
+  const blasterWords = engine('blaster-cards').blasterPacks.flatMap(pack => pack.words);
+  async function checkBlasterTargets(page) {
+    const layout = await page.evaluate(() => {
+      const rect = element => element.getBoundingClientRect();
+      const board = rect(document.querySelector('.eq-salvo-sky'));
+      const buttons = [...document.querySelectorAll('[data-testid="salvo-target"]')];
+      const boxes = buttons.map(rect);
+      return {
+        count: boxes.length,
+        onScreen: boxes.every(b => b.width >= 44 && b.height >= 44 && b.left >= board.left &&
+          b.right <= board.right && b.top >= board.top && b.bottom <= board.bottom && b.bottom <= innerHeight + 1),
+        overlap: boxes.some((a, i) => boxes.slice(i + 1).some(b =>
+          a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)),
+        clipped: buttons.some(b => {
+          const text = b.querySelector('.eq-salvo-cargo > span');
+          return text && (text.scrollWidth > text.clientWidth + 1 || text.scrollHeight > text.clientHeight + 1);
+        }),
+        pageOverflows: document.documentElement.scrollWidth > innerWidth + 1,
+      };
+    });
+    assert.deepEqual(layout, { count: 3, onScreen: true, overlap: false, clipped: false, pageOverflows: false });
+  }
+  await scenario('blaster-salvos-phone-bilingual-recall', async page => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, 'space-lex');
+    await start(page);
+    const targets = page.getByTestId('salvo-target');
+    for (let i = 0; i < 6; i++) {
+      await page.waitForFunction(n => document.querySelector('.eq-salvo-orders small')?.textContent.includes(n + '/6'), i + 1);
+      const prompt = (await page.getByTestId('game-prompt').innerText()).trim();
+      const word = blasterWords.find(w => w.art && (i < 3 ? w.en : w.fr) === prompt);
+      assert.ok(word, prompt);
+      if (i === 0) {
+        await page.waitForFunction(() => [...document.querySelectorAll('.eq-salvo-cargo img')].every(img => img.naturalWidth > 0));
+        await checkBlasterTargets(page);
+        await shot(page, 'blaster-salves-objets-390');
+        const wrong = targets.filter({ hasNot: page.locator('img[src="' + word.art + '"]') }).first();
+        await wrong.click();
+        assert.ok((await page.getByRole('status').filter({ hasText: 'À revoir' }).innerText()).includes(word.fr));
+      }
+      await (i < 3 ? targets.filter({ has: page.locator('img[src="' + word.art + '"]') }) :
+        targets.filter({ has: page.getByText(word.en, { exact: true }) })).click();
+    }
+    for (let i = 0; i < 2; i++) {
+      const field = page.getByLabel('Ta réponse en anglais');
+      await field.waitFor();
+      const fr = await page.locator('.eq-salvo-french').innerText();
+      if (i === 0) {
+        await field.fill(blasterWords.find(w => w.art && w.fr === fr).en);
+        await field.press('Enter');
+        await page.getByText('Retrouvé sans aide !').waitFor();
+      } else {
+        await page.getByRole('button', { name: 'Voir la réponse' }).click();
+        await page.getByText('À retenir', { exact: true }).waitFor();
+      }
+      await page.getByRole('button', { name: 'Continuer', exact: true }).click();
+    }
+    assert.equal(await page.locator('.eq-salvo-notebook li').count(), 3);
+    await page.getByRole('button', { name: 'Terminer la sortie' }).click();
+    await page.getByTestId('game-end').waitFor();
+  });
+  await scenario('blaster-salvos-long-choices-320-rotated-desktop', async page => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, 'space-lex');
+    await page.getByLabel('Niveau de la sortie').selectOption('7');
+    await start(page);
+    const prompt = page.getByTestId('game-prompt');
+    await prompt.locator('strong').waitFor();
+    for (const size of [{ width: 320, height: 568 }, { width: 667, height: 375 }, { width: 1280, height: 900 }]) {
+      await page.setViewportSize(size);
+      await prompt.scrollIntoViewIfNeeded();
+      await checkBlasterTargets(page);
+      await shot(page, 'blaster-salves-extreme-' + size.width);
+    }
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Bruitages coupés' }).waitFor();
+    await page.keyboard.press('Escape');
+    const en = (await prompt.locator('strong').innerText()).toLowerCase();
+    const fr = blasterWords.find(w => w.en === en).fr;
+    const index = await page.getByTestId('salvo-target').filter({ has: page.getByText(fr, { exact: true }) }).getAttribute('data-slot');
+    await page.keyboard.press(String(Number(index) + 1));
+    await page.getByRole('status').filter({ hasText: fr }).waitFor();
+  });
   await scenario('all-routes-desktop-mobile', async page => {
     for (const slug of slugs) {
       await open(page, slug);
@@ -96,6 +179,7 @@ async function readyChoices(page) {
       await page.setViewportSize({ width: 390, height: 844 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, slug + ' mobile overflow');
       if (slug === 'space-lex') {
+        await page.getByRole('button', { name: /Arcade classique/ }).click();
         const rules = page.locator('.eq-rules-disclosure summary');
         await rules.click();
         await page.getByText('Touche le mot que tu choisis pour tirer dessus.', { exact: true }).waitFor();
@@ -572,6 +656,7 @@ async function readyChoices(page) {
   });
   await scenario('space-pause-resume-controls', async page => {
     await open(page, 'space-lex');
+    await page.getByRole('button', { name: /Arcade classique/ }).click();
     await start(page);
     assert.match(await page.getByTestId('mission-example').innerText(), /exemple de cible/i);
     await page.keyboard.press('Escape');
