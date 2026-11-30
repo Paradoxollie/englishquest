@@ -208,12 +208,26 @@ function unique<T>(items: T[]): T[] {
   return Array.from(new Set(items));
 }
 
+const metadataByCourse = new Map<number, CourseMetadata>();
+
+function copyMetadata(metadata: CourseMetadata): CourseMetadata {
+  return {
+    ...metadata,
+    learningGoals: [...metadata.learningGoals],
+    focusTags: [...metadata.focusTags],
+    recommendedGameSlugs: [...metadata.recommendedGameSlugs],
+  };
+}
+
 export function getCourseRewardProfile(courseId: number) {
   const palier = getPalierForCourse(courseId);
   return getCourseCompletionReward(palier?.id ?? 1);
 }
 
 export function getCourseMetadata(courseId: number): CourseMetadata {
+  const known = metadataByCourse.get(courseId);
+  if (known) return copyMetadata(known);
+
   const course = getCourseById(courseId);
   const palier = getPalierForCourse(courseId);
 
@@ -270,7 +284,7 @@ export function getCourseMetadata(courseId: number): CourseMetadata {
     "flash-translation",
   ]).filter((slug) => Boolean(getGameBySlug(slug))).slice(0, 4);
 
-  return {
+  const metadata: CourseMetadata = {
     courseId,
     palierId: palier.id,
     levelLabel: palier.level,
@@ -283,6 +297,8 @@ export function getCourseMetadata(courseId: number): CourseMetadata {
     focusTags,
     recommendedGameSlugs,
   };
+  metadataByCourse.set(courseId, metadata);
+  return copyMetadata(metadata);
 }
 
 export function getRecommendedGamesForCourse(courseId: number) {

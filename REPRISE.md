@@ -8,6 +8,8 @@ Les pages comptées transmettent leur visite à Supabase en arrière-plan depuis
 
 Le serveur mémorise la banque d’exercices commune à chaque cours. Le tirage et la correction utilisent toujours les mêmes questions et réponses possibles. Le tableau de bord garde ses chiffres et les pages du direct et des bilans privés restent hors du journal de fréquentation.
 
+Les fiches communes des cours sont aussi réutilisées en mémoire. La préparation d’une mission choisit directement Grammar Rush lorsqu’il est disponible. Pour la progression connectée, le catalogue est consulté par numéro de cours. Le comparatif local retrouve les 50 fiches et missions, 15 états invités, deux comptes fictifs et le jeu proposé quand Grammar Rush est indisponible. Le coût médian de ce calcul local passe de 153 à 14 µs par itération sur cinq séries de 12 500 calculs. Le gain sur le quota total reste à mesurer sur Omega.
+
 Les essais locaux ont vérifié le filtrage des visites, les redirections, les droits du traitement, les totaux archivés et les exercices des 50 cours. La migration est appliquée sur Supabase Omega. Une transaction annulée a confirmé la règle des doublons et l’enregistrement d’une autre page. La baisse de calcul Vercel reste à mesurer sur un créneau de classe comparable. [Utilisation Vercel](https://vercel.com/paradoxollies-projects/~/usage)
 
 ## Inkbound Arena en partie, vaisseaux et personnages · 30 novembre 2026

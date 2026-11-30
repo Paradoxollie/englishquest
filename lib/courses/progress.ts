@@ -266,13 +266,13 @@ async function ensureUserProgressRows(
 }
 
 function buildRoadmapEntries(
-  catalog: Array<DbCourseRecord | null>,
+  catalog: ReadonlyMap<number, DbCourseRecord>,
   progressMap: Map<number, DbProgressRecord | null>
 ): CourseRoadmapEntry[] {
   return paliers.flatMap((palier) =>
     palier.courses.map((course) => {
       const metadata = getCourseMetadata(course.id);
-      const catalogEntry = catalog.find((entry) => entry?.course_number === course.id) ?? null;
+      const catalogEntry = catalog.get(course.id);
       const progressEntry = progressMap.get(course.id) ?? null;
       const rewards = catalogEntry
         ? { xp: catalogEntry.reward_xp, gold: catalogEntry.reward_gold }
@@ -356,7 +356,7 @@ function buildStudyPlan(
 }
 
 export function buildGuestCourseRoadmap(scores = new Map<number, number>(), placementChapter = 1): CourseRoadmap {
-  const entries = buildRoadmapEntries([], new Map());
+  const entries = buildRoadmapEntries(new Map(), new Map());
   for (const entry of entries) {
     const score = scores.get(entry.courseId);
     if (score === undefined) {
@@ -409,10 +409,7 @@ export async function getUserCourseRoadmap(userId: string): Promise<CourseRoadma
       );
     }
 
-    const entries = buildRoadmapEntries(
-      Array.from(catalogByNumber.values()),
-      progressMap
-    );
+    const entries = buildRoadmapEntries(catalogByNumber, progressMap);
 
     const currentCourse =
       entries.find((entry) => entry.status === "in_progress") ?? null;

@@ -123,14 +123,16 @@ function buildSyntheticMissionEntry(courseId: number): CourseMissionPlanEntryInp
 export function resolveMissionPrimaryGameAssignments(
   entries: CourseMissionGameSelectionInput[]
 ): Record<number, string | null> {
+  if (getGameBySlug(MISSION_GAME_SLUG)) {
+    return Object.fromEntries(entries.map(({ courseId }) => [courseId, MISSION_GAME_SLUG]));
+  }
+
   const sortedEntries = [...entries].sort((left, right) => left.courseId - right.courseId);
   const recentGameSlugs: string[] = [];
   const assignments: Record<number, string | null> = {};
 
   for (const entry of sortedEntries) {
-    const selectedGameSlug = getGameBySlug(MISSION_GAME_SLUG)
-      ? MISSION_GAME_SLUG
-      : pickMissionGameSlug(entry.recommendedGameSlugs, recentGameSlugs);
+    const selectedGameSlug = pickMissionGameSlug(entry.recommendedGameSlugs, recentGameSlugs);
     assignments[entry.courseId] = selectedGameSlug;
 
     if (selectedGameSlug) {
@@ -147,7 +149,10 @@ export function resolveMissionPrimaryGameAssignments(
 function resolveStandalonePrimaryGameSlug(
   entry: CourseMissionGameSelectionInput
 ) {
-  const campaignEntries = Array.from({ length: Math.max(1, entry.courseId) }, (_, index) => {
+  if (!Number.isInteger(entry.courseId) || entry.courseId < 1) return null;
+  if (getGameBySlug(MISSION_GAME_SLUG)) return MISSION_GAME_SLUG;
+
+  const campaignEntries = Array.from({ length: entry.courseId }, (_, index) => {
     const courseId = index + 1;
     return courseId === entry.courseId ? entry : buildSyntheticMissionEntry(courseId);
   });
