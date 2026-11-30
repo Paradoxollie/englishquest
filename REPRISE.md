@@ -4,6 +4,8 @@
 
 ## Word Run sur English Quest · 30 novembre 2026
 
+L’alias de production a servi la [version du jeu publiée le 30 novembre](https://github.com/Paradoxollie/englishquest/commit/d1aa7431baa296c487df7dc6dd6fa5e83c0ebec2). Le catalogue a renvoyé les onze jeux et leurs liens. Sur cette version, Chromium a chargé les illustrations, joué une partie A1 avec les commandes tactiles et transmis une réponse depuis une activité de classe.
+
 Word Run devient le onzième jeu du catalogue. La [page du jeu](https://englishquest-omega.vercel.app/play/word-run) permet de jouer en invité sur ordinateur et sur téléphone. Avec un compte, le bilan enregistre le score, les récompenses et le record dans le [classement du niveau et du parcours choisis](https://englishquest-omega.vercel.app/leaderboard?game=word-run&difficulty=a1&mode=adventure). Un professeur peut aussi lancer Word Run en activité de classe.
 
 - Sept niveaux de A1 à B2+ et quatre parcours. La banque comprend 2 313 mots à épeler, 2 042 défis de traduction ou de familles de mots, 1 383 questions de grammaire issues des 50 cours et 1 082 énigmes ou phrases en contexte. Le jeu mélange les séries et les positions des réponses.

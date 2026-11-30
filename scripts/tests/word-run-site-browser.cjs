@@ -47,8 +47,7 @@ async function openGame(page, origin, fromCatalogue) {
     await img.decode(); return img.naturalWidth > 0;
   }),"The game uses its illustrated shared header");
   const game = page.frameLocator(frameSelector);
-  await game.getByRole("heading", {name:"Word Run", exact:true}).waitFor();
-  await game.locator("#btn-start").waitFor();
+  await game.locator("html.word-run-embedded #btn-start").waitFor();
   return game;
 }
 

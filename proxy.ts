@@ -27,8 +27,8 @@ function visitReferrer(request: NextRequest) {
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const pathname = request.nextUrl.pathname;
-  if ((pathname === "/essais/word-run/" || pathname === "/essais/word-run/index.html") &&
-      request.nextUrl.searchParams.get("embed") !== "1") {
+  const wordRunFolder = pathname === "/essais/word-run" || pathname === "/essais/word-run/";
+  if (wordRunFolder || (pathname === "/essais/word-run/index.html" && request.nextUrl.searchParams.get("embed") !== "1")) {
     return NextResponse.redirect(new URL("/play/word-run", request.url));
   }
   function forwardPage() {
