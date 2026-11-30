@@ -913,12 +913,9 @@ export function SpaceLexGame({
     return (
       <div className="pt-launch"><GameStart
         title="Lexicon Blaster"
-        settingsBeforeStart
         startScroll="instant"
-        guideLabel={mode === "salves" ? "Commandes et bonus" : "Commandes de l’arcade"}
         intro={mode === "salves" ? "Un groupe de mots par secteur. Pilote ton vaisseau et intercepte tous les mots anglais qui en font partie." :
           "Des vagues de mots descendent vers ton secteur. Détruis uniquement les cibles qui correspondent à la mission en cours."}
-        startLabel="Décoller"
         onStart={handleStartGame}
         rules={mode === "salves" ? [
           "Sur téléphone, glisse dans le ciel ou utilise le manche pour piloter. Maintiens Tirer avec l’autre pouce.",
@@ -936,32 +933,34 @@ export function SpaceLexGame({
             : isMobile ? "À pleine charge, touche EMP pour éliminer les distracteurs." : "À pleine charge, appuie sur E ou sur le bouton EMP pour éliminer les distracteurs.",
         ]}
       >
-        <div className="pt-cover">
-          <div className="pt-cover-art"><img src={patrolArt.cover} alt="Maya et Sam aux commandes de leur fusée rouge et bleue."/></div>
-          <div className="pt-cover-lettering"><span className="pt-imprint">English Quest</span>
-            <h1 className="pt-masthead" aria-label="Lexicon Blaster"><span>Lexicon</span><strong>Blaster</strong></h1>
-          </div>
-        </div>
-        <div className="pt-launch-brief"><p className="pt-launch-order">{mode === "salves" ? "Maya annonce le groupe. À toi de retrouver tous ses mots dans la flotte !" : "Pilote ton vaisseau et vise les mots de la famille demandée."}</p>
-          {mode === "salves" && <div className="pt-kit" aria-label="Capsules à attraper avec le vaisseau">
-            <b>À attraper en vol</b><span><i aria-hidden="true">❄</i>Ralenti</span><span><i aria-hidden="true">⋔</i>Tir triple</span><span><i aria-hidden="true">⬟</i>Bouclier</span>
-          </div>}
-        </div>
         <div className="eq-salvo-setup">
+          <p className="launch-label">Mode de jeu</p>
           <div className="eq-salvo-modes" role="group" aria-label="Type de vol">
             <button type="button" aria-pressed={mode === "salves"} onClick={() => setMode("salves")}><b>Patrouille orbitale</b><small>Thèmes, familles et liens logiques</small></button>
             <button type="button" aria-pressed={mode === "arcade"} onClick={() => setMode("arcade")}><b>Arcade classique</b><small>Familles de mots</small></button>
           </div>
-          {mode === "salves" && <><label className="eq-salvo-level"><span>Niveau de la sortie <small>{new Set(groupChoices.flatMap(g => g.members.map(w => w.en.toLowerCase()))).size} mots et expressions cibles</small></span>
+          {mode === "salves" && <><label className="eq-salvo-level"><span>Niveau de la sortie</span>
             <select aria-label="Niveau de la sortie" value={salvoLevel} onChange={e => {setSalvoLevel(Number(e.target.value) as SalvoLevel); setFirstGroup("");}}>
               {SALVO_LEVELS.map(t => <option value={t.value} key={t.value}>{t.label} · {t.cefr}</option>)}
             </select>
           </label>
-          <label className="eq-salvo-level"><span>Entraînement</span><select value={focus} onChange={e => {setFocus(e.target.value as SortieFocus); setFirstGroup("");}}>
-            {Object.entries(focusLabels).map(([id,title]) => <option key={id} value={id}>{title}</option>)}</select></label>
-          <label className="eq-salvo-level"><span>Premier groupe <small>{groupChoices.length} groupes disponibles</small></span>
-            <select value={firstGroup} onChange={e => setFirstGroup(e.target.value)}><option value="">Surprise à chaque sortie</option>
-            {groupChoices.map(g => <option value={g.id} key={g.id}>{g.titleFr}</option>)}</select></label></>}
+          <details className="launch-rules launch-extra">
+            <summary>Entraînement et premier groupe</summary>
+            <div className="drawer-body">
+              <label className="eq-salvo-level"><span id="patrol-training-label">Entraînement</span>
+                <select aria-labelledby="patrol-training-label" value={focus} onChange={e => {setFocus(e.target.value as SortieFocus); setFirstGroup("");}}>
+                  {Object.entries(focusLabels).map(([id,title]) => <option key={id} value={id}>{title}</option>)}
+                </select>
+              </label>
+              <label className="eq-salvo-level"><span id="patrol-group-label">Premier groupe</span>
+                <select aria-labelledby="patrol-group-label" value={firstGroup} onChange={e => setFirstGroup(e.target.value)}>
+                  <option value="">Surprise à chaque sortie</option>
+                  {groupChoices.map(g => <option value={g.id} key={g.id}>{g.titleFr}</option>)}
+                </select>
+              </label>
+              <p className="launch-note">{groupChoices.length} groupes, {new Set(groupChoices.flatMap(g => g.members.map(w => w.en.toLowerCase()))).size} mots et expressions cibles.</p>
+            </div>
+          </details></>}
         </div>
         {mode === "salves" && isLoggedIn && <div className="pt-hangar">
           <img src={shipIsEquipped && shipSkinImageUrl ? addCacheBustingIfSupabase(shipSkinImageUrl) : patrolArt.ship} width="42" height="42" alt="" />

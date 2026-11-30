@@ -514,7 +514,7 @@ $("continue").onclick = continueFromReview;
 $("start-run").onclick = () => requestStart(document.querySelector('input[name="difficulty"]:checked').value);
 $("again").onclick = () => requestStart(game.difficulty);
 $("change-level").onclick = () => {setup();focusPanel($("setup-title"));};
-$("rules").onclick = () => {$("rules-dialog").showModal();syncClock();};
+$("setup-all-rules").onclick = $("rules").onclick = () => {$("rules-dialog").showModal();syncClock();};
 $("close-rules").onclick = () => $("rules-dialog").close();
 $("rules-dialog").addEventListener("close",syncClock);
 $("comfort").onclick = () => {

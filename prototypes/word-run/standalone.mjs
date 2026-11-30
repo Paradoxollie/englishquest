@@ -52,6 +52,7 @@ export function exportStandalone(siteDir, output) {
     .replace(/<link\b[^>]*href="(?:https?:)?\/\/[^"]+"[^>]*>/g, "")
     .replace(/(<img\b[^>]*?\bsrc=")([^"]+\.(?:webp|jpg|png))(")/g, (_, start, url, end) => start + dataUrl(url) + end)
     .replace(/<link rel="stylesheet" href="style\.css[^"]*">/, () => "<style>" + style + "</style>")
+    .replace('<link rel="stylesheet" href="/game-ui/launch.css">', () => "<style>" + readFileSync(path.join(publicDir, "game-ui/launch.css"), "utf8") + "</style>")
     .replace(/<script type="module" src="word-run\.js[^"]*"><\/script>/, () =>
       '<script type="text/plain" id="asset-licenses">' + licenses.join("\n\n") + "</script>" +
       '<script type="importmap">' + JSON.stringify({ imports }) + "</script>" +

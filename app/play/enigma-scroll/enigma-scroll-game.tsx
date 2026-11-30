@@ -512,8 +512,15 @@ export function EnigmaScrollGame({
         ]}
         onStart={start}
         startDisabled={dictionary === "loading"}
-        startLabel={dictionary === "loading" ? "Chargement du dictionnaire…" : "Lancer la partie"}
+        startLabel={dictionary === "loading" ? "Chargement du dictionnaire…" : "Jouer"}
       >
+        <LevelPicker
+          value={level}
+          onChange={setLevel}
+          suggested={suggestedLevel}
+          label="Niveau des mots à trouver"
+        />
+        <p className="launch-label">Longueur du mot</p>
         <div className="eq-game-options" role="radiogroup" aria-label="Longueur du mot">
           {LENGTHS.map((option) => (
             <button
@@ -529,12 +536,6 @@ export function EnigmaScrollGame({
             </button>
           ))}
         </div>
-        <LevelPicker
-          value={level}
-          onChange={setLevel}
-          suggested={suggestedLevel}
-          label="Niveau des mots à trouver"
-        />
         {dictionary === "fallback" ? (
           <p className="eq-game-end-note is-error" role="status">
             Le dictionnaire complet n&apos;a pas pu être chargé : seuls les mots de la liste du jeu sont acceptés comme propositions.

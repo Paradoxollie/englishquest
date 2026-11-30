@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type KeyboardEvent } from "react";
+import { useId, useRef, type KeyboardEvent } from "react";
 import { GAME_LEVELS, getGameLevelLabel, type GameLevel } from "@/lib/games/levels";
 
 /**
@@ -20,6 +20,8 @@ export function LevelPicker({
   label?: string;
 }) {
   const groupRef = useRef<HTMLDivElement>(null);
+  const labelId = useId();
+  const selected = GAME_LEVELS.find(level => level.value === value);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
@@ -35,14 +37,15 @@ export function LevelPicker({
 
   return (
     <div className="eq-level-picker">
-      <p className="eq-level-picker-label" id="eq-level-picker-label">
-        {label}
+      <p className="eq-level-picker-label">
+        <span id={labelId}>{label}</span>
+        <span className="launch-current-level">{selected?.label}</span>
       </p>
       <div
         ref={groupRef}
         className="eq-level-picker-row"
         role="radiogroup"
-        aria-labelledby="eq-level-picker-label"
+        aria-labelledby={labelId}
         onKeyDown={onKeyDown}
       >
         {GAME_LEVELS.map((level) => {
@@ -53,24 +56,21 @@ export function LevelPicker({
               type="button"
               role="radio"
               aria-checked={checked}
+              aria-label={`${level.cefr} · ${level.label}`}
               tabIndex={checked ? 0 : -1}
               data-level={level.value}
               className="eq-level-chip"
               onClick={() => onChange(level.value)}
             >
-              <b>{level.label}</b>
-              <span>{level.cefr}</span>
+              <b>{level.cefr}</b>
+              <span>{level.label}</span>
             </button>
           );
         })}
       </div>
-      <p className="eq-level-picker-note">
-        {suggested
-          ? suggested === value
-            ? `Niveau de ton chapitre en cours. Tu peux en changer pour cette partie.`
-            : `Ton chapitre en cours correspond au niveau ${getGameLevelLabel(suggested)}.`
-          : "Sans compte, commence par Débutant ou choisis ton niveau."}
-      </p>
+      {suggested && <p className="eq-level-picker-note">
+        {suggested === value ? "C’est le niveau de ton chapitre en cours." : `Ton chapitre en cours correspond au niveau ${getGameLevelLabel(suggested)}.`}
+      </p>}
     </div>
   );
 }

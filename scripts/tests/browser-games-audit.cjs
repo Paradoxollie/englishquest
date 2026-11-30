@@ -98,7 +98,7 @@ async function readyChoices(page) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, slug + ' mobile overflow');
       if (slug === 'space-lex') {
         await page.getByRole('button', { name: /Arcade classique/ }).click();
-        const rules = page.locator('.eq-rules-disclosure summary');
+        const rules = page.locator('.launch-rules summary');
         await rules.click();
         await page.getByText('Touche le mot que tu choisis pour tirer dessus.', { exact: true }).waitFor();
         assert.match(await page.locator('.eq-game-main').textContent(), /déplacer le vaisseau avec les flèches/);

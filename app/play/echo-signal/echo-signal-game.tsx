@@ -385,17 +385,20 @@ export function EchoSignalGame({
     return (
       <GameStart
         title="Echo Signal"
-        intro="Maya et Sam interceptent 4 messages en anglais : annonces, messages vocaux, conversations. Écoute bien, puis réponds aux deux questions de chaque message."
+        intro={silentChoice || !hasAudio
+          ? "Lis quatre messages en anglais avec Maya et Sam. Repère dans chacun les deux informations demandées."
+          : "Écoute quatre messages en anglais avec Maya et Sam. Repère dans chacun les deux informations demandées."}
         rules={[
           "4 messages, 2 questions chacun : heures, lieux, prix, raisons, intentions.",
           "Facile : 3 écoutes et vitesse lente. Moyen : 2 écoutes. Difficile : une seule écoute.",
           "Lis l’explication après chaque réponse. En mode écoute, comprendre le message dès la première écoute complète rapporte un bonus.",
         ]}
-        startLabel="Capter les signaux"
         onStart={startGame}
       >
-        <div className="space-y-4">
+        <div className="launch-setting-list">
           {!hasAudio && <p className="eq-game-notice">L’audio est indisponible sur cet appareil. Tu peux lire les messages et gagner les points de compréhension.</p>}
+          <LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} label="Niveau de compréhension" />
+          <p className="launch-label">Difficulté du défi</p>
           <div className="eq-game-options" role="radiogroup" aria-label="Difficulté">
             {([1, 2, 3] as EchoDifficulty[]).map((item) => {
               const cfg = getEchoDifficultyConfig(item);
@@ -414,7 +417,6 @@ export function EchoSignalGame({
               );
             })}
           </div>
-          <LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} label="Niveau de compréhension" />
           {hasAudio ? (
             <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold">
               <input

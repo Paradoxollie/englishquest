@@ -1,9 +1,9 @@
 .eq-word-run-frame {
   display: block;
   width: 100%;
-  border: 1px solid var(--line, #c9c3b5);
+  border: 0;
   border-radius: var(--radius, 12px);
-  background: #ece9e1;
+  background: transparent;
   scroll-margin-top: 5rem;
 }
 

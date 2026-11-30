@@ -6,6 +6,7 @@ import { getGamePresentation } from "@/lib/games/presentation";
 import { ResponsiveDetails } from "@/components/ui/responsive-details";
 import { resolveArt } from "@/lib/art-server";
 import type { GameMissionInfo } from "@/lib/courses/mission-for-game";
+import "../../public/game-ui/launch.css";
 
 type GameShellProps = {
   game: GameConfig;
@@ -23,10 +24,10 @@ type GameShellProps = {
  */
 export function GameShell({ game, mission, isLoggedIn, aside, children }: GameShellProps) {
   const presentation = getGamePresentation(game);
-  const art = game.slug === "space-lex" ? null : resolveArt(presentation.artworkSrc);
+  const art = resolveArt(presentation.artworkSrc);
 
   const guestNote = !isLoggedIn ? (
-    <p className={game.slug === "space-lex" ? "eq-game-guest pt-guest-note" : "eq-game-guest"}>
+    <p className="launch-guest">
       En solo sans compte, ton score reste sur l’écran de fin. Pour retrouver tes scores et tes récompenses, tu peux{" "}
       <Link href="/auth/signup" className="eq-text-link">créer un compte</Link>.
     </p>
@@ -39,19 +40,17 @@ export function GameShell({ game, mission, isLoggedIn, aside, children }: GameSh
           <Link href="/play" className="eq-game-back">
             Tous les jeux
           </Link>
-          <div className="eq-game-title-row">
-            <div>
-              {game.slug === "space-lex"
-                ? <p className="eq-game-title" role="heading" aria-level={2}>{game.name}</p>
-                : <h1 className="eq-game-title">{game.name}</h1>}
+          <div className="eq-game-title-row launch-cover">
+            <div className="launch-cover-copy">
+              <h1 className="eq-game-title">{game.name}</h1>
               <p className="eq-game-sub">
                 <b>{presentation.skill}</b>
-                <span className="eq-muted"> · {presentation.duration} · {presentation.hook}</span>
+                <span> · {presentation.duration}</span>
               </p>
             </div>
             {art ? (
               <div className="eq-game-head-vignette" aria-hidden="true">
-                <Image src={art} alt="" fill sizes="220px" priority className="object-cover" />
+                <Image src={art} alt="" fill sizes="(max-width: 640px) 30vw, (max-width: 1000px) 32vw, 310px" priority className="object-cover" />
               </div>
             ) : null}
           </div>
@@ -70,12 +69,11 @@ export function GameShell({ game, mission, isLoggedIn, aside, children }: GameSh
               </div>
             </ResponsiveDetails>
           ) : null}
-          {game.slug !== "space-lex" && guestNote}
         </div>
       </header>
 
       <div className={`eq-container eq-game-grid ${aside ? "" : "eq-game-grid-solo"}`}>
-        <div className="eq-game-main">{children}{game.slug === "space-lex" && guestNote}</div>
+        <div className="eq-game-main">{children}{guestNote}</div>
         {aside ? <aside className="eq-game-aside">{aside}</aside> : null}
       </div>
     </div>

@@ -25,7 +25,7 @@ const GUEST_MAX_CHAPTER = 2;
 export default async function GrammarRushPage({
   searchParams,
 }: {
-  searchParams: Promise<{ cours?: string }>;
+  searchParams: Promise<{ cours?: string; chapitre?: string }>;
 }) {
   const params = await searchParams;
   const game = getGameBySlug(SLUG);
@@ -61,11 +61,17 @@ export default async function GrammarRushPage({
     queueCourseId = requestedCourse;
     maxChapter = Math.max(maxChapter, getChapterForCourse(requestedCourse).id);
   }
-  const queue = buildRushQueue({ maxChapter, focusCourseId: queueCourseId });
+  const firstChapter = queueCourseId ? getChapterForCourse(queueCourseId).id : 1;
+  const lastChapter = Math.max(firstChapter, maxChapter);
+  const requestedChapter = Number(params.chapitre);
+  const selectedChapter = Number.isInteger(requestedChapter) && requestedChapter >= firstChapter && requestedChapter <= lastChapter
+    ? requestedChapter : lastChapter;
+  const chapterChoices = chapters.filter(chapter => chapter.id >= firstChapter && chapter.id <= lastChapter)
+    .map(({ id, level, name }) => ({ id, label: level + " · " + name }));
+  const queue = buildRushQueue({ maxChapter: selectedChapter, focusCourseId: queueCourseId });
   const focusTitle = queueCourseId ? lessons[queueCourseId]?.title ?? null : null;
-  const levelLabel = focusTitle
-    ? `chapitres 1 à ${maxChapter}, une question sur trois sur « ${focusTitle} »`
-    : `chapitres 1 à ${maxChapter}`;
+  const scope = selectedChapter === 1 ? "chapitre 1" : `chapitres 1 à ${selectedChapter}`;
+  const levelLabel = focusTitle ? `${scope}, avec une question sur trois sur « ${focusTitle} »` : scope;
 
   return (
     <GameShell
@@ -77,7 +83,8 @@ export default async function GrammarRushPage({
       {practiceCourseId && <Link className="eq-text-link" href={`/cours/${practiceCourseId}#entrainement`}>← Reprendre le cours {practiceCourseId}</Link>}
       <GrammarRushGame
         queue={queue}
-        bankChapter={maxChapter}
+        bankChapter={selectedChapter}
+        chapterChoices={chapterChoices}
         queueFocusCourseId={queueCourseId}
         isLoggedIn={Boolean(user)}
         missionTarget={mission && mission.quizPassed && !mission.alreadyReached ? mission.scoreTarget : null}

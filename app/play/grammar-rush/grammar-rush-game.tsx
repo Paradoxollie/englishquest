@@ -5,9 +5,10 @@ import { AdventureGameResult, type AdventureRound } from "@/components/quest/adv
 import type { GameAnswer } from "@/lib/adventure/activities";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { MistakePractice } from "@/components/play/mistake-practice";
 import { useRefreshAfterScore } from "@/components/play/use-refresh-after-score";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import {
   GRAMMAR_RUSH_TIME_MS,
   answerRush,
@@ -43,6 +44,7 @@ type SubmitStatus = "idle" | "saving" | "saved" | "error" | "guest";
 export function GrammarRushGame({
   queue,
   bankChapter,
+  chapterChoices,
   queueFocusCourseId = null,
   isLoggedIn,
   missionTarget,
@@ -52,6 +54,7 @@ export function GrammarRushGame({
 }: {
   queue: RushQuestion[];
   bankChapter?: number;
+  chapterChoices?: { id: number; label: string }[];
   queueFocusCourseId?: number | null;
   isLoggedIn: boolean;
   missionTarget: number | null;
@@ -60,6 +63,8 @@ export function GrammarRushGame({
   focusCourseId?: number | null;
   adventure?: AdventureRound;
 }) {
+  const router = useRouter();
+  const [changingChapter, changeChapter] = useTransition();
   const [adventureAnswers, setAdventureAnswers] = useState<GameAnswer[]>([]);
   const [phase, setPhase] = useState<"start" | "playing" | "ended">("start");
   const [paused, setPaused] = useState(false);
@@ -348,7 +353,7 @@ export function GrammarRushGame({
     return (
       <GameStart
         title="Grammar Rush · 60 s"
-        intro={`Les questions des cours défilent à toute allure (2 à 4 propositions selon la question). Réponds vite et juste · Niveau : ${levelLabel}.`}
+        intro="Tu as une minute pour choisir la forme anglaise qui complète chaque phrase. Enchaîne les bonnes réponses pour augmenter ton score."
         rules={[
           "10 points par bonne réponse, multipliés par la série (jusqu'à x2). + 5 si tu réponds en moins de 3 secondes.",
           "Une erreur remet la série à zéro et affiche immédiatement la bonne réponse.",
@@ -362,8 +367,21 @@ export function GrammarRushGame({
               ]
             : []),
         ]}
+        startDisabled={changingChapter}
         onStart={start}
-      />
+      >
+        {chapterChoices && <label className="launch-select">
+          <span>Niveau de grammaire</span>
+          <select value={bankChapter} disabled={changingChapter || chapterChoices.length === 1} onChange={event => {
+            const url = new URL(window.location.href);
+            url.searchParams.set("chapitre", event.target.value);
+            changeChapter(() => router.replace(url.pathname + url.search, { scroll: false }));
+          }}>
+            {chapterChoices.map(choice => <option key={choice.id} value={choice.id}>{choice.label}</option>)}
+          </select>
+        </label>}
+        <p className="launch-note">Au programme, {levelLabel}.</p>
+      </GameStart>
     );
   }
 

@@ -4815,6 +4815,12 @@ function connectWordRunSite({ configure, started, startFailed, receipt }) {
 
 // --- main.mjs ---
 
+
+
+
+
+
+
 // Each topic has a matching introductory exercise in the authored bank.
 const LEVEL_TOPICS = ["", "Le présent de be", "Prétérit et comparatifs", "La durée avec for et since",
   "Hypothèses et voix passive", "Regrets et concession", "Antériorité et discours rapporté", "Déductions et futur antérieur"];
@@ -5261,9 +5267,8 @@ function bootWordRun() {
       member && !starters.has(curChar.id) ? "Personnage de ta collection." : "";
     notice.hidden = !notice.textContent;
     const boostCost = selectedBoostCost();
-    el.btnStart.innerHTML = `${svgIcon("play", "ico")}<span>${boostCost > 0
-      ? `Jouer avec ${curChar.name} (-${boostCost})`
-      : `Jouer avec ${curChar.name}`}</span>`;
+    el.btnStart.textContent = boostCost > 0 ? `Jouer · ${boostCost} pièces` : "Jouer";
+    $("crew-choice").textContent = curChar.name + " · " + (BIOMES.find(place => place.id === store.place) || BIOMES[0]).name;
   }
 
   function compareLevels() {

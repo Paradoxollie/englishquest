@@ -246,14 +246,9 @@ body.comfort #tiles button,body.comfort #word{font-family:Verdana,Arial,sans-ser
 @media (orientation:landscape) and (max-height:500px) and (min-width:521px){
   .mast-inner{min-height:44px}
   .arena{background:var(--paper)}
-  .arena:not(:has(#ending:not([hidden]))){display:grid;grid-template-columns:minmax(190px,.84fr) minmax(300px,1.16fr);align-items:start}
-  .arena:not(:has(#ending:not([hidden]))) #stage-frame{grid-column:1;grid-row:1/4}
-  .arena:not(:has(#ending:not([hidden]))) :is(.combat-log,#battle-controls,#review,#setup){grid-column:2}
-  #setup{padding:8px 10px 12px;border:0}
-  .setup-intro{font-size:.94rem;line-height:1.3;margin-top:3px}
-  .difficulty-picker{grid-template-columns:1fr;gap:3px;margin:5px 0}
-  .difficulty-option{grid-template-columns:18px max-content minmax(0,1fr);align-items:center;min-height:44px;padding:4px 8px}
-  .difficulty-option>span{grid-column:auto}
+  .arena:has(#setup[hidden]):has(#ending[hidden]){display:grid;grid-template-columns:minmax(190px,.84fr) minmax(300px,1.16fr);align-items:start}
+  .arena:has(#setup[hidden]):has(#ending[hidden]) #stage-frame{grid-column:1;grid-row:1/4}
+  .arena:has(#setup[hidden]):has(#ending[hidden]) :is(.combat-log,#battle-controls,#review){grid-column:2}
   #artboard{width:100%}
   .hud{padding:5px;gap:4px}.hud-line{display:block;line-height:1.1}.hp{display:block}
   .combat-log{display:block;padding:5px 8px}#threat{text-align:left}

@@ -1,8 +1,8 @@
 .pt-launch,.pt-flight {--pt-ink:#172635;--pt-paper:#fff1cd;--pt-gold:#ffcf55;--pt-rust:#ad302b;--pt-brown:#704324;--pt-blue:#23465c;--pt-type:var(--font-inter,Arial),sans-serif;--pt-title:Georgia,"Times New Roman",serif}
 /* The cover reuses the inked Maya and Sam illustration from the arcade. */
-.eq-game:has(.pt-launch,.pt-flight) .eq-game-title-row {display:none}
-.eq-game:has(.pt-launch,.pt-flight) .eq-game-head {margin:0;border:0!important;background:none!important}
-.eq-game:has(.pt-launch,.pt-flight) .eq-game-head-body {padding-block:8px;gap:5px}
+.eq-game:has(.pt-flight) .eq-game-title-row {display:none}
+.eq-game:has(.pt-flight) .eq-game-head {margin:0;border:0!important;background:none!important}
+.eq-game:has(.pt-flight) .eq-game-head-body {padding-block:8px;gap:5px}
 .eq-game .pt-guest-note {margin:18px 0;font-size:.87rem;line-height:1.45}
 body.eq-game-focus .pt-guest-note {display:none}
 .pt-launch .eq-game-start {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 18px;padding:clamp(12px,2vw,22px);margin:0;overflow:hidden;background:linear-gradient(145deg,#fff7df,#fbebc6)!important;color:#1d3240!important;border:3px solid #24323b!important;box-shadow:0 2px #e6be75 inset,4px 5px 0 #342f32!important;border-radius:16px!important;text-align:left}

@@ -568,6 +568,7 @@ export function WordfallGame({
         ]}
         onStart={start}
       >
+        <p className="launch-label">Mode de jeu</p>
         <div className="eq-game-options" role="radiogroup" aria-label="Mode">
           {(Object.keys(MODES) as WordfallMode[]).map((key) => (
             <button

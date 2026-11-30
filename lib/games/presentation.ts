@@ -37,8 +37,8 @@ const manualPresentations: Record<string, GamePresentation> = {
     duration: "5 à 7 actes",
     primary: "#d79c46",
     secondary: "#f2d5a0",
-    artworkSrc: "/inkbound-arena/art/arena-cover.webp",
-    imageAlt: "Maya lance des lettres vers un dragon de papier, aux côtés de Sam et de la petite chihuahua Ollie.",
+    artworkSrc: "/inkbound-arena/art/arena-cover-print.webp",
+    imageAlt: "Maya, Sam et Ollie, leur petite chihuahua noire, affrontent un dragon de papier avec les lettres du mot WORD.",
   },
   "enigma-scroll": {
     mark: "ES",

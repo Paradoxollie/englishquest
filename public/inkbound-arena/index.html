@@ -8,6 +8,7 @@
   <title>Inkbound Arena | English Quest</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="battle-scene.css">
+  <link rel="stylesheet" href="/game-ui/launch.css">
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -45,28 +46,41 @@
         <div class="turn-stats"><span>Score <b id="score">0</b></span><span>Temps <b id="timer">0:00</b></span></div>
         <p id="threat"></p>
     </div>
-    <section id="setup" aria-labelledby="setup-title">
-      <h2 id="setup-title" lang="en">Choose your challenge</h2>
-      <p class="setup-intro">Huit tuiles par tirage. Le minimum pour porter le dernier coup augmente au fil des actes.</p>
+    <section id="setup" class="launch-panel" aria-labelledby="setup-title">
+      <div class="launch-intro">
+        <h2 id="setup-title">But du jeu</h2>
+        <p>Choisis tes lettres parmi les huit tuiles pour former un mot anglais. Affaiblis le boss, puis porte le dernier coup avec un mot assez long.</p>
+      </div>
+      <details class="launch-rules">
+        <summary>Règles du jeu</summary>
+        <ul>
+          <li>Touche les tuiles ou tape les lettres au clavier. Valide ton mot pour attaquer.</li>
+          <li>Exploite le point faible de ton adversaire. Un indice peut t’aider à trouver un mot.</li>
+          <li>Après chaque tirage, découvre d’autres mots possibles et leur sens avant de poursuivre.</li>
+        </ul>
+        <button id="setup-all-rules" type="button" class="launch-text-action">Points, bonus et commandes</button>
+      </details>
+      <div class="launch-settings" role="group" aria-label="Réglages de la partie">
       <fieldset class="difficulty-picker">
-        <legend class="sr-only">Choisis ton niveau</legend>
+        <legend class="launch-label">Difficulté</legend>
         <label class="difficulty-option">
           <input type="radio" name="difficulty" value="beginner" checked>
-          <strong lang="en">Beginner</strong>
+          <strong>Débutant</strong>
           <span><span class="boss-count"></span> <span class="finish-range"></span></span>
         </label>
         <label class="difficulty-option">
           <input type="radio" name="difficulty" value="intermediate">
-          <strong lang="en">Intermediate</strong>
+          <strong>Intermédiaire</strong>
           <span><span class="boss-count"></span> <span class="finish-range"></span></span>
         </label>
         <label class="difficulty-option">
           <input type="radio" name="difficulty" value="advanced">
-          <strong lang="en">Advanced</strong>
+          <strong>Avancé</strong>
           <span><span class="boss-count"></span> <span class="finish-range"></span></span>
         </label>
       </fieldset>
-      <button id="start-run" type="button" class="primary" disabled>Entrer dans l’arène <span aria-hidden="true">→</span></button>
+      </div>
+      <button id="start-run" type="button" class="launch-play" disabled>Jouer</button>
       <p id="start-status" role="status"></p>
       <noscript>Active JavaScript pour jouer à Inkbound Arena.</noscript>
     </section>

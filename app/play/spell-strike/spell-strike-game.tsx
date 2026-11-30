@@ -346,17 +346,20 @@ export function SpellStrikeGame({
     return (
       <GameStart
         title="Spell Strike"
-        intro="Maya te dicte 10 mots anglais qui piègent souvent les francophones. Écoute le mot, appuie-toi sur la phrase, puis écris-le sans faute."
+        intro={silentChoice || !hasAudio
+          ? "Retrouve dix mots anglais grâce à leur sens et à leur prononciation écrite. Tape chaque mot sans faute."
+          : "Maya te dicte dix mots anglais. Écoute le mot ou sa phrase, puis écris-le sans faute."}
         rules={[
           "Écoute le mot seul ou dans sa phrase, autant de fois que tu veux, puis tape l'orthographe exacte.",
           "Le bonus de rapidité démarre après la première écoute complète. En mode écrit, il démarre à l’affichage des indices.",
           "Après une erreur, tu vois ce que tu as écrit, la bonne orthographe et la règle à retenir.",
         ]}
-        startLabel="Lancer Spell Strike"
         onStart={startGame}
       >
-        <div className="space-y-4">
+        <div className="launch-setting-list">
           {!hasAudio && <p className="eq-game-notice">La dictée est indisponible sur cet appareil. Tu peux jouer avec la phrase et la phonétique.</p>}
+          <LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} label="Niveau de vocabulaire" />
+          <p className="launch-label">Difficulté du défi</p>
           <div className="eq-game-options" role="radiogroup" aria-label="Difficulté">
             {([1, 2, 3] as SpellDifficulty[]).map((item) => {
               const cfg = getSpellDifficultyConfig(item);
@@ -375,7 +378,6 @@ export function SpellStrikeGame({
               );
             })}
           </div>
-          <LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} label="Niveau de vocabulaire" />
           {hasAudio ? (
             <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold">
               <input

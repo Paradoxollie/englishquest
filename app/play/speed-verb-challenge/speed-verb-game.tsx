@@ -517,6 +517,7 @@ export function SpeedVerbGame({
         ]}
         onStart={start}
       >
+        <p className="launch-label">Difficulté</p>
         <div className="eq-game-options" role="radiogroup" aria-label="Difficulté">
           {DIFFICULTIES.map((option) => (
             <button

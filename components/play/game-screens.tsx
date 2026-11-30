@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { Burst } from "@/components/comic/burst";
 import { Mascot } from "@/components/comic/mascot";
-import { ResponsiveDetails } from "@/components/ui/responsive-details";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { games } from "@/lib/games/config";
 import { useClassActivity } from "@/components/classes/live-activity-context";
 import {
   canSpeakEnglish,
@@ -320,10 +318,8 @@ export function GameStart({
   rules,
   children,
   onStart,
-  startLabel = "Lancer la partie",
+  startLabel = "Jouer",
   startDisabled = false,
-  settingsBeforeStart = false,
-  guideLabel,
   startScroll = "smooth",
 }: {
   title: string;
@@ -334,8 +330,6 @@ export function GameStart({
   startLabel?: string;
   /** Bouton inactif, par exemple pendant le chargement d'un dictionnaire. */
   startDisabled?: boolean;
-  settingsBeforeStart?: boolean;
-  guideLabel?: string;
   startScroll?: ScrollBehavior;
 }) {
   const introId = useId();
@@ -348,12 +342,17 @@ export function GameStart({
     }
   }, [classActivity, startDisabled, onStart]);
   if (classActivity) return <p role="status" className="eq-muted">Le jeu se prépare…</p>;
-  const introduction = <p id={introId} className="eq-game-start-intro">{intro}</p>;
-  const guide = <>{children ? introduction : null}<ul className="eq-game-rules">{rules.map(rule => <li key={rule}>{rule}</li>)}</ul></>;
   return (
-    <div className="eq-game-start eq-slam">
-      {games.some((game) => game.name === title) ? null : <h2 className="eq-h2">{title}</h2>}
-      {settingsBeforeStart ? children : null}
+    <section className="launch-panel" aria-label={`Préparer la partie de ${title}`}>
+      <div className="launch-intro">
+        <h2>But du jeu</h2>
+        <p id={introId}>{intro}</p>
+      </div>
+      <details className="launch-rules">
+        <summary>Règles du jeu</summary>
+        <ul>{rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
+      </details>
+      {children && <div className="launch-settings" role="group" aria-label="Réglages de la partie">{children}</div>}
       <button
         type="button"
         onClick={() => {
@@ -365,7 +364,7 @@ export function GameStart({
             });
           }
         }}
-        className="eq-btn eq-btn-primary eq-btn-xl"
+        className="launch-play"
         data-testid="game-start"
         disabled={startDisabled}
         aria-busy={startDisabled || undefined}
@@ -373,12 +372,7 @@ export function GameStart({
       >
         {startLabel}
       </button>
-      {!children ? introduction : null}
-      {guideLabel
-        ? <details className="eq-rules-disclosure"><summary>{guideLabel}</summary>{guide}</details>
-        : <ResponsiveDetails className="eq-rules-disclosure" summary="Règles du jeu">{guide}</ResponsiveDetails>}
-      {settingsBeforeStart ? null : children}
-    </div>
+    </section>
   );
 }
 

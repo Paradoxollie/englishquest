@@ -66,13 +66,13 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
       await page.setViewportSize({width,height:width<600?740:800});
       const cover=page.getByRole('heading',{level:1,name:'Lexicon Blaster'});
       assert.equal(await cover.count(),1);
-      const lettering=await cover.boundingBox(), frame=await page.locator('.pt-cover').boundingBox();
+      const lettering=await cover.boundingBox(), frame=await page.locator('.launch-cover').boundingBox();
       assert.ok(lettering.x>=frame.x-2 && lettering.x+lettering.width<frame.x+frame.width);
       assert.equal(await page.locator('.pt-launch').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
       assert.equal(await page.locator('.pt-launch details').getAttribute('open'),null);
       await shot(page,'blaster-couverture-'+width);
     }
-    await page.getByText('Commandes et bonus',{exact:true}).click();
+    await page.getByText('Règles du jeu',{exact:true}).click();
     assert.match(await page.locator('.pt-launch details').innerText(),/Le tir triple protège tes flancs/);
   });
   await scenario('blaster-patrol-collect-and-pause',async page=>{
@@ -92,7 +92,8 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
   await scenario('blaster-patrol-mouse-and-associations',async page=>{
     await page.addInitScript(()=>{let n=73;Math.random=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};});
     await page.setViewportSize({width:1120,height:800});await open(page,'space-lex');
-    await page.getByLabel('Premier groupe',{exact:false}).selectOption({label:'Moyens de transport'});await pilotClock(page);await start(page);
+    await page.getByText('Entraînement et premier groupe', {exact:true}).click();
+    await page.getByLabel('Premier groupe',{exact:true}).selectOption({label:'Moyens de transport'});await pilotClock(page);await start(page);
     await page.clock.runFor(32);
     const entering=await positions(page);
     assert.ok(entering.marks.some(m=>m.top<entering.board.top),'formation enters through the edge');
@@ -137,7 +138,9 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
   });
   await scenario('blaster-patrol-long-words-and-cockpit',async page=>{
     await page.setViewportSize({width:320,height:568});await open(page,'space-lex');
-    await page.getByLabel('Niveau de la sortie').selectOption('7');await page.getByLabel('Entraînement').selectOption('connector');await pilotClock(page);await start(page);await page.clock.runFor(1250);
+    await page.getByLabel('Niveau de la sortie').selectOption('7');
+    await page.getByText('Entraînement et premier groupe', {exact:true}).click();
+    await page.getByLabel('Entraînement',{exact:true}).selectOption('connector');await pilotClock(page);await start(page);await page.clock.runFor(1250);
     const before=await positions(page);
     await page.mouse.move(before.ship.x+56,before.ship.y-68);await page.clock.runFor(420);
     const moved=await positions(page);

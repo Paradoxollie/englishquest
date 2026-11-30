@@ -1,5 +1,6 @@
 "use client";
 
+import { useGameFrameTheme } from "@/components/play/use-game-frame-theme";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
@@ -22,6 +23,7 @@ type SiteRun = {
 
 export function WordRunGame({ userId, classroom = false }: { userId: string | null; classroom?: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  useGameFrameTheme(frame);
   const run = useRef<SiteRun | null>(null);
   const ready = useRef(false);
   const lastScreen = useRef("home");

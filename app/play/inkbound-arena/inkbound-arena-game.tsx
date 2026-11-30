@@ -1,5 +1,6 @@
 "use client";
 
+import { useGameFrameTheme } from "@/components/play/use-game-frame-theme";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
@@ -18,6 +19,7 @@ type Run = {
 
 export function InkboundArenaGame({ userId, classroom = false }: { userId: string | null; classroom?: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  useGameFrameTheme(frame);
   const active = useRef<Run | null>(null);
   const router = useRouter();
   const { begin, finish, finishGuest, retryScore } = useGameSession("inkbound-arena", Boolean(userId) && !classroom);

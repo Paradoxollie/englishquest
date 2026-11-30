@@ -240,7 +240,7 @@ async function check({ name, width, height, level = 1, touch = false, noGL = fal
     }
     await page.goto(origin + "/essais/word-run/index.html");
     const buttons = page.locator("#char-grid [data-char]");
-    await buttons.first().waitFor();
+    await buttons.first().waitFor({ state: "attached" });
     assert.deepEqual(await buttons.evaluateAll(items => items.map(b => b.dataset.char)), heroIds);
     const landing = await page.locator("#btn-start").evaluate(button => ({
       bottom: button.getBoundingClientRect().bottom, top: button.getBoundingClientRect().top,
@@ -249,6 +249,7 @@ async function check({ name, width, height, level = 1, touch = false, noGL = fal
     assert.ok(landing.top >= 0 && landing.bottom <= height, name + ": start button in first viewport " + JSON.stringify(landing));
     assert.ok(landing.overflow <= 1, name + ": no horizontal scroll");
     await page.screenshot({ path: path.join(output, name + "-home.png"), animations: "disabled" });
+    await page.locator("#crew-options > summary").click();
     const next = page.locator("#place-next");
     for (const id of ["archives", "studio", "observatoire", "quais"]) {
       await next.click();
@@ -279,10 +280,12 @@ async function check({ name, width, height, level = 1, touch = false, noGL = fal
       inventory.characters[1].playable=true;
       await page.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
       await page.locator("#btn-start").waitFor();
-      assert.match(await page.locator("#btn-start").innerText(),/K7/);
+      assert.equal(await page.locator("#btn-start").innerText(), "Jouer");
+      assert.match(await page.locator("#crew-choice").innerText(), /K7/);
     }
     const hero = name === "desktop" ? "sam" : "maya";
     await page.locator('[data-char="' + hero + '"]').click();
+    await page.locator("#crew-options > summary").click();
     await page.locator('[data-level="' + level + '"]').click();
     const modes = page.locator("details").filter({ has: page.locator("#mode-grid") });
     await modes.locator("summary").click();
@@ -408,6 +411,7 @@ async function offlineAdventure() {
     assert.deepEqual(pictures, [true, true, true, true]);
     await gallery.getByRole("button", { name: "Fermer" }).tap();
     await gallery.waitFor({ state: "hidden" });
+    await page.locator("#crew-options > summary").tap();
     await page.locator("#place-next").tap();
     await page.locator("#place-next").tap();
     await page.locator('[data-char="silex"]').tap();
@@ -418,6 +422,7 @@ async function offlineAdventure() {
         return img.dataset.pose === p && img.complete && img.naturalWidth > 0;
       }, pose);
     }
+    await page.locator("#crew-options > summary").tap();
     const start = page.locator("#btn-start");
     const box = await start.boundingBox();
     assert.ok(box.y + box.height <= 568);
@@ -521,6 +526,9 @@ async function offlineAdventure() {
     }
     await page.locator("#screen-end").waitFor();
     await page.locator("#btn-back-home").tap();
+    await page.locator("#screen-home").waitFor();
+    assert.match(await page.locator("#crew-choice").innerText(), /studio/i);
+    await page.locator("#crew-options > summary").tap();
     assert.match(await page.locator("#place-name").innerText(), /studio/i);
     assert.deepEqual(errors, []);
     assert.deepEqual(requests, []);
