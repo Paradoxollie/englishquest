@@ -6,7 +6,7 @@ import { VOCAB } from "./vocab.mjs";
 const $ = id => document.getElementById(id);
 const number = new Intl.NumberFormat("fr-FR");
 const channel = "englishquest-inkbound-v1";
-let mode, storageScope, requestedDifficulty, initial, moves, pendingPenalty, receipt;
+let mode, storageScope, requestedDifficulty, initial, moves, receipt;
 const keyFor = key => storageScope + "." + key;
 function post(type, data = {}) {
   window.parent.postMessage({channel, type, runId, ...data},location.origin);
@@ -176,6 +176,7 @@ function enterBattle(message = "") {
   remember(rackMemory, [[...game.rack].sort().join("")]);
   updateHud();drawTiles();showCast();updateTools();setMessage(message);
   $("stage-frame").removeAttribute("data-fx");$("impact").textContent = "";syncClock();
+  sendHeight();
 }
 function setup() {
   clearTimeout(attackTimer);clearTimeout(effectTimer);
@@ -214,12 +215,12 @@ function begin(sessionId) {
   clearTimeout(attackTimer);clearTimeout(effectTimer);
   initial = {recentRackKeys:[...readRecent(rackMemory)], recentSuggestions:[...readRecent(discoveryMemory)], recentBossIds:[...encounteredBosses()]};
   game = createRun({...initial,difficulty,rng:sessionId ? arenaSessionRng(sessionId) : Math.random});
-  moves = [];pendingPenalty = 0;receipt = null;
+  moves = [];receipt = null;
   $("start-run").disabled = false;$("start-status").textContent = "";
   $("played").open = false;
   rememberEncounter();
   elapsed = 0;started = false;activeFrom = null;lastTick = -1;savedResult = null;enterBattle();
-  focusPanel($("instruction"));
+  focusElement($("instruction"));
 }
 function put(id,keyboard = false) {
   if (screen !== "battle" || selected.includes(id)) return;
@@ -299,19 +300,29 @@ function attack() {
   startClock();
   const m = submitWord(game,currentWord());
   if (m.unknownWord) {
-    pendingPenalty += m.scorePenalty;
-    if (mode === "classroom" && !m.repeatedMiss) post("answer",{correct:false});
     const token = "« " + m.word + " »";
-    let feedback;
-    if (m.repeatedMiss) feedback = token + " a déjà été essayé. Corrige tes lettres.";
-    else if (m.scorePenalty > 0) {
+    if (m.repeatedMiss) {
+      setMessage(token + " a déjà été essayé sur ce tirage. Corrige tes lettres.","error");
+      return;
+    }
+    moves.push({word:m.word});
+    if (mode === "classroom") post("answer",{correct:false});
+    updateHud();
+    fx(game.status === "lost" ? "loss" : "counter","−1 PV",game.status === "lost" ? 0 : 1000);
+    if (game.status === "lost") {
+      lastMove = m;
+      clearDraft();
+      showReview(m);
+      return;
+    }
+    if (m.scorePenalty > 0) {
       const score = $("score");
-      score.textContent = number.format(game.score);
       clearTimeout(scoreTimer);score.classList.remove("score-penalty");void score.offsetWidth;
       score.classList.add("score-penalty");scoreTimer = setTimeout(() => score.classList.remove("score-penalty"),900);
-      feedback = "−" + m.scorePenalty + (m.scorePenalty === 1 ? " point · " : " points · ") + token + " est absent du lexique. Tu peux le corriger.";
-    } else feedback = token + " est absent du lexique. Ton score reste à zéro. Tu peux le corriger.";
-    setMessage(feedback,"error");return;
+    }
+    const points = m.scorePenalty ? " et −" + m.scorePenalty + (m.scorePenalty === 1 ? " point" : " points") : "";
+    setMessage(token + " est absent du lexique. −1 PV" + points + ". Corrige ton mot avec les mêmes lettres.","error");
+    return;
   }
   if (m.kind !== "hit") {
     const messages = {duplicate:"Ce mot a déjà servi dans cette aventure. Essaie un autre ordre ou un autre mot.",
@@ -322,8 +333,7 @@ function attack() {
   afterMove(m);
 }
 function afterMove(m) {
-  moves.push({word:m.kind === "hit" ? m.word : null,penalty:pendingPenalty});
-  pendingPenalty = 0;
+  moves.push({word:m.kind === "hit" ? m.word : null});
   if (m.kind === "hit" && mode === "classroom") post("answer",{correct:true});
   lastMove = m;clearDraft();castEffect(m);
   showReview(m);
@@ -402,13 +412,14 @@ function showReview(move) {
     $("mini-lesson").textContent = move.finisherBlocked ? "Touche un mot proposé pour voir s’il aurait pu vaincre le boss." : "Touche un mot proposé pour repérer ses lettres dans le tirage.";
   }
   let outcome;
-  if (move.bossDefeated) outcome = game.boss.name + " est vaincu !";
+  if (move.mistakeDamage) outcome = "Mot refusé · la troupe perd son dernier PV.";
+  else if (move.bossDefeated) outcome = game.boss.name + " est vaincu !";
   else if (move.shield) outcome = "Ollie bloque " + damageLabel(Math.min(2,game.boss.hit)) + (move.counterDamage ? " · −" + move.counterDamage + " PV." : " · Troupe indemne !");
   else if (move.countered || move.counterDamage) outcome = game.boss.attack + " · −" + move.counterDamage + " PV.";
   else if (move.finisherBlocked) outcome = "Dernier PV protégé.";
   else outcome = "Coup porté · " + game.bossHp + (game.bossHp === 1 ? " PV restant pour " : " PV restants pour ") + game.boss.name + ".";
   $("threat").textContent = outcome;
-  let note = "Tirage rendu.";
+  let note = move.mistakeDamage ? "« " + move.word + " » est absent du lexique. Voici des mots que tu pouvais former." : "Tirage rendu.";
   if (move.kind === "hit") {
     note = (move.weakHit ? "Point faible touché · " : "") + "+" + move.points + " points · " + damageLabel(move.damage) + ".";
     if (move.finisherBlocked) {
@@ -421,6 +432,7 @@ function showReview(move) {
   $("review-note").classList.toggle("blocked",!!move.finisherBlocked);
   previewNextAct();
   $("continue").hidden = false;$("continue").textContent = ended ? "Voir le résultat" : move.bossDefeated ? "Entrer dans l’acte suivant →" : "Tirage suivant →";
+  sendHeight();
   focusPanel($("review-title"));
 }
 function continueFromReview() {
@@ -429,14 +441,14 @@ function continueFromReview() {
   if (game.status === "won" || game.status === "lost") {end();return;}
   const newAct = game.status === "boss-cleared";
   if (newAct) {nextBoss(game);rememberEncounter();}
-  enterBattle(newAct ? "Acte suivant · la troupe récupère jusqu’à " + game.healBetween + " PV." : "");focusPanel($("instruction"));
+  enterBattle(newAct ? "Acte suivant · la troupe récupère jusqu’à " + game.healBetween + " PV." : "");focusElement($("instruction"));
 }
 function credit() {
   if (savedResult) return;
   const totalBossHp = game.bosses.reduce((total,boss) => total+boss.hp,0);
   const damageDealt = game.bosses.slice(0,game.bossIndex+1).reduce((total,boss) => total+boss.hp,0) - game.bossHp;
   savedResult = {won:game.status === "won", score:game.score, ms:Math.round(activeTime()), wordsFound:game.usedWords.size, damageDealt,totalBossHp};
-  post("finish",{score:game.score, ms:savedResult.ms, initial, moves});
+  post("finish",{score:game.score, ms:savedResult.ms, initial, moves, rulesVersion:2});
 }
 function showBestiary() {
   const seen = new Set(readRecent(collectionMemory));
@@ -539,7 +551,7 @@ document.addEventListener("keydown",event => {
 });
 $("dictionary-info").textContent = LEXICON_NAME + " · " + number.format(WORD_COUNT) + " mots acceptés de 2 à 8 lettres.";
 function sendHeight() {
-  post("resize",{height:Math.ceil(document.body.getBoundingClientRect().height)});
+  post("resize",{screen,height:Math.ceil(document.body.getBoundingClientRect().height)});
 }
 window.addEventListener("message",event => {
   const message = event.data;
@@ -547,6 +559,11 @@ window.addEventListener("message",event => {
   if (message.type === "configure") {
     if (!mode) {
       mode = message.mode;
+      // The iframe follows the height of its contents. The outer viewport is stable.
+      const wide = window.parent.matchMedia("(min-width: 980px), (orientation: landscape) and (max-height: 560px)");
+      const fitStage = () => document.documentElement.classList.toggle("wide-stage",wide.matches);
+      fitStage();
+      wide.addEventListener("change",fitStage);
       storageScope = "englishquest.site.arena." + message.storageScope;
       $("start-run").disabled = false;
       $("collection-scope").textContent = mode === "classroom" ? "Rencontres de ce direct." : "Rencontres conservées sur cet appareil.";

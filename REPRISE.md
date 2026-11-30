@@ -2,6 +2,16 @@
 
 **Mise à jour du lundi 30 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Inkbound Arena en partie, vaisseaux et personnages · 30 novembre 2026
+
+Dans Inkbound Arena, la scène de théâtre et les lettres se partagent la largeur sur ordinateur et en paysage. En portrait, les lettres restent sous le dessin. Le passage au bilan d’un mot puis au tirage suivant conserve le cadrage. À 1 280 pixels de large, la scène illustrée est passée de 345 à 669 pixels. Elle mesure 354 pixels sur un écran de 390 pixels de large et 460 pixels en paysage à 844 × 390.
+
+Un nouveau mot composé avec les lettres du tirage et absent du lexique retire immédiatement un point de vie, même à zéro point de score. Le joueur garde ses lettres pour se corriger. Renvoyer la même orthographe sur ce tirage laisse les cœurs intacts. Le dernier cœur conduit au bilan du mot et à la fin de la partie. Le calcul des scores enregistrés tient compte de ces erreurs. Les essais couvrent les trois difficultés et les parties lancées avec l’ancienne règle. [Essai des dégâts et du score](scripts/tests/inkbound-mistakes.mjs).
+
+Les onze accueils reprennent la couverture illustrée et les teintes du jeu sur un bandeau de papier tramé. Le niveau sélectionné, les règles et le bouton **Jouer** gardent la même place. Dans Lexicon Blaster, le volet **Vaisseau** montre le modèle équipé dans la collection et permet de choisir un autre modèle disponible pour cette sortie. L’image sélectionnée passe dans le vol en Salves comme en Arcade. Dans Word Run, la préparation attend la collection du compte avant d’autoriser le départ. Le héros équipé apparaît à l’ouverture. Le joueur peut en choisir un autre qu’il possède ou retrouver une pièce à recruter dans sa boutique.
+
+Les onze lancements en invité, les départs en classe et les règles au clavier ont été parcourus sous Chromium et WebKit. L’essai du compte simulé dans Word Run couvre le chargement différé, le lien vers un héros verrouillé et le départ avec K7. Le confort au pouce et la lisibilité en classe restent à observer sur des appareils physiques. [Essai des accueils et des choix en partie](scripts/tests/game-launch-browser.cjs).
+
 ## Accueils des onze jeux et couverture d’Inkbound Arena · 30 novembre 2026
 
 Les onze jeux du catalogue présentent une couverture illustrée, le but du jeu, les règles à déplier, les réglages et le bouton **Jouer**. Sur téléphone, les boutons de niveau affichent A1, A2, etc., et le nom du niveau choisi apparaît à côté du libellé. Dans Word Run, les héros, les lieux et l’atelier restent accessibles depuis la préparation. Dans Lexicon Blaster, on peut partir immédiatement en patrouille ou choisir son entraînement et son premier groupe. Dans Grammar Rush, la liste précise les chapitres disponibles pour le joueur.

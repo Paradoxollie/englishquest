@@ -20,12 +20,12 @@ const categories = [
   { type: "ship_skin", name: "Vaisseaux", slot: "Vaisseau" },
 ] as const;
 
-export function ShopSection({ initialKey }: { initialKey?: string }) {
+export function ShopSection({ initialKey, initialCategory = "avatar" }: { initialKey?: string; initialCategory?: ShopItemType }) {
   const state = useWardrobe();
   const router = useRouter();
   const initialItem = state.items.find(item => item.item_key === initialKey);
   const [selectedId, setSelectedId] = useState<string | null>(initialItem?.id ?? null);
-  const [type, setType] = useState<ShopItemType | "all">(initialItem?.item_type ?? "avatar");
+  const [type, setType] = useState<ShopItemType | "all">(initialItem?.item_type ?? initialCategory);
   const [albumKey, setAlbumKey] = useState("");
   const [mine, setMine] = useState(false);
   const catalogue = useRef<HTMLDivElement>(null);

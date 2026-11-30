@@ -24,7 +24,10 @@ export async function purchaseShopItemAction(shopItemId: string): Promise<ShopPu
       return { success: false, error: "L’achat n’a pas pu être confirmé. Tu peux réessayer." };
     }
     const receipt: ShopPurchaseResult = data;
-    if (receipt.success) revalidatePath("/profile");
+    if (receipt.success) {
+      revalidatePath("/profile");
+      if (receipt.purchasedItem?.item_type === "ship_skin") revalidatePath("/play/space-lex");
+    }
     return receipt;
   } catch {
     return { success: false, error: "Impossible de confirmer l’achat pour le moment. Tu peux réessayer." };
@@ -43,7 +46,10 @@ export async function equipItemAction(shopItemId: string | null, itemType: ShopI
       return { success: false, error: "L’équipement n’a pas pu être confirmé. Tu peux réessayer." };
     }
     const receipt: EquipItemResult = data;
-    if (receipt.success) revalidatePath("/profile");
+    if (receipt.success) {
+      revalidatePath("/profile");
+      if (itemType === "ship_skin") revalidatePath("/play/space-lex");
+    }
     return receipt;
   } catch {
     return { success: false, error: "Impossible de confirmer ce changement pour le moment. Tu peux réessayer." };

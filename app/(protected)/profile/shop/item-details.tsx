@@ -140,6 +140,9 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
           <div className="wardrobe-detail-feedback">
             {error && <p role="alert">{error}</p>}
             <p role="status" aria-live="polite">{notice}</p>
+            {worn && item.item_type === "ship_skin" && <Link className="wardrobe-text-link" href="/play/space-lex">Piloter dans Lexicon Blaster</Link>}
+            {worn && item.item_type === "avatar" && item.image_url?.startsWith("/art/personnages/") &&
+              <Link className="wardrobe-text-link" href="/play/word-run">Courir dans Word Run</Link>}
             {unlockedTitles.map(title => (
               <div key={title.id} className="wardrobe-title-gift">
                 <p role="status">Album complété ! Tu as gagné le titre <strong>{title.name}</strong>.</p>

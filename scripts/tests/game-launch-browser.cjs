@@ -149,7 +149,7 @@ async function checkDrawers(settings) {
   }
 }
 
-async function pickAlternative(settings, slug) {
+async function pickAlternative(settings, slug, device) {
   if (slug === "word-run") {
     const level = settings.locator('[data-level="3"]');
     await reveal(level);
@@ -178,7 +178,7 @@ async function pickAlternative(settings, slug) {
     while (await openDrawer.count()) await openDrawer.locator(":scope > summary").click();
     assert.equal(await settings.locator("#crew-choice").innerText(), name + " · " + newPlace);
     assert.equal(await mode.getAttribute("aria-pressed"), "true", "A chosen mode survives closing its drawer");
-    return;
+    return name;
   }
   if (slug === "inkbound-arena") {
     const difficulty = settings.locator('input[value="intermediate"]');
@@ -188,6 +188,13 @@ async function pickAlternative(settings, slug) {
     return;
   }
   if (slug === "space-lex") {
+    const hangar = settings.locator(".ship-hangar");
+    const ship = hangar.locator("select");
+    await reveal(ship);
+    await ship.selectOption({ label: "Comète" });
+    const preview = hangar.locator("summary img");
+    assert.equal(await preview.getAttribute("src"), "/art/collection/vaisseau-comete.webp");
+    await hangar.locator("summary").click();
     await settings.getByLabel("Niveau de la sortie", { exact: true }).selectOption("7");
     const extra = settings.locator(".launch-extra");
     const training = extra.getByLabel("Entraînement", { exact: true });
@@ -197,6 +204,7 @@ async function pickAlternative(settings, slug) {
     await group.selectOption({ index: 1 });
     assert.ok(await group.inputValue(), "The first vocabulary group can be chosen");
     await extra.locator("summary").click();
+    if (device.touch) return;
     const arcade = settings.getByRole("button", { name: /Arcade classique/ });
     await arcade.click();
     assert.equal(await arcade.getAttribute("aria-pressed"), "true");
@@ -220,6 +228,34 @@ async function pickAlternative(settings, slug) {
     return;
   }
   assert.equal(slug, "grammar-rush", "A configurable game offers its real settings");
+}
+
+async function checkArenaTurn(page, game, device) {
+  const { rejectedWords } = await import("./inkbound-mistakes.mjs");
+  const frame = page.locator('iframe[title="Inkbound Arena"][data-screen="battle"]');
+  await frame.waitFor();
+  const board = game.locator("#artboard");
+  const box = await board.boundingBox();
+  assert.ok(box.width >= device.width * (device.touch ? 0.84 : 0.48), "The scene fills the play area");
+  assert.ok(Math.abs(box.width / box.height - 16 / 9) < 0.025, "The stage keeps its painted aspect ratio");
+  const rack = () => game.locator("#tiles button").evaluateAll(tiles => tiles.map(tile => tile.dataset.letter).join(""));
+  const letters = await rack();
+  const [wrong] = rejectedWords(letters, 1);
+  const hp = game.locator("#player-bar");
+  const lives = await hp.evaluate(el => el.value);
+  for (const letter of wrong) await game.locator('#tiles button[data-letter="' + letter + '"]:enabled').first().click();
+  await game.locator("#attack").click();
+  assert.match(await game.locator("#status").innerText(), /−1 PV/);
+  assert.equal(await hp.evaluate(el => el.value), lives - 1);
+  assert.equal(await rack(), letters);
+  await game.locator("#attack").click();
+  assert.equal(await hp.evaluate(el => el.value), lives - 1, "A second submission of the same spelling is free");
+  await game.locator("#draw").click();
+  await game.locator("#review").waitFor();
+  await game.locator("#continue").click();
+  await frame.waitFor();
+  const returned = await board.boundingBox();
+  assert.ok(Math.abs(returned.width - box.width) <= 2, "The stage stays the same size after the word review");
 }
 
 async function launch(page, slug, device) {
@@ -247,9 +283,10 @@ async function launch(page, slug, device) {
   await page.keyboard.press("Enter");
   assert.ok(await rule.evaluate(el => el.open && el.innerText.trim().length > 35), "The instructions open by keyboard");
   const settings = panel.locator(".launch-settings");
+  let selectedHero;
   if (await settings.count()) {
     await checkDrawers(settings);
-    await pickAlternative(settings, slug);
+    selectedHero = await pickAlternative(settings, slug, device);
   }
   else assert.equal(slug, "grammar-rush", "The game exposes a settings section");
   await checkFit(page, panel);
@@ -281,8 +318,20 @@ async function launch(page, slug, device) {
   await button.click();
   await playScreen(page, slug).waitFor();
   assert.equal(await panel.isVisible(), false, "The launch screen gives way to play");
-  if (slug === "word-run") assert.equal((await game.locator("#hud-cefr").innerText()).trim(), "A2+");
-  if (slug === "inkbound-arena") assert.match(await game.locator("#chapter").innerText(), /Act 1\s*\/\s*6/);
+  if (slug === "word-run") {
+    assert.equal((await game.locator("#hud-cefr").innerText()).trim(), "A2+");
+    assert.equal(await game.locator("#stage").getAttribute("aria-label"), "Course avec " + selectedHero);
+  }
+  if (slug === "space-lex") {
+    const ship = game.locator(device.touch ? ".pt-plane" : ".eq-space-ship-img");
+    await ship.waitFor();
+    assert.equal(await ship.getAttribute("src"), "/art/collection/vaisseau-comete.webp");
+    assert.ok(await ship.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+  }
+  if (slug === "inkbound-arena") {
+    assert.match(await game.locator("#chapter").innerText(), /Act 1\s*\/\s*6/);
+    await checkArenaTurn(page, game, device);
+  }
 }
 
 async function classroom(page, slug) {
@@ -307,6 +356,48 @@ async function classroom(page, slug) {
   await playScreen(classroomFrame, slug).waitFor();
   assert.equal(await surface(classroomFrame, slug).locator(".launch-play:visible").count(), 0,
     "The teacher starts the game directly");
+}
+
+async function memberCharacters(page) {
+  const endpoint = origin + "/__launch-character-check";
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route("**/api/word-run/collection", async route => {
+    await gate;
+    await route.fulfill({ json: { member: true, characters: [
+      { id: "rowan", key: "fixture-rowan", playable: true, equipped: true },
+      { id: "k7", key: "fixture-k7", playable: true },
+      { id: "atlas", key: "fixture-atlas", playable: false, level: 5, gold: 100 },
+    ] } });
+  });
+  await page.route(endpoint, route => route.fulfill({ contentType: "text/html; charset=utf-8",
+    body: `<!doctype html><meta charset="utf-8"><iframe title="Word Run" style="width:98%;height:92vh"></iframe>
+    <script>const f=document.querySelector('iframe'),channel='englishquest-word-run-v1';
+    addEventListener('message',e=>{
+      if(e.origin!==location.origin||e.source!==f.contentWindow||e.data?.channel!==channel)return;
+      if(e.data.type==='ready')f.contentWindow.postMessage({channel,type:'configure',mode:'account',storageScope:'collection-test'},location.origin);
+      if(e.data.type==='begin')f.contentWindow.postMessage({channel,type:'started',runId:e.data.runId},location.origin);
+    });f.src='/essais/word-run/index.html?embed=1';</script>` }));
+  const request = page.waitForRequest("**/api/word-run/collection");
+  await page.goto(endpoint);
+  await request;
+  const game = surface(page, "word-run");
+  const start = game.locator("#btn-start");
+  try { assert.ok(await start.isDisabled(), "Play waits for the equipped character"); }
+  finally { release(); }
+  await game.locator("#crew-choice").filter({ hasText: "Rowan" }).waitFor();
+  const locked = game.locator('[data-char="atlas"]');
+  await reveal(locked);
+  await locked.click();
+  assert.ok(await start.isHidden());
+  const shop = game.locator("#crew-shop");
+  assert.equal(await shop.getAttribute("href"), "/profile?objet=fixture-atlas#boutique");
+  assert.equal(await shop.getAttribute("target"), "_top");
+  await game.locator('[data-char="k7"]').click();
+  assert.ok(await shop.isHidden());
+  await start.click();
+  await game.locator("#screen-play").waitFor();
+  assert.equal(await game.locator("#stage").getAttribute("aria-label"), "Course avec K7");
 }
 
 async function check(context, label, work) {
@@ -339,6 +430,7 @@ async function main() {
         for (const slug of filteredGames) {
           await check(context, device.name + "-" + slug, page => launch(page, slug, device));
         }
+        if (!device.touch && filteredGames.includes("word-run")) await check(context, "collection-word-run", memberCharacters);
       } finally { await context.close(); }
     }
     if (process.argv.includes("--classroom")) {

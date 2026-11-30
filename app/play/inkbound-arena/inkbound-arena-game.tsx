@@ -47,8 +47,14 @@ export function InkboundArenaGame({ userId, classroom = false }: { userId: strin
         return;
       }
       if (message.type === "resize") {
-        if (frame.current && Number.isSafeInteger(message.height) && message.height > 0 && message.height < 15000) {
-          frame.current.style.height = Math.max(200, message.height) + "px";
+        const player = frame.current;
+        if (player && Number.isSafeInteger(message.height) && message.height > 0 && message.height < 15000) {
+          const previous = player.dataset.screen;
+          player.dataset.screen = message.screen;
+          player.style.height = Math.max(200, message.height) + "px";
+          if (!classroom && message.screen === "battle" && previous !== "battle") {
+            player.scrollIntoView({ block: "start", behavior: "instant" });
+          }
         }
         return;
       }
@@ -86,6 +92,7 @@ export function InkboundArenaGame({ userId, classroom = false }: { userId: strin
         const evidence: ArenaSubmission = {
           sessionId: completed.sessionId,
           difficulty: run.difficulty,
+          rulesVersion: message.rulesVersion,
           score: message.score,
           initial: message.initial,
           moves: message.moves,

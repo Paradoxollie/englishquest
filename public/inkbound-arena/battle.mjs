@@ -341,7 +341,7 @@ export function submitWord(game, raw) {
   const word = normalise(raw);
   const result = { kind:"invalid", word, points:0, damage:0, basePoints:0, rareBonus:0,
     lengthBonus:0, objectiveBonus:0, comboBonus:0, power:0, counterDamage:0, countered:false,
-    shield:false, newRack:false, bossDefeated:false, finisherBlocked:false, weakHit:false, weakLetter:game.weakLetter, clueWord:game.clueWord, review:null, unknownWord:false, repeatedMiss:false, scorePenalty:0 };
+    shield:false, newRack:false, bossDefeated:false, finisherBlocked:false, weakHit:false, weakLetter:game.weakLetter, clueWord:game.clueWord, review:null, unknownWord:false, repeatedMiss:false, mistakeDamage:0, scorePenalty:0 };
   if (game.status !== "playing") return { ...result, kind:"closed" };
   if (!/^[A-Z]{2,8}$/.test(word)) return result;
   if (game.usedWords.has(word)) return { ...result, kind:"duplicate" };
@@ -351,9 +351,15 @@ export function submitWord(game, raw) {
     result.repeatedMiss = game.triedMisses.has(word);
     if (!result.repeatedMiss) {
       game.triedMisses.add(word);
+      result.mistakeDamage = 1;
+      game.playerHp -= result.mistakeDamage;
       result.scorePenalty = Math.min(game.score,2);
       game.score -= result.scorePenalty;
       game.scorePenalties += result.scorePenalty;
+      if (game.playerHp === 0) {
+        game.status = "lost";
+        result.review = reviewRack(game);
+      }
     }
     return result;
   }

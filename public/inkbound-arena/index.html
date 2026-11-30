@@ -55,6 +55,7 @@
         <summary>Règles du jeu</summary>
         <ul>
           <li>Touche les tuiles ou tape les lettres au clavier. Valide ton mot pour attaquer.</li>
+          <li>Chaque nouveau mot refusé te coûte un point de vie. Tu gardes le tirage pour corriger ton mot.</li>
           <li>Exploite le point faible de ton adversaire. Un indice peut t’aider à trouver un mot.</li>
           <li>Après chaque tirage, découvre d’autres mots possibles et leur sens avant de poursuivre.</li>
         </ul>
@@ -91,7 +92,7 @@
         <p id="weak-rule" hidden></p>
         <div class="play-mat">
           <div id="tiles" role="group" aria-label="Lettres du tirage"></div>
-          <p class="score-rule">Mot refusé par le lexique · jusqu’à 2 points de score en moins.</p>
+          <p class="score-rule">Un nouveau mot refusé coûte 1 PV et jusqu’à 2 points de score.</p>
           <div class="cast-row">
             <div id="word" aria-label="Ton mot anglais" lang="en"></div>
             <button id="erase" type="button" class="quiet" title="Effacer" aria-label="Effacer"><svg viewBox="0 0 24 18" width="22" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 2h12v14H9L2 9zM11 6l6 6m0-6-6 6"/></svg><span>Effacer</span></button>
@@ -142,7 +143,7 @@
   <h2 id="rules-title" lang="en">How to play</h2>
   <p>Compose un mot anglais d’au moins deux lettres avec les huit tuiles du tirage. Touche les lettres ou tape au clavier, puis choisis <b>Lancer le mot</b>. Les lettres rares et les mots longs frappent plus fort.</p>
   <p>Chaque boss vaincu ouvre un nouvel acte. Pour enlever son dernier point de vie, cherche un mot de la longueur indiquée sous la scène, ou plus long. Cette longueur augmente au fil des actes. Un mot trop court peut affaiblir le boss. S’il est déjà à 1 PV, ce coup rapporte zéro point.</p>
-  <p>Chaque mot accepté donne un nouveau tirage. Il peut servir une seule fois dans la partie. Si tu proposes un mot absent du lexique, tu perds 2 points de score. Le score démarre à zéro et reste au minimum à zéro. Chaque orthographe coûte des points une seule fois par tirage. Tu gardes tes lettres et tes points de vie pour réessayer.</p>
+  <p>Chaque mot accepté donne un nouveau tirage. Il peut servir une seule fois dans la partie. Un mot absent du lexique coûte 1 PV, même avec un score à zéro, et jusqu’à 2 points de score. Chaque orthographe est pénalisée une seule fois par tirage. Tant qu’il te reste de la vie, tu peux la corriger avec les mêmes lettres. À zéro PV, la partie est terminée.</p>
   <p><b>Mélanger</b> déplace les mêmes lettres gratuitement. <b>Renouveler</b> change les lettres et déclenche une riposte immédiate.</p>
   <p>Le compte à rebours sous la scène annonce la prochaine riposte. Si ton mot atteint la longueur indiquée au moment où le boss riposte, Ollie bloque jusqu’à deux points de dégâts.</p>
   <p>Au fil des actes, un point faible se dévoile juste avant la riposte. En <span lang="en">Beginner</span> et <span lang="en">Intermediate</span>, utilise la lettre <b>◆</b> dans un mot d’au moins trois lettres. En <span lang="en">Advanced</span>, traduis l’indice français en t’aidant de l’initiale <b>◆</b>. Ces parades peuvent bloquer jusqu’à deux dégâts ou porter le dernier coup.</p>

@@ -46,7 +46,7 @@ const roleLabels: Record<string, string> = {
 export default async function ProfilePage({
   searchParams,
 }: {
-  searchParams: Promise<{ motdepasse?: string; objet?: string }>;
+  searchParams: Promise<{ motdepasse?: string; objet?: string; categorie?: string }>;
 }) {
   const params = await searchParams;
   const user = await getServerUser();
@@ -207,7 +207,8 @@ export default async function ProfilePage({
         </section>
       </div>
 
-      <ShopSection key={params.objet ?? ""} initialKey={params.objet} />
+      <ShopSection key={params.objet ?? params.categorie ?? ""} initialKey={params.objet}
+        initialCategory={params.categorie === "vaisseaux" ? "ship_skin" : "avatar"} />
       <BadgesSection earned={badges.all} stats={badges.stats} />
       {badges.newlyEarned.length > 0 ? <RewardOnMount detail={{ badges: badges.newlyEarned }} /> : null}
 

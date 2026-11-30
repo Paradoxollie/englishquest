@@ -198,6 +198,7 @@ function bootWordRun() {
   let roster = new Map();
   let member = false;
   let collectionUnavailable = false;
+  let waitingForRoster = false;
   let collectionRequest = 0;
   let pickedHero = false;
   let crewPage = Math.floor(CHARACTERS.findIndex(c => c.id === store.character) / 6);
@@ -356,7 +357,7 @@ function bootWordRun() {
     if (siteFrame && site?.mode !== "account") return;
     const request = ++collectionRequest;
     try {
-      const response = await fetch("/api/word-run/collection", { credentials: "same-origin", cache: "no-store" });
+      const response = await fetch("/api/word-run/collection", { credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(10000) });
       if (!response.ok) throw new Error("Collection indisponible");
       const result = await response.json();
       if (request !== collectionRequest) return;
@@ -374,7 +375,12 @@ function bootWordRun() {
       roster.clear();
       member = false;
       collectionUnavailable = true;
+      if (!pickedHero && !starters.has(store.character)) {
+        store.character = "maya";
+        crewPage = 0;
+      }
     }
+    waitingForRoster = false;
     renderCharacterAndShop();
   }
 
@@ -445,11 +451,12 @@ function bootWordRun() {
     const canPlay = canRunAs(curChar.id);
     const entry = roster.get(curChar.id), notice = $("crew-state"), shop = $("crew-shop");
     el.btnStart.hidden = !canPlay;
-    el.btnStart.disabled = siteFrame && (!site?.mode || Boolean(pendingChoice));
+    el.btnStart.disabled = waitingForRoster || (siteFrame && (!site?.mode || Boolean(pendingChoice)));
     shop.hidden = canPlay || site?.mode === "classroom";
     shop.href = entry?.key ? "/profile?objet=" + encodeURIComponent(entry.key) + "#boutique" : "/profile#boutique";
     shop.textContent = member ? "Recruter " + curChar.name + " dans la boutique" : "Ouvrir ma collection";
-    notice.textContent = collectionUnavailable ? "Collection indisponible. Maya et Sam restent jouables." :
+    notice.textContent = waitingForRoster ? "Chargement de tes personnages…" :
+      collectionUnavailable ? "Collection indisponible. Maya et Sam restent jouables." :
       !canPlay && entry ? `Niveau ${entry.level} · ${entry.gold} pièces d’or dans la boutique.` :
       !canPlay ? "Connecte-toi pour retrouver tes personnages." :
       freeRehearsal ? "Essai libre · tous les personnages sont jouables." :
@@ -730,7 +737,7 @@ function bootWordRun() {
   }
 
   function startNewRun() {
-    if (!canRunAs(store.character) || pendingChoice) return;
+    if (waitingForRoster || !canRunAs(store.character) || pendingChoice) return;
     const choice = {
       level: store.level, mode: store.mode, character: store.character, startPlace: store.place,
       boosts: [...selectedBoosts], cost: selectedBoostCost(), cosmetics: [...store.equippedCosmetics],
@@ -786,6 +793,7 @@ function bootWordRun() {
       bank: WORD_RUN_BANK,
     });
 
+    el.stage.setAttribute("aria-label", "Course avec " + run.charSpec.name);
     setScreen("play");
     el.stage.focus({ preventScroll: true });
     const touchDevice = window.matchMedia("(any-pointer: coarse)").matches;
@@ -1021,7 +1029,7 @@ function bootWordRun() {
     if (!btn) return;
     pickedHero = true;
     store.character = btn.dataset.char;
-    saveStore(store);
+    if (canRunAs(store.character)) saveStore(store);
     renderCharacterAndShop();
   });
 
@@ -1353,8 +1361,10 @@ function bootWordRun() {
         storageScope = config.mode === "guest" ? "" : config.storageScope;
         temporaryDraws.clear();
         store = loadStore();
-        crewPage = Math.floor(CHARACTERS.findIndex(c => c.id === store.character) / 6);
         member = config.mode === "account";
+        waitingForRoster = member;
+        if (!member && !canRunAs(store.character)) store.character = "maya";
+        crewPage = Math.floor(CHARACTERS.findIndex(c => c.id === store.character) / 6);
         updateHomeMeta();
         if (config.mode === "classroom") {
           window.addEventListener("pointerdown", prepareMusic, { once: true });

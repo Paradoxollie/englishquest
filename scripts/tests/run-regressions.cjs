@@ -10,6 +10,7 @@ for (const script of [
   'scripts/tests/game-audio-regression.cjs',
   'scripts/tests/score-plausibility-regression.cjs',
   'scripts/tests/word-run-scores.mjs',
+  'scripts/tests/inkbound-mistakes.mjs',
   'scripts/tests/quiz-interaction-regression.cjs',
   'scripts/tests/course-question-invariants.cjs',
   'scripts/tests/atlas-regression.cjs',

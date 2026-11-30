@@ -45,12 +45,12 @@ export function GameShell({ game, mission, isLoggedIn, aside, children }: GameSh
               <h1 className="eq-game-title">{game.name}</h1>
               <p className="eq-game-sub">
                 <b>{presentation.skill}</b>
-                <span> · {presentation.duration}</span>
+                {" "}<span>· {presentation.duration}</span>
               </p>
             </div>
             {art ? (
               <div className="eq-game-head-vignette" aria-hidden="true">
-                <Image src={art} alt="" fill sizes="(max-width: 640px) 30vw, (max-width: 1000px) 32vw, 310px" priority className="object-cover" />
+                <Image src={art} alt="" fill sizes="(max-width: 640px) 35vw, (max-width: 1180px) 43vw, 490px" priority className="object-cover" />
               </div>
             ) : null}
           </div>

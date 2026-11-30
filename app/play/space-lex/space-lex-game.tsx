@@ -2,7 +2,7 @@
 import { recordClassHits } from "@/components/classes/live-activity-events";
 import { recentGameItems, rememberGameItem } from "@/lib/games/recent-items";
 import { SALVO_LEVELS, type SalvoLevel } from "@/lib/games/blaster-levels";
-import { patrolArt } from "@/lib/games/blaster-patrol-art";
+import { patrolShip, starterShip, type BlasterShip } from "@/lib/games/blaster-patrol-art";
 import { knownFrench } from "@/lib/games/blaster-glosses";
 import { focusLabels, groupsAt, launchFamilyFlight, type FamilyFlight, type SortieFocus } from "@/lib/games/blaster-family-flight";
 import { salvoPoints } from "@/lib/games/blaster-salvo-rules";
@@ -15,6 +15,7 @@ import { useRefreshAfterScore } from "@/components/play/use-refresh-after-score"
 /* Lexicon Blaster (Space Lex) : shooter lexical. Le moteur pur est dans lib/games/spaceLexShooter. */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { playSoundEffect } from "@/lib/games/audio";
 import { submitLexiconBlasterScore } from "./actions";
@@ -49,8 +50,6 @@ import {
   advanceDialogue,
   closeDialogue,
 } from "@/lib/games/spaceLexShooter";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import { addCacheBustingIfSupabase } from "@/lib/utils/image-cache";
 import {
   GameEnd,
   GameHud,
@@ -111,7 +110,7 @@ function SpaceShip({
 }: {
   x: number;
   isRunning: boolean;
-  skinImageUrl?: string | null;
+  skinImageUrl: string;
 }) {
   return (
     <div
@@ -124,88 +123,8 @@ function SpaceShip({
         animate={isRunning ? { y: [0, -3, 0] } : { y: 0 }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
       >
-        {skinImageUrl ? (
-          <img
-            src={addCacheBustingIfSupabase(skinImageUrl)}
-            alt=""
-            width={76}
-            height={92}
-            className="eq-space-ship-img"
-          />
-        ) : (
-          <svg
-            width="76"
-            height="92"
-            viewBox="0 0 80 100"
-            className="eq-space-ship-svg"
-          >
-            <defs>
-              <linearGradient id="redMain" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#ff4d4d" />
-                <stop offset="55%" stopColor="#dc2626" />
-                <stop offset="100%" stopColor="#991b1b" />
-              </linearGradient>
-              <linearGradient id="redDark" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#dc2626" />
-                <stop offset="100%" stopColor="#7f1d1d" />
-              </linearGradient>
-              <linearGradient id="goldMain" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#fde047" />
-                <stop offset="50%" stopColor="#f59e0b" />
-                <stop offset="100%" stopColor="#d97706" />
-              </linearGradient>
-              <linearGradient id="goldDark" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#f59e0b" />
-                <stop offset="100%" stopColor="#b45309" />
-              </linearGradient>
-              <radialGradient id="blueGlow" cx="50%" cy="50%">
-                <stop offset="0%" stopColor="#60a5fa" />
-                <stop offset="60%" stopColor="#2563eb" />
-                <stop offset="100%" stopColor="#1e40af" stopOpacity="0.85" />
-              </radialGradient>
-              <linearGradient id="thrustGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#fef08a" />
-                <stop offset="45%" stopColor="#ff8800" />
-                <stop offset="100%" stopColor="#ef4444" />
-              </linearGradient>
-            </defs>
-
-            <rect x="30" y="20" width="20" height="60" fill="url(#redMain)" />
-            <rect x="32" y="22" width="16" height="56" fill="url(#redDark)" />
-            <rect x="36" y="20" width="8" height="60" fill="url(#goldMain)" />
-            <rect x="38" y="22" width="4" height="56" fill="url(#goldDark)" />
-            <polygon points="40,8 46,20 34,20" fill="url(#goldMain)" />
-            <polygon points="40,12 43,20 37,20" fill="url(#goldDark)" />
-            <ellipse cx="40" cy="35" rx="10" ry="14" fill="#1e293b" />
-            <ellipse cx="40" cy="35" rx="8" ry="12" fill="#334155" />
-            <ellipse cx="40" cy="35" rx="10" ry="14" fill="none" stroke="url(#goldMain)" strokeWidth="2" />
-            <ellipse cx="38" cy="32" rx="3" ry="4" fill="#93c5fd" opacity="0.4" />
-            <polygon points="20,45 10,65 20,70 30,50" fill="url(#redMain)" />
-            <polygon points="60,45 70,65 60,70 50,50" fill="url(#redMain)" />
-            <polygon points="20,45 10,65 12,66 22,46" fill="url(#goldMain)" />
-            <polygon points="60,45 70,65 68,66 58,46" fill="url(#goldMain)" />
-            <rect x="22" y="48" width="6" height="18" fill="url(#goldDark)" />
-            <rect x="52" y="48" width="6" height="18" fill="url(#goldDark)" />
-            <circle cx="25" cy="55" r="6" fill="url(#blueGlow)" />
-            <circle cx="55" cy="55" r="6" fill="url(#blueGlow)" />
-            <circle cx="25" cy="55" r="2.2" fill="#bfdbfe" />
-            <circle cx="55" cy="55" r="2.2" fill="#bfdbfe" />
-            <circle cx="30" cy="75" r="5" fill="#1f2937" />
-            <circle cx="50" cy="75" r="5" fill="#1f2937" />
-            <polygon points="30,80 25,95 30,90 35,95" fill="url(#redMain)" />
-            <polygon points="50,80 45,95 50,90 55,95" fill="url(#redMain)" />
-            {isRunning && (
-              <>
-                <ellipse cx="30" cy="86" rx="4" ry="10" fill="url(#thrustGradient)" opacity="0.95">
-                  <animate attributeName="ry" values="9;14;9" dur="0.24s" repeatCount="indefinite" />
-                </ellipse>
-                <ellipse cx="50" cy="86" rx="4" ry="10" fill="url(#thrustGradient)" opacity="0.95">
-                  <animate attributeName="ry" values="9;14;9" dur="0.24s" repeatCount="indefinite" />
-                </ellipse>
-              </>
-            )}
-          </svg>
-        )}
+        <img src={skinImageUrl} alt="" width={76} height={92} className="eq-space-ship-img"
+          onError={e => { if (e.currentTarget.getAttribute("src") !== patrolShip.image) e.currentTarget.src = patrolShip.image; }} />
       </motion.div>
     </div>
   );
@@ -270,14 +189,14 @@ function powerUpLabel(type: PowerUpType): string {
 export function SpaceLexGame({
   isLoggedIn,
   missionTarget,
-  initialShipSkinImageUrl,
-  initialShipIsEquipped = Boolean(initialShipSkinImageUrl),
+  ships = [patrolShip, starterShip],
+  equippedShipId = patrolShip.id,
   suggestedLevel,
 }: {
   isLoggedIn: boolean;
   missionTarget: number | null;
-  initialShipSkinImageUrl?: string | null;
-  initialShipIsEquipped?: boolean;
+  ships?: BlasterShip[];
+  equippedShipId?: string;
   suggestedLevel: GameLevel | null;
 }) {
   const [level, setLevel] = useState<GameLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
@@ -291,10 +210,22 @@ export function SpaceLexGame({
   const [gameState, setGameState] = useState(() => createGameState(suggestedLevel ?? DEFAULT_GAME_LEVEL, 0));
   const theme = gameState?.isRunning ? gameState.mission?.theme : null;
   useEffect(() => { if (theme) rememberGameItem("space-lex", theme); }, [theme]);
-  const [shipSkinImageUrl, setShipSkinImageUrl] = useState<string | null>(
-    initialShipSkinImageUrl ?? null
-  );
-  const [shipIsEquipped, setShipIsEquipped] = useState(initialShipIsEquipped);
+  const [shipChoice, setShipChoice] = useState<{id:string; equipped:string} | null>(null);
+  const selectedShip = ships.find(ship => ship.id === (shipChoice?.equipped === equippedShipId ? shipChoice.id : equippedShipId)) ?? patrolShip;
+  const [shipInFlight, setShipInFlight] = useState(patrolShip);
+  const router = useRouter();
+  const preparing = !flight && !gameState.isRunning && !debrief;
+  useEffect(() => {
+    if (!isLoggedIn || !preparing) return;
+    const onReturn = () => { if (document.visibilityState === "visible") router.refresh(); };
+    const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) router.refresh(); };
+    document.addEventListener("visibilitychange", onReturn);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      document.removeEventListener("visibilitychange", onReturn);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, [isLoggedIn, preparing, router]);
   const [isPaused, setIsPaused] = useState(false);
   const [autoFire, setAutoFire] = useState(false);
   const [backgroundFlash, setBackgroundFlash] = useState<"green" | "red" | null>(null);
@@ -366,62 +297,6 @@ export function SpaceLexGame({
     return () => observer.disconnect();
   }, [visibleWordIds]);
 
-  // Load ship skin only when not injected by server page
-  useEffect(() => {
-    if (initialShipSkinImageUrl !== undefined) {
-      return;
-    }
-    let cancelled = false;
-    async function loadShipSkin() {
-      const supabase = createSupabaseBrowserClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (user) {
-        const { data: equippedItems } = await supabase
-          .from("user_equipped_items")
-          .select("equipped_ship_skin_id")
-          .eq("user_id", user.id)
-          .maybeSingle();
-
-        if (equippedItems?.equipped_ship_skin_id) {
-          const { data: skin } = await supabase
-            .from("shop_items")
-            .select("image_url")
-            .eq("id", equippedItems.equipped_ship_skin_id)
-            .eq("is_active", true)
-            .maybeSingle();
-
-          if (!cancelled && skin?.image_url) {
-            setShipSkinImageUrl(skin.image_url);
-            setShipIsEquipped(true);
-            return;
-          }
-        }
-      }
-
-      const { data: defaultSkin } = await supabase
-        .from("shop_items")
-        .select("image_url")
-        .eq("item_type", "ship_skin")
-        .eq("is_active", true)
-        .eq("is_public", true)
-        .eq("price_gold", 0)
-        .eq("required_level", 1)
-        .order("display_order")
-        .limit(1)
-        .maybeSingle();
-
-      if (!cancelled && defaultSkin?.image_url) {
-        setShipSkinImageUrl(defaultSkin.image_url);
-      }
-    }
-    loadShipSkin();
-    return () => {
-      cancelled = true;
-    };
-  }, [initialShipSkinImageUrl]);
 
   useEffect(() => {
     const checkMobile = () =>
@@ -598,6 +473,7 @@ export function SpaceLexGame({
   // Start / replay helpers
   const handleStartGame = useCallback(() => {
     sessionRef.current += 1;
+    setShipInFlight(selectedShip);
     gameSession.begin();
     const recent = recentGameItems("space-lex");
     const newState = mode === "arcade" ? startGame(createGameState(level), recent) : createGameState(level);
@@ -616,7 +492,7 @@ export function SpaceLexGame({
     setScoreResult(null);
     setRewardError(null);
     setSubmitStatus("idle");
-  }, [gameSession, level, mode, salvoLevel, focus, firstGroup]);
+  }, [gameSession, level, mode, salvoLevel, focus, firstGroup, selectedShip]);
 
   function finishSalvos(result: FamilyFlight) {
     const words = Object.values(result.memory);
@@ -905,7 +781,7 @@ export function SpaceLexGame({
     pointerDownRef.current = false;
   }, []);
 
-  if (flight) return <BlasterSalvoFlight initial={flight} shipImage={shipIsEquipped ? shipSkinImageUrl : null}
+  if (flight) return <BlasterSalvoFlight initial={flight} shipImage={shipInFlight.image}
     missionTarget={missionTarget} onFinish={finishSalvos} onLeave={handleResetToSetup} />;
 
   // Start screen
@@ -962,11 +838,19 @@ export function SpaceLexGame({
             </div>
           </details></>}
         </div>
-        {mode === "salves" && isLoggedIn && <div className="pt-hangar">
-          <img src={shipIsEquipped && shipSkinImageUrl ? addCacheBustingIfSupabase(shipSkinImageUrl) : patrolArt.ship} width="42" height="42" alt="" />
-          <span>{shipIsEquipped ? "Ton vaisseau équipé" : "Ton patrouilleur"}</span>
-          <a href="/profile#boutique">Mon vestiaire</a>
-        </div>}
+        <details className="launch-rules ship-hangar">
+          <summary><img src={selectedShip.image} alt="" width="40" height="40"
+            onError={e => { if (e.currentTarget.getAttribute("src") !== patrolShip.image) e.currentTarget.src = patrolShip.image; }} />
+            <span>Vaisseau <strong>{selectedShip.name}</strong></span></summary>
+          <div className="drawer-body">
+            <label className="launch-select"><span>Vaisseau de cette partie</span>
+              <select value={selectedShip.id} onChange={e => setShipChoice({ id:e.target.value, equipped:equippedShipId })}>
+                {ships.map(ship => <option key={ship.id} value={ship.id}>{ship.name}</option>)}
+              </select>
+            </label>
+            {isLoggedIn && <a className="launch-text-action" href="/profile?categorie=vaisseaux#boutique">Ouvrir mes vaisseaux dans la collection</a>}
+          </div>
+        </details>
         {mode === "arcade" && <><LevelPicker
           value={level}
           onChange={(next) => {
@@ -1336,7 +1220,7 @@ export function SpaceLexGame({
         <SpaceShip
           x={gameState.shipX}
           isRunning={gameState.isRunning && !isPaused}
-          skinImageUrl={shipSkinImageUrl}
+          skinImageUrl={shipInFlight.image}
         />
 
         {/* Dialogue Briefing Overlay */}
