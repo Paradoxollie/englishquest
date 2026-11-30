@@ -172,9 +172,11 @@ async function pickAlternative(settings, slug) {
     assert.ok((await settings.locator("#crew-choice").innerText()).includes(name), "The chosen hero is named on the closed drawer");
     const place = await settings.locator("#place-name").innerText();
     await settings.locator("#place-next").click();
-    assert.notEqual(await settings.locator("#place-name").innerText(), place);
+    const newPlace = await settings.locator("#place-name").innerText();
+    assert.notEqual(newPlace, place);
     const openDrawer = settings.locator("details[open]").first();
     while (await openDrawer.count()) await openDrawer.locator(":scope > summary").click();
+    assert.equal(await settings.locator("#crew-choice").innerText(), name + " · " + newPlace);
     assert.equal(await mode.getAttribute("aria-pressed"), "true", "A chosen mode survives closing its drawer");
     return;
   }
@@ -287,7 +289,7 @@ async function classroom(page, slug) {
   const endpoint = origin + "/__launch-classroom-check";
   await page.route(endpoint, route => route.fulfill({
     contentType: "text/html; charset=utf-8",
-    body: `<!doctype html><html lang="fr"><title>Classe</title><meta name="viewport" content="width=device-width,initial-scale=1">
+    body: `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Classe</title><meta name="viewport" content="width=device-width,initial-scale=1">
     <style>body{margin:0}iframe{border:0;width:100%;height:90dvh}</style><main></main><script>
     const path = ${JSON.stringify("jeu/" + slug)}, f = document.createElement('iframe');
     f.title = 'Activité'; f.src = '/activite-classe/' + path;
@@ -299,6 +301,7 @@ async function classroom(page, slug) {
   await page.goto(endpoint);
   await page.waitForFunction(() => window.ready, undefined, { timeout: 50000 });
   const classroomFrame = page.frameLocator('iframe[title="Activité"]');
+  await classroomFrame.locator(".eq-live-preparing").waitFor();
   assert.equal(await classroomFrame.locator(".eq-game-play,iframe[title='Word Run'],iframe[title='Inkbound Arena']").count(), 0);
   await page.evaluate(() => window.activate());
   await playScreen(classroomFrame, slug).waitFor();

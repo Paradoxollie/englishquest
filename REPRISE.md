@@ -4,13 +4,13 @@
 
 ## Accueils des onze jeux et couverture d’Inkbound Arena · 30 novembre 2026
 
-La version locale présente, pour chacun des onze jeux du catalogue, une couverture illustrée, le but du jeu, les règles à déplier, les réglages et le bouton **Jouer**. Sur téléphone, les boutons de niveau affichent A1, A2, etc., et le nom du niveau choisi apparaît à côté du libellé. Dans Word Run, les héros, les lieux et l’atelier restent accessibles depuis la préparation. Dans Lexicon Blaster, on peut partir immédiatement en patrouille ou choisir son entraînement et son premier groupe. Dans Grammar Rush, la liste précise les chapitres disponibles pour le joueur.
+Les onze jeux du catalogue présentent une couverture illustrée, le but du jeu, les règles à déplier, les réglages et le bouton **Jouer**. Sur téléphone, les boutons de niveau affichent A1, A2, etc., et le nom du niveau choisi apparaît à côté du libellé. Dans Word Run, les héros, les lieux et l’atelier restent accessibles depuis la préparation. Dans Lexicon Blaster, on peut partir immédiatement en patrouille ou choisir son entraînement et son premier groupe. Dans Grammar Rush, la liste précise les chapitres disponibles pour le joueur.
 
 La carte du catalogue et la page d’Inkbound Arena utilisent [la nouvelle couverture](public/inkbound-arena/art/arena-cover-print.webp). Ollie est une petite chihuahua noire à poil long. Le dragon plié, les rideaux du théâtre, les hachures et la trame d’impression reprennent le dessin des autres cartes. Le choix de difficulté reste stable quand on ouvre les règles de l’arène sur ordinateur.
 
 Les onze jeux ont été lancés en invité dans Chromium et WebKit, en clair à 1 280 × 800 et en sombre à 390 × 844, avec un contrôle de largeur à 320 pixels. Les règles s’ouvrent au clavier et les contrôles de contraste passent sur les écrans testés. Les onze activités de classe ont démarré au signal du professeur. La victoire d’un compte de test simulé dans l’arène, le renvoi du même score et une course tactile hors connexion sous WebKit ont aussi été vérifiés. [Essai des accueils](scripts/tests/game-launch-browser.cjs).
 
-La compilation et les régressions du projet passent. Dernière révision publique vérifiée avant cette livraison : `0b77274`. La mise en ligne des accueils reste à confirmer, de même que le confort au pouce sur un téléphone physique.
+Depuis le catalogue public, une partie d’Inkbound Arena en difficulté intermédiaire a atteint le premier des six actes. Dans Word Run, Sam a commencé une course A2+ aux Archives royales. Le résumé « Héros et lieu » affiche le lieu choisi dès qu’on utilise les flèches. La compilation et les régressions du projet passent. Le confort au pouce reste à confirmer sur un téléphone physique. [Catalogue public](https://englishquest-omega.vercel.app/play) · [Révision des onze accueils](https://github.com/Paradoxollie/englishquest/commit/6f64d6bfb1db6c2a65c17a0b81c14b4dd7646ca9).
 
 ## Word Run sur English Quest · 30 novembre 2026
 

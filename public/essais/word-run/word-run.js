@@ -5131,7 +5131,7 @@ function bootWordRun() {
   function changeStartPlace(direction) {
     const index = BIOMES.findIndex(place => place.id === store.place);
     store.place = BIOMES[(index + direction + BIOMES.length) % BIOMES.length].id;
-    showStartPlace();
+    updateHomeMeta();
     saveStore(store);
   }
 
