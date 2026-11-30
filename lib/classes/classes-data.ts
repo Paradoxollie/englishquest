@@ -7,7 +7,7 @@ import { chapters, getChapterForCourse, getCourseShortName } from "@/lib/courses
 import { getCourseById } from "@/lib/courses/data";
 import { decodeCourseMissionTelemetry, isCoursePlacementSkip } from "@/lib/courses/mission-telemetry";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getServerUser } from "@/lib/supabase/auth-cache";
 import type { ProfileRole } from "@/types/profile";
 import {
   averageOf,
@@ -71,10 +71,7 @@ const PAGE_SIZE = 1000;
 
 /** Compte connecté et rôle, lus une fois par requête. */
 export const getViewer = cache(async (): Promise<Viewer | null> => {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getServerUser();
   if (!user) return null;
 
   const admin = createSupabaseAdminClient();

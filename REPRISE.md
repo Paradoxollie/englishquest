@@ -2,6 +2,12 @@
 
 **Mise à jour du lundi 30 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Connexion et espace professeur · 30 novembre 2026
+
+Après une connexion, l’accueil pouvait afficher l’or et l’XP alors que la barre du haut utilisait encore la session invitée de l’onglet. La barre relit la session après la navigation et reprend le profil vérifié par le serveur. Elle conserve le dernier rôle confirmé lors d’une erreur de lecture passagère. Quand une page nécessite le renouvellement de la session, le serveur transmet les cookies renouvelés à la page et au navigateur.
+
+Avec des comptes fictifs, le test reproduit l’absence d’« Espace prof » sur l’ancienne version. Le correctif affiche le lien professeur dès l’arrivée sur l’accueil, réserve ce lien au rôle correspondant et remet le menu invité après déconnexion. Les cookies d’une session expirée sont renouvelés, puis réutilisés à la requête suivante. Il reste à confirmer le résultat sur le navigateur d’un des professeurs concernés. [Essai de connexion](scripts/tests/auth-session-regression.cjs)
+
 ## Fréquentation et banque des cours plus légères · 30 novembre 2026
 
 Les pages comptées transmettent leur visite à Supabase en arrière-plan depuis le traitement de la page. La migration `20261130152249_record_site_visit.sql` regroupe le contrôle des doublons et l’enregistrement en une seule commande. Une même page ouverte depuis le même réseau dans les 30 secondes compte une fois, y compris lors d’arrivées simultanées. Les fichiers statiques sont servis directement. Les vues, les réseaux distincts, la provenance et les ouvertures par jeu conservent leur historique. Les parties commencées et terminées et les scores ont leurs propres compteurs.

@@ -16,6 +16,7 @@ for (const script of [
   'scripts/tests/atlas-regression.cjs',
   'scripts/tests/exercise-invariants.cjs',
   'scripts/tests/auth-pagination-regression.cjs',
+  'scripts/tests/auth-session-regression.cjs',
   'scripts/tests/contact-followups-postgres.cjs',
   'scripts/tests/rewards-regression.cjs',
   'scripts/tests/collection-shop-postgres.cjs',

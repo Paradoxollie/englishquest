@@ -114,6 +114,7 @@ export function AppHeader() {
   const { user, loading } = useAuth();
   const userId = user?.id ?? null;
   const pathname = usePathname();
+  const isAuthPage = pathname.startsWith("/auth/");
   const router = useRouter();
   const [accountHeader, setAccountHeader] = useState<{ userId: string; state: HeaderState } | null>(null);
   const headerState = accountHeader && accountHeader.userId === userId ? accountHeader.state : guestHeaderState;
@@ -124,10 +125,10 @@ export function AppHeader() {
     let controller: AbortController | null = null;
     let lastChecked = 0;
     let retryTimer: number | undefined;
-    let retried = false;
 
-    async function loadHeaderState() {
+    async function loadHeaderState(allowRetry = true) {
       lastChecked = Date.now();
+      window.clearTimeout(retryTimer);
       controller?.abort();
       const request = new AbortController();
       controller = request;
@@ -141,23 +142,20 @@ export function AppHeader() {
 
         const data = (await response.json()) as HeaderState;
 
-        if (!request.signal.aborted) {
+        if (request.signal.aborted) return;
+        if (data.isAuthenticated && data.role) {
           setAccountHeader({ userId: account, state: data });
-          if (!data.role && !retried) retryOnce();
+          return;
         }
       } catch {
-        if (!request.signal.aborted) {
-          setAccountHeader(current => current?.userId === account ? current : {
-            userId: account, state: { ...guestHeaderState, isAuthenticated: true },
-          });
-          if (!retried) retryOnce();
-        }
+        // Garde le dernier profil confirmé pendant une indisponibilité passagère.
       }
-    }
 
-    function retryOnce() {
-      retried = true;
-      retryTimer = window.setTimeout(loadHeaderState, 2500);
+      if (request.signal.aborted) return;
+      setAccountHeader(current => current?.userId === account ? current : {
+        userId: account, state: { ...guestHeaderState, isAuthenticated: true },
+      });
+      if (allowRetry) retryTimer = window.setTimeout(() => void loadHeaderState(false), 2500);
     }
 
     void loadHeaderState();
@@ -183,7 +181,7 @@ export function AppHeader() {
       window.removeEventListener("online", handleRefresh);
       document.removeEventListener("visibilitychange", onReturn);
     };
-  }, [userId]);
+  }, [isAuthPage, userId]);
 
   const handleLogout = async () => {
     await logoutAction();

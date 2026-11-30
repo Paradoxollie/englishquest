@@ -8,5 +8,7 @@ export const revalidate = 0;
 export async function GET() {
   const user = await getServerUser();
   const headerState = await getHeaderState(user?.id ?? null);
-  return NextResponse.json(headerState);
+  return NextResponse.json(headerState, {
+    headers: { "Cache-Control": "private, no-store" },
+  });
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import type { User } from "@supabase/supabase-js";
+import { isAuthRetryableFetchError, type User } from "@supabase/supabase-js";
 
 type AuthContextType = {
   user: User | null;
@@ -15,59 +15,71 @@ const AuthContext = createContext<AuthContextType>({ user: null, loading: true }
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const pathname = usePathname();
   const router = useRouter();
   const lastUserIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
+    let revision = 0;
     const supabase = createSupabaseBrowserClient();
 
-    const checkSession = async () => {
+    function updateUser(nextUser: User | null, refreshPage: boolean) {
+      const nextUserId = nextUser?.id ?? null;
+      const changed = lastUserIdRef.current !== nextUserId;
+      lastUserIdRef.current = nextUserId;
+      setUser((previous) => previous?.id === nextUser?.id && previous?.updated_at === nextUser?.updated_at ? previous : nextUser);
+      setLoading(false);
+      if (refreshPage && changed) router.refresh();
+    }
+
+    async function checkSession(refreshPage = false) {
+      const read = ++revision;
       try {
         const {
           data: { session },
           error,
         } = await supabase.auth.getSession();
-        if (!isMounted) return;
-        if (error) {
-          console.error("Session error:", error);
+        if (!isMounted || read !== revision) return;
+        if (isAuthRetryableFetchError(error)) {
+          setLoading(false);
+          return;
         }
-        const nextUser = session?.user ?? null;
-        lastUserIdRef.current = nextUser?.id ?? null;
-        setUser(nextUser);
-        setLoading(false);
+        updateUser(session?.user ?? null, refreshPage);
       } catch (error) {
         console.error("Error checking session:", error);
-        if (isMounted) {
-          setLoading(false);
-        }
+        if (isMounted && read === revision) setLoading(false);
       }
-    };
-
-    void checkSession();
+    }
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!isMounted) return;
-      const nextUser = session?.user ?? null;
-      const nextUserId = nextUser?.id ?? null;
-      const prevUserId = lastUserIdRef.current;
-      lastUserIdRef.current = nextUserId;
-
-      setUser((prev) => (prev?.id === nextUserId && prev?.updated_at === nextUser?.updated_at ? prev : nextUser));
-      setLoading(false);
-
-      if (event === "SIGNED_IN" && prevUserId !== nextUserId) {
-        router.refresh();
-      }
+      if (!isMounted || event === "INITIAL_SESSION") return;
+      revision += 1;
+      updateUser(session?.user ?? null, event === "SIGNED_IN" || event === "SIGNED_OUT");
     });
+
+    // Les actions serveur changent les cookies sans émettre d'événement Supabase dans cet onglet.
+    void checkSession();
+    const onReturn = () => {
+      if (document.visibilityState === "visible") void checkSession(true);
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) onReturn();
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("online", onReturn);
 
     return () => {
       isMounted = false;
-      subscription?.unsubscribe();
+      subscription.unsubscribe();
+      document.removeEventListener("visibilitychange", onReturn);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("online", onReturn);
     };
-  }, [router]);
+  }, [pathname, router]);
 
   return (
     <AuthContext.Provider value={{ user, loading }}>
@@ -83,4 +95,3 @@ export function useAuth() {
   }
   return context;
 }
-

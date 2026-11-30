@@ -1,6 +1,7 @@
 import type { NextFetchEvent, NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { REQUEST_PATH_HEADER } from "@/lib/navigation/safe-next";
+import { forwardWithSupabaseSession } from "@/lib/supabase/refresh-session";
 import { recordSiteVisit } from "@/lib/traffic/site-visit";
 
 function isLiveClassPath(pathname: string) {
@@ -39,19 +40,21 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     path.searchParams.delete("_rsc");
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set(REQUEST_PATH_HEADER, path.pathname + path.search);
-    return NextResponse.next({ request: { headers: requestHeaders } });
+    return request.method === "GET"
+      ? forwardWithSupabaseSession(request, requestHeaders)
+      : NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const authNext = pathname.startsWith("/auth/") ? request.nextUrl.searchParams.get("next") : null;
   if (isLearningReportPath(pathname) || (authNext && isLearningReportPath(authNext.split("?")[0]))) {
-    const response = forwardPage();
+    const response = await forwardPage();
     response.headers.set("Referrer-Policy", "no-referrer");
     response.headers.set("Cache-Control", "private, no-store");
     return response;
   }
   if (isLiveClassPath(pathname) || request.cookies.has("eq-class-guest") ||
       (authNext && /^\/(?:rejoindre|direct)(?:[/?]|$)/.test(authNext))) {
-    const response = forwardPage();
+    const response = await forwardPage();
     response.headers.set("Referrer-Policy", "no-referrer");
     return response;
   }

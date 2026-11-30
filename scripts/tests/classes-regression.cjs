@@ -235,6 +235,7 @@ function loadServer(db, session) {
       revalidatePath: (pathName) => revalidated.push(pathName),
     },
     "@/lib/supabase/admin": { createSupabaseAdminClient: () => db.client },
+    "@/lib/supabase/auth-cache": { getServerUser: async () => session.userId ? { id: session.userId } : null },
     "@/lib/supabase/server": {
       createSupabaseServerClient: async () => ({
         auth: { getUser: async () => ({ data: { user: session.userId ? { id: session.userId } : null } }) },
@@ -870,6 +871,9 @@ function inDays(days) {
       if (name === "next/server") return { NextResponse };
       if (name === "@/lib/navigation/safe-next") return safeNext;
       if (name === "@/lib/traffic/site-visit") return visitModule;
+      if (name === "@/lib/supabase/refresh-session") {
+        return { forwardWithSupabaseSession: (_request, headers) => NextResponse.next({ request: { headers } }) };
+      }
       return pureResolver(name);
     });
     const site = "https://example.invalid";
