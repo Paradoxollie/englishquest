@@ -62,13 +62,28 @@ function buildAnswerBook(bank, level, mode) {
   return book;
 }
 
+function waitForTrackTime(stage, ms) {
+  // The game counts at most 50 ms per rendered frame on slower devices.
+  return stage.evaluate((element, duration) => new Promise(resolve => {
+    let previous = performance.now(), elapsed = 0;
+    function tick(now) {
+      elapsed += Math.min(50, Math.max(0, now - previous));
+      previous = now;
+      if (elapsed >= duration || !element.isConnected) resolve();
+      else requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }), ms);
+}
+
 async function chooseLane(page, game, lane, touch) {
   // The opening in both tested modes starts on ground. Each full jump lands
   // on the next sign platform. A regular press is sufficient to complete it.
   if (lane === 2) return;
-  await page.waitForTimeout(950);
   const stage = game.locator("#stage");
   await stage.scrollIntoViewIfNeeded();
+  await stage.focus();
+  await waitForTrackTime(stage, 950);
   const box = await stage.boundingBox();
   const point = { x:box.x + box.width * 0.82, y:box.y + box.height * 0.69 };
   const input = touch ? await page.context().newCDPSession(page) : null;
@@ -76,10 +91,10 @@ async function chooseLane(page, game, lane, touch) {
     for (let jumps = 0; jumps < 2 - lane; jumps++) {
       if (input) await input.send("Input.dispatchTouchEvent", {type:"touchStart", touchPoints:[point]});
       else await page.keyboard.down("ArrowUp");
-      await page.waitForTimeout(350);
+      await waitForTrackTime(stage, 350);
       if (input) await input.send("Input.dispatchTouchEvent", {type:"touchEnd", touchPoints:[]});
       else await page.keyboard.up("ArrowUp");
-      await page.waitForTimeout(450);
+      await waitForTrackTime(stage, 450);
     }
   } finally { await input?.detach(); }
 }
@@ -121,8 +136,10 @@ async function play(page, origin, bank, { level, mode, connected = false, mobile
   assert.equal(choices.length, 3);
   assert.equal(correct.length, 1);
   await chooseLane(page, game, choices.indexOf(correct[0]), mobile);
-  await game.locator("#hero-bubble.is-focus").waitFor({state:"hidden", timeout:45000});
-  assert.equal(await game.locator("#coach-modal").isVisible(),false,"The chosen sign was reached");
+  await game.locator("#hero-bubble:not(.is-focus), #coach-modal:not([hidden]), #pause-modal:not([hidden])").first().waitFor({timeout:90000});
+  assert.equal(await game.locator("#coach-modal").isVisible(), false,
+    "The chosen sign was reached. " + await game.locator("#coach-chosen").textContent());
+  assert.equal(await game.locator("#pause-modal").isVisible(), false, "The run stayed in the foreground");
   await game.locator("#btn-pause").click();
   assert.match(await game.locator("#pause-summary").innerText(),/min \d\d s/);
   let lostAcknowledgement = false;
@@ -172,15 +189,16 @@ async function play(page, origin, bank, { level, mode, connected = false, mobile
       ["/leaderboard","word-run",bucket(level),mode]);
     await game.locator("#run-ranking").click();
     await page.waitForURL(u => u.pathname === "/leaderboard");
-    const panel = page.locator(".eq-board-panel");
+    const panel = page.locator(".eq-board-panel:visible");
     await panel.getByRole("heading",{name:"Word Run",exact:true}).waitFor();
     assert.equal(await panel.getByRole("tab",{name:levels[level],exact:true}).getAttribute("aria-selected"),"true");
     const modeSelect = panel.getByRole("combobox",{name:"Parcours",exact:true});
     assert.equal(await modeSelect.inputValue(),mode);
-    const myBest = panel.locator(".eq-game-board-me .eq-num");
+    const myRecord = panel.getByRole("paragraph").filter({hasText:/Ton record/});
+    const myBest = myRecord.locator("b.eq-num");
     await myBest.waitFor();
     assert.equal(asNumber(await myBest.innerText()),score);
-    assert.match(await panel.locator(".eq-game-board-me").innerText(), /place sur/);
+    assert.match(await myRecord.innerText(), /place sur/);
     // An untouched level in the same activity must not inherit this player's score.
     const untouched = level === 1 ? 2 : 1;
     await panel.getByRole("tab",{name:levels[untouched],exact:true}).click();
