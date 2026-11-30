@@ -9,6 +9,8 @@ const Module = require("node:module");
 const crypto = require("node:crypto");
 const ts = require("typescript");
 
+globalThis.AsyncLocalStorage ??= require("node:async_hooks").AsyncLocalStorage;
+
 const root = path.resolve(__dirname, "../..");
 
 function compile(filename) {
@@ -847,34 +849,81 @@ function inDays(days) {
 
   await test("Live rooms, projections and private invitation referrers stay out of visit statistics", async () => {
     const { NextRequest, NextResponse } = require("next/server");
-    const { proxy } = loadTs("proxy.ts", name => {
+    const requests = [];
+    const visitModule = loadTs("lib/traffic/site-visit.ts", name => {
+      if (name === "server-only") return {};
+      if (name === "node:crypto") return crypto;
+      if (name === "@/lib/supabase/admin") {
+        return {
+          createSupabaseAdminClient: () => ({
+            rpc(routine, payload) {
+              assert.equal(routine, "record_site_visit");
+              requests.push(payload);
+              return { abortSignal: async () => ({ data: true, error: null }) };
+            },
+          }),
+        };
+      }
+      return pureResolver(name);
+    });
+    const { proxy, config } = loadTs("proxy.ts", name => {
       if (name === "next/server") return { NextResponse };
       if (name === "@/lib/navigation/safe-next") return safeNext;
+      if (name === "@/lib/traffic/site-visit") return visitModule;
       return pureResolver(name);
     });
     const site = "https://example.invalid";
-    const requests = [];
-    const fetchBefore = globalThis.fetch;
-    globalThis.fetch = async (_url, { headers, body }) => {
-      requests.push({ referer: headers.referer, ...JSON.parse(body) });
-      return new Response();
+    const visit = async (path, headers = {}) => {
+      const background = [];
+      const request = new NextRequest(site + path, {
+        headers: { "user-agent": "Test browser", "x-forwarded-for": "192.0.2.4", ...headers },
+      });
+      const response = await proxy(request, { waitUntil: promise => background.push(promise) });
+      await Promise.all(background);
+      return response;
     };
-    try {
-      const visit = (path, referer = "") => proxy(new NextRequest(site + path, { headers: { referer } }));
-      const pupil = "/direct/" + CLASS_A;
-      const teacher = "/teachers/classe/" + CLASS_A + "/direct";
-      for (const path of [pupil, teacher, teacher + "?projection=1", "/activite-classe/cours/1"]) {
-        assert.equal((await visit(path)).headers.get("referrer-policy"), "no-referrer");
-      }
-      assert.equal(requests.length, 0);
-      const invitation = "/rejoindre?code=KM47RT";
-      for (const path of [pupil, teacher, invitation, "/auth/login?next=" + encodeURIComponent(pupil), "/auth/signup?next=" + encodeURIComponent(invitation)]) {
-        await visit("/home", site + path);
-        assert.deepEqual(requests.at(-1), { path: "/home", referrer: null, referer: "" });
-      }
-      await visit("/essayer", "https://public.example/article");
-      assert.deepEqual(requests.at(-1), { path: "/essayer", referrer: "https://public.example/article", referer: "https://public.example/article" });
-    } finally { globalThis.fetch = fetchBefore; }
+    const pupil = "/direct/" + CLASS_A;
+    const teacher = "/teachers/classe/" + CLASS_A + "/direct";
+    const report = "/dashboard/suivi/" + CLASS_A;
+    for (const path of [pupil, teacher, teacher + "?projection=1", report, "/activite-classe/cours/1"]) {
+      assert.equal((await visit(path)).headers.get("referrer-policy"), "no-referrer");
+    }
+    await visit("/play/word-run", { cookie: "eq-class-guest=fixture" });
+    await visit("/play/word-run", { "sec-purpose": "prefetch" });
+    await visit("/play/word-run", { "user-agent": "Playwright" });
+    await visit("/play/word-run", { "x-forwarded-for": "127.0.0.1" });
+    assert.equal(requests.length, 0);
+
+    const invitation = "/rejoindre?code=KM47RT";
+    for (const path of [pupil, teacher, invitation, report, "/auth/login?next=" + encodeURIComponent(pupil), "/auth/signup?next=" + encodeURIComponent(invitation)]) {
+      const previous = requests.length;
+      await visit("/home", { referer: site + path });
+      assert.equal(requests.length, previous + 1);
+      assert.equal(requests.at(-1).p_path, "/home");
+      assert.equal(requests.at(-1).p_referrer, null);
+    }
+    await visit("/essayer?campaign=fixture", { referer: "https://public.example/article" });
+    assert.deepEqual(requests.at(-1), {
+      p_visitor_hash: crypto.createHash("sha256").update("192.0.2.4" + (process.env.VISITOR_HASH_SALT || "englishquest-salt-2024")).digest("hex").slice(0, 32),
+      p_path: "/essayer",
+      p_user_agent: "Test browser",
+      p_referrer: "https://public.example",
+    });
+
+    const { unstable_doesMiddlewareMatch } = require("next/experimental/testing/server");
+    const matches = url => unstable_doesMiddlewareMatch({ config, nextConfig: {}, url });
+    for (const page of ["/", "/play/word-run", "/cours/1", "/rejoindre", pupil, report, "/essais/word-run", "/essais/word-run/index.html", "/essais/backstage-pass/index.html"]) {
+      assert.ok(matches(page), page);
+    }
+    for (const asset of ["/api/classe-direct", "/_next/static/chunk.js", "/_next/image", "/robots.txt", "/sitemap.xml",
+      "/audio/lesson.mp3", "/art/cover.webp", "/inkbound-arena/art/cover.webp", "/essais/word-run/game.js", "/game-ui/cover.webp"]) {
+      assert.ok(!matches(asset), asset);
+    }
+    const redirect = await visit("/essais/word-run/index.html");
+    assert.equal(redirect.headers.get("location"), site + "/play/word-run");
+    const beforeEmbed = requests.length;
+    assert.equal((await visit("/essais/word-run/index.html?embed=1")).headers.get("location"), null);
+    assert.equal(requests.length, beforeEmbed);
   });
 
   /* ---------------------------------------------------------------- invariants */

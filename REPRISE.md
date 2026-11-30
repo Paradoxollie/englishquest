@@ -2,6 +2,14 @@
 
 **Mise à jour du lundi 30 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Fréquentation et banque des cours plus légères · 30 novembre 2026
+
+Les pages comptées transmettent leur visite à Supabase en arrière-plan depuis le traitement de la page. La migration `20261130152249_record_site_visit.sql` regroupe le contrôle des doublons et l’enregistrement en une seule commande. Une même page ouverte depuis le même réseau dans les 30 secondes compte une fois, y compris lors d’arrivées simultanées. Les fichiers statiques sont servis directement. Les vues, les réseaux distincts, la provenance et les ouvertures par jeu conservent leur historique. Les parties commencées et terminées et les scores ont leurs propres compteurs.
+
+Le serveur mémorise la banque d’exercices commune à chaque cours. Le tirage et la correction utilisent toujours les mêmes questions et réponses possibles. Le tableau de bord garde ses chiffres et les pages du direct et des bilans privés restent hors du journal de fréquentation.
+
+Les essais locaux ont vérifié le filtrage des visites, les redirections, les droits du traitement, les totaux archivés et les exercices des 50 cours. La migration est appliquée sur Supabase Omega. Une transaction annulée a confirmé la règle des doublons et l’enregistrement d’une autre page. La baisse de calcul Vercel reste à mesurer sur un créneau de classe comparable. [Utilisation Vercel](https://vercel.com/paradoxollies-projects/~/usage)
+
 ## Inkbound Arena en partie, vaisseaux et personnages · 30 novembre 2026
 
 Dans Inkbound Arena, la scène de théâtre et les lettres se partagent la largeur sur ordinateur et en paysage. En portrait, les lettres restent sous le dessin. Le passage au bilan d’un mot puis au tirage suivant conserve le cadrage. À 1 280 pixels de large, la scène illustrée est passée de 345 à 669 pixels. Elle mesure 354 pixels sur un écran de 390 pixels de large et 460 pixels en paysage à 844 × 390.

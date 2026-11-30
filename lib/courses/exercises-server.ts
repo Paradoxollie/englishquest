@@ -12,6 +12,7 @@ import { courseExercises } from "./exercises";
 type BankQuestion = { id: string; course: number; question: string; options: string[]; correctAnswer: number };
 
 const cache = new Map<number, ExerciseItem[]>();
+const quizPools = new Map<number, readonly ExerciseItem[]>();
 
 export function getCourseExtraExercises(courseNumber: number): ExerciseItem[] {
   if (!Number.isInteger(courseNumber) || courseNumber < 1 || courseNumber > 50) return [];
@@ -37,6 +38,11 @@ export function getCourseNativeQuestions(courseNumber: number): McqItem[] {
     }));
 }
 
-export function getCourseQuizPool(courseNumber: number): ExerciseItem[] {
-  return [...getCourseNativeQuestions(courseNumber), ...getCourseExtraExercises(courseNumber)];
+export function getCourseQuizPool(courseNumber: number): readonly ExerciseItem[] {
+  const known = quizPools.get(courseNumber);
+  if (known) return known;
+
+  const pool = [...getCourseNativeQuestions(courseNumber), ...getCourseExtraExercises(courseNumber)];
+  if (pool.length > 0) quizPools.set(courseNumber, pool);
+  return pool;
 }

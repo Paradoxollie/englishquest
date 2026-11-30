@@ -1,6 +1,6 @@
 import { isExerciseAnswerCorrect, type ExerciseAnswer, type ExerciseItem } from "@/lib/courses/exercise-check";
 
-export function gradeLiveAnswers(pool: ExerciseItem[], input: unknown[]): (ExerciseAnswer & { ok: boolean })[] {
+export function gradeLiveAnswers(pool: readonly ExerciseItem[], input: unknown[]): (ExerciseAnswer & { ok: boolean })[] {
   const questions = new Map(pool.map((item) => [item.id, item]));
   const seen = new Set<string>();
   const marks: (ExerciseAnswer & { ok: boolean })[] = [];
