@@ -110,9 +110,13 @@ async function setup() {
   await db.exec(arenaMigration);
   await db.exec(arenaMigration);
   assert.equal((await first("select public_game_slug('inkbound-arena') as visible")).visible,true);
+  const wordRunMigration = read("supabase/migrations/20261130101037_word_run.sql");
+  await db.exec(wordRunMigration);
+  await db.exec(wordRunMigration);
+  assert.equal((await first("select public_game_slug('word-run') as visible")).visible, true);
   await db.exec(read("supabase/migrations/20261119185629_retain_verified_placement.sql"));
   await db.exec("grant select,insert,update,delete on all tables in schema public to service_role");
-  for (const row of await query("select oid from pg_proc where proname in ('finish_game_score','import_guest_quiz_results','admin_dashboard_summary','apply_verified_placement')")) {
+  for (const row of await query("select oid from pg_proc where proname in ('finish_game_score','public_game_slug','import_guest_quiz_results','admin_dashboard_summary','apply_verified_placement')")) {
     const acl = await first("select has_function_privilege('anon',$1::oid,'execute') a, has_function_privilege('authenticated',$1::oid,'execute') u, has_function_privilege('service_role',$1::oid,'execute') s", [row.oid]);
     assert.deepEqual(acl, { a: false, u: false, s: true });
   }
@@ -251,6 +255,78 @@ async function arenaTests() {
   assert.deepEqual([after.xp-before.xp,after.gold-before.gold],[xp,gold]);
   const scores = await query("select s.difficulty,s.score,s.max_score from game_scores s join games g on g.id=s.game_id where g.slug=$1 order by s.created_at",[slug]);
   assert.deepEqual(scores.map(r=>[r.difficulty,r.max_score]),[["easy",5],["medium",6],["hard",7],["easy",0],["easy",0],["hard",7]]);
+}
+
+async function wordRunBoardTests() {
+  const { saveGameScore } = load("lib/games/score-settlement.ts");
+  const { WORD_RUN_LEVEL_BUCKETS, WORD_RUN_MODES, getWordRunBoard } = load("lib/games/leaderboard-config.ts");
+  const { FULL_REWARD_PLAYS_PER_DAY, computeGameRewards } = load("lib/profile/economy.ts");
+  const before = await profile(userId);
+  const difficulties = ["easy", "easy", "medium", "medium", "medium", "hard", "hard"];
+  const base = { userId, slug: "word-run", maxScore: null, durationMs: 30_000, performance: 1.2, recordEligible: true };
+  let plays = 0, xp = 0, gold = 0, firstRun;
+  for (const mode of Object.keys(WORD_RUN_MODES)) {
+    for (const { key } of WORD_RUN_LEVEL_BUCKETS) {
+      const board = getWordRunBoard(key, mode);
+      const result = { ...base, sessionId: await start("word-run"), score: 1000 - plays,
+        difficulty: difficulties[board.cefrLevel - 1], wordRunLevel: board.cefrLevel, wordRunMode: mode };
+      firstRun ??= result;
+      const [saved, again] = await Promise.all([saveGameScore(result), saveGameScore(result)]);
+      assert.ok(saved.ok && again.ok, "Word Run settlement " + mode + " " + key);
+      assert.notEqual(saved.receipt.replayed, again.receipt.replayed);
+      assert.deepEqual(saved.receipt.rewards, again.receipt.rewards);
+      assert.equal(saved.receipt.previousBest, null, "records are isolated by both level and mode");
+      assert.ok(saved.receipt.isNewPersonalBest && saved.receipt.isNewGlobalBest);
+      assert.equal(saved.receipt.playsToday, plays, "all 28 boards share one daily quota");
+      assert.deepEqual(saved.receipt.rewards, computeGameRewards({ difficulty: result.difficulty, performance: base.performance,
+        playsToday: plays, isNewPersonalBest: false, isNewGlobalBest: false }));
+      assert.equal(saved.receipt.rewards.reduced, plays >= FULL_REWARD_PLAYS_PER_DAY);
+      xp += saved.receipt.rewards.xpEarned;
+      gold += saved.receipt.rewards.goldEarned;
+      plays++;
+    }
+  }
+  const after = await profile(userId);
+  assert.deepEqual([after.xp - before.xp, after.gold - before.gold], [xp, gold]);
+  const partitions = await query(`select cefr_level,word_run_mode,count(*)::int n from game_scores s
+    join games g on g.id=s.game_id where g.slug='word-run' group by cefr_level,word_run_mode`);
+  assert.equal(partitions.length, 28);
+  assert.ok(partitions.every(row => row.n === 1));
+  assert.equal((await first(`select count(*)::int n from game_scores s join games g on g.id=s.game_id
+    where g.slug <> 'word-run' and (s.cefr_level is not null or s.word_run_mode is not null)`)).n, 0);
+  const lowerRun = { ...firstRun, score: 5 };
+  const replayInAnotherMode = await saveGameScore({ ...firstRun, wordRunMode: "riddles" });
+  assert.equal(replayInAnotherMode.ok, false);
+  const repeat = await saveGameScore({ ...lowerRun, sessionId: await start("word-run") });
+  assert.ok(repeat.ok);
+  assert.equal(repeat.receipt.previousBest, firstRun.score);
+  assert.ok(!repeat.receipt.isNewPersonalBest && !repeat.receipt.isNewGlobalBest);
+  const challenger = await saveGameScore({ ...lowerRun, userId: otherId, sessionId: await start("word-run", otherId) });
+  assert.ok(challenger.ok && challenger.receipt.isNewPersonalBest && !challenger.receipt.isNewGlobalBest);
+  const movementOnly = { ...firstRun, userId: guestId, sessionId: await start("word-run", guestId),
+    score: 5000, performance: 0, recordEligible: false };
+  const unranked = await saveGameScore(movementOnly);
+  assert.ok(unranked.ok && !unranked.receipt.isNewPersonalBest && !unranked.receipt.isNewGlobalBest);
+  assert.equal(unranked.receipt.rewards.xpEarned, 0);
+  const history = await first("select score,record_eligible from game_scores where user_id=$1 and cefr_level=$2 and word_run_mode=$3",
+    [guestId, firstRun.wordRunLevel, firstRun.wordRunMode]);
+  assert.deepEqual(history, { score: 5000, record_eligible: false });
+  const learning = await saveGameScore({ ...firstRun, userId: guestId, sessionId: await start("word-run", guestId),
+    score: firstRun.score + 1 });
+  assert.ok(learning.ok && learning.receipt.isNewPersonalBest && learning.receipt.isNewGlobalBest);
+  assert.equal(learning.receipt.previousBest, null, "an unranked run must never occupy another learner's place");
+  const count = await countScores();
+  const balance = await profile(userId);
+  const freshSession = await start("word-run");
+  for (const invalid of [
+    { wordRunLevel: 0 }, { wordRunLevel: 8 }, { wordRunLevel: "1" }, { wordRunLevel: undefined },
+    { wordRunMode: "invented" }, { wordRunMode: undefined }, { difficulty: "hard" },
+  ]) {
+    assert.equal((await saveGameScore({ ...lowerRun, sessionId: freshSession, ...invalid })).ok, false);
+  }
+  assert.equal((await first("select used_at from game_sessions where id=$1", [freshSession])).used_at, null);
+  assert.equal(await countScores(), count);
+  assert.deepEqual(await profile(userId), balance);
 }
 
 async function guestTests() {
@@ -525,6 +601,8 @@ async function retryControlsTest() {
     console.log("PASS Signup with an open session, deferred verification, login and repeated login import the correct account");
     await audienceTests();
     console.log("PASS Role permissions and complete audience aggregates beyond the 1,000-row API limit");
+    await wordRunBoardTests();
+    console.log("PASS Word Run 28 independent records, session replay, shared daily rewards and rejected categories");
   } finally {
     await db.close();
   }

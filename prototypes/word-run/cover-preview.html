@@ -1,0 +1,40 @@
+<style>
+  #open-covers, #close-covers { padding: .6rem 0; border: 0; background: transparent; cursor: pointer; }
+  #cover-gallery {
+    width: min(800px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+    padding: clamp(14px, 3vw, 28px); color: var(--paper-ink); background: var(--page);
+    border: 2px solid var(--paper-ink); border-radius: 14px; overflow-y: auto;
+  }
+  #cover-gallery::backdrop { background: rgb(12 18 32 / 72%); }
+  .covers-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  #cover-gallery h2, #cover-gallery h3 { font-family: var(--font-display); line-height: 1.1; }
+  #cover-gallery h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 1.95rem); }
+  #cover-gallery h3 { margin: 1.2rem 0 .6rem; font-size: 1.05rem; }
+  .covers-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); margin-top: .65rem; }
+  .covers-pair figure { overflow: hidden; margin: 0; background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 10px; }
+  .covers-pair img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .covers-pair figcaption { padding: .5rem .6rem; font: 700 clamp(.85rem, 2vw, 1.1rem) var(--font-display); }
+  #cover-gallery .catalogue-link { display: inline-block; margin-top: 1rem; color: var(--home-blue); }
+</style>
+<dialog id="cover-gallery" aria-labelledby="covers-title">
+  <div class="covers-heading">
+    <h2 id="covers-title">Les couvertures des jeux</h2>
+    <form method="dialog"><button autofocus id="close-covers" class="brand-link">Fermer</button></form>
+  </div>
+  <div class="covers-pair">
+    <figure><img id="word-run-cover-copy" width="600" height="400" alt="Maya et Sam courent vers les lettres B, U et S sur les quais de Londres."><figcaption lang="en">Word Run</figcaption></figure>
+    <figure><img src="/inkbound-arena/art/arena-cover.webp" width="600" height="400" alt="Maya, Sam et Ollie affrontent un dragon de papier."><figcaption lang="en">Inkbound Arena</figcaption></figure>
+  </div>
+  <h3>Déjà au catalogue</h3>
+  <div class="covers-pair">
+    <figure><img src="/art/bd/heros-jeu-grammar-rush.jpg" width="600" height="400" alt=""><figcaption lang="en">Grammar Rush</figcaption></figure>
+    <figure><img src="/art/bd/heros-jeu-speed-verb-challenge.jpg" width="600" height="400" alt=""><figcaption lang="en">Speed Verb Challenge</figcaption></figure>
+  </div>
+  <a class="catalogue-link" href="https://englishquest-omega.vercel.app/play" target="_blank" rel="noopener noreferrer">Ouvrir le catalogue en ligne</a>
+</dialog>
+<script>
+  document.getElementById('open-covers').addEventListener('click', () => {
+    document.getElementById('word-run-cover-copy').src = document.querySelector('.home-vignette').src;
+    document.getElementById('cover-gallery').showModal();
+  });
+</script>

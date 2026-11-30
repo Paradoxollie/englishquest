@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Word Run · English Quest</title>
+  <meta name="description" content="Dans Word Run, attrape les lettres pour épeler des mots anglais, puis traverse le passage qui complète la phrase. Choisis ton héros et ton niveau de A1 à B2+.">
+  <link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-screen="home">
+
+  <main id="screen-home" class="home-shell">
+    <div class="home-overlay">
+      <header class="home-masthead">
+        <div class="home-bar">
+          <a class="brand-link" href="/play"><span aria-hidden="true">←</span> Tous les jeux</a>
+          <button id="btn-home-music" type="button" class="music-switch" aria-pressed="true" aria-label="Musique"></button>
+        </div>
+        <div class="home-title-row">
+          <div class="poster-heading">
+            <h1 id="game-title" lang="en">Word Run</h1>
+            <p class="game-skill">Vocabulaire et grammaire</p>
+            <p class="game-hook">Attrape les lettres et traverse le bon passage.</p>
+          </div>
+          <img class="home-vignette" src="art/cover.jpg" alt="Maya bondit vers les lettres B, U et S au-dessus des quais de Londres." width="600" height="400" fetchpriority="high">
+        </div>
+      </header>
+
+      <p id="site-start-status" role="status" hidden></p>
+      <div class="welcome-layout">
+        <section class="poster" aria-label="Aperçu de la course">
+          <div class="paper-stage">
+            <img id="poster-backdrop" class="quays-backdrop" src="art/quays-stage.webp" width="1062" height="708" alt="">
+            <img id="hero-preview" class="hero-preview" src="art/heroes/maya-stride0.webp" width="256" height="256" alt="">
+            <canvas id="run-preview" class="hero-preview" width="256" height="256" hidden aria-hidden="true"></canvas>
+            <div class="place-picker" role="group" aria-label="Lieu de départ">
+              <button id="place-prev" type="button" aria-label="Lieu de départ précédent">‹</button>
+              <button id="place-next" type="button" aria-label="Lieu de départ suivant">›</button>
+            </div>
+          </div>
+          <div class="poster-controls">
+            <span id="place-name" aria-live="polite">Les Quais de Londres</span>
+            <button id="pose-demo" type="button" class="pose-demo">Essayer le saut</button>
+          </div>
+          <div class="player-caption" aria-live="polite">
+            <strong id="hero-badge-name">Maya</strong>
+            <span id="hero-badge-perk">Bonus de combo de 15 %</span>
+          </div>
+        </section>
+
+        <section class="start-panel" aria-label="Préparer la course">
+          <div class="panel-block">
+            <div class="crew-heading">
+              <h2>Choisis ton héros</h2>
+              <div class="crew-pages" aria-label="Pages de personnages">
+                <button id="crew-prev" type="button" aria-label="Personnages précédents">‹</button>
+                <span id="crew-page" aria-live="polite">1 / 2</span>
+                <button id="crew-next" type="button" aria-label="Personnages suivants">›</button>
+              </div>
+            </div>
+            <div id="char-grid" class="char-grid" role="group" aria-label="Personnages jouables"></div>
+          </div>
+          <div class="panel-block">
+            <div class="level-heading">
+              <h2>Niveau d’anglais</h2>
+              <button id="compare-levels" type="button" aria-haspopup="dialog" aria-controls="level-guide">Comparer les niveaux</button>
+            </div>
+            <div id="level-grid" class="level-grid" role="group" aria-label="Niveau d’anglais" aria-describedby="level-summary">
+              <button type="button" data-level="1" class="seg-btn is-active" aria-pressed="true">A1</button>
+              <button type="button" data-level="2" class="seg-btn" aria-pressed="false">A2</button>
+              <button type="button" data-level="3" class="seg-btn" aria-pressed="false">A2+</button>
+              <button type="button" data-level="4" class="seg-btn" aria-pressed="false">B1</button>
+              <button type="button" data-level="5" class="seg-btn" aria-pressed="false">B1+</button>
+              <button type="button" data-level="6" class="seg-btn" aria-pressed="false">B2</button>
+              <button type="button" data-level="7" class="seg-btn" aria-pressed="false">B2+</button>
+            </div>
+            <p id="level-summary" aria-live="polite"></p>
+          </div>
+          <button id="btn-start" type="button" class="play-cta">Jouer avec Maya</button>
+          <p id="crew-state" class="crew-state" hidden role="status"></p>
+          <a id="crew-shop" class="play-cta" hidden>Voir dans la boutique</a>
+          <strong id="home-best" class="home-best" hidden></strong>
+
+          <div class="course-options">
+            <details>
+              <summary>Mode de jeu <span id="active-mode">Aventure</span></summary>
+              <div class="drawer-body">
+                <div id="mode-grid" class="mode-grid" role="group" aria-label="Mode de jeu">
+                  <button type="button" data-mode="adventure" class="seg-btn is-active" aria-pressed="true">Aventure</button>
+                  <button type="button" data-mode="letters" class="seg-btn" aria-pressed="false">Lettres</button>
+                  <button type="button" data-mode="words" class="seg-btn" aria-pressed="false">Mots et grammaire</button>
+                  <button type="button" data-mode="riddles" class="seg-btn" aria-pressed="false">Énigmes</button>
+                </div>
+                <p id="bank-summary"></p>
+              </div>
+            </details>
+            <details>
+              <summary>Atelier <span id="home-wallet"></span></summary>
+              <div class="drawer-body">
+                <h3>Pouvoirs pour une course</h3>
+                <div id="boost-grid" class="shop-grid" role="group" aria-label="Pouvoirs pour une course"></div>
+                <h3>Accessoires permanents</h3>
+                <div id="cosmetic-grid" class="shop-grid" role="group" aria-label="Accessoires permanents"></div>
+              </div>
+            </details>
+            <details>
+              <summary>Règles du jeu</summary>
+              <div class="drawer-body">
+                <p>En Aventure, Ollie te présente le mot du lieu. Attrape ses lettres puis retrouve-le dans une phrase. En A1 et A2, elle te montre aussi les deux mots avant un défi de traduction. « Revoir le mot » suspend la course pendant l’épellation.</p>
+                <p><strong>Sauter.</strong> Appuie sur <kbd>Espace</kbd> ou <kbd>↑</kbd>, ou touche la moitié droite de l’écran. Recommence en l’air pour sauter encore.</p>
+                <p><strong>Glisser ou descendre.</strong> Appuie sur <kbd>↓</kbd> ou <kbd>S</kbd>, ou touche la moitié gauche. Pendant un ralenti de lecture, <kbd>→</kbd> permet d’accélérer.</p>
+                <p><strong>Choisir un passage.</strong> Lis la consigne au ralenti. Monte ou descends pour traverser la pancarte de ton choix. La piste accélère dès la première minute.</p>
+                <p><strong>Les trois cœurs.</strong> Une mauvaise lettre, une mauvaise réponse ou un passage manqué coûte un cœur. Un bouclier absorbe une erreur. Tu peux lire la correction même après ton dernier cœur. Pour regagner un cœur, rassemble 15 pièces ou réussis le dernier défi d’un monde.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="level-guide" aria-labelledby="level-guide-title">
+    <header class="level-guide-head">
+      <h2 id="level-guide-title">Les niveaux d’anglais</h2>
+      <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
+    </header>
+    <div class="level-guide-body">
+      <p>Ton niveau détermine les mots, les phrases et les énigmes que tu rencontres.</p>
+      <table class="level-examples">
+        <caption id="level-place"></caption>
+        <thead><tr><th scope="col">Niveau</th><th scope="col">Mot du lieu</th><th scope="col">Grammaire</th></tr></thead>
+        <tbody id="level-examples"></tbody>
+      </table>
+      <h3>Les aides pendant la course</h3>
+      <dl class="level-help">
+        <dt>A1 et A2</dt><dd>Deux lettres au choix par rangée. Ollie te montre le mot anglais et sa traduction avant l’épellation et les quiz de traduction.</dd>
+        <dt>A2+ à B2+</dt><dd>Trois lettres au choix par rangée. Pour traduire, tu dois retrouver le mot anglais de mémoire. En Aventure, Ollie te présente toujours les nouveaux mots du lieu.</dd>
+      </dl>
+      <p>À tous les niveaux, « Revoir le mot » te laisse faire une pause pendant l’épellation.</p>
+      <h3>Au fil des mondes</h3>
+      <p>Tu démarres avec trois cœurs. Entre les exercices, la piste atteint 2,5 fois sa vitesse de départ à cinq minutes, puis 3,5 fois à six minutes. Les obstacles s’enchaînent par trois, puis par quatre et davantage. Tu continues jusqu’au dernier cœur. La course ralentit pour lire les pancartes et attraper les lettres.</p>
+      <p id="level-progression"></p>
+    </div>
+  </dialog>
+
+  <!-- PLAY SCREEN -->
+  <section id="screen-play" class="play-shell" hidden aria-label="Partie en cours">
+    <header class="hud-bar">
+      <div class="hud-left">
+        <span id="hud-world" class="hud-pill is-world">Monde 1</span>
+        <span id="hud-cefr" class="hud-pill is-cefr">A1</span>
+      </div>
+      <div class="hud-center">
+        <span id="hud-hearts" class="hud-hearts" aria-label="3 cœurs sur 3"></span>
+        <span class="coin-gauge" title="15 pièces = Cœur ou Bouclier gratuit !">
+          <span id="hud-coins" class="coin-gauge-lbl">0/15</span>
+          <span class="coin-gauge-track"><span id="hud-coin-bar" class="coin-gauge-fill"></span></span>
+        </span>
+        <span class="hud-score"><strong id="hud-score">0</strong><small>PTS</small></span>
+        <span id="hud-combo" class="hud-pill is-combo" hidden>×2</span>
+        <span id="hud-stars" class="hud-pill is-stars">0</span>
+      </div>
+      <div class="hud-right">
+        <button id="btn-music" type="button" class="hud-icon-btn" aria-label="Couper la musique" aria-pressed="true"></button>
+        <button id="btn-pause" type="button" class="hud-icon-btn" aria-label="Pause"></button>
+      </div>
+      <span id="hud-powers" class="hud-powers" aria-label="Pouvoirs actifs" hidden></span>
+    </header>
+
+    <div id="stage" class="stage" tabindex="-1">
+      <canvas id="landscape-canvas" aria-hidden="true"></canvas>
+      <canvas id="game-canvas" aria-label="Monde 3D Word Run"></canvas>
+      <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <section id="hero-bubble" class="hero-bubble" data-kind="spell" aria-label="Consigne d’Ollie">
+        <span class="guide-face" aria-hidden="true"><img src="/inkbound-arena/art/ollie.webp" width="424" height="420" alt=""></span>
+        <div id="trail-instruction" class="trail-instruction" role="status" hidden>
+          <strong id="trail-title" class="bubble-kind"></strong>
+          <p id="trail-action" class="bubble-prompt"></p>
+        </div>
+        <div class="bubble-head">
+          <div class="bubble-meta">
+            <span id="bubble-kind" class="bubble-kind">ÉPELLE</span>
+            <span id="bubble-focus-tag" class="focus-badge" hidden>Ralenti lecture</span>
+          </div>
+          <div class="bubble-actions">
+            <button id="btn-bubble-dash" type="button" class="bubble-btn is-dash" hidden>Fonce →</button>
+            <button id="btn-bubble-hint" type="button" class="bubble-btn">Indice</button>
+          </div>
+        </div>
+        <div class="reading-copy" aria-live="polite">
+          <p id="bubble-context" class="bubble-context" hidden></p>
+          <p id="bubble-prompt" class="bubble-prompt">…</p>
+          <div id="bubble-slots" class="bubble-slots"></div>
+          <p id="bubble-hint-text" class="bubble-hint" hidden></p>
+        </div>
+        <ol id="route-map" class="route-map" aria-label="Passages, du haut vers le bas" hidden></ol>
+    </section>
+
+      <div id="game-toast" class="game-toast" hidden role="status" aria-live="polite"></div>
+
+      <div id="touch-cues" class="touch-cues" aria-hidden="true">
+        <span id="cue-dive" class="touch-pill">↓ Glisser / Descendre</span>
+        <span id="cue-jump" class="touch-pill">↑ Sauter ×2</span>
+      </div>
+
+    </div>
+
+      <!-- PEDAGOGICAL PAUSE COACH MODAL (stops run on English mistake & explains WHY!) -->
+      <div id="coach-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="coach-kind">
+        <div class="modal-card coach-card">
+          <div class="coach-heading">
+            <span id="coach-kind" class="coach-kicker">Comprendre son erreur</span>
+            <span id="coach-life" class="coach-life" role="status"></span>
+          </div>
+          <div class="coach-compare">
+            <div id="coach-chosen" class="coach-pill is-wrong"></div>
+            <div id="coach-answer" class="coach-pill is-right"></div>
+          </div>
+          <p id="coach-sentence" class="coach-sentence" hidden></p>
+          <p id="coach-why" class="coach-why"></p>
+          <p id="coach-tip" class="coach-tip"></p>
+          <button id="btn-coach-continue" type="button" class="play-cta">Continuer la course</button>
+        </div>
+      </div>
+
+      <div id="pause-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="modal-card">
+          <h2 id="pause-title">Pause</h2>
+          <p id="pause-summary" class="modal-sub"></p>
+          <p class="graphics-status"><span class="graphics-3d">Affichage 3D</span><span class="graphics-2d">Affichage illustré 2D</span></p>
+          <div class="modal-actions">
+            <button id="btn-resume" type="button" class="play-cta">Reprendre</button>
+            <button id="btn-pause-music" type="button" class="sec-btn"></button>
+            <button id="btn-pause-restart" type="button" class="sec-btn">Recommencer</button>
+            <button id="btn-pause-end" type="button" class="ghost-btn">Terminer et voir le bilan</button>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- END / DEBRIEF SCREEN -->
+  <main id="screen-end" class="end-shell" hidden>
+    <article class="end-card">
+      <header class="end-head">
+        <span id="end-record" class="record-badge" hidden>NOUVEAU RECORD</span>
+        <h2 id="end-title">Superbe course !</h2>
+        <p id="end-sub" class="end-sub"></p>
+      </header>
+
+      <div id="end-stats" class="stats-grid"></div>
+      <p id="end-coins-banner" class="coins-bar"></p>
+      <p id="end-rewards" class="rewards-bar" role="status" aria-live="polite"></p>
+
+      <div class="end-actions">
+        <button id="btn-replay" type="button" class="play-cta">Rejouer</button>
+        <button id="btn-back-home" type="button" class="sec-btn">Héros, Atelier &amp; Niveaux</button>
+        <button id="btn-score-retry" type="button" class="sec-btn" hidden>Renvoyer mon score</button>
+        <a id="run-ranking" class="sec-btn" target="_top" hidden>Voir le classement de ce parcours</a>
+      </div>
+
+      <details id="review-box" class="review-box" hidden>
+        <summary>Me tester sans chronomètre (révision active)</summary>
+        <div class="review-body">
+          <span id="review-counter" class="review-counter">1 / 1</span>
+          <p id="review-prompt" class="review-prompt"></p>
+          <form id="review-form" class="review-input">
+            <label for="review-response">Ta réponse</label>
+            <input id="review-response" type="text" lang="en" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+            <button type="submit" class="sec-btn is-sm">Vérifier</button>
+          </form>
+          <p id="review-feedback" aria-live="polite"></p>
+          <p id="review-answer" class="review-answer" hidden></p>
+          <div class="review-btns">
+            <button id="btn-review-reveal" type="button" class="play-cta is-sm">Afficher la réponse</button>
+            <button id="btn-review-next" type="button" class="sec-btn is-sm">Défi suivant →</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="journal-box" class="journal-wrap">
+        <summary>Carnet bilingue de la course</summary>
+        <p id="journal-empty" class="journal-empty" hidden>Termine au moins un mot, un défi ou une énigme pour remplir ton carnet bilingue.</p>
+        <div class="table-scroll">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th>Anglais</th>
+                <th>Français</th>
+                <th>Défi</th>
+                <th>Bilan</th>
+              </tr>
+            </thead>
+            <tbody id="journal-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+  </main>
+
+  <script type="module" src="word-run.js?v=15"></script>
+</body>
+</html>

@@ -39,6 +39,17 @@ export type GameConfig = {
  */
 export const games: GameConfig[] = [
   {
+    slug: "word-run",
+    name: "Word Run",
+    description: "Cours avec Ollie, attrape les lettres d’un mot anglais et choisis le bon passage pour répondre aux questions de ton niveau.",
+    difficulty: "easy",
+    tags: ["Vocabulaire", "Grammaire", "Arcade"],
+    icon: "WR",
+    gradient: "linear-gradient(135deg, rgba(36, 87, 133, 0.22), rgba(239, 189, 97, 0.20))",
+    iconBg: "bg-gradient-to-br from-sky-600 to-blue-800",
+    iconColor: "text-sky-400",
+  },
+  {
     slug: "enigma-scroll",
     name: "Enigma Scroll",
     description:

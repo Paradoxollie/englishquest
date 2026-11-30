@@ -1,6 +1,15 @@
 # Reprendre English Quest Omega
 
-**Mise à jour du dimanche 29 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+**Mise à jour du lundi 30 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+
+## Word Run sur English Quest · 30 novembre 2026
+
+Word Run devient le onzième jeu du catalogue. La [page du jeu](https://englishquest-omega.vercel.app/play/word-run) permet de jouer en invité sur ordinateur et sur téléphone. Avec un compte, le bilan enregistre le score, les récompenses et le record dans le [classement du niveau et du parcours choisis](https://englishquest-omega.vercel.app/leaderboard?game=word-run&difficulty=a1&mode=adventure). Un professeur peut aussi lancer Word Run en activité de classe.
+
+- Sept niveaux de A1 à B2+ et quatre parcours. La banque comprend 2 313 mots à épeler, 2 042 défis de traduction ou de familles de mots, 1 383 questions de grammaire issues des 50 cours et 1 082 énigmes ou phrases en contexte. Le jeu mélange les séries et les positions des réponses.
+- La vitesse augmente à chaque niveau de langue. À cinq minutes de course elle atteint ×2,52, à six minutes ×3,46 et à sept minutes ×4,97. Elle plafonne à ×5,5 pour garder les passages franchissables. Les obstacles se rapprochent ensuite et la partie continue jusqu’au dernier cœur.
+- La migration `20261130101037_word_run.sql` est appliquée sur la base Omega. Les 28 combinaisons niveau/parcours ont été testées en PostgreSQL, ainsi que le renvoi du même résultat et le quota de récompenses. L’historique conserve la course, et le classement demande au moins une bonne lettre ou une bonne réponse.
+- Les essais au clavier et au tactile couvrent la lecture de la bulle, les sauts, le bilan et le mode classe. Trois simulations ont dépassé neuf minutes aux niveaux A1, B1 et B2+. Reste à observer avec des élèves la durée réelle des parties et le confort de lecture à pleine vitesse sur leurs téléphones.
 
 ## Lexicon Blaster · Correctifs et mise en ligne sur `main` · 29 novembre 2026
 

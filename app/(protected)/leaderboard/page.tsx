@@ -4,7 +4,7 @@ import { loginForCurrentPage } from "@/lib/navigation/login-return";
 import { PageHead } from "@/components/comic/page-head";
 import { WeeklyLeagueSection } from "@/components/rewards/weekly-league";
 import { games as gameCatalog } from "@/lib/games/config";
-import { getGameLeaderboardMeta } from "@/lib/games/leaderboard-config";
+import { getGameLeaderboardMeta, getWordRunBoard } from "@/lib/games/leaderboard-config";
 import { getGameStandings } from "@/lib/games/leaderboard-service";
 import { getWeeklyLeague } from "@/lib/profile/league-server";
 import { getServerUser } from "@/lib/supabase/auth-cache";
@@ -19,7 +19,7 @@ export const fetchCache = "force-no-store";
 export default async function LeaderboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ game?: string | string[]; difficulty?: string | string[] }>;
+  searchParams: Promise<{ game?: string | string[]; difficulty?: string | string[]; mode?: string | string[] }>;
 }) {
   const params = await searchParams;
   const user = await getServerUser();
@@ -33,16 +33,14 @@ export default async function LeaderboardPage({
   const initialSlug = requestedGame?.slug ?? gameCatalog[0]?.slug ?? "";
   const initialMeta = getGameLeaderboardMeta(initialSlug);
   const difficulty = Array.isArray(params.difficulty) ? params.difficulty[0] : params.difficulty;
+  const mode = Array.isArray(params.mode) ? params.mode[0] : params.mode;
 
   const [league, initialBuckets] = await Promise.all([
     getWeeklyLeague(user.id),
     initialSlug
       ? getGameStandings({
           slug: initialSlug,
-          buckets: initialMeta.buckets.map((bucket) => ({
-            key: bucket.key,
-            difficulty: bucket.difficulty,
-          })),
+          buckets: initialSlug === "word-run" ? [getWordRunBoard(difficulty, mode)] : initialMeta.buckets,
           userId: user.id,
           scoreOrder: initialMeta.scoreOrder,
           limit: 10,
@@ -76,14 +74,14 @@ export default async function LeaderboardPage({
             </div>
           </div>
           <p className="eq-muted eq-records-note">
-            Un classement pour chacun des dix jeux. Seul ton meilleur score compte, et une partie enregistrée suffit
-            pour y figurer.
+            Retrouve ton meilleur score dans chaque jeu et compare-le à ceux des autres joueurs.
           </p>
           <GameLeaderboard
             games={games}
             currentUserId={user.id}
             initialSlug={initialSlug}
             initialDifficulty={difficulty}
+            initialMode={mode}
             initialData={{ slug: initialSlug, buckets: initialBuckets }}
           />
         </section>

@@ -18,6 +18,7 @@ export const GAME_SESSION_SLUGS = [
   "spell-strike",
   "echo-signal",
   "inkbound-arena",
+  "word-run",
 ] as const;
 
 export type GameSessionSlug = (typeof GAME_SESSION_SLUGS)[number];

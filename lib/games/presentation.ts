@@ -18,6 +18,17 @@ export type GamePresentation = {
 };
 
 const manualPresentations: Record<string, GamePresentation> = {
+  "word-run": {
+    mark: "WR",
+    emblem: "tiles",
+    skill: "Vocabulaire et grammaire",
+    hook: "Attrape les lettres pour épeler un mot anglais, puis choisis le passage qui complète la phrase.",
+    duration: "A1 à B2+",
+    primary: "#245785",
+    secondary: "#efbd61",
+    artworkSrc: "/essais/word-run/art/cover.jpg",
+    imageAlt: "Maya et Sam courent vers les lettres B, U et S au-dessus d’un bus londonien.",
+  },
   "inkbound-arena": {
     mark: "IB",
     emblem: "tiles",

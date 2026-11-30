@@ -2,6 +2,7 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { computeGameRewards, FULL_REWARD_PLAYS_PER_DAY, XP_PER_LEVEL, type GameRewardResult } from "@/lib/profile/economy";
 import type { Difficulty } from "@/lib/profile/leveling";
+import type { WordRunMode } from "./leaderboard-config";
 import { isSessionId, sessionRejectionMessage, type GameSessionSlug, type SessionRejection } from "./game-session-rules";
 
 type GameResult = {
@@ -15,6 +16,8 @@ type GameResult = {
   performance: number;
   recordEligible: boolean;
   arenaActs?: number;
+  wordRunLevel?: number;
+  wordRunMode?: WordRunMode;
   focus?: { course: number | null; correct: number };
 };
 
@@ -52,8 +55,8 @@ export async function saveGameScore(game: GameResult): Promise<
   function variants(playsToday: number) {
     const base = { playsToday, difficulty: game.difficulty, performance: game.performance };
     const standard = computeGameRewards({ ...base, isNewPersonalBest: false, isNewGlobalBest: false });
-    // Arena records are visible achievements. Their gold and XP depend only on effective damage.
-    if (game.slug === "inkbound-arena") return { standard, personal: standard, global: standard };
+    // Players can earn a record in each category; rewards depend on the run itself.
+    if (game.slug === "inkbound-arena" || game.slug === "word-run") return { standard, personal: standard, global: standard };
     return {
       standard,
       personal: computeGameRewards({ ...base, isNewPersonalBest: true, isNewGlobalBest: false }),
@@ -69,6 +72,7 @@ export async function saveGameScore(game: GameResult): Promise<
       p_reward_options: { full: variants(0), reduced: variants(FULL_REWARD_PLAYS_PER_DAY) },
       p_full_plays: FULL_REWARD_PLAYS_PER_DAY, p_xp_level: XP_PER_LEVEL,
       p_context: { performance: game.performance, focus: game.focus ?? null,
+        ...(game.slug === "word-run" ? { wordRunLevel: game.wordRunLevel, wordRunMode: game.wordRunMode } : {}),
         ...(game.arenaActs === undefined ? {} : { arenaActs: game.arenaActs }) },
     });
     if (error || !data) {

@@ -261,6 +261,20 @@ async function main() {
   assert.equal(standings.all.myRank, 13);
   assert.equal(standings.all.personalBest, 30);
 
+  rankDb.games.push({ id: "run", slug: "word-run" });
+  for (const [score, level, mode, eligible] of [
+    [15, 1, "adventure", true], [5000, 1, "adventure", false], [20, 1, "letters", true], [40, 2, "adventure", true],
+  ]) {
+    rankDb.game_scores.push({ id: "run-" + score, game_id: "run", games: { slug: "word-run" }, user_id: "runner",
+      score, cefr_level: level, word_run_mode: mode, record_eligible: eligible });
+  }
+  const runBoard = { slug: "word-run", userId: "runner", buckets: [{ key: "a1", cefrLevel: 1, wordRunMode: "adventure" }] };
+  const rankedRun = await rankLb.getGameStandings(runBoard);
+  assert.equal(rankedRun.a1.personalBest, 15);
+  assert.equal(rankedRun.a1.entries[0].games_played, 1, "only learned material in this exact level and mode is ranked");
+  assert.deepEqual(await rankLb.getPersonalBests(runBoard), { a1: 15 });
+  assert.equal((await rankLb.getUserBestScoresBySlug("runner", {}))["word-run"], 40, "profile and game catalog show the best eligible run");
+
   const ascDb = {
     games: [],
     game_scores: [
@@ -538,7 +552,10 @@ async function main() {
   for (const slug of sessionRules.GAME_SESSION_SLUGS) {
     const source = fs.readFileSync(path.resolve(__dirname, "..", "app/play", slug, "actions.ts"), "utf8");
     assert.match(source, /saveGameScore\(/, `${slug} must save the score and rewards in one transaction`);
-    const scoreCheck = slug === "inkbound-arena" ? /replayArenaRun\(input\)/ : /score-plausibility/;
+    const scoreCheck = {
+      "inkbound-arena": /replayArenaRun\(input\)/,
+      "word-run": /replayWordRun\(input\)/,
+    }[slug] ?? /score-plausibility/;
     assert.match(source, scoreCheck, `${slug} submit action must validate the played result`);
     assert.match(source, /eligible:\s*rewards\.xpEarned\s*>\s*0/, `${slug} daily challenge must require positive XP`);
     assert.match(source, /dailyChallenge(?:Result)?\.newLevel/, `${slug} must propagate daily challenge level-up`);

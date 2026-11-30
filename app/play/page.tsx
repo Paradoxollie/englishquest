@@ -15,7 +15,7 @@ import { getServerUser } from "@/lib/supabase/auth-cache";
 export const metadata = publicPageMetadata({
   path: "/play",
   title: "Jeux d’anglais gratuits en ligne, sans inscription",
-  description: "Pilote un vaisseau pour apprendre du vocabulaire, révise les verbes irréguliers contre la montre ou écoute un dialogue. Dix jeux d’anglais à essayer sans compte.",
+  description: "Attrape les lettres dans Word Run, révise les verbes irréguliers contre la montre ou écoute un dialogue. Onze jeux d’anglais à essayer sans compte.",
 });
 
 export default async function PlayPage() {
@@ -50,7 +50,7 @@ export default async function PlayPage() {
         Choisis ce que tu veux travailler. Tu peux{" "}
         <Link href="/play/speed-verb-challenge" className="eq-text-link">réviser les verbes irréguliers</Link>,{" "}
         <Link href="/play/space-lex" className="eq-text-link">apprendre du vocabulaire par thème</Link>{" "}
-        ou relever un défi d’écoute. Les dix jeux se lancent sans inscription.
+        ou relever un défi d’écoute. Les onze jeux se lancent sans inscription.
         {" "}
         <Link href="/leaderboard" className="eq-text-link">
           Voir la ligue et les classements →

@@ -5,7 +5,7 @@ import type { GameConfig } from "@/lib/games/config";
 import { getGamePresentation } from "@/lib/games/presentation";
 
 type GameCardProps = {
-  game: GameConfig;
+  game: Pick<GameConfig, "slug" | "name">;
   /** Carte compacte (sans image), pour les listes denses. */
   compact?: boolean;
   /** Texte de mission affiché sous le titre, par exemple un objectif de score. */
@@ -65,7 +65,7 @@ export function GameCard({
             fill
             priority={priority}
             loading={priority ? "eager" : "lazy"}
-            sizes="(min-width: 1200px) 214px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1200px) 280px, (min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
         ) : (

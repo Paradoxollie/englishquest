@@ -1,0 +1,22 @@
+.eq-word-run-frame {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line, #c9c3b5);
+  border-radius: var(--radius, 12px);
+  background: #ece9e1;
+  scroll-margin-top: 5rem;
+}
+
+.eq-word-run-frame[data-playing] {
+  position: fixed;
+  inset: var(--eq-vv-top, 0px) 0 auto;
+  z-index: 55;
+  height: var(--eq-vv-height, 100dvh);
+  border: 0;
+  border-radius: 0;
+  background: #0c1220;
+}
+
+body:has(.eq-word-run-frame[data-playing]) {
+  overflow: hidden;
+}

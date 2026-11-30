@@ -7,6 +7,8 @@ export type GameLeaderboardBucketConfig = {
   key: string;
   label: string;
   difficulty?: Difficulty;
+  cefrLevel?: number;
+  wordRunMode?: WordRunMode;
 };
 
 export type GameLeaderboardMeta = {
@@ -26,7 +28,35 @@ const DEFAULT_DIFFICULTY_BUCKETS: GameLeaderboardBucketConfig[] = [
 
 const SINGLE_BUCKET: GameLeaderboardBucketConfig[] = [{ key: "all", label: "Tous" }];
 
+export const WORD_RUN_LEVEL_BUCKETS = [
+  { key: "a1", label: "A1", cefrLevel: 1 },
+  { key: "a2", label: "A2", cefrLevel: 2 },
+  { key: "a2plus", label: "A2+", cefrLevel: 3 },
+  { key: "b1", label: "B1", cefrLevel: 4 },
+  { key: "b1plus", label: "B1+", cefrLevel: 5 },
+  { key: "b2", label: "B2", cefrLevel: 6 },
+  { key: "b2plus", label: "B2+", cefrLevel: 7 },
+];
+export const WORD_RUN_MODES = {
+  adventure: "Aventure", letters: "Lettres", words: "Mots et grammaire", riddles: "Énigmes",
+};
+export type WordRunMode = keyof typeof WORD_RUN_MODES;
+
+export function getWordRunBoard(levelKey?: string, mode?: string) {
+  const level = WORD_RUN_LEVEL_BUCKETS.find(bucket => bucket.key === levelKey) ?? WORD_RUN_LEVEL_BUCKETS[0];
+  const wordRunMode: WordRunMode = mode && Object.hasOwn(WORD_RUN_MODES, mode) ? mode as WordRunMode : "adventure";
+  return { ...level, wordRunMode };
+}
+
 const GAME_LEADERBOARD_META: Record<string, GameLeaderboardMeta> = {
+  "word-run": {
+    slug: "word-run",
+    hasDifficultyTabs: true,
+    scoreOrder: "desc",
+    format: "points",
+    boardTitle: "Classement",
+    buckets: WORD_RUN_LEVEL_BUCKETS,
+  },
   "inkbound-arena": {
     slug: "inkbound-arena",
     hasDifficultyTabs: true,

@@ -6,7 +6,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const origin = new URL(process.argv[2] || "http://127.0.0.1:4327").origin;
 if (!["localhost", "127.0.0.1"].includes(new URL(origin).hostname)) throw Error("Local fixture only");
 const screenshots = path.resolve("output/playwright/direct-activites");
-const games = ["grammar-rush", "speed-verb-challenge", "flash-translation", "flashback", "wordfall", "enigma-scroll", "space-lex", "spell-strike", "echo-signal", "inkbound-arena"];
+const games = ["grammar-rush", "speed-verb-challenge", "flash-translation", "flashback", "wordfall", "enigma-scroll", "space-lex", "spell-strike", "echo-signal", "inkbound-arena", "word-run"];
 
 async function run() {
   fs.mkdirSync(screenshots, { recursive: true });
@@ -45,7 +45,7 @@ async function run() {
         style.textContent = "nextjs-portal {display:none!important}";
         body.append(style);
       });
-      assert.equal(await frame.locator(".eq-game-play,.eq-live-course,iframe[title='Inkbound Arena']").count(), 0, "the activity waits for the teacher");
+      assert.equal(await frame.locator(".eq-game-play,.eq-live-course,iframe[title='Inkbound Arena'],iframe[title='Word Run']").count(), 0, "the activity waits for the teacher");
       await page.evaluate(() => window.signal("activate"));
     }
     async function didAnswer(summary) {
@@ -57,11 +57,15 @@ async function run() {
     const selected = process.env.LIVE_ACTIVITY_FILTER;
     for (const slug of games.filter(slug => !selected || slug === selected)) {
       await open("jeu/" + slug);
-      await frame.locator(".eq-game-play,iframe[title='Inkbound Arena']").first().waitFor({ timeout: 50000 });
+      await frame.locator(".eq-game-play,iframe[title='Inkbound Arena'],iframe[title='Word Run']").first().waitFor({ timeout: 50000 });
       assert.equal(await frame.getByTestId("game-start").count(), 0, slug + " auto-started");
       assert.equal(await frame.locator("body").evaluate(body => body.scrollWidth > body.clientWidth + 1), false, slug + " fits the telephone");
       if (slug === "grammar-rush" || slug === "flash-translation") await frame.getByTestId("game-choice").first().click();
       if (slug === "speed-verb-challenge") await frame.getByRole("button", { name: "Passer", exact: true }).click();
+      if (slug === "word-run") {
+        await frame.frameLocator('iframe[title="Word Run"]').locator("#screen-play").waitFor();
+        await page.waitForFunction(() => window.checkpoints.some(p => p.answered > 0), undefined, {timeout: 90000});
+      }
       if (slug === "inkbound-arena") {
         const arena = frame.frameLocator('iframe[title="Inkbound Arena"]');
         await arena.locator("#battle-controls").waitFor();

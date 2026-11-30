@@ -33,7 +33,7 @@ export function GameShell({ game, mission, isLoggedIn, aside, children }: GameSh
   ) : null;
 
   return (
-    <div className="eq-game" style={{ ["--game-accent" as string]: presentation.primary }}>
+    <div className="eq-game" data-game={game.slug} style={{ ["--game-accent" as string]: presentation.primary }}>
       <header className="eq-game-head">
         <div className="eq-container eq-game-head-body">
           <Link href="/play" className="eq-game-back">

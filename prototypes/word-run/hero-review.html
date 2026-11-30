@@ -1,0 +1,34 @@
+<style>
+  #open-hero-review { position: absolute; z-index: 3; left: 8px; top: 6px; min-height: 32px; padding: 4px 9px; color: #173fb5;
+    background: #fff8e6; border: 1px solid #68748a; border-radius: 6px; font: 700 .8rem var(--font-display); cursor: pointer; }
+  #hero-review { width: min(670px, calc(100% - 20px)); max-height: calc(100dvh - 20px); margin: auto; padding: 0; overflow: auto;
+    color: var(--paper-ink); background: var(--paper); border: 2px solid var(--paper-ink); border-radius: 13px; }
+  #hero-review::backdrop { background: rgb(12 18 32 / 72%); }
+  .review-content { padding: 12px; }
+  .review-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin: 12px 0; }
+  .review-pair figure { min-width: 0; margin: 0; padding: 6px; text-align: center; background: #faf5e8; border: 1px solid var(--paper-edge); border-radius: 8px; }
+  .review-pair :is(img,canvas) { display: block; width: 100%; max-width: 256px; height: auto; aspect-ratio: 1; margin-inline: auto; object-fit: contain; }
+  .review-pair figcaption { font: 700 .9rem/1.3 var(--font-display); }
+  .review-content :is(button,select) { min-height: 36px; padding: 5px 9px; color: #173fb5; background: white; border: 1px solid var(--paper-edge);
+    border-radius: 6px; font: 650 .85rem var(--font-display); cursor: pointer; }
+  .review-settings { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+  .review-content label { display: inline-flex; align-items: center; gap: 6px; font: 650 .86rem var(--font-display); }
+  .review-frames { flex: 1 1 145px; }
+  .review-frames input { min-width: 60px; width: 100%; accent-color: var(--home-blue); }
+</style>
+<dialog id="hero-review" aria-labelledby="hero-review-title">
+  <header class="level-guide-head"><h2 id="hero-review-title">La foulée des héros</h2>
+    <form method="dialog"><button autofocus>Fermer</button></form></header>
+  <div class="review-content">
+    <label>Personnage <select id="review-roster"></select></label>
+    <div class="review-pair">
+      <figure><img id="review-original" width="256" height="256" alt=""><figcaption>Dessin d’origine</figcaption></figure>
+      <figure><canvas id="review-runner" width="256" height="256" aria-label="Personnage en mouvement"></canvas><figcaption>Dans le jeu</figcaption></figure>
+    </div>
+    <div class="review-settings">
+      <button id="review-motion" type="button">Pause</button>
+      <label>Vitesse <select id="review-speed"><option value="1">Normale</option><option value="0.33">Ralenti</option></select></label>
+      <label class="review-frames">Pose <input id="review-phase" type="range" min="0" max="31" value="0"></label>
+    </div>
+  </div>
+</dialog>

@@ -1,7 +1,7 @@
 # English Quest
 
 Site gratuit d'apprentissage de l'anglais par le jeu, créé par Pierre Marienne, professeur
-d'anglais. Parcours de 50 cours avec quiz, dix jeux, progression par XP et or,
+d'anglais. Parcours de 50 cours avec quiz, onze jeux, progression par XP et or,
 quatre albums illustrés, douze personnages à collectionner et classements. L’Atlas des
 passages compte 25 escales en BD dans cette version du projet. L’espace professeur permet de donner des devoirs
 et de lancer une séance synchronisée sur les téléphones de sa classe. Les élèves peuvent utiliser un code

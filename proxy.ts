@@ -27,6 +27,10 @@ function visitReferrer(request: NextRequest) {
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const pathname = request.nextUrl.pathname;
+  if ((pathname === "/essais/word-run/" || pathname === "/essais/word-run/index.html") &&
+      request.nextUrl.searchParams.get("embed") !== "1") {
+    return NextResponse.redirect(new URL("/play/word-run", request.url));
+  }
   function forwardPage() {
     const path = request.nextUrl.clone();
     path.searchParams.delete("_rsc");
@@ -41,6 +45,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     pathname.startsWith("/audio/") ||
     pathname.startsWith("/art/") ||
     pathname.startsWith("/inkbound-arena/") ||
+    pathname.startsWith("/essais/word-run/") ||
     pathname === "/sitemap.xml" ||
     pathname.startsWith("/favicon.ico") ||
     pathname === "/ads.txt" ||
