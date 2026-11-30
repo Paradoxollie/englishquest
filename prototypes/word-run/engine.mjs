@@ -250,12 +250,12 @@ export function getCharacterSpec(id) {
 // continue the progression. Study, corrections and pauses stop this clock.
 export function speedForTime(seconds) {
   const minutes = Math.min(8, Math.max(0, seconds) / 60);
-  return 250 * Math.min(5.5, Math.exp(minutes * (0.075 + 0.022 * minutes)));
+  return 250 * Math.min(6.4, Math.exp(minutes * (0.22 + 0.022 * minutes)));
 }
 
 // A portrait display shows at least 430 track units ahead of the hero. At
 // this pace a visible letter leaves time to recognise it and change two lanes.
-const MAX_LETTER_SPEED = 480;
+const MAX_LETTER_SPEED = 510;
 
 // Authored introductory routes can contain two obstacles. As active playing
 // time increases, extend each route to this minimum number of obstacles.
@@ -675,7 +675,7 @@ function spawnLetterChunk(state, ch) {
   // A word needs at least one physical section per remaining letter. Lay out
   // that route now; the player's last crossing determines the next letter.
   ch.rowStarts ??= [];
-  if (!ch.rowStarts.length) ch.rowWidth = Math.ceil(Math.max(445, Math.min(state.baseSpeed, MAX_LETTER_SPEED) * 1.22));
+  if (!ch.rowStarts.length) ch.rowWidth = Math.ceil(Math.max(445, Math.min(state.baseSpeed, MAX_LETTER_SPEED) * 1.12));
   const width = ch.rowWidth;
   while (ch.rowStarts.length < ch.word.length - step) {
     const x = state.frontierX;
@@ -831,7 +831,7 @@ function spawnTrail(state, challengeId) {
   // and jump again, including the longer flight from a spring.
   const fastSpeed = speedForTime(state.t + 4) * 1.28;
   const lead = Math.ceil(Math.max(280, fastSpeed * 0.82));
-  const secondsBetween = 0.95 + 0.10 * Math.exp(-Math.max(0, state.t - 300) / 120);
+  const secondsBetween = 0.95 + 0.10 * Math.exp(-state.t / 180);
   const spacing = Math.ceil(Math.max(455, fastSpeed * secondsBetween));
   // Account for both edges of the runner's feet. Even at boost speed simply
   // running leaves the landing surface; an ordinary jump clears the gap.
@@ -872,7 +872,8 @@ function spawnWordArena(state, ch) {
   const textLength = ch.prompt.length + (ch.cue?.length || 0) +
     ch.choices.reduce((n, choice) => n + choice.en.length, 0);
   const extraReading = Math.min(0.75, Math.max(0, textLength - 70) / 100);
-  const approach = Math.ceil(speedForTime(state.t + 8) * (2.94 + extraReading));
+  const approachSeconds = 2.94 - 0.24 * Math.min(1, state.t / 240) + extraReading;
+  const approach = Math.ceil(speedForTime(state.t + 8) * approachSeconds);
   const crestX = x0 + approach;
   const width = approach + 180;
   addGround(state, x0, width);

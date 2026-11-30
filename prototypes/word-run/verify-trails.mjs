@@ -111,8 +111,8 @@ function approach(world, stage, character, boosted, seed, elapsed = world > 8 ? 
   return state;
 }
 
-function cross(world, stage, character, boosted, timing, seed) {
-  const state = approach(world, stage, character, boosted, seed);
+function cross(world, stage, character, boosted, timing, seed, elapsed) {
+  const state = approach(world, stage, character, boosted, seed, elapsed);
   const trail = state.trail;
   const { cues, startX, endX } = trail;
   for (const { start, end } of state.trackGaps) {
@@ -181,6 +181,20 @@ for (let world = 1; world <= 16; world++) {
   }
 }
 console.log(`PASS ${trials} movement passages, ${CHARACTERS.length} heroes, four biomes, short/held inputs and maximum boost; zero hits or falls.`);
+
+let mobileTrials = 0;
+for (const elapsed of [30, 60, 120, 180, 240, 300, 328]) {
+  for (let world = 1; world <= 4; world++) {
+    for (let stage = 0; stage < 3; stage++) {
+      for (const hero of CHARACTERS) {
+        for (const boosted of [false, true]) {
+          cross(world, stage, hero.id, boosted, "portrait", ++mobileTrials, elapsed);
+        }
+      }
+    }
+  }
+}
+console.log(`PASS ${mobileTrials} portrait passages throughout the acceleration curve.`);
 
 const chainSamples = [300, 360, 420, 480, 540, 660].map(seconds =>
   approach(9, 1, "maya", false, 184, seconds));

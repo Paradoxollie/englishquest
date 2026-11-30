@@ -478,12 +478,14 @@ for (const mode of ["letters", "words", "riddles"]) {
 }
 console.log("PASS single shield/heart cost on mistakes and misses at seven levels, final correction, introductory translations, increasing pace and balanced lanes.");
 toggleChallengeHint(createRun({ level: 2 }));
-const minutes = Array.from({ length: 8 }, (_, minute) => speedForTime(60 * minute));
+const minutes = Array.from({ length: 6 }, (_, minute) => speedForTime(60 * minute));
 const gains = minutes.slice(1).map((speed, index) => speed / minutes[index] - 1);
 assert.ok(gains.every((gain, i) => i === 0 || gain > gains[i-1]));
-assert.deepEqual(minutes.map(speed => Math.round(speed)), [250, 275, 317, 382, 480, 630, 866, 1242]);
-assert.equal(speedForTime(600), 1375);
-assert.equal(speedForTime(24 * 60 * 60), 1375);
+assert.deepEqual(minutes.map(speed => Math.round(speed)), [250, 318, 424, 590, 857, 1302]);
+assert.ok(speedForTime(30) > speedForTime(0) * 1.12);
+assert.ok(speedForTime(315) > minutes[5]);
+assert.equal(speedForTime(360), 1600);
+assert.equal(speedForTime(24 * 60 * 60), 1600);
 assert.equal(COIN_GAUGE_MAX, 15);
 console.log("✓ All dedicated modes & progression caps verified");
 console.log("\nALL WORD RUN VERIFICATION CHECKS PASSED!");
