@@ -26,6 +26,27 @@
   filter: drop-shadow(1px 1px 1px rgb(21 28 39 / .45));
 }
 .sceneFigure.silhouette { top: 4%; bottom: 0; left: 3%; width: 49%; }
+.sceneFigure.silhouette[data-has-ornament="true"] {
+  top: 10%;
+  bottom: 0;
+  left: 6%;
+  width: 48%;
+  container-type: size;
+  overflow: visible;
+}
+.anchorBox {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100cqw, calc(100cqh * var(--char-ratio, 0.72)));
+  height: min(100cqh, calc(100cqw / var(--char-ratio, 0.72)));
+  container-type: size;
+  overflow: visible;
+}
+.anchorBox > img {
+  z-index: 2;
+}
 .cardFigure.silhouette { inset: 3.5% 4% 0; }
 .figure.portrait {
   top: 50%;

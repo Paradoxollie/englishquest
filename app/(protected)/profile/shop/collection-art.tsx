@@ -65,9 +65,12 @@ export function PlayerCard({ outfit, username }: { outfit: Outfit; username: str
   return (
     <div className="wardrobe-pass">
       <Scene background={outfit.background} defaultPrint />
-      {outfit.ornament && <OrnamentArt item={outfit.ornament} variant="scene" eager />}
-      <CharacterFigure face={outfit.avatar ? outfit.avatar.image_url : DEFAULT_CHARACTER_FACE} eager
-        fallback={outfit.avatar ? <ItemArt item={outfit.avatar} eager /> : undefined} />
+      <CharacterFigure
+        face={outfit.avatar ? outfit.avatar.image_url : DEFAULT_CHARACTER_FACE}
+        ornament={outfit.ornament}
+        eager
+        fallback={outfit.avatar ? <ItemArt item={outfit.avatar} eager /> : undefined}
+      />
       <div className="wardrobe-pass-signature">
         <strong>{username}</strong>
         {outfit.title && <span>{outfit.title.name}</span>}

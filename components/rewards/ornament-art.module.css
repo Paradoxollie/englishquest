@@ -7,7 +7,7 @@
   user-select: none;
 }
 
-/* Full-scene wings behind CharacterFigure on PlayerCard & AlbumGallery */
+/* Full-scene fallback wings behind CharacterFigure */
 .scene {
   position: absolute;
   z-index: 1;
@@ -16,6 +16,23 @@
   width: 62%;
   height: 94%;
   transform: translateX(-50%);
+}
+
+/* Pixel-locked ornament container inside CharacterFigure .anchorBox (1cqh = 1% of exact silhouette height) */
+.anchoredRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+}
+
+.anchoredSlot {
+  position: absolute;
+  display: block;
+  width: calc(var(--orn-size, 110) * 1cqh);
+  height: calc(var(--orn-size, 110) * 1cqh);
+  transform: translate(-50%, var(--orn-pivot-y, -50%));
+  overflow: visible;
 }
 
 /* Shop grid tile & album thumbnail preview */

@@ -89,8 +89,7 @@ export function AlbumGallery({ pieces, ownedIds, player, signedIn, initialCharac
           ) : (
             <>
               <PieceImage item={backdrop} className="collection-scene-backdrop" sizes="(max-width: 700px) 93vw, 55vw" />
-              {ornament && <OrnamentArt item={ornament} variant="scene" eager />}
-              <CharacterFigure face={portrait?.image_url ?? DEFAULT_CHARACTER_FACE} eager />
+              <CharacterFigure face={portrait?.image_url ?? DEFAULT_CHARACTER_FACE} ornament={ornament} eager />
               {title && <span className="collection-scene-title">{title.name}</span>}
             </>
           )}
