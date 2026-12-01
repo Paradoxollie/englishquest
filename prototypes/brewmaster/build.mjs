@@ -180,7 +180,13 @@ function bundleJs() {
 async function resolveArt() {
   const webMap = {};
   const inlineMap = {};
-  const versionedKeys = new Set(["cover", "hero-ollie", "face-ollie"]);
+  const versionedKeys = new Set([
+    "cover", "hero-ollie", "face-ollie",
+    "hero-leo", "hero-nora", "hero-milo", "hero-sora", "hero-vega",
+    "hero-toby", "hero-ollie-chef", "hero-griff", "hero-yuki",
+    "motion-leo", "motion-nora", "motion-milo", "motion-sora", "motion-vega",
+    "motion-toby", "motion-ollie-chef", "motion-griff", "motion-yuki",
+  ]);
   const files = BREWMASTER_ART_KEYS.map((key) => {
     const shared = BREWMASTER_SHARED_ART[key];
     if (shared) {
@@ -194,10 +200,20 @@ async function resolveArt() {
   });
 
   ensureDir(webArtDir);
+  const existingArtFiles = fs.readdirSync(webArtDir);
   for (const { key, source, file } of files) {
+    const ext = path.extname(file);
     const outputFile = versionedKeys.has(key)
-      ? `${key}-${createHash("sha256").update(fs.readFileSync(source)).digest("hex").slice(0, 12)}${path.extname(file)}`
+      ? `${key}-${createHash("sha256").update(fs.readFileSync(source)).digest("hex").slice(0, 12)}${ext}`
       : file;
+    if (versionedKeys.has(key)) {
+      const staleRe = new RegExp(`^${key}(?:-[0-9a-f]{12})?\\${ext}$`);
+      for (const existing of existingArtFiles) {
+        if (existing !== outputFile && staleRe.test(existing)) {
+          fs.rmSync(path.join(webArtDir, existing), { force: true });
+        }
+      }
+    }
     const target = path.join(webArtDir, outputFile);
     if (key.startsWith("motion-")) {
       const { columns, rows, side } = HERO_STRIDE;

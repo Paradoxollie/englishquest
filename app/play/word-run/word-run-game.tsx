@@ -143,7 +143,7 @@ export function WordRunGame({ userId, classroom = false }: { userId: string | nu
       if (player) player.src = player.src;
     }}>Recharger le jeu</button></p>}
     <iframe ref={frame} title="Word Run" className="eq-word-run-frame" data-playing={playing || undefined}
-      src="/essais/word-run/index.html?embed=1" allow="autoplay" referrerPolicy="no-referrer"
+      src="/essais/word-run/index.html?embed=1&v=20" allow="autoplay" referrerPolicy="no-referrer"
       style={{ height: playing ? undefined : height }} onLoad={configure} onError={() => setLoadFailed(true)} />
   </>;
 }

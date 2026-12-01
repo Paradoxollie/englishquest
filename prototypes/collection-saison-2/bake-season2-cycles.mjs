@@ -341,37 +341,36 @@ function drawBipedPoseLeg(leg, hip, thighDeg, shinDeg, shoeDeg) {
 }
 
 // ============================================================================
-// QUADRUPED 4-LEG ARTICULATED ROTARY GALLOP CURVES (8 keyframes per stride)
+// QUADRUPED 4-LEG ARTICULATED GALLOP CURVES (NON-CROSSING ANATOMICAL GAIT!)
 // ============================================================================
-// Forelegs: bend backward at wrist/elbow during tuck (phase 4..6) and reach forward at strike (phase 7..0)
-const QUAD_FORE_UPPER = [34, 6, -24, -40, -18, 18, 46, 48];
-const QUAD_FORE_LOWER = [22, -4, -36, -68, -76, -34, 16, 36];
-const QUAD_FORE_PAW = [-10, 0, 24, 52, 62, 32, -8, -14];
+// Forelegs stay in front/under chest (-14°..+34°), folding gracefully at the wrist in flight
+// Hindlegs stay under/behind hindquarters (-38°..+14°), kicking powerfully backward with hock flex
+// Result: hind & fore legs NEVER cross into a pretzel knot under the belly!
+const QUAD_FORE_UPPER = [28, 8, -8, -14, -2, 16, 34, 36];
+const QUAD_FORE_LOWER = [20, 4, -18, -46, -54, -22, 14, 28];
+const QUAD_FORE_PAW = [-10, 0, 18, 42, 48, 22, -6, -12];
 
-// Hindlegs: bend forward at hock during gather (phase 5..7) and kick powerfully backward during push-off (phase 2..4)
-const QUAD_HIND_UPPER = [26, -4, -30, -52, -48, -16, 20, 38];
-const QUAD_HIND_LOWER = [-8, -24, -44, -40, -68, -72, -32, 6];
-const QUAD_HIND_PAW = [-8, 6, 30, 54, 62, 24, -6, -12];
+const QUAD_HIND_UPPER = [10, -8, -26, -38, -32, -12, 6, 14];
+const QUAD_HIND_LOWER = [-8, -22, -38, -46, -58, -44, -16, 2];
+const QUAD_HIND_PAW = [-6, 8, 26, 42, 48, 20, -4, -10];
 
-function drawQuadLeg(limb, rootPt, upperKeys, lowerKeys, pawKeys, phase, amp = 1, floorClamp = true) {
+function drawQuadLeg(limb, rootPt, upperKeys, lowerKeys, pawKeys, phase, amp = 1) {
   const uDeg = periodic(upperKeys, phase) * amp;
   const lDeg = periodic(lowerKeys, phase) * amp;
   const pDeg = periodic(pawKeys, phase) * amp;
-  let knee = extendBone(rootPt, limb.upper, uDeg);
-  let ankle = extendBone(knee, limb.lower, lDeg);
+  const knee = extendBone(rootPt, limb.upper, uDeg);
+  const ankle = extendBone(knee, limb.lower, lDeg);
   const shoeAngle = rad(pDeg);
-  if (floorClamp) {
-    const angle = shoeAngle - arg(limb.sole);
-    const sc = Math.cos(angle), ss = Math.sin(angle);
-    let soleBelow = 0;
-    for (const [x, y] of limb.solePoints) soleBelow = Math.max(soleBelow, ss * x + sc * y);
-    const overflow = ankle[1] + soleBelow - FLOOR;
-    if (overflow > 0) {
-      ankle = [ankle[0], ankle[1] - overflow];
-      knee = solveJoint(rootPt, ankle, limb.upper, limb.lower, upperKeys === QUAD_HIND_UPPER ? -1 : 1);
-    }
-  }
-  return rasterizeLimb(limb, rootPt, knee, ankle, shoeAngle);
+  // Gently lift the whole leg vertically by a few px if paw would dip below FLOOR (never flips knee!)
+  const angle = shoeAngle - arg(limb.sole);
+  const sc = Math.cos(angle), ss = Math.sin(angle);
+  let soleBelow = 0;
+  for (const [x, y] of limb.solePoints) soleBelow = Math.max(soleBelow, ss * x + sc * y);
+  const overflow = Math.max(0, ankle[1] + soleBelow - FLOOR);
+  const clampedRoot = [rootPt[0], rootPt[1] - overflow * 0.45];
+  const clampedKnee = [knee[0], knee[1] - overflow * 0.75];
+  const clampedAnkle = [ankle[0], ankle[1] - overflow];
+  return rasterizeLimb(limb, clampedRoot, clampedKnee, clampedAnkle, shoeAngle);
 }
 
 function drawQuadPoseLeg(limb, rootPt, uDeg, lDeg, pDeg) {
@@ -499,22 +498,23 @@ const QUADRUPED_RIGS = {
     src: "toby-renard-facteur.png",
     targetH: 184,
     bodyPivot: [128, 168],
-    pitchAmp: 6.5,
+    pitchAmp: 5.5,
     bobAmp: 5.5,
-    gallopAmp: 0.88,
+    gallopAmp: 0.92,
     hindBehindBody: true,
     bodyCuts: [
-      [[62,174],[112,174],[106,237],[62,237]],
-      [[112,196],[134,196],[134,237],[106,237]],
+      [[62,174],[106,174],[102,237],[62,237]],
+      [[102,202],[134,202],[134,237],[102,237]],
       [[134,176],[160,176],[160,237],[134,237]],
       [[160,168],[204,168],[204,237],[160,237]],
     ],
-    hindRoot: [92, 178],
+    hindRoot: [86, 178],
     foreRoot: [148, 174],
     hindLeg: {
-      hip: [94, 176], knee: [82, 204], ankle: [76, 224], heel: [72, 233], toe: [92, 233],
+      // Strictly orange fox leg LEFT of the brown leather mailbag!
+      hip: [86, 176], knee: [79, 204], ankle: [75, 224], heel: [70, 233], toe: [90, 233],
       footSoft: 6, kneeSoft: 9,
-      mask: [[82,168],[108,168],[102,202],[92,222],[96,236],[68,236],[69,212],[76,188]],
+      mask: [[74,168],[95,168],[92,188],[87,208],[89,224],[94,236],[66,236],[67,212],[72,188]],
     },
     foreLeg: {
       hip: [148, 174], knee: [149, 202], ankle: [154, 224], heel: [148, 233], toe: [170, 233],
@@ -522,8 +522,9 @@ const QUADRUPED_RIGS = {
       mask: [[138,168],[160,168],[162,204],[171,226],[172,236],[146,236],[140,206]],
     },
     tail: {
-      pivot: [96, 166], baseDeg: 2, ampDeg: 11, maxDist: 70, dirSign: -1,
-      polygon: [[44,96],[104,96],[100,174],[44,174]],
+      // Full fluffy white tip reaches up to y=78 — capture cleanly from y=68!
+      pivot: [96, 164], baseDeg: 1, ampDeg: 10, maxDist: 78, dirSign: -1, jointRadius: 8,
+      polygon: [[40,68],[108,68],[102,174],[40,174]],
     },
   },
 
@@ -531,21 +532,21 @@ const QUADRUPED_RIGS = {
     src: "ollie-maitre-chef.png",
     targetH: 176,
     bodyPivot: [128, 168],
-    pitchAmp: 6.5,
+    pitchAmp: 5.5,
     bobAmp: 5.5,
-    gallopAmp: 0.86,
+    gallopAmp: 0.90,
     hindBehindBody: false,
     bodyCuts: [
       [[54,182],[128,182],[128,237],[54,237]],
       [[128,180],[164,180],[164,237],[128,237]],
       [[164,174],[208,174],[208,237],[164,237]],
     ],
-    hindRoot: [88, 180],
+    hindRoot: [86, 180],
     foreRoot: [148, 178],
     hindLeg: {
-      hip: [88, 182], knee: [76, 206], ankle: [72, 224], heel: [68, 233], toe: [86, 233],
+      hip: [86, 182], knee: [76, 206], ankle: [72, 224], heel: [68, 233], toe: [86, 233],
       footSoft: 5, kneeSoft: 8,
-      mask: [[70,174],[100,174],[92,206],[88,224],[88,236],[60,236],[62,212],[68,192]],
+      mask: [[70,174],[98,174],[91,206],[88,224],[88,236],[60,236],[62,212],[68,192]],
     },
     foreLeg: {
       hip: [148, 180], knee: [148, 206], ankle: [152, 224], heel: [146, 233], toe: [164, 233],
@@ -553,12 +554,13 @@ const QUADRUPED_RIGS = {
       mask: [[136,174],[159,174],[160,206],[165,226],[165,236],[142,236],[138,208]],
     },
     tail: {
-      pivot: [92, 160], baseDeg: 0, ampDeg: 10, maxDist: 65, dirSign: -1,
-      polygon: [[44,80],[102,80],[96,164],[44,164]],
+      pivot: [92, 158], baseDeg: 0, ampDeg: 9, maxDist: 68, dirSign: -1, jointRadius: 8,
+      polygon: [[42,74],[104,74],[96,164],[42,164]],
     },
     cape: {
-      pivot: [142, 152], baseDeg: 2, ampDeg: 11, maxDist: 68, dirSign: -1,
-      polygon: [[66,132],[142,138],[140,168],[66,178]],
+      // Keep collar knot fixed on body; flutter only the trailing cape smoothly with seamless overlap
+      pivot: [134, 152], baseDeg: 1, ampDeg: 9, maxDist: 66, dirSign: -1, jointRadius: 10, keepUnderBody: true,
+      polygon: [[64,132],[136,138],[134,168],[64,178]],
     },
   },
 
@@ -566,38 +568,46 @@ const QUADRUPED_RIGS = {
     src: "griff-griffon-de-londres.png",
     targetH: 196,
     bodyPivot: [128, 154],
-    pitchAmp: 5.5,
+    pitchAmp: 4.5,
     bobAmp: 5.0,
-    gallopAmp: 0.85,
+    gallopAmp: 0.88,
     hindBehindBody: false,
     bodyCuts: [
-      [[48,176],[122,176],[122,237],[48,237]],
-      [[122,168],[208,168],[208,237],[122,237]],
+      [[46,176],[100,176],[100,237],[46,237]],
+      [[100,177],[126,177],[126,237],[100,237]],
+      [[126,168],[156,174],[174,166],[188,158],[188,237],[126,237]],
+      [[188,192],[216,192],[216,237],[188,237]],
     ],
-    hindRoot: [92, 170],
+    hindRoot: [88, 166],
     foreRoot: [144, 162],
     hindLeg: {
-      hip: [94, 168], knee: [75, 202], ankle: [70, 222], heel: [62, 233], toe: [90, 233],
+      hip: [88, 164], knee: [72, 200], ankle: [68, 220], heel: [54, 232], toe: [80, 232],
       footSoft: 6, kneeSoft: 10,
-      mask: [[78,160],[112,160],[98,198],[90,220],[94,236],[54,236],[58,206],[68,180]],
+      mask: [[76,152],[102,152],[102,166],[96,182],[76,196],[72,206],[80,215],[80,234],[51,234],[52,216],[58,194],[69,178]],
     },
     foreLeg: {
-      hip: [144, 158], knee: [142, 194], ankle: [146, 220], heel: [134, 233], toe: [164, 233],
+      hip: [144, 160], knee: [142, 194], ankle: [144, 220], heel: [128, 234], toe: [164, 234],
       footSoft: 6, kneeSoft: 10,
-      mask: [[126,152],[160,152],[160,196],[164,218],[166,236],[128,236],[126,196]],
+      mask: [[126,154],[156,154],[158,166],[152,186],[155,212],[164,222],[164,236],[126,236],[126,216],[124,186]],
     },
     tail: {
-      pivot: [76, 164], baseDeg: 0, ampDeg: 12, maxDist: 72, dirSign: -1,
-      polygon: [[30,74],[76,74],[76,184],[30,184]],
+      pivot: [74, 164], baseDeg: 0, ampDeg: 8, maxDist: 76, dirSign: -1, jointRadius: 9,
+      polygon: [[24,70],[72,70],[72,108],[64,120],[55,146],[74,156],[78,178],[24,178]],
+      skinPolygon: [[24,70],[72,70],[72,108],[64,120],[55,146],[86,152],[86,178],[24,178]],
     },
+    // Pixel-exact wing polygons traced on 4x src-griff grid:
+    // - skinPolygon overlaps behind bodyBase (front: false) so zero shoulder seam crack can ever open!
+    // - Right wing stays strictly right of beak tip (x=193, y=73) and bodyCuts stops at x=188 above y=192 (full wing tips!)
     wings: [
       {
-        pivot: [126, 126], baseDeg: -4, ampDeg: 14, maxDist: 92, dirSign: -1, front: true,
-        polygon: [[46,48],[124,48],[128,128],[74,158],[46,144]],
+        pivot: [126, 118], baseDeg: -2, ampDeg: 9, maxDist: 92, dirSign: -1, front: false, jointRadius: 10,
+        polygon: [[52,175],[52,146],[58,122],[65,109],[71,98],[72,82],[86,56],[108,42],[132,42],[130,60],[124,76],[134,96],[134,116],[124,126],[118,136],[102,135],[84,142],[68,151],[59,165]],
+        skinPolygon: [[52,175],[52,146],[58,122],[65,109],[71,98],[72,82],[86,56],[108,42],[132,42],[130,60],[124,76],[144,92],[144,124],[130,138],[102,142],[84,148],[70,158],[60,168]],
       },
       {
-        pivot: [184, 118], baseDeg: 4, ampDeg: -11, maxDist: 80, dirSign: 1, front: false,
-        polygon: [[183,62],[226,62],[226,190],[182,190]],
+        pivot: [189, 114], baseDeg: 2, ampDeg: -8, maxDist: 78, dirSign: 1, front: false, jointRadius: 9,
+        polygon: [[196,70],[228,70],[228,192],[188,192],[189,154],[191,134],[188,114],[186,98],[191,84]],
+        skinPolygon: [[196,70],[228,70],[228,192],[188,192],[180,154],[178,114],[180,86],[191,84]],
       },
     ],
   },
@@ -634,12 +644,15 @@ function separateAppendage(body, src, spec) {
   const skin = Buffer.alloc(SIZE);
   const [cx, cy] = spec.pivot;
   const jointR = spec.jointRadius ?? 6;
+  const skinPoly = spec.skinPolygon || spec.polygon;
   for (let y = 0; y < SIDE; y++) {
     for (let x = 0; x < SIDE; x++) {
       const p = (y * SIDE + x) * 4;
-      if (!src[p + 3] || !inside(x + 0.5, y + 0.5, spec.polygon)) continue;
-      src.copy(skin, p, p, p + 4);
-      if (Math.hypot(x - cx, y - cy) > jointR) body.fill(0, p, p + 4);
+      if (!src[p + 3]) continue;
+      if (inside(x + 0.5, y + 0.5, skinPoly)) src.copy(skin, p, p, p + 4);
+      if (inside(x + 0.5, y + 0.5, spec.polygon) && !spec.keepUnderBody && Math.hypot(x - cx, y - cy) > jointR) {
+        body.fill(0, p, p + 4);
+      }
     }
   }
   return { ...spec, skin };
@@ -721,9 +734,9 @@ function bakeQuadrupedFrames(source, rig) {
   const farFore = prepareLimb(source, rig.foreLeg, 0.78);
 
   const bodyBase = masked(source, (x, y) => (rig.bodyCuts.some((poly) => inside(x, y, poly)) ? 0 : 1));
+  const wings = (rig.wings || []).map((w) => separateAppendage(bodyBase, bodyBase, w));
   const tail = rig.tail ? separateAppendage(bodyBase, bodyBase, rig.tail) : null;
   const cape = rig.cape ? separateAppendage(bodyBase, bodyBase, rig.cape) : null;
-  const wings = (rig.wings || []).map((w) => separateAppendage(bodyBase, bodyBase, w));
 
   function rotatedRoot(pt, pitchDeg, bob) {
     const a = rad(pitchDeg);
@@ -797,24 +810,24 @@ function bakeQuadrupedFrames(source, rig) {
   }
 
   // Dynamic leaping JUMP pose (forelegs stretched forward, hind legs stretched back!)
-  const jBob = -14, jPitch = -11;
+  const jBob = -14, jPitch = -10;
   const jBody = composeBody(1.4, jBob, jPitch);
-  const jNearHind = drawQuadPoseLeg(nearHind, rotatedRoot(rig.hindRoot, jPitch, jBob), -54, -68, 56);
-  const jNearFore = drawQuadPoseLeg(nearFore, rotatedRoot(rig.foreRoot, jPitch, jBob), 44, 18, -14);
+  const jNearHind = drawQuadPoseLeg(nearHind, rotatedRoot(rig.hindRoot, jPitch, jBob), -42, -56, 48);
+  const jNearFore = drawQuadPoseLeg(nearFore, rotatedRoot(rig.foreRoot, jPitch, jBob), 40, 16, -12);
   const jump = Buffer.from(jBody.back);
-  over(jump, drawQuadPoseLeg(farHind, rotatedRoot([rig.hindRoot[0] + 6, rig.hindRoot[1] - 2], jPitch, jBob), -44, -56, 48));
-  over(jump, drawQuadPoseLeg(farFore, rotatedRoot([rig.foreRoot[0] + 7, rig.foreRoot[1] - 2], jPitch, jBob), 56, 38, -22));
+  over(jump, drawQuadPoseLeg(farHind, rotatedRoot([rig.hindRoot[0] + 6, rig.hindRoot[1] - 2], jPitch, jBob), -34, -46, 42));
+  over(jump, drawQuadPoseLeg(farFore, rotatedRoot([rig.foreRoot[0] + 7, rig.foreRoot[1] - 2], jPitch, jBob), 50, 32, -18));
   if (rig.hindBehindBody) { over(jump, jNearHind); over(jump, jBody.mid); over(jump, jNearFore); }
   else { over(jump, jBody.mid); over(jump, jNearHind); over(jump, jNearFore); }
 
   // Low crouching pounce SLIDE pose
-  const sBob = 18, sPitch = 7;
+  const sBob = 16, sPitch = 6;
   const sBody = composeBody(4.2, sBob, sPitch);
-  const sNearHind = drawQuadPoseLeg(nearHind, rotatedRoot(rig.hindRoot, sPitch, sBob), -58, -82, 68);
-  const sNearFore = drawQuadPoseLeg(nearFore, rotatedRoot(rig.foreRoot, sPitch, sBob), 54, 42, -32);
+  const sNearHind = drawQuadPoseLeg(nearHind, rotatedRoot(rig.hindRoot, sPitch, sBob), -44, -68, 56);
+  const sNearFore = drawQuadPoseLeg(nearFore, rotatedRoot(rig.foreRoot, sPitch, sBob), 46, 36, -26);
   const slide = Buffer.from(sBody.back);
-  over(slide, drawQuadPoseLeg(farHind, rotatedRoot([rig.hindRoot[0] + 6, rig.hindRoot[1] - 2], sPitch, sBob), -48, -76, 60));
-  over(slide, drawQuadPoseLeg(farFore, rotatedRoot([rig.foreRoot[0] + 7, rig.foreRoot[1] - 2], sPitch, sBob), 64, 54, -40));
+  over(slide, drawQuadPoseLeg(farHind, rotatedRoot([rig.hindRoot[0] + 6, rig.hindRoot[1] - 2], sPitch, sBob), -36, -60, 48));
+  over(slide, drawQuadPoseLeg(farFore, rotatedRoot([rig.foreRoot[0] + 7, rig.foreRoot[1] - 2], sPitch, sBob), 54, 46, -34));
   if (rig.hindBehindBody) { over(slide, sNearHind); over(slide, sBody.mid); over(slide, sNearFore); }
   else { over(slide, sBody.mid); over(slide, sNearHind); over(slide, sNearFore); }
 
