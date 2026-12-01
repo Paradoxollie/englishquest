@@ -297,7 +297,15 @@ async function launch(page, slug, device) {
   const instructions = game.getByRole("dialog", { name: "Règles du jeu", exact: true });
   await instructions.waitFor();
   assert.ok((await instructions.innerText()).trim().length > 35, "The instructions open by keyboard");
-  await instructions.getByRole("button", { name: "Fermer", exact: true }).press("Enter");
+  const closeRules = instructions.getByRole("button", { name: "Fermer", exact: true });
+  if (frames[slug]) {
+    await game.locator("dialog[open][data-frame-viewport]").waitFor();
+    const close = await closeRules.boundingBox();
+    const header = await page.locator(".eq-header").boundingBox();
+    assert.ok(close && header && close.y >= header.y + header.height - 1 && close.y + close.height <= device.height,
+      "The close button is visible below the sticky header");
+  }
+  await closeRules.press("Enter");
   await instructions.waitFor({ state: "hidden" });
   const settings = panel.locator(".launch-settings");
   let selectedHero;

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useGameFrameTheme } from "@/components/play/use-game-frame-theme";
+import { useGameFrameUi } from "@/components/play/use-game-frame-ui";
 import { GameFrame } from "@/components/play/game-frame";
 import { useGameSession } from "@/components/play/use-game-session";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
@@ -28,7 +28,7 @@ export function BrewmasterGame({ userId, classroom = false, heroIds = null }: {
   heroIds?: readonly string[] | null;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  useGameFrameTheme(frame);
+  useGameFrameUi(frame);
   const run = useRef<SiteRun | null>(null);
   const ready = useRef(false);
   const lastScreen = useRef("lobby");
@@ -171,7 +171,7 @@ export function BrewmasterGame({ userId, classroom = false, heroIds = null }: {
       }}>Recharger le jeu</button></p>}
     <GameFrame playing={playing} onBack={classroom ? undefined : () => post("return-to-setup")}>
       <iframe ref={frame} title="Brewmaster" className="eq-brewmaster-frame" data-playing={playing || undefined}
-        src="/essais/brewmaster/index.html?embed=1&v=8" allow="autoplay" referrerPolicy="no-referrer"
+        src="/essais/brewmaster/index.html?embed=1&v=9" allow="autoplay" referrerPolicy="no-referrer"
         style={{ height: playing ? undefined : height }} onLoad={configure} onError={() => setLoadFailed(true)} />
     </GameFrame>
   </>;

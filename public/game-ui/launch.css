@@ -186,6 +186,12 @@ section.launch-panel, #setup.launch-panel {
   color: var(--launch-ink); background: var(--launch-paper); overflow: auto; overscroll-behavior: contain;
 }
 .launch-dialog::backdrop { background: rgb(16 24 31 / .62); }
+dialog:is(.launch-dialog, #level-guide)[data-frame-viewport] {
+  position: fixed;
+  inset: var(--launch-dialog-top) 0 auto;
+  margin: 0 auto;
+  max-height: var(--launch-dialog-height);
+}
 .launch-dialog-head {
   position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 10px 16px; border-bottom: 1px solid var(--launch-line); background: var(--launch-paper);
@@ -268,6 +274,8 @@ html[data-theme="dark"] body:has(#setup.launch-panel:not([hidden])) #comfort:is(
 @media (max-width: 480px) {
   section.launch-panel, #setup.launch-panel { gap: 11px; padding: 14px; }
   .launch-actions > .launch-play { flex: 1 1 135px; }
+  .launch-panel .level-grid { display: flex; flex-wrap: wrap; }
+  .launch-panel .level-grid .seg-btn { flex: 1 1 calc((100% - 15px) / 4); }
   #setup.launch-panel .difficulty-picker { grid-template-columns: 1fr; gap: 7px; }
   #setup.launch-panel .difficulty-option { grid-template-columns: minmax(65px, 26%) 26px minmax(0, 1fr); align-items: center; }
   #setup.launch-panel .arena-choice-art { grid-area: 1 / 1; height: 100%; aspect-ratio: 1; border: 0; }
