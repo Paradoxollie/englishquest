@@ -97,7 +97,7 @@ async function readyChoices(page) {
       await page.setViewportSize({ width: 390, height: 844 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, slug + ' mobile overflow');
       if (slug === 'space-lex') {
-        await page.getByRole('button', { name: /Arcade classique/ }).click();
+        await page.getByRole('radio', { name: 'Arcade classique' }).check();
         await page.getByRole('button', { name: 'Règles du jeu', exact: true }).click();
         const rules = page.getByRole('dialog', { name: 'Règles du jeu', exact: true });
         await rules.getByText('Touche le mot que tu choisis pour tirer dessus.', { exact: true }).waitFor();
@@ -574,7 +574,7 @@ async function readyChoices(page) {
   });
   await scenario('space-pause-resume-controls', async page => {
     await open(page, 'space-lex');
-    await page.getByRole('button', { name: /Arcade classique/ }).click();
+    await page.getByRole('radio', { name: 'Arcade classique' }).check();
     await start(page);
     assert.match(await page.getByTestId('mission-example').innerText(), /exemple de cible/i);
     await page.keyboard.press('Escape');

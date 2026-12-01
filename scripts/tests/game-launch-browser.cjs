@@ -117,13 +117,16 @@ async function checkReadability(frame, panel) {
   });
   assert.deepEqual(violations, [], "Text contrast and accessible controls");
   const metrics = await panel.evaluate(node => {
-    const rules = node.querySelector(".launch-actions:has(> .launch-play) > [aria-haspopup='dialog']");
-    const intro = node.querySelector(".launch-intro");
     const play = node.querySelector(".launch-play");
+    const standardIntro = node.querySelector(".launch-intro");
+    const modes = standardIntro ? null : node.querySelector("[role=radiogroup]");
+    const intro = standardIntro ?? modes;
+    const rules = node.querySelector(".launch-actions:has(> .launch-play) > [aria-haspopup='dialog']") ?? modes?.parentElement.querySelector("button[aria-haspopup=dialog]");
     const settings = node.querySelector(".launch-settings");
     const before = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     return {
-      order: before(intro, play) && before(play, rules) && (!settings || (before(intro, settings) && before(settings, play))),
+      order: before(intro, play) && (modes ? before(modes, rules) && before(rules, play) :
+        before(play, rules) && (!settings || (before(intro, settings) && before(settings, play)))),
       text: [intro, rules, play].map(el => parseFloat(getComputedStyle(el).fontSize)),
       playHeight: play.getBoundingClientRect().height,
     };
@@ -176,42 +179,53 @@ async function pickAlternative(game, settings, slug, device) {
     return;
   }
   if (slug === "space-lex") {
-    const modes = settings.getByRole("group", { name: "Mode de jeu" });
-    const patrol = modes.getByRole("button", { name: /Patrouille orbitale/ });
-    const arcade = modes.getByRole("button", { name: /Arcade classique/ });
-    for (const card of [patrol, arcade]) {
-      const art = card.locator("img").first();
+    const modes = settings.getByRole("radiogroup", { name: "Choisis ton mode de jeu" });
+    const patrol = modes.getByRole("radio", { name: "Patrouille orbitale" });
+    const arcade = modes.getByRole("radio", { name: "Arcade classique" });
+    for (const radio of [patrol, arcade]) {
+      const art = radio.locator("..").locator("img").first();
       assert.ok(await art.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
     }
-    const [modeBox, shipBox, levelBox] = await Promise.all([
-      modes.boundingBox(),
-      settings.getByRole("group", { name: "Vaisseau", exact: true }).boundingBox(),
-      settings.getByRole("group", { name: "Niveau du vocabulaire" }).boundingBox(),
-    ]);
-    assert.ok(modeBox && shipBox && levelBox && modeBox.y + modeBox.height < shipBox.y);
+    const ready = settings.getByRole("region", { name: "Ta partie" });
+    const [modeBox, readyBox] = await Promise.all([modes.boundingBox(), ready.boundingBox()]);
+    assert.ok(modeBox && readyBox);
     if (device.touch) {
-      assert.ok(shipBox.y + shipBox.height < levelBox.y, "Phone settings stack in play order");
+      assert.ok(modeBox.y + modeBox.height < readyBox.y, "On phones, choose a mode then see the launch controls");
     } else {
-      assert.ok(Math.abs(shipBox.y - levelBox.y) < 2 && shipBox.x + shipBox.width < levelBox.x, "Desktop shows the ship and level side by side");
+      assert.ok(modeBox.x + modeBox.width < readyBox.x, "On desktop the launch panel sits next to the modes");
     }
-    const ship = settings.getByRole("button", { name: "Comète", exact: true });
-    await ship.click();
-    assert.equal(await ship.getAttribute("aria-pressed"), "true");
-    assert.equal(await ship.locator("img").getAttribute("src"), "/art/collection/vaisseau-comete.webp");
-    const level = settings.getByRole("group", { name: "Niveau du vocabulaire" }).getByRole("button", { name: /^B2\+/ });
-    await level.click();
-    assert.equal(await level.getAttribute("aria-pressed"), "true");
-    await settings.getByRole("button", { name: "Options d’entraînement" }).click();
+    await patrol.press("ArrowDown");
+    assert.ok(await arcade.isChecked());
+    await ready.getByRole("button", { name: "Jouer en arcade" }).waitFor();
+    assert.equal(await settings.getByRole("button", { name: "Groupes de mots" }).count(), 0);
+    await arcade.press("ArrowUp");
+    assert.ok(await patrol.isChecked());
+    await ready.getByRole("button", { name: /Changer de vaisseau, Patrouilleur/ }).click();
+    const hangar = game.getByRole("dialog", { name: "Choisis ton vaisseau" });
+    const ship = hangar.getByRole("button", { name: "Comète", exact: true });
+    assert.equal(await ship.locator("img").evaluate(image => new URL(image.src).pathname), "/art/collection/vaisseau-comete.webp");
+    await ship.press("Enter");
+    await hangar.waitFor({ state: "hidden" });
+    const chosen = ready.getByRole("button", { name: "Changer de vaisseau, Comète" });
+    await chosen.waitFor();
+    await chosen.and(ready.locator(":focus")).waitFor();
+    const level = ready.getByRole("combobox", { name: "Niveau d’anglais" });
+    await level.selectOption("7");
+    await settings.getByRole("button", { name: "Groupes de mots" }).click();
     const extra = game.getByRole("dialog", { name: "Entraînement de la patrouille" });
     const training = extra.getByRole("group", { name: "Type de vocabulaire" });
     await training.getByRole("button", { name: "Liens logiques", exact: true }).click();
-    const group = extra.getByRole("group", { name: "Premier groupe" }).getByRole("button").nth(1);
-    await group.click();
-    assert.equal(await group.getAttribute("aria-pressed"), "true", "The first vocabulary group can be chosen");
+    const group = extra.getByRole("combobox", { name: "Premier groupe" });
+    await group.selectOption({ index: 1 });
+    const groupName = await group.locator("option:checked").innerText();
     await extra.getByRole("button", { name: "Fermer", exact: true }).click();
+    await settings.getByRole("button", { name: "Groupe de départ · " + groupName }).waitFor();
     if (device.touch) return;
-    await arcade.click();
-    assert.equal(await arcade.getAttribute("aria-pressed"), "true");
+    await arcade.check();
+    assert.equal(await level.locator("option").count(), 5);
+    assert.equal(await level.inputValue(), "1");
+    await level.selectOption("3");
+    return;
   }
   if (slug === "enigma-scroll") {
     const word = settings.getByRole("group", { name: "Longueur du mot" }).getByRole("button", { name: /^6 lettres/ });
@@ -299,16 +313,26 @@ async function launch(page, slug, device) {
   assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1, "One visible page title");
   const game = surface(page, slug);
   const panel = game.locator(".launch-panel:visible");
-  const button = panel.getByRole("button", { name: "Jouer", exact: true });
+  const blaster = slug === "space-lex";
+  const button = blaster ? panel.getByTestId("game-start") : panel.getByRole("button", { name: "Jouer", exact: true });
   await button.waitFor();
   assert.equal(await button.count(), 1, "One primary launch action");
-  await panel.getByText("But du jeu", { exact: true }).waitFor();
-  assert.ok((await panel.locator(".launch-intro").innerText()).trim().length > 20);
+  if (blaster) {
+    await panel.getByRole("heading", { name: "Choisis ton mode de jeu" }).waitFor();
+    assert.ok(await panel.getByRole("radio", { name: "Patrouille orbitale" }).isChecked());
+    assert.equal(await button.innerText(), "Jouer en patrouille");
+    const box = await button.boundingBox();
+    assert.ok(box && box.y + box.height <= device.height, "The default departure is visible without scrolling");
+  } else {
+    await panel.getByText("But du jeu", { exact: true }).waitFor();
+    assert.ok((await panel.locator(".launch-intro").innerText()).trim().length > 20);
+    assert.equal(await panel.locator("details, select").count(), 0, "Launch choices are buttons and cards");
+  }
   if (shots) {
     await page.evaluate(() => document.fonts.ready);
+    await page.locator(".launch-cover img").evaluate(image => image.decode());
     await page.screenshot({ path: path.join(shots, device.name + "-" + slug + ".png"), animations: "disabled" });
   }
-  assert.equal(await panel.locator("details, select").count(), 0, "Launch choices are buttons and cards");
   const rules = panel.getByRole("button", { name: "Règles du jeu", exact: true });
   await rules.press("Enter");
   const instructions = game.getByRole("dialog", { name: "Règles du jeu", exact: true });
@@ -324,7 +348,7 @@ async function launch(page, slug, device) {
   }
   await closeRules.press("Enter");
   await instructions.waitFor({ state: "hidden" });
-  const settings = panel.locator(".launch-settings");
+  const settings = blaster ? panel : panel.locator(".launch-settings");
   let selectedHero;
   if (await settings.count()) {
     selectedHero = await pickAlternative(game, settings, slug, device);
@@ -342,12 +366,16 @@ async function launch(page, slug, device) {
     await checkFit(page, panel);
     if (frames[slug]) await checkFit(game, panel);
     if (slug === "space-lex") {
-      const shipNames = settings.getByRole("group", { name: "Vaisseau", exact: true }).locator("button strong");
+      await settings.getByRole("button", { name: /Changer de vaisseau/ }).click();
+      const hangar = game.getByRole("dialog", { name: "Choisis ton vaisseau" });
+      const shipNames = hangar.locator("form button strong");
+      assert.equal(await shipNames.count(), 2);
       assert.equal(await shipNames.evaluateAll(names => names.every(name => {
         const text = document.createRange();
         text.selectNodeContents(name);
         return text.getClientRects().length === 1;
       })), true, "The starter ships' names fit on one line at 320px");
+      await hangar.getByRole("button", { name: "Fermer" }).click();
     }
     await page.setViewportSize({ width: device.width, height: device.height });
   }
@@ -379,9 +407,12 @@ async function launch(page, slug, device) {
   assert.equal(await playScreen(page, slug).isVisible(), false);
   assert.equal(await catalogueLink.isVisible(), true);
   if (slug === "space-lex") {
-    assert.equal(await settings.getByRole("button", { name: "Comète", exact: true }).getAttribute("aria-pressed"), "true");
-    assert.equal(await settings.getByRole("button", { name: device.touch ? /Patrouille orbitale/ : /Arcade classique/ }).getAttribute("aria-pressed"), "true");
-    await settings.getByRole("button", { name: device.touch ? /Arcade classique/ : /Patrouille orbitale/ }).click();
+    await settings.getByRole("button", { name: "Changer de vaisseau, Comète" }).waitFor();
+    const level = settings.getByRole("combobox", { name: "Niveau d’anglais" });
+    assert.equal(await level.inputValue(), device.touch ? "7" : "3");
+    assert.ok(await settings.getByRole("radio", { name: device.touch ? "Patrouille orbitale" : "Arcade classique" }).isChecked());
+    await settings.getByRole("radio", { name: device.touch ? "Arcade classique" : "Patrouille orbitale" }).check();
+    assert.equal(await level.inputValue(), device.touch ? "1" : "7");
     await button.click();
     const ship = game.locator(device.touch ? ".eq-space-ship-img" : ".pt-plane");
     await ship.waitFor();

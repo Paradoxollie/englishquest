@@ -1,30 +1,93 @@
-.modes :global(legend.launch-label),
-.flight :global(legend.launch-label) {
-  margin-block-end: 6px;
+section.setup:global(.launch-panel) {
+  grid-template-columns: minmax(0, 3fr) minmax(295px, 2fr);
+  gap: clamp(12px, 1.5vw, 20px);
+  align-items: stretch;
+  border: 0;
+  padding: 0;
+  background: transparent;
 }
 
-.modes :global(.launch-choice-list) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.modes :global(.launch-choice) {
+.modes,
+.ready {
+  display: flex;
+  flex-direction: column;
   display: grid;
-  grid-template-columns: clamp(74px, 12vw, 124px) minmax(0, 1fr);
-  min-height: 76px;
+  min-width: 0;
+  gap: 16px;
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid var(--launch-edge);
+  border-radius: 9px;
 }
 
-.modes :global(.launch-choice-copy) {
-  align-content: center;
-  padding: 9px 13px;
+.modes {
+  background: var(--launch-paper);
+}
+
+.ready {
+  color: #fff7e6;
+  background: #20354a;
+  border-color: #52677b;
+}
+
+.modes > h2,
+.ready > h2 {
+  margin: 0;
+  color: inherit;
+  font: 700 clamp(1.2rem, 2.2vw, 1.55rem)/1.2 var(--launch-display);
+  letter-spacing: -.025em;
+}
+
+.modeList {
+  display: grid;
+  gap: 8px;
+}
+
+.modeCard {
+  display: grid;
+  grid-template-columns: clamp(68px, 7.7vw, 96px) minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 84px;
+  padding-right: 14px;
+  overflow: hidden;
+  border: 1px solid var(--launch-edge);
+  border-radius: 6px;
+  color: var(--launch-ink);
+  background: var(--launch-surface);
+  cursor: pointer;
+}
+
+.modeCard:hover,
+.modeCard:has(:checked) {
+  border-color: var(--launch-accent);
+}
+
+.modeCard:has(:checked) {
+  box-shadow: inset 0 0 0 1px var(--launch-accent);
+  background: var(--launch-selected);
+}
+
+.modeCard:has(:focus-visible) {
+  outline: 3px solid var(--launch-accent);
+  outline-offset: 2px;
+}
+
+.modeCard input {
+  width: 18px;
+  height: 18px;
+  margin: 0 0 0 4px;
+  accent-color: var(--launch-accent);
+  cursor: pointer;
 }
 
 .modeArt {
   position: relative;
   isolation: isolate;
+  align-self: stretch;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background-color: #132635;
+  background: radial-gradient(circle at 21% 36%, #aed3db 1px, transparent 2px),
+    radial-gradient(circle at 79% 64%, #bedde4 1px, transparent 2px), #132635;
 }
 
 .orbit {
@@ -37,130 +100,132 @@
   object-position: center 62%;
 }
 
-.courier {
-  width: 77%;
-  height: auto;
-}
+.courier { width: 86%; height: auto; }
+.fighter { width: min(52%, 48px); height: auto; }
 
-.arcade {
-  background-image:
-    radial-gradient(circle at 21% 36%, #aed3db 1px, transparent 2px),
-    radial-gradient(circle at 66% 20%, #7cacbf 1px, transparent 2px),
-    radial-gradient(circle at 82% 66%, #bedde4 1px, transparent 2px),
-    radial-gradient(circle at 32% 78%, #8ab8dd 1px, transparent 2px);
-}
-
-.fighter {
-  width: min(52px, 70%);
-  height: auto;
-}
-
-.flight {
+.modeCopy {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 16px 24px;
-  align-items: start;
-  border-top: 1px solid var(--launch-line);
-  padding-top: 14px;
+  gap: 3px;
+  padding: 9px clamp(10px, 1.2vw, 16px);
+  font-size: .925rem;
+  line-height: 1.4;
+  color: var(--launch-muted);
 }
 
-.hangar,
-.levels {
-  display: grid;
-  gap: 7px;
-  min-width: 0;
+.modeCopy strong {
+  color: var(--launch-ink);
+  font: 700 1.05rem/1.26 var(--launch-display);
 }
 
-.hangar :global(.launch-choice-list) {
-  grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
 }
 
-.hangar :global(.launch-choice) {
-  display: grid;
-  align-content: start;
-}
-
-.hangar :global(.launch-choice-copy) {
-  text-align: center;
-}
-
-.hangar :global(.launch-choice-copy strong) {
+.tools > button {
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--launch-accent);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .22em;
   font-size: .875rem;
 }
 
-.ship {
-  display: block;
-  width: 100%;
-  height: 61px;
+.levelField {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font: 650 .875rem/1.35 var(--launch-display);
+}
+
+.levelField select {
   box-sizing: border-box;
-  padding: 7px;
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 8px 10px;
+  border: 1px solid var(--launch-edge);
+  border-radius: 6px;
+  color: var(--launch-ink);
+  background-color: var(--launch-surface);
+  font: 600 1rem/1.35 var(--launch-display);
+  cursor: pointer;
+}
+
+.shipPicker > button {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 12px 5px 6px;
+  text-align: left;
+}
+
+.shipPicker > button img {
+  width: 48px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 3px;
   object-fit: contain;
   background: #263a51;
 }
 
-.hangarLink {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  font-size: .875rem;
+.shipName {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.levels > fieldset > :global(.launch-choice-list) {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+.shipName small { color: var(--launch-muted); font: 500 .8rem/1.25 var(--launch-display); }
+
+.changeShip {
+  color: var(--launch-accent);
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
-.levels > fieldset :global(.launch-choice-copy) {
-  justify-items: center;
-  padding-inline: 3px;
+.hangar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(126px, 100%), 1fr));
+  gap: 8px;
 }
 
-.levels > fieldset :global(.launch-choice-copy small) {
+.hangar button { position: relative; display: grid; align-content: start; text-align: center; }
+.hangar button img { width: 100%; height: 64px; padding: 6px; object-fit: contain; background: #263a51; }
+.hangar strong { padding: 7px; color: var(--launch-ink); font: 650 .9rem/1.35 var(--launch-display); }
+.chosenMark {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-  clip-path: inset(50%);
+  top: 5px;
+  right: 5px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #ffda84;
+  color: #20354a;
+  font-weight: 750;
 }
 
-.levels :global(.eq-level-chip > span) {
-  display: none;
+.ready > :global(button.launch-play) { width: 100%; min-height: 48px; margin-top: auto; }
+.ready :is(button, select):focus-visible { outline-color: #ffda84; }
+.ready dialog :is(button, select, a):focus-visible { outline-color: var(--launch-accent); }
+
+@media (max-width: 740px) {
+  section.setup:global(.launch-panel) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .modes, .ready { padding: 15px; gap: 10px; }
+  .modeCard { min-height: 72px; }
 }
 
-.levels :global(.eq-level-picker-label .launch-current-level) {
-  display: inline;
-  color: var(--launch-muted);
-  font: 550 .875rem/1.35 var(--launch-display);
-}
-
-@media (max-width: 720px) {
-  .flight {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 540px) {
-  .modes :global(.launch-choice-list) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .modes :global(.launch-choice) {
-    min-height: 62px;
-  }
-}
-
-@media (max-width: 410px) {
-  .levels > fieldset > :global(.launch-choice-list) {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .levels > fieldset :global(.launch-choice) {
-    flex: 1 1 calc((100% - 18px) / 4);
-  }
-
-  .levels :global(.eq-level-chip) {
-    padding-inline: 3px !important;
-  }
+@media (max-width: 480px) {
+  .modeCard { grid-template-columns: 62px minmax(0, 1fr) auto; padding-right: 9px; }
+  .modeCopy { padding: 8px 9px; font-size: .875rem; }
+  .modeCopy strong { font-size: 1rem; }
+  .tools { column-gap: 12px; }
 }

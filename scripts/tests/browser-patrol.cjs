@@ -92,9 +92,9 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
   await scenario('blaster-patrol-mouse-and-associations',async page=>{
     await page.addInitScript(()=>{let n=73;Math.random=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};});
     await page.setViewportSize({width:1120,height:800});await open(page,'space-lex');
-    await page.getByRole('button',{name:'Options d’entraînement',exact:true}).click();
+    await page.getByRole('button',{name:'Groupes de mots',exact:true}).click();
     const training=page.getByRole('dialog',{name:'Entraînement de la patrouille'});
-    await training.getByRole('group',{name:'Premier groupe',exact:true}).getByRole('button',{name:'Moyens de transport',exact:true}).click();
+    await training.getByRole('combobox',{name:'Premier groupe',exact:true}).selectOption({label:'Moyens de transport'});
     await training.getByRole('button',{name:'Fermer',exact:true}).click();await pilotClock(page);await start(page);
     await page.clock.runFor(32);
     const entering=await positions(page);
@@ -136,12 +136,12 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
     await end.getByRole('button',{name:'Mot suivant'}).click();
     assert.match(await end.locator('.pt-recall small').innerText(),/Mot 2 sur/);
     await page.getByRole('button',{name:'Changer de niveau ou de mode'}).click();
-    await page.getByLabel('Niveau de la sortie').waitFor();
+    await page.getByRole('combobox',{name:'Niveau d’anglais'}).waitFor();
   });
   await scenario('blaster-patrol-long-words-and-cockpit',async page=>{
     await page.setViewportSize({width:320,height:568});await open(page,'space-lex');
-    await page.getByRole('group',{name:'Niveau du vocabulaire',exact:true}).getByRole('button',{name:/^B2\+/}).click();
-    await page.getByRole('button',{name:'Options d’entraînement',exact:true}).click();
+    await page.getByRole('combobox',{name:'Niveau d’anglais',exact:true}).selectOption("7");
+    await page.getByRole('button',{name:'Groupes de mots',exact:true}).click();
     const training=page.getByRole('dialog',{name:'Entraînement de la patrouille'});
     await training.getByRole('group',{name:'Type de vocabulaire',exact:true}).getByRole('button',{name:'Liens logiques',exact:true}).click();
     await training.getByRole('button',{name:'Fermer',exact:true}).click();await pilotClock(page);await start(page);await page.clock.runFor(1250);

@@ -1,16 +1,16 @@
 "use client";
-import Link from "next/link";
 import { recordClassHits } from "@/components/classes/live-activity-events";
 import { recentGameItems, rememberGameItem } from "@/lib/games/recent-items";
 import { SALVO_LEVELS, type SalvoLevel } from "@/lib/games/blaster-levels";
-import { patrolArt, patrolShip, starterShip, type BlasterShip } from "@/lib/games/blaster-patrol-art";
+import { patrolShip, starterShip, type BlasterShip } from "@/lib/games/blaster-patrol-art";
 import { knownFrench } from "@/lib/games/blaster-glosses";
-import { focusLabels, groupsAt, launchFamilyFlight, type FamilyFlight, type SortieFocus } from "@/lib/games/blaster-family-flight";
+import { launchFamilyFlight, type FamilyFlight, type SortieFocus } from "@/lib/games/blaster-family-flight";
 import { salvoPoints } from "@/lib/games/blaster-salvo-rules";
 import { BlasterSalvoFlight } from "./salvo-flight";
 import { PatrolReview } from "./patrol-review";
 import "./salvo.css";
 import launch from "./blaster-launch.module.css";
+import { BlasterModePicker, BlasterShipPicker, PatrolTraining, type BlasterMode } from "./blaster-settings";
 
 import { useRefreshAfterScore } from "@/components/play/use-refresh-after-score";
 
@@ -55,19 +55,18 @@ import {
 import {
   GameEnd,
   GameHud,
-  GameStart,
+  GameStartButton,
+  GameStartPanel,
   HudStat,
   SpeakButton,
   TimeBar,
   mapScoreResultToRewards,
   type RewardSummary,
 } from "@/components/play/game-screens";
-import { LevelPicker } from "@/components/play/level-picker";
-import { LaunchChoices } from "@/components/play/launch-choices";
 import { LaunchDialog } from "@/components/play/launch-dialog";
 import { useGameFocusMode } from "@/components/play/use-game-focus-mode";
 import { useGameSession } from "@/components/play/use-game-session";
-import { DEFAULT_GAME_LEVEL, getGameLevelLabel, type GameLevel } from "@/lib/games/levels";
+import { DEFAULT_GAME_LEVEL, GAME_LEVELS, getGameLevelLabel, isGameLevel, type GameLevel } from "@/lib/games/levels";
 
 declare global {
   interface Window {
@@ -204,13 +203,12 @@ export function SpaceLexGame({
   suggestedLevel: GameLevel | null;
 }) {
   const [level, setLevel] = useState<GameLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
-  const [mode, setMode] = useState<"salves" | "arcade">("salves");
+  const [mode, setMode] = useState<BlasterMode>("salves");
   const [salvoLevel, setSalvoLevel] = useState<SalvoLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
   const [focus, setFocus] = useState<SortieFocus>("mix");
   const [firstGroup, setFirstGroup] = useState("");
   const [flight, setFlight] = useState<FamilyFlight | null>(null);
   const [debrief, setDebrief] = useState<FamilyFlight | null>(null);
-  const groupChoices = groupsAt(salvoLevel, focus);
   const [gameState, setGameState] = useState(() => createGameState(suggestedLevel ?? DEFAULT_GAME_LEVEL, 0));
   const theme = gameState?.isRunning ? gameState.mission?.theme : null;
   useEffect(() => { if (theme) rememberGameItem("space-lex", theme); }, [theme]);
@@ -788,91 +786,70 @@ export function SpaceLexGame({
   if (flight) return <BlasterSalvoFlight initial={flight} shipImage={shipInFlight.image}
     missionTarget={missionTarget} onFinish={finishSalvos} onLeave={handleResetToSetup} />;
 
-  // Start screen
   if (!gameState.isRunning && !gameState.gameOver) {
+    const patrolling = mode === "salves";
+    const rules = patrolling ? [
+      "Sur téléphone, glisse dans le ciel ou utilise le manche pour piloter. Maintiens Tirer avec l’autre pouce.",
+      "Sur ordinateur, bouge la souris pour piloter. Clique dans le ciel pour tirer et maintiens le clic pour une rafale. Les flèches ou ZQSD et la barre d’espace fonctionnent aussi.",
+      "Le tir central intercepte les mots. Le même groupe revient sur quatre vagues. Chaque cible du groupe rapporte 25 points. Trouve-les toutes et laisse passer les intrus pour gagner 15 points de précision.",
+      "Le canon se recharge entre les tirs. Après une longue rafale, laisse remonter la jauge.",
+      "Après deux bonnes interceptions, puis toutes les trois, une capsule descend. Touche-la avec le vaisseau. Le flocon ralentit les ennemis pendant huit secondes. Le tir triple protège tes flancs pendant huit secondes. Le bouclier absorbe un météore.",
+    ] : [
+      isMobile ? "Touche le mot que tu choisis pour tirer dessus." : "Clique sur le mot que tu choisis pour tirer dessus.",
+      isMobile ? "Tu peux aussi déplacer le vaisseau avec les flèches et appuyer sur Tirer pour tirer droit devant." : "Au clavier, déplace le viseur avec les flèches ou Q et D. Appuie sur Espace pour tirer droit devant.",
+      level <= 2 ? "Les missions sont guidées en français." : "Les missions sont en anglais, avec un boss toutes les cinq vagues.",
+      "Suis la consigne de la vague. Une cible que tu laisses passer peut revenir quelques mots plus tard.",
+      isMobile ? "À pleine charge, touche EMP pour éliminer les distracteurs." : "À pleine charge, appuie sur E ou sur le bouton EMP pour éliminer les distracteurs.",
+    ];
+
+    function changeLevel(value: SalvoLevel) {
+      if (patrolling) {
+        setSalvoLevel(value);
+        setFirstGroup("");
+      } else if (isGameLevel(value)) {
+        setLevel(value);
+        const fresh = createGameState(value);
+        gameStateRef.current = fresh;
+        setGameState(fresh);
+      }
+    }
+
     return (
-      <GameStart
-        title="Lexicon Blaster"
-        startScroll="instant"
-        intro={mode === "salves" ? "Un groupe de mots par secteur. Pilote ton vaisseau et intercepte tous les mots anglais qui en font partie." :
-          "Des vagues de mots descendent vers ton secteur. Détruis uniquement les cibles qui correspondent à la mission en cours."}
-        onStart={handleStartGame}
-        rules={mode === "salves" ? [
-          "Sur téléphone, glisse dans le ciel ou utilise le manche pour piloter. Maintiens Tirer avec l’autre pouce.",
-          "Sur ordinateur, bouge la souris pour piloter. Clique dans le ciel pour tirer et maintiens le clic pour une rafale. Les flèches ou ZQSD et la barre d’espace fonctionnent aussi.",
-          "Le canon se recharge entre les tirs. Après une longue rafale, laisse remonter la jauge.",
-          "Après deux bonnes interceptions, puis toutes les trois, une capsule descend. Touche-la avec le vaisseau. Le flocon ralentit les ennemis pendant huit secondes. Le tir triple protège tes flancs pendant huit secondes. Le bouclier absorbe un météore.",
-          "Le tir central intercepte les mots. Le même groupe revient sur quatre vagues. Chaque cible du groupe rapporte 25 points. Trouve-les toutes et laisse passer les intrus pour gagner 15 points de précision.",
-          ...(missionTarget ? ["Objectif de mission : " + missionTarget + " points."] : []),
-        ] : [
-          isMobile ? "Touche le mot que tu choisis pour tirer dessus." : "Clique sur le mot que tu choisis pour tirer dessus.",
-          isMobile ? "Tu peux aussi déplacer le vaisseau avec les flèches et appuyer sur Tirer pour tirer droit devant." : "Au clavier, déplace le viseur avec les flèches ou Q et D. Appuie sur Espace pour tirer droit devant.",
-          "Suis la consigne de la vague. Une cible que tu laisses passer peut revenir quelques mots plus tard.",
-          missionTarget
-            ? `Objectif de mission : ${missionTarget.toLocaleString("fr-FR")} points.`
-            : isMobile ? "À pleine charge, touche EMP pour éliminer les distracteurs." : "À pleine charge, appuie sur E ou sur le bouton EMP pour éliminer les distracteurs.",
-        ]}
-      >
+      <GameStartPanel title="Lexicon Blaster" className={launch.setup} onStart={handleStartGame}>
         <div className={launch.modes}>
-          <LaunchChoices title="Mode de jeu" value={mode} onChange={setMode} options={[
-            { value: "salves", label: "Patrouille orbitale", detail: "Thèmes, familles et connecteurs",
-              preview: (
-                <span className={launch.modeArt} aria-hidden="true">
-                  <img className={launch.orbit} src={patrolArt.sky} alt="" />
-                  <img className={launch.courier} src={patrolArt.courier} alt="" />
-                </span>
-              ) },
-            { value: "arcade", label: "Arcade classique", detail: "Familles de mots par vagues",
-              preview: (
-                <span className={`${launch.modeArt} ${launch.arcade}`} aria-hidden="true">
-                  <img className={launch.fighter} src={patrolArt.ship} alt="" />
-                </span>
-              ) },
-          ]} />
-        </div>
-        <div className={launch.flight}>
-          <div className={launch.hangar}>
-            <LaunchChoices title="Vaisseau" value={selectedShip.id}
-              onChange={id => setShipChoice({ id, equipped: equippedShipId })}
-              options={ships.map(ship => ({ value: ship.id, label: ship.name,
-                preview: <img className={launch.ship} src={ship.image} alt="" width="112" height="64"
-                  onError={event => { if (event.currentTarget.getAttribute("src") !== patrolShip.image) event.currentTarget.src = patrolShip.image; }} />,
-              }))} />
-            {isLoggedIn && <Link className={`launch-text-action ${launch.hangarLink}`} href="/recompenses?categorie=vaisseaux">Tous les vaisseaux</Link>}
-          </div>
-          <div className={launch.levels}>
-            {mode === "salves" ? <>
-              <LaunchChoices title="Niveau du vocabulaire" value={salvoLevel}
-                onChange={next => { setSalvoLevel(next); setFirstGroup(""); }}
-                options={SALVO_LEVELS.map(tier => ({ value: tier.value, label: tier.cefr, detail: tier.label }))} />
-              <p className="launch-note">{SALVO_LEVELS.find(tier => tier.value === salvoLevel)?.label}</p>
-              <div className="launch-actions">
-                <LaunchDialog label="Options d’entraînement" title="Entraînement de la patrouille">
-                  <LaunchChoices title="Type de vocabulaire" value={focus}
-                    onChange={next => { setFocus(next as SortieFocus); setFirstGroup(""); }}
-                    options={Object.entries(focusLabels).map(([value, label]) => ({ value, label }))} />
-                  <LaunchChoices title="Premier groupe" value={firstGroup} onChange={setFirstGroup}
-                    options={[{ value: "", label: "Surprise à chaque sortie" }, ...groupChoices.map(group => ({ value: group.id, label: group.titleFr }))]} />
-                </LaunchDialog>
-              </div>
-            </> : <>
-              <LevelPicker
-                value={level}
-                onChange={next => {
-                  setLevel(next);
-                  const fresh = createGameState(next);
-                  gameStateRef.current = fresh;
-                  setGameState(fresh);
-                }}
-                suggested={suggestedLevel}
-              />
-              <p className="launch-note">{level <= 2
-                ? "Missions guidées en français."
-                : "Missions en anglais, avec un boss toutes les 5 vagues."}</p>
-            </>}
+          <BlasterModePicker value={mode} onChange={setMode} />
+          <div className={launch.tools}>
+            <LaunchDialog label="Règles du jeu">
+              <p><strong>{patrolling ? "Patrouille orbitale" : "Arcade classique"}</strong></p>
+              <ul>
+                {rules.map(rule => <li key={rule}>{rule}</li>)}
+                {missionTarget && <li>Pour réussir ta mission, atteins {missionTarget.toLocaleString("fr-FR")} points.</li>}
+              </ul>
+            </LaunchDialog>
+            {patrolling && <PatrolTraining level={salvoLevel} focus={focus} firstGroup={firstGroup}
+              onFocusChange={next => { setFocus(next); setFirstGroup(""); }} onGroupChange={setFirstGroup} />}
           </div>
         </div>
-      </GameStart>
+        <section className={launch.ready} aria-label="Ta partie">
+          <h2>Ta partie</h2>
+          <label className={launch.levelField}>
+            <span>Niveau d’anglais</span>
+            <select value={patrolling ? salvoLevel : level}
+              onChange={event => changeLevel(Number(event.currentTarget.value) as SalvoLevel)}>
+              {(patrolling ? SALVO_LEVELS : GAME_LEVELS).map(tier => (
+                <option key={tier.value} value={tier.value}>
+                  {tier.cefr} · {tier.label}{tier.value === suggestedLevel ? " (ton chapitre)" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          <BlasterShipPicker ships={ships} selected={selectedShip} isLoggedIn={isLoggedIn}
+            onChange={id => setShipChoice({ id, equipped: equippedShipId })} />
+          <GameStartButton onStart={handleStartGame} scroll="instant">
+            {patrolling ? "Jouer en patrouille" : "Jouer en arcade"}
+          </GameStartButton>
+        </section>
+      </GameStartPanel>
     );
   }
 

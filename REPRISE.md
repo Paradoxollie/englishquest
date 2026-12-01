@@ -2,6 +2,14 @@
 
 **Mise à jour du mardi 1er décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Préparation de Lexicon Blaster — 1er décembre 2026
+
+L’accueil présente deux choix illustrés avec une consigne de jeu pour chacun. En Patrouille orbitale, le joueur pilote pour intercepter les mots d’un groupe. En Arcade classique, il vise directement les mots de la consigne de chaque vague. Le panneau « Ta partie » réunit le niveau d’anglais, le vaisseau équipé et le bouton de départ qui nomme le mode. Il apparaît à droite sur ordinateur et sous les modes sur téléphone. « Changer » ouvre les vaisseaux disponibles. En patrouille, « Groupes de mots » permet de choisir le type de vocabulaire et le premier groupe.
+
+Sur la compilation de production, Chromium et WebKit ont lancé les deux modes avec la Comète. Le bouton de départ était visible à l’ouverture à 1 280 × 800 et à 390 × 844. Les flèches changent le mode au clavier et le choix d’un vaisseau referme la fenêtre en rendant le focus à « Changer ». Le retour au menu conserve le niveau de chaque mode. Un compte élève de test a retrouvé son vaisseau équipé et ses objets dans Récompenses. Les douze jeux ont démarré en invité, puis au signal d’une classe fictive. L’observation d’un premier départ sans aide sur le téléphone d’un élève reste à faire.
+
+La navigation mobile laisse un peu plus de place aux libellés. Six passages successifs sur Récompenses à 320, 360 et 420 px ont confirmé que le lien actif reste entièrement visible.
+
 ## Lexicon Blaster et Récompenses — 1er décembre 2026
 
 Lexicon Blaster affiche les deux modes en cartes illustrées. Sur ordinateur, les vaisseaux et le niveau du vocabulaire sont côte à côte sous les modes. Sur téléphone, les trois réglages se suivent dans l’ordre. Le bouton « Options d’entraînement » ouvre le choix du type de vocabulaire et du premier groupe de la Patrouille orbitale.
@@ -10,7 +18,7 @@ Lexicon Blaster affiche les deux modes en cartes illustrées. Sur ordinateur, le
 
 TypeScript, le lint sur les fichiers modifiés, la compilation et les 24 suites de tests ont réussi. Le navigateur a vérifié le lancement des douze jeux en invité sur ordinateur et téléphone simulé, les deux modes de Lexicon Blaster avec la Comète, l’ouverture des règles au clavier, le retour au menu et le démarrage au signal du professeur avec une classe fictive. Lexicon Blaster a aussi été vérifié sous WebKit sur ordinateur et téléphone simulé. Le parcours des Récompenses a conservé l’album et l’objet d’un ancien lien, et le menu tenait aux largeurs de 320, 360 et 420 px. Avec un compte de test, la Comète équipée était présélectionnée et figurait dans les objets du joueur.
 
-Cette finition suit les accueils publiés sur Omega dans la révision `f9c4c1d`. Un essai avec un élève sur un téléphone physique et le déblocage d’un objet sur son compte restent à observer en usage réel.
+Le 1er décembre, Omega sert la révision `8beecd7`. Le site public affiche les deux modes illustrés de Lexicon Blaster et la page Récompenses. L’ancien lien `/boutique?categorie=vaisseaux` ouvre Récompenses avec le filtre Vaisseaux actif. Un essai avec un élève sur un téléphone physique et le déblocage d’un objet sur son compte restent à observer en usage réel.
 
 ## Accueils illustrés des jeux — 1er décembre 2026
 

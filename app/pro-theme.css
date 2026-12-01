@@ -500,6 +500,7 @@ html[data-theme="dark"] .eq-text-link {
 
 @media (max-width: 419px) {
   .eq-header .eq-nav-home { display: none; }
+  .eq-header .eq-nav { margin-inline: -6px; }
   .eq-brand-copy { display: grid; gap: 1px; line-height: 1.1; }
   .eq-brand-home {
     display: block;
@@ -517,7 +518,7 @@ html[data-theme="dark"] .eq-text-link {
 @media (max-width: 359px) {
   .eq-header .eq-header-row { column-gap: 8px; }
   .eq-header .eq-brand-text { font-size: .875rem !important; }
-  .eq-header .eq-nav { gap: 0; margin-inline: -6px; }
+  .eq-header .eq-nav { gap: 0; }
   .eq-header .eq-nav-link { padding-inline: 1.5px !important; font-size: clamp(.8125rem, 4vw, .875rem) !important; }
 }
 

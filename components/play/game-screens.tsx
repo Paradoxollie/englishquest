@@ -307,6 +307,51 @@ export function TimeBar({ percent, low = false }: { percent: number; low?: boole
   );
 }
 
+export function GameStartPanel({ title, onStart, startDisabled = false, className = "", children }: {
+  title: string;
+  onStart: () => void;
+  startDisabled?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  const classActivity = useClassActivity();
+  const startedForClass = useRef(false);
+  useEffect(() => {
+    if (classActivity && !startDisabled && !startedForClass.current) {
+      startedForClass.current = true;
+      onStart();
+    }
+  }, [classActivity, startDisabled, onStart]);
+  if (classActivity) return <p role="status" className="eq-muted">Le jeu se prépare…</p>;
+  return (
+    <section className={`launch-panel ${className}`.trim()} aria-label={`Préparer la partie de ${title}`}>
+      {children}
+    </section>
+  );
+}
+
+export function GameStartButton({ onStart, disabled = false, scroll = "smooth", describedBy, children }: {
+  onStart: () => void;
+  disabled?: boolean;
+  scroll?: ScrollBehavior;
+  describedBy?: string;
+  children: ReactNode;
+}) {
+  return (
+    <button type="button" className="launch-play" data-testid="game-start"
+      disabled={disabled} aria-busy={disabled || undefined} aria-describedby={describedBy}
+      onClick={() => {
+        onStart();
+        window.requestAnimationFrame(() => {
+          const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : scroll;
+          document.querySelector(".eq-game-main")?.scrollIntoView({ block: "start", behavior });
+        });
+      }}>
+      {children}
+    </button>
+  );
+}
+
 export function GameStart({
   title,
   intro,
@@ -328,45 +373,22 @@ export function GameStart({
   startScroll?: ScrollBehavior;
 }) {
   const introId = useId();
-  const classActivity = useClassActivity();
-  const startedForClass = useRef(false);
-  useEffect(() => {
-    if (classActivity && !startDisabled && !startedForClass.current) {
-      startedForClass.current = true;
-      onStart();
-    }
-  }, [classActivity, startDisabled, onStart]);
-  if (classActivity) return <p role="status" className="eq-muted">Le jeu se prépare…</p>;
   return (
-    <section className="launch-panel" aria-label={`Préparer la partie de ${title}`}>
+    <GameStartPanel title={title} onStart={onStart} startDisabled={startDisabled}>
       <div className="launch-intro">
         <h2>But du jeu</h2>
         <p id={introId}>{intro}</p>
       </div>
       {children && <div className="launch-settings" role="group" aria-label="Réglages de la partie">{children}</div>}
       <div className="launch-actions">
-        <button
-          type="button"
-          onClick={() => {
-            onStart();
-            window.requestAnimationFrame(() => {
-              const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : startScroll;
-              document.querySelector(".eq-game-main")?.scrollIntoView({ block: "start", behavior });
-            });
-          }}
-          className="launch-play"
-          data-testid="game-start"
-          disabled={startDisabled}
-          aria-busy={startDisabled || undefined}
-          aria-describedby={introId}
-        >
+        <GameStartButton onStart={onStart} disabled={startDisabled} scroll={startScroll} describedBy={introId}>
           {startLabel}
-        </button>
+        </GameStartButton>
         <LaunchDialog label="Règles du jeu">
           <ul>{rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
         </LaunchDialog>
       </div>
-    </section>
+    </GameStartPanel>
   );
 }
 
