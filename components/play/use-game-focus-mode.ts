@@ -5,13 +5,11 @@ import { useEffect } from "react";
 export const GAME_FOCUS_CLASS = "eq-game-focus";
 
 /**
- * Mode concentration des jeux sur téléphone.
+ * Mode plein écran dans la fenêtre du navigateur, pendant la partie.
  *
  * Tant que `active` est vrai (partie en cours, ni en pause ni terminée), la
- * classe `eq-game-focus` est posée sur <body>. Le CSS (fin de globals.css,
- * sous 768 px seulement) masque alors l'en-tête et le pied du site, l'en-tête
- * du jeu et le bandeau invité, compacte le HUD et cale la zone de jeu sur la
- * partie visible de l'écran.
+ * classe `eq-game-focus` masque la navigation du site et cale la zone de jeu
+ * sur la partie visible de l'écran.
  *
  * La hauteur et le décalage du viewport visuel (`window.visualViewport`) sont
  * recopiés dans `--eq-vv-height` et `--eq-vv-top` : quand le clavier du

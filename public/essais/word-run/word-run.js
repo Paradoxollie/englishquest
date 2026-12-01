@@ -2669,7 +2669,6 @@ const VERSIONED_HERO_IDS = new Set([
   "leo", "nora", "milo", "sora", "vega",
   "toby", "ollie-chef", "griff", "yuki",
 ]);
-
 function heroArtUrl(id, pose) {
   const path = `art/heroes/${id}-${pose}.webp`;
   if (window.wordRunMedia?.[path]) return window.wordRunMedia[path];
@@ -4872,7 +4871,7 @@ const wordRunChannel = "englishquest-word-run-v1";
 
 // This bridge runs only inside the site's same-origin frame. A downloaded
 // copy plays locally, even if the application preview embeds that file.
-function connectWordRunSite({ configure, started, startFailed, receipt }) {
+function connectWordRunSite({ configure, started, startFailed, receipt, returnToSetup }) {
   let config = null;
   let round = null;
   function post(type, detail = {}) {
@@ -4892,6 +4891,12 @@ function connectWordRunSite({ configure, started, startFailed, receipt }) {
       if (!config) { config = message; configure(config); }
       post("configured");
       reportLayout();
+      return;
+    }
+    if (message.type === "return-to-setup" && config?.mode !== "classroom" && round?.phase === "playing") {
+      post("abandon");
+      round = null;
+      returnToSetup();
       return;
     }
     if (!round || message.runId !== round.id) return;
@@ -5388,8 +5393,8 @@ function bootWordRun() {
     el.btnStart.hidden = !canPlay;
     el.btnStart.disabled = waitingForRoster || (siteFrame && (!site?.mode || Boolean(pendingChoice)));
     shop.hidden = canPlay || site?.mode === "classroom";
-    shop.href = entry?.key ? "/profile?objet=" + encodeURIComponent(entry.key) + "#boutique" : "/profile#boutique";
-    shop.textContent = member ? "Recruter " + curChar.name + " dans la boutique" : "Ouvrir ma collection";
+    shop.href = entry?.key ? "/boutique?objet=" + encodeURIComponent(entry.key) : "/boutique?categorie=personnages";
+    shop.textContent = member ? "Recruter " + curChar.name + " dans la boutique" : "Ouvrir la boutique";
     notice.textContent = waitingForRoster ? "Chargement de tes personnages…" :
       collectionUnavailable ? "Collection indisponible. Maya et Sam restent jouables." :
       !canPlay && entry ? `Niveau ${entry.level} · ${entry.gold} pièces d’or dans la boutique.` :
@@ -6028,11 +6033,19 @@ function bootWordRun() {
     renderReceipt({ state: "pending" });
     site?.retry();
   });
-  el.btnBackHome.addEventListener("click", () => {
+  function returnToSetup() {
+    cancelAnimationFrame(rafId);
+    stopMusic();
+    run = null;
+    paused = false;
+    activePointers.clear();
+    el.pauseModal.hidden = true;
+    if (el.coachModal) el.coachModal.hidden = true;
     updateHomeMeta();
     setScreen("home");
     el.btnStart.focus();
-  });
+  }
+  el.btnBackHome.addEventListener("click", returnToSetup);
 
   // Hero bubble controls
   el.btnBubbleHint.addEventListener("click", (e) => {
@@ -6322,6 +6335,7 @@ function bootWordRun() {
         el.btnStart.focus();
       },
       receipt: renderReceipt,
+      returnToSetup,
     });
   }
   if (freeRehearsal || location.hostname.endsWith(".test") || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {

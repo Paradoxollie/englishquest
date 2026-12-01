@@ -16,7 +16,7 @@ const baseNavLinks = [
   { label: "Cours", href: "/tous-les-cours" },
   { label: "Jeux", href: "/play" },
   { label: "Classements", href: "/leaderboard" },
-  { label: "Collection", href: "/collection" },
+  { label: "Boutique", href: "/boutique" },
 ];
 
 function isActivePath(pathname: string, href: string) {

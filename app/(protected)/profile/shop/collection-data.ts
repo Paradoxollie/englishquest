@@ -24,20 +24,20 @@ function isMissingOrnamentSchema(error: { code?: string; message?: string } | nu
   return error.code === "PGRST200" || error.code === "42703" || Boolean(error.message?.includes("equipped_ornament_id"));
 }
 
-export async function loadProfileCollection(userId: string): Promise<ProfileCollection> {
+export async function loadProfileCollection(userId: string | null): Promise<ProfileCollection> {
   const db = createSupabaseAdminClient();
   const [catalogue, ownership, initialWorn] = await Promise.all([
-    db.from("shop_items").select(fields).eq("is_public", true).eq("is_active", true),
-    db.from("user_items").select(`shop_item_id,item:shop_items(${fields})`).eq("user_id", userId),
-    db.from("user_equipped_items").select(`
+    db.from("shop_items").select(fields).eq("is_public", true).eq("is_active", true).is("owner_user_id", null),
+    userId ? db.from("user_items").select(`shop_item_id,item:shop_items(${fields})`).eq("user_id", userId) : null,
+    userId ? db.from("user_equipped_items").select(`
       avatar:shop_items!equipped_avatar_id(${fields}),
       background:shop_items!equipped_background_id(${fields}),
       title:shop_items!equipped_title_id(${fields}),
       ship_skin:shop_items!equipped_ship_skin_id(${fields}),
       ornament:shop_items!equipped_ornament_id(${fields})
-    `).eq("user_id", userId).maybeSingle(),
+    `).eq("user_id", userId).maybeSingle() : null,
   ]);
-  const worn = isMissingOrnamentSchema(initialWorn.error)
+  const worn = userId && initialWorn && isMissingOrnamentSchema(initialWorn.error)
     ? await db.from("user_equipped_items").select(`
         avatar:shop_items!equipped_avatar_id(${fields}),
         background:shop_items!equipped_background_id(${fields}),
@@ -58,7 +58,7 @@ export async function loadProfileCollection(userId: string): Promise<ProfileColl
     return (replacement && byKey.get(replacement)) || item;
   }
   const ownedIds = new Set<string>();
-  for (const row of ownership.data ?? []) {
+  for (const row of ownership?.data ?? []) {
     const item = currentEdition(joinedItem(row.item));
     if (item) {
       ownedIds.add(item.id);
@@ -66,7 +66,7 @@ export async function loadProfileCollection(userId: string): Promise<ProfileColl
     }
   }
   const equipment: Equipment = { avatar: null, background: null, title: null, ship_skin: null, ornament: null };
-  const wornRow = worn.data as Partial<Record<ShopItemType, ShopItem | ShopItem[] | null>> | null;
+  const wornRow = worn?.data as Partial<Record<ShopItemType, ShopItem | ShopItem[] | null>> | null | undefined;
   for (const type of Object.keys(equipment) as ShopItemType[]) {
     const item = currentEdition(joinedItem(wornRow?.[type]));
     if (item) {
@@ -81,6 +81,6 @@ export async function loadProfileCollection(userId: string): Promise<ProfileColl
     ),
     ownedIds: [...ownedIds],
     equipment,
-    unavailable: Boolean(catalogue.error || ownership.error || worn.error),
+    unavailable: Boolean(catalogue.error || ownership?.error || worn?.error),
   };
 }

@@ -19,6 +19,7 @@ type WardrobeState = {
   level: number;
   xp: number;
   username: string;
+  signedIn: boolean;
   unavailable: boolean;
   purchased: (itemIds: string[], newGold: number) => void;
   equipped: (type: ShopItemType, itemId: string | null) => void;
@@ -32,7 +33,7 @@ export function WardrobeProvider({ collection, gold, level, xp, username, userId
   level: number;
   xp: number;
   username: string;
-  userId: string;
+  userId: string | null;
   children: ReactNode;
 }) {
   const router = useRouter();
@@ -46,6 +47,7 @@ export function WardrobeProvider({ collection, gold, level, xp, username, userId
   const itemIn = (type: ShopItemType) => byId.get(current.equipment[type] ?? "") ?? null;
 
   useEffect(() => {
+    if (!userId) return;
     function refresh(eventName = "itemEquipped") {
       router.refresh();
       window.dispatchEvent(new Event(eventName));
@@ -74,6 +76,7 @@ export function WardrobeProvider({ collection, gold, level, xp, username, userId
   }, [router, userId]);
 
   function save(value: Inventory, eventName: "itemPurchased" | "itemEquipped") {
+    if (!userId) return;
     setSaved({ source: collection, initialGold: gold, value });
     router.refresh();
     window.dispatchEvent(new Event(eventName));
@@ -83,7 +86,7 @@ export function WardrobeProvider({ collection, gold, level, xp, username, userId
   return (
     <WardrobeContext.Provider value={{
       items: collection.items, ownedIds, gold: current.gold, level, xp, username,
-      unavailable: collection.unavailable,
+      unavailable: collection.unavailable, signedIn: Boolean(userId),
       outfit: {
         avatar: itemIn("avatar"),
         background: itemIn("background"),

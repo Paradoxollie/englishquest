@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CharacterCardArt } from "@/components/rewards/character-art";
 import { compareCharacterProgression } from "@/lib/shop/characters";
 import { CheckIcon, GoldIcon } from "@/components/ui/icons";
+import { withNextParam } from "@/lib/navigation/safe-next";
 import { COLLECTION_ALBUMS, getAlbumProgress, isCollectionItemAvailable } from "@/lib/shop/collection";
 import { formatGold } from "@/lib/shop/format-gold";
 import type { ShopItem, ShopItemType } from "@/types/shop";
@@ -21,21 +22,33 @@ const categories = [
   { type: "ship_skin", name: "Vaisseaux", slot: "Vaisseau" },
 ] as const;
 
-export function ShopSection({ initialKey, initialCategory = "avatar" }: { initialKey?: string; initialCategory?: ShopItemType }) {
+const scopes = [
+  { value: "all", label: "Tout" },
+  { value: "mine", label: "Mes objets" },
+  { value: "missing", label: "À obtenir" },
+] as const;
+type ShopScope = typeof scopes[number]["value"];
+
+export function ShopSection({ initialKey, initialCategory, initialAlbum, initialScope }: {
+  initialKey?: string;
+  initialCategory: ShopItemType | "all";
+  initialAlbum?: string;
+  initialScope: ShopScope;
+}) {
   const state = useWardrobe();
   const router = useRouter();
   const initialItem = state.items.find(item => item.item_key === initialKey);
   const [selectedId, setSelectedId] = useState<string | null>(initialItem?.id ?? null);
   const [type, setType] = useState<ShopItemType | "all">(initialItem?.item_type ?? initialCategory);
-  const [albumKey, setAlbumKey] = useState("");
-  const [mine, setMine] = useState(false);
+  const [albumKey, setAlbumKey] = useState<string>(() => COLLECTION_ALBUMS.find(album => album.key === initialAlbum)?.key ?? "");
+  const [scope, setScope] = useState(initialScope);
   const catalogue = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const selected = state.items.find(item => item.id === selectedId);
-  const available = (item: ShopItem) => state.outfit[item.item_type]?.id === item.id ||
-    isCollectionItemAvailable(item, state.items, state.ownedIds, state.level);
+  const available = (item: ShopItem) => state.signedIn && (state.outfit[item.item_type]?.id === item.id ||
+    isCollectionItemAvailable(item, state.items, state.ownedIds, state.level));
   const items = state.items.filter(item =>
-    (!mine || available(item)) && (!albumKey || item.collection_key === albumKey) &&
+    (scope === "all" || (scope === "mine") === available(item)) && (!albumKey || item.collection_key === albumKey) &&
     (type === "all" || item.item_type === type)
   );
   if (type === "avatar") items.sort(compareCharacterProgression);
@@ -63,29 +76,29 @@ export function ShopSection({ initialKey, initialCategory = "avatar" }: { initia
   function showCategory(nextType: ShopItemType | "all", album = "") {
     setType(nextType);
     setAlbumKey(album);
-    setMine(false);
+    setScope("all");
     setSelectedId(null);
     opener.current = null;
     requestAnimationFrame(() => catalogue.current?.focus());
   }
 
   return (
-    <section id="boutique" className="wardrobe" aria-labelledby="profile-look">
+    <section id="boutique" className="wardrobe" aria-labelledby="shop-heading">
       <div className="wardrobe-heading">
         <div>
-          <h2 id="profile-look" className="eq-h2">Ma collection</h2>
-          <Link href="/collection#albums" className="wardrobe-text-link">Découvrir les albums</Link>
+          <h1 id="shop-heading" className="eq-h1">Boutique</h1>
+          <p className="eq-muted">Recrute tes héros et personnalise ta carte d’aventure.</p>
         </div>
-        <div className="wardrobe-wallet">
+        {state.signedIn ? <div className="wardrobe-wallet">
           <span><GoldIcon /> <b>{formatGold(state.gold)}</b></span>
           <span>Niveau {state.level}</span>
-        </div>
+        </div> : <Link className="eq-btn eq-btn-ghost" href={withNextParam("/auth/login", "/boutique")} prefetch={false}>Se connecter</Link>}
       </div>
 
-      <div className="wardrobe-equipped">
+      {state.signedIn && <div className="wardrobe-equipped">
         <PlayerCard outfit={state.outfit} username={state.username} />
         <div className="wardrobe-loadout">
-          <h3>Mon équipement</h3>
+          <h2>Mon équipement</h2>
           <div className="wardrobe-slots">
             {categories.map(({ type, slot }) => {
               const item = state.outfit[type];
@@ -111,15 +124,16 @@ export function ShopSection({ initialKey, initialCategory = "avatar" }: { initia
             </div>
           )}
         </div>
-      </div>
+      </div>}
 
-      <div className="wardrobe-catalog" ref={catalogue} tabIndex={-1} aria-label="Catalogue du vestiaire">
+      <div id="personnages" className="wardrobe-catalog" ref={catalogue} tabIndex={-1} aria-label="Catalogue de la boutique">
         <div className="wardrobe-filters">
-          <div className="wardrobe-scope" role="group" aria-label="Objets à afficher">
-            <button type="button" aria-pressed={!mine} onClick={() => setMine(false)}>Boutique</button>
-            <button type="button" aria-pressed={mine} onClick={() => setMine(true)}>Mes objets</button>
-          </div>
-          <label className="wardrobe-album-filter">
+          {state.signedIn && <div className="wardrobe-scope" role="group" aria-label="Objets à afficher">
+            {scopes.map(({ value, label }) => (
+              <button key={value} type="button" aria-pressed={scope === value} onClick={() => setScope(value)}>{label}</button>
+            ))}
+          </div>}
+          <label id="albums" className="wardrobe-album-filter">
             <span>Album</span>
             <select value={albumKey} onChange={event => setAlbumKey(event.target.value)}>
               <option value="">Tous les albums</option>
@@ -128,7 +142,7 @@ export function ShopSection({ initialKey, initialCategory = "avatar" }: { initia
           </label>
         </div>
         <div className="wardrobe-categories" role="group" aria-label="Catégorie">
-          <button type="button" aria-pressed={type === "all"} onClick={() => setType("all")}>Tout</button>
+          <button type="button" aria-pressed={type === "all"} onClick={() => setType("all")}>Toutes</button>
           {categories.map(entry => (
             <button type="button" key={entry.type} aria-pressed={type === entry.type} onClick={() => setType(entry.type)}>{entry.name}</button>
           ))}
@@ -136,18 +150,18 @@ export function ShopSection({ initialKey, initialCategory = "avatar" }: { initia
         {album && progress && (
           <div className="wardrobe-album-progress">
             <strong>{album.name}</strong>
-            <span>{progress.owned} / {progress.total} pièces obtenues</span>
-            <progress aria-label={`Progression dans ${album.name}`} value={progress.owned} max={progress.total || 1} />
+            <span>{state.signedIn ? `${progress.owned} / ${progress.total} pièces obtenues` : `${progress.total} pièces`}</span>
+            {state.signedIn && <progress aria-label={`Progression dans ${album.name}`} value={progress.owned} max={progress.total || 1} />}
           </div>
         )}
         {state.unavailable ? (
           <div className="wardrobe-empty" role="alert">
-            <p>Le vestiaire n’a pas pu charger toutes tes pièces.</p>
+            <p>La boutique n’a pas pu charger tous les objets.</p>
             <button type="button" onClick={() => router.refresh()} className="wardrobe-text-link">Réessayer</button>
           </div>
         ) : items.length === 0 ? (
           <div className="wardrobe-empty" role="status">
-            <p>{mine ? "Tu n’as pas encore de pièce dans cette sélection." : "Aucune pièce dans cette sélection."}</p>
+            <p>{scope === "mine" ? "Tu n’as pas encore d’objet dans cette sélection." : scope === "missing" ? "Tu as déjà tous les objets de cette sélection." : "Aucun objet dans cette sélection."}</p>
             <button type="button" onClick={() => showCategory("all")} className="wardrobe-text-link">Voir tous les objets</button>
           </div>
         ) : (
@@ -155,8 +169,9 @@ export function ShopSection({ initialKey, initialCategory = "avatar" }: { initia
             {items.map(item => {
               const equipped = state.outfit[item.item_type]?.id === item.id;
               const obtained = available(item);
+              const locked = !obtained && state.signedIn && item.required_level > state.level;
               const priceVisible = !obtained && !item.is_collection_reward && item.price_gold > 0;
-              const status = equipped ? "Équipé" : obtained ? "Obtenu" : item.is_collection_reward ? "Album complet requis" : priceVisible ? formatGold(item.price_gold) : "Offert";
+              const status = equipped ? "Équipé" : obtained ? "Possédé" : item.is_collection_reward ? "Album complet requis" : priceVisible ? formatGold(item.price_gold) : "Offert";
               return (
                 <li key={item.id}>
                   <button type="button" className="wardrobe-tile" onClick={event => openDetails(item.id, event.currentTarget)} aria-haspopup="dialog"
@@ -168,11 +183,11 @@ export function ShopSection({ initialKey, initialCategory = "avatar" }: { initia
                     <span className="wardrobe-tile-info">
                       <strong>{item.name}</strong>
                       <span className="wardrobe-tile-meta">
-                        <span className={obtained ? "is-obtained" : "is-price"}>
+                        <span className={equipped ? "is-equipped" : obtained ? "is-obtained" : "is-price"}>
                           {obtained && <CheckIcon />}
                           {priceVisible ? <><GoldIcon />{item.price_gold.toLocaleString("fr-FR")}</> : status}
                         </span>
-                        {!obtained && !item.is_collection_reward && <span>Niv. {item.required_level}</span>}
+                        {!obtained && !item.is_collection_reward && <span className={locked ? "is-locked" : undefined}>Niv. {item.required_level}</span>}
                       </span>
                     </span>
                   </button>

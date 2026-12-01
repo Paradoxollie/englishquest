@@ -1,5 +1,4 @@
 import { gameMetadata } from "@/lib/site/metadata";
-import { GameBoard } from "@/components/play/game-board";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { getGameBySlug } from "@/lib/games/config";
@@ -32,17 +31,6 @@ export default async function EnigmaScrollPage() {
       game={game}
       mission={mission}
       isLoggedIn={Boolean(user)}
-      aside={
-        <GameBoard
-          slug={SLUG}
-          userId={userId}
-          buckets={[
-            { key: "easy", label: "4 lettres", difficulty: "easy" },
-            { key: "medium", label: "5 lettres", difficulty: "medium" },
-            { key: "hard", label: "6 lettres", difficulty: "hard" },
-          ]}
-        />
-      }
     >
       <EnigmaScrollGame
         isLoggedIn={Boolean(user)}

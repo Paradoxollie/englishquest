@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useClassActivity } from "@/components/classes/live-activity-context";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
+import { GameBackButton } from "@/components/play/game-back-button";
 import { isSoundMuted, playSoundEffect, setSoundMuted } from "@/lib/games/audio";
 import { SALVO_LEVELS } from "@/lib/games/blaster-levels";
 import { patrolArt } from "@/lib/games/blaster-patrol-art";
@@ -133,6 +134,7 @@ export function BlasterSalvoFlight({ initial, shipImage, missionTarget, onFinish
 
   return <section className="eq-game-play pt-flight" data-damage={meteorAlert ? "true" : undefined}>
     <header className="pt-hud">
+      {!classActivity && !paused && <GameBackButton onBack={onLeave} />}
       <div className="pt-callsign"><b>Lexicon Blaster</b>
         <small>{tier.cefr} · Secteur {flight.sector}/{SECTORS_PER_FLIGHT} · <span data-testid="flight-progress">Vague {waveInSector}/{FORMATIONS_PER_GROUP}</span></small>
       </div>
@@ -169,7 +171,7 @@ export function BlasterSalvoFlight({ initial, shipImage, missionTarget, onFinish
           setSoundMuted(!next);
         }}>Bruitages {sound ? "activés" : "coupés"}</button>
         {!classActivity && <button className="eq-btn eq-btn-ghost" onClick={finish}>Terminer et voir le bilan</button>}
-        {!classActivity && !Object.keys(flight.memory).length && <button className="eq-btn eq-btn-ghost" onClick={onLeave}>Retour aux réglages</button>}
+        {!classActivity && <GameBackButton onBack={onLeave} />}
       </div>
     </section></div>}
   </section>;

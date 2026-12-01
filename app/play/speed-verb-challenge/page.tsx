@@ -1,6 +1,5 @@
 import { gameMetadata } from "@/lib/site/metadata";
 import Link from "next/link";
-import { GameBoard } from "@/components/play/game-board";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { getGameBySlug } from "@/lib/games/config";
@@ -32,17 +31,6 @@ export default async function SpeedVerbChallengePage() {
       game={game}
       mission={mission}
       isLoggedIn={Boolean(user)}
-      aside={
-        <GameBoard
-          slug={SLUG}
-          userId={userId}
-          buckets={[
-            { key: "easy", label: "Facile", difficulty: "easy" },
-            { key: "medium", label: "Moyen", difficulty: "medium" },
-            { key: "hard", label: "Difficile", difficulty: "hard" },
-          ]}
-        />
-      }
     >
       <SpeedVerbGame isLoggedIn={Boolean(user)} missionTarget={mission && mission.quizPassed && !mission.alreadyReached ? mission.scoreTarget : null} />
       <p className="mt-4"><Link href="/cours/11#section-quelques-verbes-irreguliers" className="eq-text-link">Revoir cinq verbes irréguliers et leurs exemples au prétérit</Link></p>

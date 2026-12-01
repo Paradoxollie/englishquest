@@ -848,7 +848,7 @@ export function SpaceLexGame({
                 {ships.map(ship => <option key={ship.id} value={ship.id}>{ship.name}</option>)}
               </select>
             </label>
-            {isLoggedIn && <a className="launch-text-action" href="/profile?categorie=vaisseaux#boutique">Ouvrir mes vaisseaux dans la collection</a>}
+            {isLoggedIn && <a className="launch-text-action" href="/boutique?categorie=vaisseaux">Voir les vaisseaux de la boutique</a>}
           </div>
         </details>
         {mode === "arcade" && <><LevelPicker

@@ -453,8 +453,8 @@ function bootWordRun() {
     el.btnStart.hidden = !canPlay;
     el.btnStart.disabled = waitingForRoster || (siteFrame && (!site?.mode || Boolean(pendingChoice)));
     shop.hidden = canPlay || site?.mode === "classroom";
-    shop.href = entry?.key ? "/profile?objet=" + encodeURIComponent(entry.key) + "#boutique" : "/profile#boutique";
-    shop.textContent = member ? "Recruter " + curChar.name + " dans la boutique" : "Ouvrir ma collection";
+    shop.href = entry?.key ? "/boutique?objet=" + encodeURIComponent(entry.key) : "/boutique?categorie=personnages";
+    shop.textContent = member ? "Recruter " + curChar.name + " dans la boutique" : "Ouvrir la boutique";
     notice.textContent = waitingForRoster ? "Chargement de tes personnages…" :
       collectionUnavailable ? "Collection indisponible. Maya et Sam restent jouables." :
       !canPlay && entry ? `Niveau ${entry.level} · ${entry.gold} pièces d’or dans la boutique.` :
@@ -1093,11 +1093,19 @@ function bootWordRun() {
     renderReceipt({ state: "pending" });
     site?.retry();
   });
-  el.btnBackHome.addEventListener("click", () => {
+  function returnToSetup() {
+    cancelAnimationFrame(rafId);
+    stopMusic();
+    run = null;
+    paused = false;
+    activePointers.clear();
+    el.pauseModal.hidden = true;
+    if (el.coachModal) el.coachModal.hidden = true;
     updateHomeMeta();
     setScreen("home");
     el.btnStart.focus();
-  });
+  }
+  el.btnBackHome.addEventListener("click", returnToSetup);
 
   // Hero bubble controls
   el.btnBubbleHint.addEventListener("click", (e) => {
@@ -1387,6 +1395,7 @@ function bootWordRun() {
         el.btnStart.focus();
       },
       receipt: renderReceipt,
+      returnToSetup,
     });
   }
   if (freeRehearsal || location.hostname.endsWith(".test") || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {

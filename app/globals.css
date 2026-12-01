@@ -1021,37 +1021,14 @@ h4 {
 
 .eq-game-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   padding-block: 20px 40px;
-}
-
-@media (min-width: 1000px) {
-  .eq-game-grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    align-items: start;
-  }
-  .eq-game-grid-solo {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .eq-game-main {
   scroll-margin-top: 88px;
   min-width: 0;
-}
-
-.eq-game-aside {
-  display: grid;
-  gap: 12px;
-}
-
-.eq-game-aside .eq-card {
-  padding: 14px 16px;
-}
-
-.eq-game-aside h3 {
-  font-size: 0.95rem;
-  font-weight: 800;
 }
 
 /* HUD */
@@ -1095,8 +1072,7 @@ h4 {
     min-width: 116px;
   }
 
-  .eq-game-hud-actions .eq-sound-btn,
-  .eq-game-hud-actions .eq-game-quit {
+  .eq-game-hud-actions .eq-sound-btn {
     padding: 6px 12px;
     min-height: 0;
   }
@@ -6313,14 +6289,13 @@ h4 {
   color: var(--gold);
 }
 
-/* Bouton Quitter du HUD : accessible sur ordinateur et téléphone */
-
 .eq-game-quit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   padding: 0 12px;
-  min-height: 38px;
+  min-height: 44px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--ink-3);
@@ -6332,9 +6307,11 @@ h4 {
 }
 
 .eq-game-quit:hover {
-  border-color: var(--coral);
-  color: var(--coral);
+  border-color: var(--cyan);
+  color: var(--cyan);
 }
+
+.eq-game-quit-icon { width: 1rem; height: 1rem; flex: none; }
 
 .eq-game-quit:focus-visible {
   outline: 2px solid var(--cyan);
@@ -6342,35 +6319,72 @@ h4 {
 }
 
 /*
- * Mode concentration (téléphone, partie en cours) : classe posée sur <body>
+ * Mode plein écran pendant la partie : classe posée sur <body>
  * par useGameFocusMode. La zone de jeu occupe la partie visible de l'écran
  * (--eq-vv-height et --eq-vv-top suivent window.visualViewport), au-dessus
  * du clavier du téléphone quand il est ouvert.
  */
+body.eq-game-focus:has(.eq-game-main), body:has(.eq-game-frame-shell[data-playing]) {
+  overflow: hidden;
+}
+
+body.eq-game-focus:has(.eq-game-main) :is(.eq-header, .eq-footer, .eq-game-head, .eq-game-course-link) {
+  display: none;
+}
+
+body.eq-game-focus .eq-game-main,
+.eq-game-frame-shell[data-playing] {
+  position: fixed;
+  inset: var(--eq-vv-top, 0px) 0 auto;
+  height: var(--eq-vv-height, 100dvh);
+  overscroll-behavior: contain;
+  background: var(--ink);
+}
+
+body.eq-game-focus .eq-game-main {
+  z-index: 45;
+  overflow-y: auto;
+  padding: max(8px, env(safe-area-inset-top)) clamp(12px, 2.5vw, 36px) calc(8px + env(safe-area-inset-bottom));
+}
+
+body.eq-game-focus .eq-game-main > :not(.eq-game-frame-shell) {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+body.eq-game-focus .eq-game-main .eq-game-hud-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--ink);
+}
+
+.eq-game-frame-shell > iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  scroll-margin-top: 6rem;
+}
+
+.eq-game-frame-shell[data-playing] {
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+}
+
+.eq-game-frame-bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+}
+
+.eq-game-frame-shell[data-playing] > iframe {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
 @media (max-width: 767px) {
-  body.eq-game-focus {
-    overflow: hidden;
-  }
-
-  body.eq-game-focus .eq-header,
-  body.eq-game-focus .eq-footer,
-  body.eq-game-focus .eq-game-head,
-  body.eq-game-focus .eq-game-aside {
-    display: none;
-  }
-
-  body.eq-game-focus .eq-game-main {
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: var(--eq-vv-top, 0px);
-    height: var(--eq-vv-height, 100dvh);
-    z-index: 45;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-    background: var(--ink);
-  }
 
   body.eq-game-focus .eq-game-play {
     display: flex;
@@ -6441,10 +6455,7 @@ h4 {
   }
 
   body.eq-game-focus .eq-game-quit {
-    display: inline-flex;
-    padding: 4px 9px;
-    min-height: 0;
-    font-size: 0.72rem;
+    padding-inline: 8px;
   }
 
   body.eq-game-focus .eq-game-timebar {

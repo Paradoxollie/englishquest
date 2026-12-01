@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGameFrameTheme } from "@/components/play/use-game-frame-theme";
-import { useGameFocusMode } from "@/components/play/use-game-focus-mode";
+import { GameFrame } from "@/components/play/game-frame";
 import { useGameSession } from "@/components/play/use-game-session";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
 import { getModeLeaderboard } from "@/lib/games/leaderboard-config";
@@ -11,7 +11,6 @@ import type { BrewmasterSubmission } from "@/lib/games/brewmaster-score";
 import { BREWMASTER_STARTERS } from "@/prototypes/brewmaster/characters.mjs";
 import { buildGameRewardDetail, dispatchReward } from "@/lib/profile/reward-events";
 import { submitBrewmasterScore } from "./actions";
-import "./brewmaster.css";
 
 const channel = "englishquest-brewmaster-v1";
 type SiteRun = {
@@ -40,7 +39,6 @@ export function BrewmasterGame({ userId, classroom = false, heroIds = null }: {
   const availableHeroIds = account ? heroIds : BREWMASTER_STARTERS;
   const { begin, finish, finishGuest, cancel, retryScore } = useGameSession("brewmaster", account);
   const router = useRouter();
-  useGameFocusMode(playing);
   const post = useCallback((type: string, fields: Record<string, unknown> = {}) => {
     frame.current?.contentWindow?.postMessage({ channel, type, ...fields }, location.origin);
   }, []);
@@ -171,8 +169,10 @@ export function BrewmasterGame({ userId, classroom = false, heroIds = null }: {
       <button className="eq-btn eq-btn-ghost" onClick={() => {
         if (frame.current) frame.current.src = frame.current.src;
       }}>Recharger le jeu</button></p>}
-    <iframe ref={frame} title="Brewmaster" className="eq-brewmaster-frame" data-playing={playing || undefined}
-      src="/essais/brewmaster/index.html?embed=1&v=3" allow="autoplay" referrerPolicy="no-referrer"
-      style={{ height: playing ? undefined : height }} onLoad={configure} onError={() => setLoadFailed(true)} />
+    <GameFrame playing={playing} onBack={classroom ? undefined : () => post("return-to-setup")}>
+      <iframe ref={frame} title="Brewmaster" className="eq-brewmaster-frame" data-playing={playing || undefined}
+        src="/essais/brewmaster/index.html?embed=1&v=4" allow="autoplay" referrerPolicy="no-referrer"
+        style={{ height: playing ? undefined : height }} onLoad={configure} onError={() => setLoadFailed(true)} />
+    </GameFrame>
   </>;
 }

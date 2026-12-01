@@ -15,10 +15,9 @@ import { getLevelProgress } from "@/lib/profile/economy";
 import { getServerUser } from "@/lib/supabase/auth-cache";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Profile } from "@/types/profile";
-import { AvatarDisplay, TitleDisplay } from "./avatar-display";
+import { AvatarDisplay, ProfilePlayerCard, TitleDisplay } from "./avatar-display";
 import { DeleteAccountForm } from "./delete-account-form";
 import { loadProfileCollection } from "./shop/collection-data";
-import { ShopSection } from "./shop/shop-section";
 import { ProfileGold, WardrobeProvider } from "./shop/wardrobe-state";
 import "./collection-profile.css";
 
@@ -49,6 +48,10 @@ export default async function ProfilePage({
   searchParams: Promise<{ motdepasse?: string; objet?: string; categorie?: string }>;
 }) {
   const params = await searchParams;
+  const shop = new URLSearchParams();
+  if (typeof params.objet === "string" && params.objet) shop.set("objet", params.objet);
+  if (typeof params.categorie === "string" && params.categorie) shop.set("categorie", params.categorie);
+  if (shop.size) redirect(`/boutique?${shop}`);
   const user = await getServerUser();
 
   if (!user) {
@@ -117,7 +120,7 @@ export default async function ProfilePage({
           <h1 className="eq-h1">{profile.username}</h1>
           <TitleDisplay />
           <p className="eq-muted">Membre depuis {memberSince}</p>
-          <a href="#boutique" className="wardrobe-text-link">Personnaliser ma carte</a>
+          <Link href="/boutique?vue=mes-objets" className="wardrobe-text-link" prefetch={false}>Mes objets</Link>
         </div>
         <div className="eq-profile-level">
           <span className="eq-ring eq-ring-lg" data-level={level} style={{ "--p": standardProgress ? progress.percent : 0 } as React.CSSProperties} aria-hidden="true" />
@@ -207,8 +210,15 @@ export default async function ProfilePage({
         </section>
       </div>
 
-      <ShopSection key={params.objet ?? params.categorie ?? ""} initialKey={params.objet}
-        initialCategory={params.categorie === "vaisseaux" ? "ship_skin" : params.categorie === "ailes" ? "ornament" : "avatar"} />
+      <section id="boutique" className="wardrobe-equipped wardrobe-profile-card" aria-labelledby="profile-player-card">
+        <ProfilePlayerCard />
+        <div className="wardrobe-loadout">
+          <h2 id="profile-player-card">Ma carte d’aventure</h2>
+          <div className="eq-home-actions">
+            <Link href="/boutique" className="eq-btn eq-btn-gold" prefetch={false}>Ouvrir la boutique</Link>
+          </div>
+        </div>
+      </section>
       <BadgesSection earned={badges.all} stats={badges.stats} />
       {badges.newlyEarned.length > 0 ? <RewardOnMount detail={{ badges: badges.newlyEarned }} /> : null}
 

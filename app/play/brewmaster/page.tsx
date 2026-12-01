@@ -1,4 +1,3 @@
-import { GameBoard } from "@/components/play/game-board";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { getGameBySlug } from "@/lib/games/config";
@@ -22,7 +21,7 @@ export default async function BrewmasterPage() {
     userId ? loadBrewmasterHeroIds(userId).catch(() => null) : null,
   ]);
   return (
-    <GameShell game={game} mission={mission} isLoggedIn={Boolean(userId)} aside={<GameBoard slug={slug} userId={userId} />}>
+    <GameShell game={game} mission={mission} isLoggedIn={Boolean(userId)}>
       <BrewmasterGame key={userId ?? "guest"} userId={userId} heroIds={heroIds} />
     </GameShell>
   );

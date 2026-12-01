@@ -1006,6 +1006,14 @@ window.addEventListener("message", event => {
     post("configured");
     sendHeight(); return;
   }
+  if (message.type === "return-to-setup" && mode !== "classroom" && (screen === "battle" || screen === "review")) {
+    post("abandon");
+    runId = null;
+    setup();
+    sendHeight();
+    focusPanel($("setup-title"));
+    return;
+  }
   if (message.runId !== runId) return;
   if (message.type === "started" && requestedDifficulty) begin(message.sessionId);
   if (message.type === "start-failed" && requestedDifficulty) {

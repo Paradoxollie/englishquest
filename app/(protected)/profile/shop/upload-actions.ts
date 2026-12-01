@@ -163,6 +163,7 @@ export async function uploadCustomImageAction(
     }
 
     revalidatePath("/profile");
+    revalidatePath("/boutique");
     revalidatePath("/dashboard/shop");
 
     return {

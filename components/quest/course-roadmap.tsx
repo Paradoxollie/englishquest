@@ -248,7 +248,7 @@ export async function CourseRoadmap() {
             <b>Mission {justCompleted.courseId} validée.</b> {lessons[justCompleted.courseId]?.title ?? justCompleted.title} :
             {" "}+{justCompleted.rewardXp} XP et +{justCompleted.rewardGold} or.
             {justCompleted.courseId === 50 ? " Tu as atteint la dernière mission." : " La mission suivante est ouverte."}
-            {" "}<Link href="/profile#boutique" className="eq-text-link">Voir ma collection</Link>
+            {" "}<Link href="/boutique?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
           </div>
         </div>
       ) : null}

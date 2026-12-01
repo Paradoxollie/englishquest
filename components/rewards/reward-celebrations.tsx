@@ -322,7 +322,7 @@ export function RewardCelebrations() {
                 <button ref={continueRef} type="button" className="eq-btn eq-btn-gold eq-btn-lg" onClick={() => setLevel(null)}>
                   Continuer
                 </button>
-                <Link ref={wardrobeRef} href={unlocked ? wardrobeItemHref(unlocked.item_key) : "/profile#boutique"}
+                <Link ref={wardrobeRef} href={unlocked ? wardrobeItemHref(unlocked.item_key) : "/boutique?vue=mes-objets"}
                   className="eq-btn eq-btn-ghost" onNavigate={() => { returnFocusRef.current = null; setLevel(null); }}>
                   {unlocked ? "Voir la récompense" : "Voir ma collection"}
                 </Link>

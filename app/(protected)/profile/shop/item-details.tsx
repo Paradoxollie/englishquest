@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { GoldIcon, XIcon } from "@/components/ui/icons";
+import { withNextParam } from "@/lib/navigation/safe-next";
 import { getLevelFromXP, XP_PER_LEVEL } from "@/lib/profile/economy";
 import { COLLECTION_ALBUMS, getAlbumProgress, isCollectionItemAvailable, isPublicShopItem } from "@/lib/shop/collection";
 import { formatGold } from "@/lib/shop/format-gold";
+import { wardrobeItemHref } from "@/lib/shop/reward-preview";
 import type { ShopItem } from "@/types/shop";
 import { equipItemAction, purchaseShopItemAction } from "./actions";
 import { ItemArt, PlayerCard } from "./collection-art";
@@ -27,11 +29,11 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
   const album = COLLECTION_ALBUMS.find(entry => entry.key === item.collection_key);
   const progress = album ? getAlbumProgress(state.items, state.ownedIds, state.level, album.key) : null;
   const worn = state.outfit[item.item_type]?.id === item.id;
-  const available = worn || isCollectionItemAvailable(item, state.items, state.ownedIds, state.level);
+  const available = state.signedIn && (worn || isCollectionItemAvailable(item, state.items, state.ownedIds, state.level));
   const missingGold = Math.max(0, item.price_gold - state.gold);
   const missingXp = Math.max(0, (item.required_level - 1) * XP_PER_LEVEL - state.xp);
   const needsLevel = state.level < item.required_level;
-  const canBuy = isPublicShopItem(item) && !item.is_collection_reward && !needsLevel && !missingGold;
+  const canBuy = state.signedIn && isPublicShopItem(item) && !item.is_collection_reward && !needsLevel && !missingGold;
   const preview = { ...state.outfit, [item.item_type]: item };
 
   useEffect(() => {
@@ -110,7 +112,7 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
           {item.is_collection_reward && progress ? (
             <div className="wardrobe-detail-condition">
               <strong>Titre de fin d’album</strong>
-              <p>{progress.owned} / {progress.total} pièces obtenues</p>
+              <p>{state.signedIn ? `${progress.owned} / ${progress.total} pièces obtenues` : `Réunis les ${progress.total} pièces de l’album.`}</p>
               {album && !progress.complete && <button type="button" className="wardrobe-text-link"
                 onClick={() => openAlbum(album.key)}>Voir les pièces de cet album</button>}
             </div>
@@ -120,7 +122,7 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
               <span>Niveau {item.required_level}</span>
             </div>
           )}
-          {!available && (needsLevel || missingGold > 0 && !item.is_collection_reward) && (
+          {state.signedIn && !available && (needsLevel || missingGold > 0 && !item.is_collection_reward) && (
             <div className="wardrobe-detail-condition">
               {needsLevel && (missingXp > 0 && getLevelFromXP(state.xp) === state.level
                 ? <p>Encore <b>{missingXp.toLocaleString("fr-FR")} XP</b> pour atteindre le niveau {item.required_level}.</p>
@@ -130,7 +132,12 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
               <Link className="wardrobe-text-link" href="/quest">Continuer mon aventure</Link>
             </div>
           )}
-          {available || canBuy ? (
+          {!state.signedIn ? (
+            <div className="eq-home-actions">
+              <Link className="eq-btn eq-btn-primary" href={withNextParam("/auth/login", wardrobeItemHref(item.item_key))}>Se connecter</Link>
+              <Link className="eq-btn eq-btn-ghost" href={withNextParam("/auth/signup", wardrobeItemHref(item.item_key))}>Créer un compte</Link>
+            </div>
+          ) : available || canBuy ? (
             <button type="button" onClick={applyItem} className={`eq-btn ${worn ? "eq-btn-ghost" : available ? "eq-btn-primary" : "eq-btn-gold"} wardrobe-apply`}
               disabled={pending || state.unavailable}>
               {pending ? "Enregistrement…" : worn ? "Retirer de mon équipement" : available ? "Équiper"

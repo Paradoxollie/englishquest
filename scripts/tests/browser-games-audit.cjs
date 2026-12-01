@@ -617,7 +617,7 @@ async function readyChoices(page) {
     const nav = header.getByRole('navigation', { name: 'Navigation principale' });
     const rankings = nav.getByRole('link', { name: 'Classements', exact: true });
     const home = header.getByRole('link', { name: 'English Quest, accueil' });
-    const destinations = ['Aventure', 'Cours', 'Jeux', 'Classements', 'Collection'];
+    const destinations = ['Aventure', 'Cours', 'Jeux', 'Classements', 'Boutique'];
     for (const width of [320, 360, 390, 419, 420, 768, 899, 900, 1024, 1119, 1120, 1199, 1200, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       const visible = await nav.locator('a:visible').allTextContents();
@@ -637,7 +637,7 @@ async function readyChoices(page) {
     }
     await page.setViewportSize({ width: 320, height: 640 });
     await start(page);
-    await page.getByRole('button', { name: 'Quitter', exact: true }).click();
+    await page.getByRole('button', { name: 'Retour au menu', exact: true }).click();
     await rankings.click();
     await page.waitForURL(url => url.pathname === '/auth/login' && url.searchParams.get('next') === '/leaderboard');
     await page.getByText('Connecte-toi pour consulter la ligue et les classements des jeux.').waitFor();

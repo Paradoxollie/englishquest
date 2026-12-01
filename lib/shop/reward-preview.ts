@@ -16,7 +16,7 @@ export function publicRewardPreviews(db: SupabaseClient) {
 }
 
 export function wardrobeItemHref(itemKey: string) {
-  return `/profile?objet=${encodeURIComponent(itemKey)}#boutique`;
+  return `/boutique?objet=${encodeURIComponent(itemKey)}`;
 }
 
 /** Un personnage à portée du joueur, puis un autre objet abordable ou un objectif d'épargne. */

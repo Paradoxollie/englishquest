@@ -3,7 +3,6 @@ import { loadProfileCollection } from "@/app/(protected)/profile/shop/collection
 import { patrolShip, starterShip, type BlasterShip } from "@/lib/games/blaster-patrol-art";
 import { isCollectionItemAvailable } from "@/lib/shop/collection";
 import { getLevelProgress } from "@/lib/profile/economy";
-import { GameBoard } from "@/components/play/game-board";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { getGameBySlug } from "@/lib/games/config";
@@ -65,7 +64,6 @@ export default async function SpaceLexPage() {
       game={game}
       mission={mission}
       isLoggedIn={Boolean(user)}
-      aside={<GameBoard slug={SLUG} userId={userId} />}
     >
       <SpaceLexGame
         isLoggedIn={Boolean(user)}

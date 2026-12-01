@@ -26,6 +26,7 @@ export async function purchaseShopItemAction(shopItemId: string): Promise<ShopPu
     const receipt: ShopPurchaseResult = data;
     if (receipt.success) {
       revalidatePath("/profile");
+      revalidatePath("/boutique");
       if (receipt.purchasedItem?.item_type === "ship_skin") revalidatePath("/play/space-lex");
     }
     return receipt;
@@ -48,6 +49,7 @@ export async function equipItemAction(shopItemId: string | null, itemType: ShopI
     const receipt: EquipItemResult = data;
     if (receipt.success) {
       revalidatePath("/profile");
+      revalidatePath("/boutique");
       revalidatePath("/leaderboard");
       if (itemType === "ship_skin") revalidatePath("/play/space-lex");
     }

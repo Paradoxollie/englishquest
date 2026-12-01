@@ -13,6 +13,7 @@ import {
   speakEnglish,
 } from "@/lib/games/audio";
 import { buildGameRewardDetail, dispatchReward, type RewardBadge } from "@/lib/profile/reward-events";
+import { GameBackButton } from "./game-back-button";
 
 /* Écrans partagés par les jeux : démarrage, fin de partie, HUD. */
 
@@ -253,10 +254,6 @@ export function SpeakButton({
   );
 }
 
-/**
- * Barre de statistiques. `onQuit` ajoute un bouton « Quitter », visible
- * seulement en mode concentration sur téléphone (voir useGameFocusMode).
- */
 export function GameHud({
   children,
   onQuit,
@@ -274,11 +271,7 @@ export function GameHud({
       {showSoundToggle || showQuit ? (
         <div className="eq-game-hud-actions">
           {showSoundToggle ? <SoundToggleButton /> : null}
-          {showQuit ? (
-            <button type="button" className="eq-game-quit" onClick={onQuit} data-testid="game-quit">
-              Quitter
-            </button>
-          ) : null}
+          {showQuit ? <GameBackButton onBack={onQuit} /> : null}
         </div>
       ) : null}
     </div>
@@ -458,7 +451,7 @@ export function GameEnd({
       {rewardStatus === "guest" ? (
         <p className="eq-game-end-note">
           Avec un compte, tes prochaines parties peuvent te rapporter de l&apos;XP et des pièces d&apos;or pour ta collection.{" "}
-          <Link href="/collection" className="eq-text-link">
+          <Link href="/boutique" className="eq-text-link">
             Découvrir les récompenses
           </Link>{" · "}
           <Link href="/auth/signup" className="eq-text-link">
@@ -562,7 +555,7 @@ export function GameEnd({
               ) : null}
               {totalXp > 0 || totalGold > 0 ? (
                 <p className="eq-game-end-note eq-game-reward-breakdown">
-                  <Link href="/profile#boutique" className="eq-text-link">Voir ma collection</Link>
+                  <Link href="/boutique?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
                 </p>
               ) : null}
               {rewards.newBadges && rewards.newBadges.length > 0 ? (

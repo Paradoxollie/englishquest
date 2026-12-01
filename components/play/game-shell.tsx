@@ -12,17 +12,10 @@ type GameShellProps = {
   game: GameConfig;
   mission: GameMissionInfo | null;
   isLoggedIn: boolean;
-  /** Colonne latérale : classement, meilleur score, règles. */
-  aside?: ReactNode;
   children: ReactNode;
 };
 
-/**
- * Cadre commun des jeux : en-tête avec titre et vignette, rappel de la
- * mission en cours, zone de jeu, colonne latérale. Composant serveur ;
- * le jeu lui-même est un composant client passé en enfant.
- */
-export function GameShell({ game, mission, isLoggedIn, aside, children }: GameShellProps) {
+export function GameShell({ game, mission, isLoggedIn, children }: GameShellProps) {
   const presentation = getGamePresentation(game);
   const art = resolveArt(presentation.artworkSrc);
 
@@ -72,9 +65,8 @@ export function GameShell({ game, mission, isLoggedIn, aside, children }: GameSh
         </div>
       </header>
 
-      <div className={`eq-container eq-game-grid ${aside ? "" : "eq-game-grid-solo"}`}>
+      <div className="eq-container eq-game-grid">
         <div className="eq-game-main">{children}{guestNote}</div>
-        {aside ? <aside className="eq-game-aside">{aside}</aside> : null}
       </div>
     </div>
   );

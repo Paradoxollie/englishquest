@@ -1,5 +1,4 @@
 import { gameMetadata } from "@/lib/site/metadata";
-import { GameBoard } from "@/components/play/game-board";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { getGameBySlug } from "@/lib/games/config";
@@ -32,7 +31,6 @@ export default async function FlashbackPage() {
       game={game}
       mission={mission}
       isLoggedIn={Boolean(user)}
-      aside={<GameBoard slug={SLUG} userId={userId} buckets={[{ key: "all", label: "Tous" }]} />}
     >
       <FlashbackGame
         isLoggedIn={Boolean(user)}

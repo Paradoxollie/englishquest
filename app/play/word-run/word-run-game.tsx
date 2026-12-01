@@ -4,13 +4,12 @@ import { useGameFrameTheme } from "@/components/play/use-game-frame-theme";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
-import { useGameFocusMode } from "@/components/play/use-game-focus-mode";
+import { GameFrame } from "@/components/play/game-frame";
 import { useGameSession } from "@/components/play/use-game-session";
 import { WORD_RUN_LEVEL_BUCKETS } from "@/lib/games/leaderboard-config";
 import type { WordRunSubmission } from "@/lib/games/word-run-score";
 import { buildGameRewardDetail, dispatchReward } from "@/lib/profile/reward-events";
 import { submitWordRunScore } from "./actions";
-import "./word-run.css";
 
 const channel = "englishquest-word-run-v1";
 type SiteRun = {
@@ -31,9 +30,8 @@ export function WordRunGame({ userId, classroom = false }: { userId: string | nu
   const [playing, setPlaying] = useState(false);
   const [height, setHeight] = useState(580);
   const account = Boolean(userId) && !classroom;
-  const { begin, finish, finishGuest, retryScore } = useGameSession("word-run", account);
+  const { begin, finish, finishGuest, cancel, retryScore } = useGameSession("word-run", account);
   const router = useRouter();
-  useGameFocusMode(playing);
   const post = useCallback((type: string, fields: Record<string, unknown> = {}) => {
     frame.current?.contentWindow?.postMessage({ channel, type, ...fields }, location.origin);
   }, []);
@@ -85,6 +83,11 @@ export function WordRunGame({ userId, classroom = false }: { userId: string | nu
       }
       const current = run.current;
       if (!current || current.id !== message.runId) return;
+      if (message.type === "abandon" && current.phase !== "finished") {
+        run.current = null;
+        cancel();
+        return;
+      }
       if (message.type === "answer" && current.phase === "playing" && classroom && typeof message.correct === "boolean") {
         recordClassAnswer(message.correct);
         return;
@@ -125,7 +128,7 @@ export function WordRunGame({ userId, classroom = false }: { userId: string | nu
     window.addEventListener("message", receive);
     configure();
     return () => window.removeEventListener("message", receive);
-  }, [account, begin, classroom, configure, finish, finishGuest, post, retryScore, router, userId]);
+  }, [account, begin, cancel, classroom, configure, finish, finishGuest, post, retryScore, router, userId]);
 
   useEffect(() => {
     if (retryScore && run.current?.phase === "finished") {
@@ -142,8 +145,10 @@ export function WordRunGame({ userId, classroom = false }: { userId: string | nu
       const player = frame.current;
       if (player) player.src = player.src;
     }}>Recharger le jeu</button></p>}
-    <iframe ref={frame} title="Word Run" className="eq-word-run-frame" data-playing={playing || undefined}
-      src="/essais/word-run/index.html?embed=1&v=20" allow="autoplay" referrerPolicy="no-referrer"
-      style={{ height: playing ? undefined : height }} onLoad={configure} onError={() => setLoadFailed(true)} />
+    <GameFrame playing={playing} onBack={classroom ? undefined : () => post("return-to-setup")}>
+      <iframe ref={frame} title="Word Run" className="eq-word-run-frame" data-playing={playing || undefined}
+        src="/essais/word-run/index.html?embed=1&v=22" allow="autoplay" referrerPolicy="no-referrer"
+        style={{ height: playing ? undefined : height }} onLoad={configure} onError={() => setLoadFailed(true)} />
+    </GameFrame>
   </>;
 }

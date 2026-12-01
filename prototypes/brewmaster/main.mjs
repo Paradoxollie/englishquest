@@ -223,6 +223,15 @@ function mountApp(rootEl) {
     launchError = "";
   }
 
+  function returnToSetup() {
+    playSfx("click");
+    stopLoop();
+    leaveSiteRun();
+    screen = "lobby";
+    renderLobby();
+    rootEl.querySelector("[data-start]")?.focus();
+  }
+
   function isTouchEnvironment() {
     if (profile.touchPadForced !== null) return profile.touchPadForced;
     const coarse = typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
@@ -589,13 +598,7 @@ function mountApp(rootEl) {
         finishShift();
       }
     });
-    rootEl.querySelector("#btn-quit")?.addEventListener("click", () => {
-      playSfx("click");
-      stopLoop();
-      leaveSiteRun();
-      screen = "lobby";
-      renderLobby();
-    });
+    rootEl.querySelector("#btn-quit")?.addEventListener("click", returnToSetup);
     rootEl.querySelector("#btn-toggle-pad")?.addEventListener("click", () => {
       playSfx("click");
       const current = isTouchEnvironment();
@@ -1155,13 +1158,7 @@ function mountApp(rootEl) {
   }
 
   function bindCommonEvents() {
-    rootEl.querySelector("#btn-home")?.addEventListener("click", () => {
-      playSfx("click");
-      stopLoop();
-      leaveSiteRun();
-      screen = "lobby";
-      renderLobby();
-    });
+    rootEl.querySelector("#btn-home")?.addEventListener("click", returnToSetup);
     rootEl.querySelector("#btn-theme")?.addEventListener("click", () => {
       playSfx("click");
       profile.theme = profile.theme === "dark" ? "light" : "dark";
@@ -1369,6 +1366,11 @@ function mountApp(rootEl) {
         if (screen === "lobby" && (firstConfiguration || rosterChanged)) renderLobby();
         if (firstConfiguration && site.mode === "classroom") startShift();
         postGame("configured");
+        reportLayout();
+        return;
+      }
+      if (message.type === "return-to-setup" && site?.mode !== "classroom" && screen === "play") {
+        returnToSetup();
         reportLayout();
         return;
       }

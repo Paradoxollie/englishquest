@@ -299,6 +299,9 @@ async function launch(page, slug, device) {
   assert.ok(response?.ok(), "Public game page is available");
   const title = page.getByRole("heading", { name: games[slug], level: 1, exact: true });
   await title.waitFor();
+  const catalogueLink = page.getByRole("link", { name: "Tous les jeux", exact: true });
+  assert.equal(await catalogueLink.getAttribute("href"), "/play");
+  assert.equal(await page.locator(".eq-game .eq-board-panel").count(), 0, "Rankings have their own page");
   assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1, "One visible page title");
   const game = surface(page, slug);
   const panel = game.locator(".launch-panel:visible");
@@ -354,6 +357,12 @@ async function launch(page, slug, device) {
   await button.click();
   await playScreen(page, slug).waitFor();
   assert.equal(await panel.isVisible(), false, "The launch screen gives way to play");
+  const fullscreen = page.locator(frames[slug] ? '.eq-game-frame-shell[data-playing]' : '.eq-game-focus .eq-game-main');
+  await fullscreen.waitFor();
+  const dimensions = await fullscreen.boundingBox();
+  assert.ok(dimensions && dimensions.width >= device.width - 2 && dimensions.height >= device.height - 2,
+    "The game fills the visible viewport");
+  assert.equal(await catalogueLink.isVisible(), false, "Navigation is hidden during play");
   if (slug === "word-run") {
     assert.equal((await game.locator("#hud-cefr").innerText()).trim(), "A2+");
     assert.equal(await game.locator("#stage").getAttribute("aria-label"), "Course avec " + selectedHero);
@@ -363,6 +372,17 @@ async function launch(page, slug, device) {
     await ship.waitFor();
     assert.equal(await ship.getAttribute("src"), "/art/collection/vaisseau-comete.webp");
     assert.ok(await ship.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+  }
+  const menu = page.getByRole("button", { name: "Retour au menu", exact: true });
+  await menu.click();
+  await title.waitFor();
+  await button.waitFor();
+  assert.equal(new URL(page.url()).pathname, "/play/" + slug, "Back returns to this game's setup");
+  assert.equal(await playScreen(page, slug).isVisible(), false);
+  assert.equal(await catalogueLink.isVisible(), true);
+  if (slug === "inkbound-arena" || slug === "brewmaster") {
+    await button.click();
+    await playScreen(page, slug).waitFor();
   }
   if (slug === "inkbound-arena") {
     assert.match(await game.locator("#chapter").innerText(), /Act 1\s*\/\s*6/);
@@ -377,6 +397,23 @@ async function launch(page, slug, device) {
     assert.equal(await game.getByRole("link", { name: "Voir le classement" }).getAttribute("href"),
       "/leaderboard?game=brewmaster&difficulty=a2&mode=lab");
   }
+}
+
+async function guestShop(page) {
+  const response = await page.goto(origin + "/collection?album=depart&personnage=eq_depart_maya");
+  assert.ok(response?.ok());
+  assert.equal(new URL(page.url()).pathname, "/boutique");
+  assert.equal(new URL(page.url()).searchParams.get("album"), "depart");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("heading", { name: /Maya/ }).waitFor();
+  const login = await dialog.getByRole("link", { name: "Se connecter" }).getAttribute("href");
+  assert.equal(new URL(login, origin).searchParams.get("next"), "/boutique?objet=eq_depart_maya");
+  await page.keyboard.press("Escape");
+  await page.getByRole("heading", { level: 1, name: "Boutique" }).waitFor();
+  assert.equal(await page.getByLabel("Album", { exact: true }).inputValue(), "depart");
+  assert.equal(await page.getByRole("button", { name: "Mes objets", exact: true }).count(), 0);
+  await page.getByRole("button", { name: "Personnages", exact: true }).click();
+  assert.ok(await page.locator(".wardrobe-grid .wardrobe-tile").count());
 }
 
 async function classroom(page, slug) {
@@ -436,7 +473,7 @@ async function memberCharacters(page) {
   await locked.click();
   assert.ok(await start.isHidden());
   const shop = game.locator("#crew-shop");
-  assert.equal(await shop.getAttribute("href"), "/profile?objet=fixture-atlas#boutique");
+  assert.equal(await shop.getAttribute("href"), "/boutique?objet=fixture-atlas");
   assert.equal(await shop.getAttribute("target"), "_top");
   await game.locator('[data-char="k7"]').click();
   assert.ok(await shop.isHidden());
@@ -503,6 +540,7 @@ async function main() {
       const context = await createContext(browser, device);
       try {
         if (!process.env.GAME_LAUNCH_FILTER) await check(context, device.name + "-catalogue", page => catalogue(page, device));
+        if (!process.env.GAME_LAUNCH_FILTER) await check(context, device.name + "-boutique-invite", guestShop);
         for (const slug of filteredGames) {
           await check(context, device.name + "-" + slug, page => launch(page, slug, device));
         }

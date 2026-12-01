@@ -1,5 +1,7 @@
 .wardrobe, .wardrobe-dialog { --card-ink: #141a29; --card-paper: #fff8e5; }
 .wardrobe { margin-block: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 6rem; }
+.eq-shop > .wardrobe { margin-block: 0; }
+.wardrobe-profile-card { margin-block: 1.5rem; scroll-margin-top: 6rem; }
 .wardrobe-heading, .wardrobe-filters, .wardrobe-tile-meta, .wardrobe-dialog-head {
   display: flex;
   align-items: center;
@@ -128,7 +130,7 @@
 .wardrobe-portrait-face { inset: 10%; border: 1px solid #142131; font: 750 2.2rem/1 var(--font-display); }
 .wardrobe-equipped-title { color: var(--pro-info); font-weight: 700; }
 .wardrobe-loadout { display: grid; align-content: center; gap: .7rem; min-width: 0; padding: 1rem clamp(1rem, 2.5vw, 1.8rem); }
-.wardrobe-loadout h3 { font: 750 1.08rem/1.3 var(--font-display); }
+.wardrobe-loadout h2 { font: 750 1.08rem/1.3 var(--font-display); }
 .wardrobe-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 .wardrobe-slot:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .wardrobe-slot {
@@ -192,6 +194,8 @@ html[data-theme="dark"] .wardrobe-scope [aria-pressed="true"] { background: #245
 .wardrobe-tile-meta { flex-wrap: wrap; gap: .2rem .5rem; color: var(--pro-muted); font-size: .76rem; font-weight: 650; line-height: 1.3; }
 .wardrobe-tile-meta .is-price { color: var(--pro-gold-text); }
 .wardrobe-tile-meta .is-obtained { color: var(--pro-success); }
+.wardrobe-tile-meta .is-equipped { color: var(--pro-info); }
+.wardrobe-tile-meta .is-locked { padding: .2rem .35rem; border-radius: .25rem; background: var(--pro-surface-2); }
 .wardrobe-tile-meta svg { width: .9rem; height: .9rem; }
 .wardrobe-ribbon-art { width: 100%; height: 100%; background: #243c56; padding: 7%; }
 .wardrobe-ribbon-scene { position: absolute; inset: 0; z-index: -1; background-position: center; background-size: cover; opacity: .64; }
@@ -264,7 +268,7 @@ html[data-theme="dark"] .wardrobe-scope [aria-pressed="true"] { background: #245
   .wardrobe-heading { gap: .5rem; }
   .wardrobe-wallet { padding: .45rem .55rem; }
   .wardrobe-wallet > span:first-child { font-size: .8rem; }
-  .wardrobe-filters { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: end; gap: .55rem; }
+  .wardrobe-filters { align-items: start; gap: .55rem; }
   .wardrobe-scope button { padding-inline: .55rem; font-size: .85rem; }
   .wardrobe-album-filter { display: grid; gap: .15rem; font-size: .77rem; }
   .wardrobe-album-filter select { width: 100%; font-size: .83rem; }

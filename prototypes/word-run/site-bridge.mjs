@@ -2,7 +2,7 @@ const wordRunChannel = "englishquest-word-run-v1";
 
 // This bridge runs only inside the site's same-origin frame. A downloaded
 // copy plays locally, even if the application preview embeds that file.
-export function connectWordRunSite({ configure, started, startFailed, receipt }) {
+export function connectWordRunSite({ configure, started, startFailed, receipt, returnToSetup }) {
   let config = null;
   let round = null;
   function post(type, detail = {}) {
@@ -22,6 +22,12 @@ export function connectWordRunSite({ configure, started, startFailed, receipt })
       if (!config) { config = message; configure(config); }
       post("configured");
       reportLayout();
+      return;
+    }
+    if (message.type === "return-to-setup" && config?.mode !== "classroom" && round?.phase === "playing") {
+      post("abandon");
+      round = null;
+      returnToSetup();
       return;
     }
     if (!round || message.runId !== round.id) return;

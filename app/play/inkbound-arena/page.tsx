@@ -1,4 +1,3 @@
-import { GameBoard } from "@/components/play/game-board";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { getGameBySlug } from "@/lib/games/config";
@@ -18,7 +17,7 @@ export default async function InkboundArenaPage() {
   const userId = (await getServerUser())?.id ?? null;
   const mission = await getMissionForGame(userId, slug);
   return (
-    <GameShell game={game} mission={mission} isLoggedIn={Boolean(userId)} aside={<GameBoard slug={slug} userId={userId} />}>
+    <GameShell game={game} mission={mission} isLoggedIn={Boolean(userId)}>
       <InkboundArenaGame key={userId ?? "guest"} userId={userId} />
     </GameShell>
   );

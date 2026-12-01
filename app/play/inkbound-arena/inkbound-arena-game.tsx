@@ -4,6 +4,7 @@ import { useGameFrameTheme } from "@/components/play/use-game-frame-theme";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
+import { GameFrame } from "@/components/play/game-frame";
 import { useGameSession } from "@/components/play/use-game-session";
 import { buildGameRewardDetail, dispatchReward } from "@/lib/profile/reward-events";
 import type { ArenaSubmission } from "@/lib/games/inkbound-arena-score";
@@ -22,8 +23,11 @@ export function InkboundArenaGame({ userId, classroom = false }: { userId: strin
   useGameFrameTheme(frame);
   const active = useRef<Run | null>(null);
   const router = useRouter();
-  const { begin, finish, finishGuest, retryScore } = useGameSession("inkbound-arena", Boolean(userId) && !classroom);
+  const { begin, finish, finishGuest, cancel, retryScore } = useGameSession("inkbound-arena", Boolean(userId) && !classroom);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [screen, setScreen] = useState("setup");
+  const [height, setHeight] = useState(680);
+  const playing = !classroom && (screen === "battle" || screen === "review");
   const ready = useRef(false);
   const send = useCallback((type: string, data: Record<string, unknown> = {}) => {
     frame.current?.contentWindow?.postMessage({ channel, type, ...data }, location.origin);
@@ -47,14 +51,10 @@ export function InkboundArenaGame({ userId, classroom = false }: { userId: strin
         return;
       }
       if (message.type === "resize") {
-        const player = frame.current;
-        if (player && Number.isSafeInteger(message.height) && message.height > 0 && message.height < 15000) {
-          const previous = player.dataset.screen;
-          player.dataset.screen = message.screen;
-          player.style.height = Math.max(200, message.height) + "px";
-          if (!classroom && message.screen === "battle" && previous !== "battle") {
-            player.scrollIntoView({ block: "start", behavior: "instant" });
-          }
+        if (!["setup", "battle", "review", "ending"].includes(message.screen)) return;
+        setScreen(message.screen);
+        if (Number.isSafeInteger(message.height) && message.height > 0 && message.height < 15000) {
+          setHeight(Math.max(200, message.height));
         }
         return;
       }
@@ -75,6 +75,11 @@ export function InkboundArenaGame({ userId, classroom = false }: { userId: strin
       }
       const run = active.current;
       if (!run || run.id !== message.runId) return;
+      if (message.type === "abandon" && run.phase !== "finished") {
+        active.current = null;
+        cancel();
+        return;
+      }
       if (message.type === "answer" && classroom && run.phase === "playing" && typeof message.correct === "boolean") {
         recordClassAnswer(message.correct);
       }
@@ -126,7 +131,7 @@ export function InkboundArenaGame({ userId, classroom = false }: { userId: strin
     window.addEventListener("message", receive);
     configure();
     return () => window.removeEventListener("message", receive);
-  }, [begin, classroom, configure, finish, finishGuest, retryScore, router, send, userId]);
+  }, [begin, cancel, classroom, configure, finish, finishGuest, retryScore, router, send, userId]);
 
   useEffect(() => {
     if (retryScore && active.current?.phase === "finished") {
@@ -143,8 +148,10 @@ export function InkboundArenaGame({ userId, classroom = false }: { userId: strin
       const player = frame.current;
       if (player) player.src = player.src;
     }}>Recharger le jeu</button></p>}
-    <iframe className="eq-inkbound-frame" ref={frame} src="/inkbound-arena/index.html?v=3" title="Inkbound Arena"
-      referrerPolicy="no-referrer" onLoad={configure} onError={() => setLoadFailed(true)}
-      style={{ display: "block", width: "100%", height: 680, border: 0 }} />
+    <GameFrame playing={playing} onBack={classroom ? undefined : () => send("return-to-setup")}>
+      <iframe className="eq-inkbound-frame" ref={frame} src="/inkbound-arena/index.html?v=4" title="Inkbound Arena"
+        data-screen={screen} referrerPolicy="no-referrer" onLoad={configure} onError={() => setLoadFailed(true)}
+        style={{ height: playing ? undefined : height }} />
+    </GameFrame>
   </>;
 }

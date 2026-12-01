@@ -62,7 +62,7 @@ html[data-theme="dark"] .eq-game .launch-cover { --cover-paper: #152434; --cover
   clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%);
 }
 .launch-cover .eq-game-head-vignette img { object-position: center 45%; clip-path: polygon(calc(5% + 3px) 0, 100% 0, 100% 100%, 3px 100%); }
-.eq-game-grid:has(.launch-panel, .eq-word-run-frame, .eq-inkbound-frame) { padding-top: 16px; }
+.eq-game-grid { padding-top: 16px; }
 .launch-guest { margin: 14px 0 4px; color: var(--pro-muted); font-size: .875rem; line-height: 1.55; }
 .launch-guest a { color: var(--pro-info); text-decoration: underline; text-underline-offset: .15em; }
 body.eq-game-focus .launch-guest { display: none; }
@@ -239,12 +239,6 @@ html[data-theme="dark"].word-run-embedded .home-bar .music-switch { color: #ffdb
 html[data-theme="dark"] body:has(#setup.launch-panel:not([hidden])) #comfort:is(:hover, [aria-pressed="true"]) { background: #394d5b; }
 .arena:has(#setup.launch-panel:not([hidden])) { display: block; overflow: visible; border-color: transparent; box-shadow: none; background: transparent; }
 .arena:has(#setup.launch-panel:not([hidden])) #stage-frame { display: none; }
-.eq-inkbound-frame { scroll-margin-top: 4.5rem; }
-.eq-game:has(.eq-inkbound-frame:is([data-screen="battle"], [data-screen="review"], [data-screen="ending"])) {
-  & .eq-game-grid { grid-template-columns: minmax(0,1fr); padding-top: 6px; }
-  & .launch-cover, & .eq-mission-details, & .launch-guest { display: none; }
-  & .eq-game-aside { width: 100%; max-width: 42rem; margin-inline: auto; }
-}
 #setup.launch-panel #setup-title { padding-right: 84px; }
 #start-status:empty { display: none; }
 @media (max-width: 640px) {
@@ -254,7 +248,6 @@ html[data-theme="dark"] body:has(#setup.launch-panel:not([hidden])) #comfort:is(
   .eq-game[data-game] .launch-cover .eq-game-head-vignette { height: auto; min-height: 97px; }
   .eq-game-head .launch-cover .eq-game-title { font-size: clamp(1.35rem, 6vw, 2.15rem) !important; }
   .eq-game-head .launch-cover .eq-game-sub { margin-top: 6px; }
-  .eq-inkbound-frame { scroll-margin-top: 6.1rem; }
   .launch-panel .eq-level-chip { justify-items: center; }
   .launch-panel .eq-level-chip > span { display: none; }
   .launch-panel .launch-current-level { display: inline; color: var(--launch-muted); font: 550 .875rem/1.35 var(--launch-display); }
