@@ -234,7 +234,7 @@ async function arenaTests() {
   const before = await profile(userId);
   let xp = 0, gold = 0;
   for (const [difficulty,active,expectedXp,expectedGold] of [
-    ["beginner",Infinity,15,1], ["intermediate",Infinity,25,2], ["advanced",Infinity,39,3],
+    ["beginner",Infinity,23,2], ["intermediate",Infinity,29,3], ["advanced",Infinity,39,3],
     ["beginner",0,0,0], ["beginner",1,null,0], ["advanced",Infinity,10,0],
   ]) {
     const { payload,game } = await play(difficulty,active);
@@ -249,7 +249,7 @@ async function arenaTests() {
     assert.equal(result.bestBosses,game.bosses.length);
     assert.equal(result.fastestWinMs,45_000);
     assert.equal(result.rewards.goldEarned,expectedGold);
-    if (expectedXp === null) assert.ok(result.rewards.xpEarned>0 && result.rewards.xpEarned<15);
+    if (expectedXp === null) assert.ok(result.rewards.xpEarned>0 && result.rewards.xpEarned<23);
     else assert.equal(result.rewards.xpEarned,expectedXp);
     if (result.rewards.playsUsedToday <= 3) assert.ok(result.isNewPersonalBest && result.isNewGlobalBest);
     assert.equal(result.rewards.reduced,result.rewards.playsUsedToday === 6);

@@ -87,10 +87,10 @@ export function replayBrewmaster(input) {
 
   if (!advance(input.ticks) || state.score !== input.score) return null;
   const { servedCount, errorsCount, walkoutsCount, paliersCleared } = state;
-  const effort = Math.min(1, servedCount / 5);
+  const effort = Math.min(1, servedCount / 4);
   const accuracy = servedCount / Math.max(1, servedCount + errorsCount + walkoutsCount);
   return {
     score: state.score, served: servedCount, recordEligible: servedCount > 0,
-    performance: Math.min(1.35, effort * (0.65 + 0.35 * accuracy) + Math.min(0.35, paliersCleared * 0.12)),
+    performance: Math.min(1.5, effort * (0.7 + 0.3 * accuracy) + Math.min(0.5, paliersCleared * 0.18)),
   };
 }

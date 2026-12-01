@@ -2,6 +2,14 @@
 
 **Mise à jour du mardi 1er décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Rééquilibrage XP et or sur les 12 jeux — 1er décembre 2026
+
+Après analyse anonymisée des 108 profils et des 86 parties enregistrées, l’économie commune (`lib/profile/economy.ts`) et les normalisations de performance ont été harmonisées sans toucher aux plafonds anti-farm (`40 XP` max de base, `3 or` max par partie, 5 parties plein tarif par jour et par jeu) ni à la priorité donnée aux cours (`80–160 XP`, `6–14 or`) :
+- **Seuil d’or abaissé de `12` à `8 XP`** (`GOLD_PER_XP = 8`, repris dynamiquement dans `components/play/game-screens.tsx`) pour qu’une partie honnête rapporte au moins `1 or` au lieu de `0`.
+- **Inkbound Arena** : suppression de la double pénalité en Facile (`0,75 × 0,8`), une victoire complète donne désormais `23 XP / 2 or` en Facile, `29 XP / 3 or` en Moyen et `39 XP / 3 or` en Difficile.
+- **Calibrage aligné sur les scores réels** : *Word Run* (`/ 4.5 + 0.12` par monde), *Brewmaster* (`served / 4`, bonus palier `+0.18`, plafond `1.5`), *Grammar Rush* (`/ 10`), *Speed Verb* (`/ 18` et `/ 15` en difficile), *Wordfall* (`/ 10` et `/ 12`), *Enigma Scroll* (`/ 5`).
+- **Base Supabase** : 1 profil ancien resté au niveau `5` malgré `4 169 XP` a été resynchronisé au niveau `21` (0 écart sur les 108 profils).
+
 ## Ménage Git et quotas gratuits Vercel / Supabase — 1er décembre 2026
 
 Le dépôt local a été recalé proprement sur `origin/main` (les chantiers locaux Voix Breeze, Echo Radio et notes de conception sont conservés sans perte dans la branche locale `wip/voix-breeze-et-echo-radio`, et les prototypes non publiés restent intacts sur le disque via `.git/info/exclude`). Les 4 branches distantes déjà fusionnées ou obsolètes (`codex/brewmaster`, `codex/atlas-cinq-mondes`, `optimise-frequentation`, `vercel/react-server-components-cve-vu-d0bode`) ainsi que les 6 anciennes branches locales fusionnées ont été supprimées.

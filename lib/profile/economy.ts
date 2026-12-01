@@ -34,8 +34,8 @@ export const GAME_REFERENCE_XP = 25;
 export const GAME_MAX_XP = 40;
 /** XP minimum dès qu'il y a eu au moins une bonne réponse. */
 export const GAME_MIN_XP = 2;
-/** Un point d'or tous les 12 XP de partie, 3 maximum. */
-export const GOLD_PER_XP = 12;
+/** Un point d'or tous les 8 XP de partie, 3 maximum (évite les parties honnêtes à 0 or). */
+export const GOLD_PER_XP = 8;
 export const GAME_MAX_GOLD = 3;
 
 export const PERSONAL_BEST_BONUS = { xp: 10, gold: 1 } as const;
@@ -154,14 +154,14 @@ export function getLevelProgress(xp: number) {
  */
 export const gamePerformance = {
   speedVerb(correctCount: number, difficulty: Difficulty) {
-    const reference = difficulty === "hard" ? 20 : 25;
+    const reference = difficulty === "hard" ? 15 : 18;
     return correctCount / reference;
   },
   enigmaScroll(wordsFound: number) {
-    return wordsFound / 8;
+    return wordsFound / 5;
   },
   wordfall(wordsCompleted: number, mode: "exact" | "free") {
-    return wordsCompleted / (mode === "exact" ? 15 : 20);
+    return wordsCompleted / (mode === "exact" ? 10 : 12);
   },
   flashTranslation(correctRounds: number, totalRounds: number) {
     return totalRounds > 0 ? correctRounds / totalRounds : 0;
@@ -170,7 +170,7 @@ export const gamePerformance = {
     return score / 30;
   },
   grammarRush(correct: number) {
-    return correct / 15;
+    return correct / 10;
   },
   lexiconBlaster(wordsMastered: number, wave: number) {
     return wordsMastered / 25 + Math.max(0, wave - 1) * 0.05;
@@ -179,7 +179,8 @@ export const gamePerformance = {
     return hits / 21 + cleanFormations * 0.02;
   },
   inkboundArena(damage: number, totalHp: number, difficulty: Difficulty) {
-    const victoryPerformance = { easy: 0.75, medium: 1, hard: 1.2 };
+    // DIFFICULTY_MULTIPLIER (0.8 / 1 / 1.3) s'applique déjà dans computeGameRewards : pas de double pénalité en Facile.
+    const victoryPerformance = { easy: 1.15, medium: 1.15, hard: 1.2 };
     return totalHp > 0 ? clamp(damage / totalHp, 0, 1) * victoryPerformance[difficulty] : 0;
   },
   spellStrike(correctWords: number, totalRounds: number) {

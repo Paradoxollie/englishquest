@@ -5,6 +5,7 @@ import { Burst } from "@/components/comic/burst";
 import { Mascot } from "@/components/comic/mascot";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useClassActivity } from "@/components/classes/live-activity-context";
+import { GAME_MAX_GOLD, GOLD_PER_XP } from "@/lib/profile/economy";
 import {
   canSpeakEnglish,
   isSoundMuted,
@@ -512,8 +513,8 @@ export function GameEnd({
           }
           const baseXpForGoldHint = breakdown?.base ?? rewards.xpEarned;
           const xpMissingForGold =
-            !rewards.reduced && rewards.xpEarned > 0 && rewards.goldEarned === 0 && baseXpForGoldHint < 12
-              ? 12 - baseXpForGoldHint
+            !rewards.reduced && rewards.xpEarned > 0 && rewards.goldEarned === 0 && baseXpForGoldHint < GOLD_PER_XP
+              ? GOLD_PER_XP - baseXpForGoldHint
               : 0;
 
           return (
@@ -542,7 +543,7 @@ export function GameEnd({
               ) : null}
               {xpMissingForGold > 0 ? (
                 <p className="eq-game-end-note eq-game-reward-breakdown">
-                  L&apos;or de partie se débloque dès 12 XP en une partie (1 or par palier de 12 XP, jusqu&apos;à 3).
+                  L&apos;or de partie se débloque dès {GOLD_PER_XP} XP en une partie (1 or par palier de {GOLD_PER_XP} XP, jusqu&apos;à {GAME_MAX_GOLD}).
                 </p>
               ) : null}
               {rewards.reduced ? (
