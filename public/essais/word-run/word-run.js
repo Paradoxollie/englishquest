@@ -2663,7 +2663,7 @@ const strideRows = STRIDE_FRAMES / STRIDE_COLUMNS;
 const paperHeroes = new Map();
 const strideGround = 236 / 256;
 
-const HERO_ART_VERSION = "4";
+const HERO_ART_VERSION = "5";
 const VERSIONED_HERO_IDS = new Set([
   "ollie",
   "leo", "nora", "milo", "sora", "vega",
