@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
       { source: "/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/audio/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/game-ui/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
-      { source: "/inkbound-arena/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
+      { source: "/inkbound-arena/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/essais/:game/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
     ];
   },

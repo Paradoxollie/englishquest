@@ -143,7 +143,7 @@ export function InkboundArenaGame({ userId, classroom = false }: { userId: strin
       const player = frame.current;
       if (player) player.src = player.src;
     }}>Recharger le jeu</button></p>}
-    <iframe className="eq-inkbound-frame" ref={frame} src="/inkbound-arena/index.html" title="Inkbound Arena"
+    <iframe className="eq-inkbound-frame" ref={frame} src="/inkbound-arena/index.html?v=3" title="Inkbound Arena"
       referrerPolicy="no-referrer" onLoad={configure} onError={() => setLoadFailed(true)}
       style={{ display: "block", width: "100%", height: 680, border: 0 }} />
   </>;

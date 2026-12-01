@@ -6,9 +6,19 @@
   <meta name="theme-color" content="#ece9e1">
   <meta name="robots" content="noindex">
   <title>Inkbound Arena | English Quest</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="battle-scene.css">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="battle-scene.css?v=3">
   <link rel="stylesheet" href="/game-ui/launch.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "/inkbound-arena/battle.mjs": "/inkbound-arena/battle.mjs?v=3",
+      "/inkbound-arena/lexicon.mjs": "/inkbound-arena/lexicon.mjs?v=3",
+      "/inkbound-arena/vocab.mjs": "/inkbound-arena/vocab.mjs?v=3",
+      "/inkbound-arena/session-rng.mjs": "/inkbound-arena/session-rng.mjs?v=3"
+    }
+  }
+  </script>
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -203,6 +213,6 @@
   <img data-boss-id="griffin" src="art/arena-griffin.webp" alt="">
   <img data-boss-id="whale" src="art/arena-whale.webp" alt="">
 </template>
-<script type="module" src="arena.mjs"></script>
+<script type="module" src="arena.mjs?v=3"></script>
 </body>
 </html>
