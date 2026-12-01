@@ -6180,6 +6180,7 @@ function mountApp(rootEl) {
   function renderHeader(inPlay = false) {
     const dark = profile.theme === "dark";
     const muted = isMuted();
+    const pauseLabel = state?.phase === "paused" ? "Reprendre" : "Pause";
     return `
       <header class="bm-mast">
         <div class="bm-brand">
@@ -6197,9 +6198,9 @@ function mountApp(rootEl) {
               ${svgIcon("gamepad")}
               <span class="bm-hide-xs">Pad</span>
             </button>
-            <button type="button" class="bm-chip-btn" id="btn-pause">
+            <button type="button" class="bm-chip-btn" id="btn-pause" aria-label="${pauseLabel}" aria-controls="bm-pause-overlay">
               ${svgIcon("pause")}
-              <span class="bm-hide-xs">${state?.phase === "paused" ? "Reprendre" : "Pause"}</span>
+              <span class="bm-hide-xs">${pauseLabel}</span>
             </button>
           ` : ""}
           <button type="button" class="bm-chip-btn" id="btn-grimoire" aria-label="Lexique et grimoire">
@@ -6700,8 +6701,10 @@ function mountApp(rootEl) {
     state.phase = nextPaused ? "paused" : "playing";
     const overlay = rootEl.querySelector("#bm-pause-overlay");
     if (overlay) overlay.hidden = state.phase !== "paused";
-    const btn = rootEl.querySelector("#btn-pause span");
-    if (btn) btn.textContent = state.phase === "paused" ? "Reprendre" : "Pause";
+    const button = rootEl.querySelector("#btn-pause");
+    const label = nextPaused ? "Reprendre" : "Pause";
+    button.setAttribute("aria-label", label);
+    button.querySelector("span").textContent = label;
   }
 
   function readMoveInput() {

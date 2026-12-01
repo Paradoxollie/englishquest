@@ -8,6 +8,8 @@ La page `/play/brewmaster` reprend la fiche des jeux d’English Quest, avec la 
 
 Les joueurs connectés ont huit classements, par atelier et par niveau de départ (A1, A2, B1, B2). Une commande réussie ouvre l’accès au classement. Le serveur recalcule le score, et le même reçu protège l’XP et l’or si le navigateur doit le renvoyer. Les essais PostgreSQL ont contrôlé les huit catégories et les récompenses. Dans le navigateur local, un invité a choisi Alambic A2 et Ollie au clavier, puis ouvert le bilan et vérifié la destination de son classement.
 
+Le panneau intégré a été contrôlé au clavier, en thème clair et sombre, sur Chromium à 320 pixels et WebKit à 390 pixels. Le jeu s’ouvre automatiquement quand le cadre de classe reçoit son signal. Le suivi pendant une séance réelle et le confort sur un téléphone physique restent à essayer.
+
 L’essai local de Brewmaster s’ouvre dans `output/brewmaster/Brewmaster.html`. La version web correspondante se trouve dans `public/essais/brewmaster/index.html`. Pierre a choisi de remettre l’illustration d’origine dans l’accueil. Les choix d’atelier, de niveau et de personnage se trouvent sous la couverture. Le bandeau du titre affiche le bouton Jouer.
 
 Les douze héros partagent leurs dessins en pied et leurs 32 poses de course avec Word Run, et leurs portraits avec le catalogue du site. La cadence de la foulée suit la vitesse du personnage. Les quelques poils blancs d’Ollie sur le museau sont visibles sur la couverture, sur son dessin jouable et sur son portrait.
