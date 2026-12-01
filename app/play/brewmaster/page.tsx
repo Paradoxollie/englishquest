@@ -2,6 +2,7 @@ import { GameBoard } from "@/components/play/game-board";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { getGameBySlug } from "@/lib/games/config";
+import { loadBrewmasterHeroIds } from "@/lib/games/brewmaster-roster";
 import { gameMetadata } from "@/lib/site/metadata";
 import { getServerUser } from "@/lib/supabase/auth-cache";
 import { BrewmasterGame } from "./brewmaster-game";
@@ -16,10 +17,13 @@ export default async function BrewmasterPage() {
   const game = getGameBySlug(slug);
   if (!game) return null;
   const userId = (await getServerUser())?.id ?? null;
-  const mission = await getMissionForGame(userId, slug);
+  const [mission, heroIds] = await Promise.all([
+    getMissionForGame(userId, slug),
+    userId ? loadBrewmasterHeroIds(userId).catch(() => null) : null,
+  ]);
   return (
     <GameShell game={game} mission={mission} isLoggedIn={Boolean(userId)} aside={<GameBoard slug={slug} userId={userId} />}>
-      <BrewmasterGame key={userId ?? "guest"} userId={userId} />
+      <BrewmasterGame key={userId ?? "guest"} userId={userId} heroIds={heroIds} />
     </GameShell>
   );
 }

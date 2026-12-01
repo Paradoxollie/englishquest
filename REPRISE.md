@@ -2,6 +2,12 @@
 
 **Mise à jour du lundi 30 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Brewmaster · personnages de la collection — 1er décembre 2026
+
+Le sélecteur affiche les personnages jouables de la collection du compte, selon les mêmes droits que Word Run. Les invités et le cadre de classe utilisent les personnages de départ Maya et Sam. Un ancien favori absent de la collection laisse la place à un personnage autorisé. Le serveur vérifie la collection à l’ouverture de la partie et à l’enregistrement du score.
+
+Les essais de navigateur ont contrôlé les sélecteurs invité et connecté avec une collection de test, dont un personnage obtenu. PostgreSQL a vérifié le refus d’un personnage non possédé au démarrage et à l’enregistrement. Ollie apparaît sur la couverture. Son accès comme personnage jouable dépend de sa présence dans la collection du joueur. Un essai pendant une séance réelle reste à faire.
+
 ## Brewmaster · refonte visuelle — 1er décembre 2026
 
 La page `/play/brewmaster` reprend la fiche des jeux d’English Quest, avec la couverture d’origine et un peu plus de blanc sous la truffe d’Ollie. Brewmaster figure dans les catalogues public et connecté, sur la page d’essai, dans les classements et dans les activités de classe. L’accueil du jeu affiche ses règles, les deux ateliers, le niveau de départ et les personnages avant le bouton Jouer.

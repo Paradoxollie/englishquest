@@ -261,6 +261,42 @@ async function arenaTests() {
   assert.deepEqual(scores.map(r=>[r.difficulty,r.max_score]),[["easy",5],["medium",6],["hard",7],["easy",0],["easy",0],["hard",7]]);
 }
 
+async function brewmasterRosterTests() {
+  overrides["@/prototypes/brewmaster/characters.mjs"] = await import("../../prototypes/brewmaster/characters.mjs");
+  overrides["@/prototypes/brewmaster/replay.mjs"] = await import("../../prototypes/brewmaster/replay.mjs");
+  overrides["@/lib/games/word-run-score-roster"] = {
+    loadWordRunRoster: async () => [
+      { id: "maya", playable: true },
+      { id: "sam", playable: true },
+      { id: "basile", playable: false },
+      { id: "iona", playable: true },
+      { id: "unknown", playable: true },
+    ],
+  };
+  signedInId = userId;
+  overrides["@/lib/supabase/server"].createSupabaseServerClient = async () => ({
+    auth: { getUser: async () => ({ data: { user: { id: userId } }, error: null }) },
+  });
+  const { loadBrewmasterHeroIds } = load("lib/games/brewmaster-roster.ts");
+  assert.deepEqual(await loadBrewmasterHeroIds(userId), ["maya", "sam", "iona"]);
+  const { startGameSession } = load("lib/games/game-session-server.ts");
+  const denied = await startGameSession("brewmaster", userId, "basile");
+  assert.equal(denied.ok, false);
+  assert.match(denied.error, /collection/);
+
+  const { submitBrewmasterScore } = load("app/play/brewmaster/actions.ts");
+  const sessionId = await start("brewmaster");
+  const run = { sessionId, mode: "cafe", cefr: "A1", score: 0, ms: 0, ticks: 0, events: [] };
+  const unowned = await submitBrewmasterScore({ ...run, heroId: "basile" });
+  assert.equal(unowned.success, false);
+  assert.equal(unowned.retryable, false);
+  assert.match(unowned.error, /collection/);
+  assert.equal((await first("select used_at from game_sessions where id=$1", [sessionId])).used_at, null);
+  const owned = await submitBrewmasterScore({ ...run, heroId: "iona" });
+  assert.ok(owned.success);
+  assert.equal(owned.recordEligible, false);
+}
+
 async function brewmasterBoardTests() {
   const { saveGameScore } = load("lib/games/score-settlement.ts");
   const { BREWMASTER_LEVEL_BUCKETS, BREWMASTER_MODES, getModeLeaderboard } = load("lib/games/leaderboard-config.ts");
@@ -650,6 +686,8 @@ async function retryControlsTest() {
     console.log("PASS Word Run 28 independent records, session replay, shared daily rewards and rejected categories");
     await brewmasterBoardTests();
     console.log("PASS Brewmaster eight independent records, session replay, shared daily rewards and rejected categories");
+    await brewmasterRosterTests();
+    console.log("PASS Brewmaster restricts roster, session starts and score submissions to the player's collection");
   } finally {
     await db.close();
   }

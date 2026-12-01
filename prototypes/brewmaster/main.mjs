@@ -7,7 +7,7 @@
 
 import { isMuted, playSfx, setMuted } from "./audio.mjs";
 import { getChefRank } from "./campaigns.mjs";
-import { HEROES, HEROES_BY_ID } from "./characters.mjs";
+import { BREWMASTER_STARTERS, HEROES, HEROES_BY_ID } from "./characters.mjs";
 import { CLICKABLE_GLOSSARY, getLexiconCount, KITCHEN_ITEMS, PREP_VERBS, TASTE_CONCEPTS } from "./content-cafe.mjs";
 import { ALCHEMY_TABLES, ALL_ALCHEMY_RECIPES } from "./content-lab.mjs";
 import {
@@ -54,7 +54,6 @@ function loadProfile(storageKey) {
     wordHits: {},
     discoveredPotions: [],
     missedRecipes: [],
-    showAllHeroes: false,
     touchPadForced: null,
   };
   if (!storageKey) return fallback;
@@ -188,6 +187,15 @@ function mountApp(rootEl) {
     if (embedded) window.parent.postMessage({ channel: BREWMASTER_SITE_CHANNEL, type, ...fields }, location.origin);
   }
 
+  function playableHeroes() {
+    const ids = embedded ? site?.heroIds ?? [] : BREWMASTER_STARTERS;
+    return HEROES.filter(({ id }) => ids.includes(id));
+  }
+
+  function selectedHero(heroes = playableHeroes()) {
+    return heroes.find(({ id }) => id === profile.heroId) ?? heroes[0];
+  }
+
   function launchStatus() {
     const pending = embedded && (!site || opening);
     return pending ? "Ouverture de l’atelier…" : launchError;
@@ -200,7 +208,8 @@ function mountApp(rootEl) {
       status.textContent = text;
       status.hidden = !text;
     }
-    for (const button of rootEl.querySelectorAll("[data-start]")) button.disabled = Boolean(embedded && (!site || opening));
+    const canStart = Boolean(selectedHero()) && !opening;
+    for (const button of rootEl.querySelectorAll("[data-start]")) button.disabled = !canStart;
   }
 
   function leaveSiteRun() {
@@ -264,8 +273,8 @@ function mountApp(rootEl) {
   }
 
   function renderLobby() {
-    const activeHero = HEROES_BY_ID[profile.heroId] || HEROES[0];
-    const heroList = profile.showAllHeroes ? HEROES : HEROES.filter((hero) => hero.featured || hero.id === activeHero.id);
+    const heroList = playableHeroes();
+    const activeHero = selectedHero(heroList);
     const activeLevel = CEFR_OPTIONS.find((level) => level.id === profile.cefr) || CEFR_OPTIONS[0];
     const alchemy = profile.mode === "lab";
     const chefRank = getChefRank(profile.masteredWords.length);
@@ -354,13 +363,8 @@ function mountApp(rootEl) {
             </section>
 
             <section class="bm-card" aria-labelledby="bm-cast-title">
-              <div class="bm-card-head">
-                <h2 id="bm-cast-title">Personnage</h2>
-                <button type="button" class="bm-link-btn" id="btn-more-heroes" aria-controls="bm-hero-grid" aria-expanded="${profile.showAllHeroes}">
-                  ${profile.showAllHeroes ? "Équipe principale" : `Voir les ${HEROES.length} héros`}
-                </button>
-              </div>
-              <div class="bm-cast">
+              <div class="bm-card-head"><h2 id="bm-cast-title">Personnage</h2></div>
+              ${activeHero ? `<div class="bm-cast">
                 <figure class="bm-hero-spotlight">
                   <div class="bm-hero-plinth">
                     <img class="bm-hero-preview" src="${esc(artUrl("hero-" + activeHero.id))}" alt="" />
@@ -377,7 +381,7 @@ function mountApp(rootEl) {
                     </button>
                   `).join("")}
                 </div>
-              </div>
+              </div>` : `<p role="status">${!site ? "Chargement de ta collection…" : "Aucun personnage disponible."}</p>`}
             </section>
           </div>
 
@@ -385,7 +389,7 @@ function mountApp(rootEl) {
             ${launchStatus}</section>` : `<div class="bm-lobby-bottom">
             ${rules}
             <button type="button" class="bm-primary-btn" id="btn-start-config" data-start>
-              ${svgIcon("play")} <span>Jouer avec ${esc(activeHero.name)}</span>
+              ${svgIcon("play")} <span>Jouer avec ${esc(activeHero?.name)}</span>
             </button>
           </div>`}
 
@@ -416,13 +420,6 @@ function mountApp(rootEl) {
         });
       }
     }
-    rootEl.querySelector("#btn-more-heroes")?.addEventListener("click", () => {
-      playSfx("click");
-      profile.showAllHeroes = !profile.showAllHeroes;
-      saveProfile(profile, profileKey);
-      renderLobby();
-      rootEl.querySelector("#btn-more-heroes")?.focus({ preventScroll: true });
-    });
     for (const button of rootEl.querySelectorAll("[data-start]")) {
       button.addEventListener("click", () => {
         playSfx("click");
@@ -435,12 +432,15 @@ function mountApp(rootEl) {
     if (embedded && (!site || opening)) return;
     if (overrideOpts) {
       Object.assign(profile, overrideOpts);
-      saveProfile(profile, profileKey);
     }
+    const hero = selectedHero();
+    if (!hero) return;
+    profile.heroId = hero.id;
+    saveProfile(profile, profileKey);
     const selection = {
       mode: profile.mode === "lab" ? "lab" : "cafe",
       cefr: CEFR_OPTIONS.find(({ id }) => id === profile.cefr)?.id ?? "A1",
-      heroId: HEROES_BY_ID[profile.heroId]?.id ?? "maya",
+      heroId: hero.id,
     };
     if (!embedded) {
       openShift(selection, Date.now());
@@ -1354,16 +1354,21 @@ function mountApp(rootEl) {
       const message = event.data;
       if (event.origin !== location.origin || event.source !== window.parent || message?.channel !== BREWMASTER_SITE_CHANNEL) return;
       if (message.type === "configure" && ["guest", "account", "classroom"].includes(message.mode)) {
-        if (!site) {
-          site = { mode: message.mode };
+        const firstConfiguration = !site;
+        const heroIds = message.mode === "account"
+          ? (Array.isArray(message.heroIds) ? message.heroIds.filter(id => typeof id === "string" && Object.hasOwn(HEROES_BY_ID, id)) : [])
+          : BREWMASTER_STARTERS;
+        const rosterChanged = site?.heroIds.join() !== heroIds.join();
+        site = { mode: message.mode, heroIds };
+        if (firstConfiguration) {
           if (message.mode !== "classroom" && /^[a-z0-9-]{1,70}$/i.test(message.storageScope || "")) {
             profileKey = `${PROFILE_KEY}:${message.storageScope}`;
             profile = loadProfile(profileKey);
           }
           applyTheme();
-          renderLobby();
-          if (site.mode === "classroom") startShift();
         }
+        if (screen === "lobby" && (firstConfiguration || rosterChanged)) renderLobby();
+        if (firstConfiguration && site.mode === "classroom") startShift();
         postGame("configured");
         reportLayout();
         return;
@@ -1373,7 +1378,7 @@ function mountApp(rootEl) {
         window.clearTimeout(request.timer);
         opening = null;
         if (message.type === "start-failed" || !Number.isSafeInteger(message.seed)) {
-          launchError = "L’atelier ne s’est pas ouvert. Tu peux réessayer.";
+          launchError = typeof message.error === "string" ? message.error : "L’atelier ne s’est pas ouvert. Tu peux réessayer.";
           syncLaunchStatus();
           return;
         }

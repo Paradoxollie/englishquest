@@ -156,12 +156,13 @@ async function checkDrawers(settings) {
 
 async function pickAlternative(settings, slug, device) {
   if (slug === "brewmaster") {
-    for (const selector of ['[data-mode="lab"]', '[data-cefr="A2"]', '[data-hero="ollie"]']) {
+    assert.deepEqual(await settings.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero)), ["maya", "sam"]);
+    for (const selector of ['[data-mode="lab"]', '[data-cefr="A2"]', '[data-hero="sam"]']) {
       const option = settings.locator(selector);
       await option.press("Enter");
       assert.equal(await option.getAttribute("aria-pressed"), "true");
     }
-    return "Ollie";
+    return "Sam";
   }
   if (slug === "word-run") {
     const level = settings.locator('[data-level="3"]');
@@ -422,6 +423,37 @@ async function memberCharacters(page) {
   assert.equal(await game.locator("#stage").getAttribute("aria-label"), "Course avec K7");
 }
 
+async function brewmasterCharacters(page) {
+  const endpoint = origin + "/__launch-brewmaster-collection";
+  await page.route(endpoint, route => route.fulfill({ contentType: "text/html; charset=utf-8", body: `
+    <!doctype html><meta charset="utf-8"><iframe title="Brewmaster" style="width:98%;height:90vh"></iframe>
+    <script>
+    const frame = document.querySelector("iframe"), channel = "englishquest-brewmaster-v1";
+    localStorage.setItem("eq-brewmaster-profile-v4:fixture", JSON.stringify({heroId:"atlas"}));
+    window.fixtureReady = false;
+    window.fixtureRoster = heroIds => frame.contentWindow.postMessage({channel,type:"configure",
+      mode:"account",storageScope:"fixture",heroIds},location.origin);
+    addEventListener("message", event => {
+      if(event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.channel !== channel)return;
+      if(event.data.type === "ready")window.fixtureReady = true;
+      if(event.data.type === "begin")window.fixtureSelection = event.data.heroId;
+    });
+    frame.src = "/essais/brewmaster/index.html?embed=1";
+    </script>` }));
+  await page.goto(endpoint);
+  await page.waitForFunction(() => window.fixtureReady);
+  const game = surface(page, "brewmaster");
+  assert.equal(await game.locator("[data-hero]").count(), 0, "The collection is required before showing characters");
+  assert.equal(await game.getByRole("button", { name: "Jouer", exact: true }).isEnabled(), false);
+  await page.evaluate(() => window.fixtureRoster(["maya", "sam", "iona"]));
+  await game.locator('[data-hero="iona"]').waitFor();
+  assert.deepEqual(await game.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero)), ["maya", "sam", "iona"]);
+  assert.equal(await game.locator('[data-hero="maya"]').getAttribute("aria-pressed"), "true");
+  await game.locator('[data-hero="iona"]').press("Enter");
+  await game.getByRole("button", { name: "Jouer", exact: true }).press("Enter");
+  await page.waitForFunction(() => window.fixtureSelection === "iona");
+}
+
 async function check(context, label, work) {
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
@@ -453,6 +485,7 @@ async function main() {
           await check(context, device.name + "-" + slug, page => launch(page, slug, device));
         }
         if (!device.touch && filteredGames.includes("word-run")) await check(context, "collection-word-run", memberCharacters);
+        if (!device.touch && filteredGames.includes("brewmaster")) await check(context, "collection-brewmaster", brewmasterCharacters);
       } finally { await context.close(); }
     }
     if (process.argv.includes("--classroom")) {

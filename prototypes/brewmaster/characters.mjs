@@ -4,6 +4,7 @@
  */
 
 export const HERO_STRIDE = { columns: 8, rows: 4, side: 128, ground: 236 / 256 };
+export const BREWMASTER_STARTERS = Object.freeze(["maya", "sam"]);
 
 export const HEROES = [
   {

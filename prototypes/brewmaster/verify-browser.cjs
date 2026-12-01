@@ -186,7 +186,7 @@ async function run() {
 
       // Also verify Alchemy Lab A1 (Daily Actions) & A2 (BE/HAVE/DO) live!
       await page.evaluate(() => {
-        window.__BREWMASTER_DEBUG__.startShift({ mode: "lab", cefr: "A1", heroId: "juno" });
+        window.__BREWMASTER_DEBUG__.startShift({ mode: "lab", cefr: "A1", heroId: "maya" });
       });
       await waitForArtwork(page);
       const labTableA1 = await page.evaluate(() => window.__BREWMASTER_DEBUG__.getState().activeStage.tableId);
@@ -223,7 +223,8 @@ async function run() {
       await page.goto(url, { waitUntil: "networkidle" });
       await checkNoOverflow(page, `Mobile ${vp.tag} Lobby`);
       await page.click('[data-cefr="A2"]');
-      await page.click('[data-hero="ollie"]');
+      assert.deepEqual(await page.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero)), ["maya", "sam"]);
+      await page.click('[data-hero="sam"]');
       await page.click("#btn-start");
       await page.waitForSelector("#bm-touch-pad");
       await waitForArtwork(page);

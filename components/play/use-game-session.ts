@@ -26,7 +26,7 @@ export function useGameSession(slug: GameSessionSlug, isLoggedIn: boolean) {
   const [retryScore, setRetryScore] = useState<(() => void) | null>(null);
   useEffect(() => () => { generation.current += 1; }, []);
 
-  const begin = useCallback((expectedUserId?: string) => {
+  const begin = useCallback((expectedUserId?: string, heroId?: string) => {
     generation.current += 1;
     setRetryScore(null);
     if (!isLoggedIn) {
@@ -35,7 +35,7 @@ export function useGameSession(slug: GameSessionSlug, isLoggedIn: boolean) {
       return Promise.resolve(null);
     }
     const pending: PendingSession = { promise: Promise.resolve(null), resolvedAt: null };
-    const open = () => startGameSession(slug, expectedUserId).catch(() => ({ ok: false as const, retryable: true }));
+    const open = () => startGameSession(slug, expectedUserId, heroId).catch(() => ({ ok: false as const, retryable: true }));
     pending.promise = open()
       .then((result) => !result.ok && result.retryable ? open() : result)
       .then((result) => {

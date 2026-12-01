@@ -8,6 +8,7 @@ import { useGameSession } from "@/components/play/use-game-session";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
 import { getModeLeaderboard } from "@/lib/games/leaderboard-config";
 import type { BrewmasterSubmission } from "@/lib/games/brewmaster-score";
+import { BREWMASTER_STARTERS } from "@/prototypes/brewmaster/characters.mjs";
 import { buildGameRewardDetail, dispatchReward } from "@/lib/profile/reward-events";
 import { submitBrewmasterScore } from "./actions";
 import "./brewmaster.css";
@@ -22,7 +23,11 @@ type SiteRun = {
   heroId: string;
 };
 
-export function BrewmasterGame({ userId, classroom = false }: { userId: string | null; classroom?: boolean }) {
+export function BrewmasterGame({ userId, classroom = false, heroIds = null }: {
+  userId: string | null;
+  classroom?: boolean;
+  heroIds?: readonly string[] | null;
+}) {
   const frame = useRef<HTMLIFrameElement>(null);
   useGameFrameTheme(frame);
   const run = useRef<SiteRun | null>(null);
@@ -32,6 +37,7 @@ export function BrewmasterGame({ userId, classroom = false }: { userId: string |
   const [playing, setPlaying] = useState(false);
   const [height, setHeight] = useState(610);
   const account = Boolean(userId) && !classroom;
+  const availableHeroIds = account ? heroIds : BREWMASTER_STARTERS;
   const { begin, finish, finishGuest, cancel, retryScore } = useGameSession("brewmaster", account);
   const router = useRouter();
   useGameFocusMode(playing);
@@ -41,7 +47,8 @@ export function BrewmasterGame({ userId, classroom = false }: { userId: string |
   const configure = useCallback(() => post("configure", {
     mode: classroom ? "classroom" : account ? "account" : "guest",
     storageScope: classroom ? "classroom" : userId || "guest",
-  }), [post, classroom, account, userId]);
+    heroIds: availableHeroIds,
+  }), [post, classroom, account, userId, availableHeroIds]);
 
   useEffect(() => {
     async function receive(event: MessageEvent) {
@@ -65,16 +72,21 @@ export function BrewmasterGame({ userId, classroom = false }: { userId: string |
       if (message.type === "begin") {
         if (run.current?.id === message.runId || !["A1", "A2", "B1", "B2"].includes(message.cefr) ||
             !["cafe", "lab"].includes(message.mode) || typeof message.heroId !== "string" || message.heroId.length > 30) return;
+        if (!availableHeroIds?.includes(message.heroId)) {
+          post("start-failed", { runId: message.runId, error: "Ce personnage ne fait pas partie de ta collection." });
+          return;
+        }
         const current: SiteRun = {
           id: message.runId, phase: "opening", sessionId: null,
           cefr: message.cefr, mode: message.mode, heroId: message.heroId,
         };
         run.current = current;
-        current.sessionId = classroom ? null : await begin(userId ?? undefined);
+        current.sessionId = classroom ? null : await begin(userId ?? undefined, current.heroId);
         if (run.current !== current) return;
         if (account && !current.sessionId) {
           run.current = null;
           post("start-failed", { runId: current.id });
+          router.refresh();
           return;
         }
         current.phase = "playing";
@@ -140,7 +152,7 @@ export function BrewmasterGame({ userId, classroom = false }: { userId: string |
     window.addEventListener("message", receive);
     configure();
     return () => window.removeEventListener("message", receive);
-  }, [account, begin, cancel, classroom, configure, finish, finishGuest, post, retryScore, router, userId]);
+  }, [account, availableHeroIds, begin, cancel, classroom, configure, finish, finishGuest, post, retryScore, router, userId]);
 
   useEffect(() => {
     if (retryScore && run.current?.phase === "finished") post("receipt", {
@@ -153,6 +165,8 @@ export function BrewmasterGame({ userId, classroom = false }: { userId: string |
   }, []);
 
   return <>
+    {account && heroIds === null && <p role="status">Ta collection est temporairement indisponible.{" "}
+      <button className="eq-btn eq-btn-ghost" onClick={() => router.refresh()}>Réessayer</button></p>}
     {loadFailed && <p role="status">Le jeu tarde à charger.{" "}
       <button className="eq-btn eq-btn-ghost" onClick={() => {
         if (frame.current) frame.current.src = frame.current.src;

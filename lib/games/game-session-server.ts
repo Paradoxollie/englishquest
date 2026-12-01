@@ -2,6 +2,7 @@
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { canPlayBrewmasterHero } from "./brewmaster-roster";
 import {
   SESSION_START_LIMIT_PER_MINUTE,
   isGameSessionSlug,
@@ -19,7 +20,7 @@ const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 export type StartGameSessionResult = { ok: true; sessionId: string } | { ok: false; error: string; retryable?: boolean };
 
 /** Démarre une partie pour le joueur connecté et renvoie l'identifiant de session. */
-export async function startGameSession(slug: string, expectedUserId?: string): Promise<StartGameSessionResult> {
+export async function startGameSession(slug: string, expectedUserId?: string, heroId?: string): Promise<StartGameSessionResult> {
   if (!isGameSessionSlug(slug)) {
     return { ok: false, error: "Jeu inconnu." };
   }
@@ -33,6 +34,9 @@ export async function startGameSession(slug: string, expectedUserId?: string): P
     }
     if (expectedUserId !== undefined && expectedUserId !== user.id) {
       return { ok: false, error: "Le compte a changé. Actualise la page pour jouer avec le compte ouvert." };
+    }
+    if (slug === "brewmaster" && !await canPlayBrewmasterHero(user.id, heroId)) {
+      return { ok: false, error: "Ce personnage ne fait pas partie de ta collection." };
     }
 
     const admin = createSupabaseAdminClient();

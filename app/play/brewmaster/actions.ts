@@ -2,6 +2,7 @@
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSessionId } from "@/lib/games/game-session-rules";
+import { canPlayBrewmasterHero } from "@/lib/games/brewmaster-roster";
 import { gameAuthFailure, interruptedGameSave, saveGameScore } from "@/lib/games/score-settlement";
 import { getModeLeaderboard } from "@/lib/games/leaderboard-config";
 import type { BrewmasterSubmission } from "@/lib/games/brewmaster-score";
@@ -17,6 +18,9 @@ export async function submitBrewmasterScore(input: BrewmasterSubmission) {
     const supabase = await createSupabaseServerClient();
     const { data: { user }, error } = await supabase.auth.getUser();
     if (error || !user) return gameAuthFailure(error);
+    if (!await canPlayBrewmasterHero(user.id, input.heroId)) {
+      return { success: false, retryable: false, error: "Ce personnage ne fait pas partie de ta collection." } as const;
+    }
 
     const run = replayBrewmaster(input);
     if (!run) return invalid;
