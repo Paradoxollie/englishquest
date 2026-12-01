@@ -12,6 +12,7 @@
  */
 
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -179,6 +180,7 @@ function bundleJs() {
 async function resolveArt() {
   const webMap = {};
   const inlineMap = {};
+  const versionedKeys = new Set(["cover", "hero-ollie", "face-ollie"]);
   const files = BREWMASTER_ART_KEYS.map((key) => {
     const shared = BREWMASTER_SHARED_ART[key];
     if (shared) {
@@ -193,7 +195,10 @@ async function resolveArt() {
 
   ensureDir(webArtDir);
   for (const { key, source, file } of files) {
-    const target = path.join(webArtDir, file);
+    const outputFile = versionedKeys.has(key)
+      ? `${key}-${createHash("sha256").update(fs.readFileSync(source)).digest("hex").slice(0, 12)}${path.extname(file)}`
+      : file;
+    const target = path.join(webArtDir, outputFile);
     if (key.startsWith("motion-")) {
       const { columns, rows, side } = HERO_STRIDE;
       const { width, height } = await sharp(source).metadata();
@@ -204,7 +209,7 @@ async function resolveArt() {
     } else {
       fs.copyFileSync(source, target);
     }
-    webMap[key] = `./art/${file}`;
+    webMap[key] = `./art/${outputFile}`;
     inlineMap[key] = toDataUrl(target);
   }
 

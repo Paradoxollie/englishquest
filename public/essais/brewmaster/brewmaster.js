@@ -6276,7 +6276,6 @@ function mountApp(rootEl) {
             </div>
             <div class="bm-hero-art-card">
               <img class="bm-cover-bg" src="${esc(artUrl("cover"))}" alt="Maya, Sam et Ollie au comptoir du café du port" fetchpriority="high" />
-              <img class="bm-cover-mark" src="${esc(artUrl("cover-ollie-mark"))}" alt="" />
             </div>
           </section>`}
 

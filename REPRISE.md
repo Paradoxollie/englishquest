@@ -11,6 +11,12 @@ Trois gains directs sur les offres gratuites Vercel et Supabase ont été appliq
 - **Cache navigateur & CDN** : `next.config.ts` active `Cache-Control: public, max-age=86400, stale-while-revalidate=604800` sur `/art/*`, `/audio/*`, `/game-ui/*`, `/inkbound-arena/*` et `/essais/*/art/*`, porte `images.minimumCacheTTL` à 31 jours (`2678400` s) et exclut `prototypes/*/art/**` et `public/**` du traçage des fonctions serveur Brewmaster et Word Run.
 - **Suite de tests backend** : `scripts/test-game-backend.cjs` a été aligné sur `brewmaster-roster` et `replayBrewmaster` (`npx tsc --noEmit`, les 24 suites `npm test`, `prototypes/brewmaster/verify.mjs`, ESLint et `npm run build` passent tous à 100 %).
 
+## Brewmaster · pelage d’Ollie — 1er décembre 2026
+
+Deux photos d’Ollie dans Google Photos ont servi de référence pour la répartition des couleurs. Les poils gris et crème suivent les côtés du museau, les lèvres et le menton. Le dessin reprend aussi les pointes claires des pattes et les quelques mèches du poitrail sur le pelage noir. Le portrait est cadré dans le même dessin que le personnage en jeu. La couverture du café a été retouchée localement.
+
+La couverture, le portrait et le personnage utilisent de nouvelles adresses publiques pour éviter que les navigateurs reprennent les versions précédentes. Les essais ont vérifié les 205 illustrations de la version web et hors connexion, ainsi que les parcours de cuisine et de l’Alambic.
+
 ## Brewmaster · personnages de la collection — 1er décembre 2026
 
 Le sélecteur affiche les personnages jouables de la collection du compte, selon les mêmes droits que Word Run. Les invités et le cadre de classe utilisent les personnages de départ Maya et Sam. Un ancien favori absent de la collection laisse la place à un personnage autorisé. Le serveur vérifie la collection à l’ouverture de la partie et à l’enregistrement du score.

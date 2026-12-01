@@ -26,7 +26,7 @@ const manualPresentations: Record<string, GamePresentation> = {
     duration: "A1 à B2+",
     primary: "#aa6336",
     secondary: "#efbd61",
-    artworkSrc: "/art/bd/heros-jeu-brewmaster.webp",
+    artworkSrc: "/art/bd/heros-jeu-brewmaster-pelage.webp",
     imageAlt: "Maya, Sam et Ollie au comptoir du café du port.",
   },
   "word-run": {

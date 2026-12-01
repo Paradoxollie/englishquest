@@ -83,7 +83,7 @@ async function catalogue(page, device) {
   assert.equal(image, "/inkbound-arena/art/arena-cover-print.webp");
   const brewmaster = cards.filter({ has: page.getByRole("heading", { name: "Brewmaster", exact: true }) });
   await brewmaster.scrollIntoViewIfNeeded();
-  assert.equal(await cover(brewmaster.locator("img")), "/art/bd/heros-jeu-brewmaster.webp");
+  assert.equal(await cover(brewmaster.locator("img")), "/art/bd/heros-jeu-brewmaster-pelage.webp");
   if (shots) await arena.screenshot({ path: path.join(shots, device.name + "-carte-inkbound.png") });
   await arena.click();
   await page.getByRole("heading", { level: 1, name: "Inkbound Arena" }).waitFor();

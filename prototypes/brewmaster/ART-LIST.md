@@ -4,13 +4,13 @@ Les décors et les objets de ce jeu se trouvent dans `prototypes/brewmaster/art/
 
 | Fichiers | Usage |
 | --- | --- |
-| `cover`, `cover-ollie-mark`, `bg-*`, `floor-*`, `counter-*` | Illustration d’origine, marque blanche du museau d’Ollie, choix des ateliers et décors des deux salles |
+| `cover`, `bg-*`, `floor-*`, `counter-*` | Illustration du café du port, choix des ateliers et décors des deux salles |
 | `hero-*`, `face-*` | Personnages en pied validés dans Word Run et portraits d’origine du catalogue pour les tickets |
 | `motion-*` | Planches des 32 poses de course validées dans Word Run, redimensionnées à la construction |
 | `item-*`, `taste-*` | Aliments, contenants, goûts et états du lexique, ainsi que fioles et cristaux de l’Alambic |
 | `prep-*`, `action-*`, `station-*`, `prop-*` | Appareils, gestes, comptoir, accessoires et obstacles |
 
-Les douze héros reprennent leurs dessins en pied et leurs foulées dans Word Run (`public/essais/word-run/art/heroes/`) et leurs portraits dans le catalogue (`public/art/personnages/`). La cadence des images suit la vitesse du héros. Ollie garde ses quatre pattes fines, son pelage long presque entièrement noir et ses petites marques au-dessus des yeux. Les quelques poils blancs du museau sont visibles sur la couverture, en jeu et dans son portrait.
+Les douze héros reprennent leurs dessins en pied et leurs foulées dans Word Run (`public/essais/word-run/art/heroes/`) et leurs portraits dans le catalogue (`public/art/personnages/`). La cadence des images suit la vitesse du héros. Le pelage d’Ollie reprend les marques observées sur deux photos de référence. Les poils gris et crème s’étendent sur le bas du museau, les côtés et le menton. Le corps reste essentiellement noir, avec des pointes claires aux pattes. Son portrait est cadré dans le même dessin que son personnage en jeu.
 
 Les aliments, contenants et appareils comportent uniquement la forme de l’objet et ses détails visuels. Le jeu affiche les noms sur les tickets, dans le lexique et sur les postes en fonction de la progression.
 

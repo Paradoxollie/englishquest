@@ -12,7 +12,7 @@ export const BREWMASTER_SHARED_ART = {
 };
 
 export const BREWMASTER_ART_KEYS = [
-  "cover", "cover-ollie-mark",
+  "cover",
   "bg-quays", "bg-lab", "floor-cafe", "floor-lab",
   "counter-cafe-top", "counter-cafe-front", "counter-lab-top", "counter-lab-front",
   ...Object.keys(BREWMASTER_SHARED_ART),

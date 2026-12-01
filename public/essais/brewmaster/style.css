@@ -444,8 +444,7 @@ button:focus-visible {
   padding-top: 61.35%;
 }
 
-.bm-cover-bg,
-.bm-cover-mark {
+.bm-cover-bg {
   position: absolute;
   inset: 0;
   width: 100%;

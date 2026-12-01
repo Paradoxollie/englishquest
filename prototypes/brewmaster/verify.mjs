@@ -88,7 +88,7 @@ for (const key of BREWMASTER_ART_KEYS) {
   const file = path.basename(webArt[key]);
   const mime = path.extname(file) === ".png" ? "image/png" : "image/webp";
   const shared = BREWMASTER_SHARED_ART[key];
-  const source = shared ? path.join(root, shared) : path.join(here, "art", file);
+  const source = shared ? path.join(root, shared) : path.join(here, "art", `${key}${path.extname(file)}`);
   const bytes = fs.readFileSync(path.join(webDir, webArt[key]));
   if (key.startsWith("motion-")) {
     const atlas = await sharp(bytes).metadata();
