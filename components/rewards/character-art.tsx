@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import { characterSilhouetteUrl } from "@/lib/shop/characters";
+import { characterPortraitSrc, characterSilhouetteUrl } from "@/lib/shop/characters";
 import { COLLECTION_ALBUMS } from "@/lib/shop/collection";
 import styles from "./character-art.module.css";
 
@@ -17,7 +17,7 @@ export function CharacterFigure({ face, inCard = false, eager = false, fallback 
   const full = characterSilhouetteUrl(face);
   const [failed, setFailed] = useState<string | null>(null);
   const silhouette = full && failed !== full ? full : null;
-  const src = silhouette ?? face;
+  const src = silhouette ?? (face && characterPortraitSrc(face));
 
   return (
     <span className={`${styles.figure} ${inCard ? styles.cardFigure : styles.sceneFigure} ${silhouette ? styles.silhouette : styles.portrait}`}

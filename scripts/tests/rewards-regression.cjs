@@ -460,6 +460,21 @@ const chapterDefinitions = [1, 2, 3, 4, 5].map((id) => ({ id, courseIds: Array.f
     assert.equal(await ownPortrait({ item_key: "custom_own", image_url: "/private/own.webp" }), "/private/own.webp");
   });
 
+  await test("Recruited characters resolve their cropped art and Ollie keeps the catalogue reference", () => {
+    const { characterFaceUrl, characterPortraitSrc, characterSilhouetteUrl } = loadSource("lib/shop/characters.ts");
+    const ollie = "/art/personnages/ollie-visage.webp";
+    assert.equal(characterFaceUrl({ image_url: ollie }), ollie);
+    assert.equal(characterPortraitSrc(ollie), `${ollie}?v=2`);
+    assert.equal(characterSilhouetteUrl(ollie), "/art/personnages/ollie-carte.webp");
+    for (const id of ["leo", "toby", "nora", "ollie-chef", "milo", "yuki", "sora", "vega", "griff"]) {
+      const file = `/art/personnages/${id}-silhouette.webp`;
+      assert.equal(characterSilhouetteUrl(`/art/personnages/${id}-visage.webp`), `${file}?v=2`);
+      assert.equal(fs.readFileSync(path.join(root, "public", file)).toString("ascii", 8, 12), "WEBP");
+    }
+    assert.equal(characterSilhouetteUrl("/art/personnages/maya-visage.webp"), "/art/personnages/maya-silhouette.webp");
+    assert.equal(characterSilhouetteUrl("/private/own.webp"), null);
+  });
+
   await test("The header keeps the signed-in role when profile decorations or notices fail", async () => {
     const profiles = ["admin", "teacher", "student"].map(role => ({ id: role, role, username: role }));
     const unavailable = async () => { throw Error("temporarily unavailable"); };

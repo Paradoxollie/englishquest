@@ -6,7 +6,7 @@ import { CharacterFigure } from "@/components/rewards/character-art";
 import { OrnamentArt } from "@/components/rewards/ornament-art";
 import { GameEmblemIcon, ShopClassArt } from "@/components/ui/game-icons";
 import { LevelIcon, TrophyIcon } from "@/components/ui/icons";
-import { DEFAULT_CHARACTER_FACE } from "@/lib/shop/characters";
+import { characterPortraitSrc, DEFAULT_CHARACTER_FACE } from "@/lib/shop/characters";
 import { COLLECTION_ALBUMS } from "@/lib/shop/collection";
 import type { ShopItem } from "@/types/shop";
 import type { Outfit } from "./wardrobe-state";
@@ -16,11 +16,12 @@ export function ItemArt({ item, eager = false }: { item: ShopItem; eager?: boole
   if (item.item_type === "ornament" && item.image_url) {
     return <OrnamentArt item={item} variant="tile" eager={eager} />;
   }
-  if (item.image_url && item.image_url !== failedUrl) {
+  const src = item.image_url && (item.item_type === "avatar" ? characterPortraitSrc(item.image_url) : item.image_url);
+  if (src && src !== failedUrl) {
     // Admin uploads and the packaged illustrations share the same catalogue.
     // eslint-disable-next-line @next/next/no-img-element
-    return <img alt="" src={item.image_url} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false}
-      onError={() => setFailedUrl(item.image_url)} />;
+    return <img alt="" src={src} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false}
+      onError={() => setFailedUrl(src)} />;
   }
   if (item.item_type === "title") {
     const album = COLLECTION_ALBUMS.find(entry => entry.key === item.collection_key);

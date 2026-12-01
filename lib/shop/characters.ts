@@ -2,6 +2,8 @@ import type { ShopItem } from "@/types/shop";
 
 export const DEFAULT_CHARACTER_FACE = "/art/personnages/maya-visage.webp";
 const SAM_FACE = "/art/personnages/sam-visage.webp";
+const OLLIE_FACE = "/art/personnages/ollie-visage.webp";
+const REFRAMED_CHARACTERS = new Set(["leo", "toby", "nora", "ollie-chef", "milo", "yuki", "sora", "vega", "griff"]);
 
 type CharacterRank = Pick<ShopItem, "required_level" | "price_gold" | "display_order">;
 
@@ -22,8 +24,16 @@ export function characterFaceUrl(item?: { item_key?: string | null; image_url?: 
   return item?.image_url || DEFAULT_CHARACTER_FACE;
 }
 
+/** Version du dessin pour l’affichage. La référence du catalogue reste stable. */
+export function characterPortraitSrc(imageUrl: string): string {
+  return imageUrl === OLLIE_FACE ? `${imageUrl}?v=2` : imageUrl;
+}
+
 /** Une illustration du catalogue a un second cadrage. Les imports de l’admin gardent leur propre image. */
 export function characterSilhouetteUrl(imageUrl?: string | null): string | null {
-  if (!imageUrl || !/^\/art\/personnages\/[a-z0-9-]+-visage\.webp$/.test(imageUrl)) return null;
-  return imageUrl.replace(/-visage\.webp$/, "-silhouette.webp");
+  const id = imageUrl?.match(/^\/art\/personnages\/([a-z0-9-]+)-visage\.webp$/)?.[1];
+  if (!id) return null;
+  if (id === "ollie") return "/art/personnages/ollie-carte.webp";
+  const silhouette = `/art/personnages/${id}-silhouette.webp`;
+  return REFRAMED_CHARACTERS.has(id) ? `${silhouette}?v=2` : silhouette;
 }

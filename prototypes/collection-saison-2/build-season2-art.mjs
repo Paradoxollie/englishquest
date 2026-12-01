@@ -47,17 +47,18 @@ const ORNAMENTS = [
   ["ailes-et-halo-astral.png", "ailes-halo-astral.webp"],
 ];
 
-// Face crops tuned visually on 1024x1536 originals (left, top, size)
+// Match the existing collection cards by cropping each finished figure at the legs.
+// Face crops are measured on the 1024×1536 originals (left, top, size).
 const HERO_SPECS = [
-  { id: "leo",        src: "leo-skateur-des-toits.png",        rig: "biped",     hipFrac: 0.48, kneeFrac: 0.72, splitBias: 0.50, face: [315, 10, 355],  targetH: 214 },
-  { id: "nora",       src: "nora-alchimiste-de-la-serre.png",  rig: "biped",     hipFrac: 0.59, kneeFrac: 0.78, splitBias: 0.50, face: [265, 10, 440],  targetH: 214 },
-  { id: "milo",       src: "milo-chevalier-de-plume.png",      rig: "biped",     hipFrac: 0.54, kneeFrac: 0.76, splitBias: 0.52, face: [405, 65, 350],  targetH: 214 },
-  { id: "sora",       src: "sora-acrobate-du-vent.png",        rig: "biped",     hipFrac: 0.51, kneeFrac: 0.74, splitBias: 0.48, face: [185, 10, 415],  targetH: 214 },
-  { id: "vega",       src: "vega-gardienne-du-temps.png",      rig: "biped",     hipFrac: 0.62, kneeFrac: 0.80, splitBias: 0.44, capeBands: [0.22, 0.63], face: [260, 10, 410],  targetH: 214 },
-  { id: "toby",       src: "toby-renard-facteur.png",          rig: "quadruped", bellyFrac: 0.62, splitX: 0.54, tailX: 0.34,      face: [435, 175, 530], targetH: 184 },
-  { id: "griff",      src: "griff-griffon-de-londres.png",     rig: "griffin",   bellyFrac: 0.64, splitX: 0.50, tailX: 0.24,      face: [460, 235, 450], targetH: 196 },
-  { id: "ollie-chef", src: "ollie-maitre-chef.png",            rig: "quadruped", bellyFrac: 0.65, splitX: 0.54, tailX: 0.35,      face: [435, 215, 555], targetH: 176 },
-  { id: "yuki",       src: "yuki-chouette-des-archives.png",   rig: "owl",       hipFrac: 0.79, scarfX: 0.34,                     face: [285, 125, 535], targetH: 198 },
+  { id: "leo", src: "leo-skateur-des-toits.png", rig: "biped", hipFrac: 0.48, kneeFrac: 0.72, splitBias: 0.50, face: [315, 10, 355], targetH: 214, cardBottom: 0.67 },
+  { id: "nora", src: "nora-alchimiste-de-la-serre.png", rig: "biped", hipFrac: 0.59, kneeFrac: 0.78, splitBias: 0.50, face: [265, 10, 440], targetH: 214, cardBottom: 0.72 },
+  { id: "milo", src: "milo-chevalier-de-plume.png", rig: "biped", hipFrac: 0.54, kneeFrac: 0.76, splitBias: 0.52, face: [405, 65, 350], targetH: 214, cardBottom: 0.70 },
+  { id: "sora", src: "sora-acrobate-du-vent.png", rig: "biped", hipFrac: 0.51, kneeFrac: 0.74, splitBias: 0.48, face: [185, 10, 415], targetH: 214, cardBottom: 0.68 },
+  { id: "vega", src: "vega-gardienne-du-temps.png", rig: "biped", hipFrac: 0.62, kneeFrac: 0.80, splitBias: 0.44, capeBands: [0.22, 0.63], face: [260, 10, 410], targetH: 214, cardBottom: 0.72 },
+  { id: "toby", src: "toby-renard-facteur.png", rig: "quadruped", bellyFrac: 0.62, splitX: 0.54, tailX: 0.34, face: [435, 175, 530], targetH: 184, cardBottom: 0.81 },
+  { id: "griff", src: "griff-griffon-de-londres.png", rig: "griffin", bellyFrac: 0.64, splitX: 0.50, tailX: 0.24, face: [460, 235, 450], targetH: 196, cardBottom: 0.81 },
+  { id: "ollie-chef", src: "ollie-maitre-chef.png", rig: "quadruped", bellyFrac: 0.65, splitX: 0.54, tailX: 0.35, face: [435, 215, 555], targetH: 176, cardBottom: 0.79 },
+  { id: "yuki", src: "yuki-chouette-des-archives.png", rig: "owl", hipFrac: 0.79, scarfX: 0.34, face: [285, 125, 535], targetH: 198, cardBottom: 0.88 },
 ];
 
 const CELL = 256;
@@ -491,7 +492,25 @@ async function saveAtlasAndSprites(id, baked) {
     .toFile(path.join(wordRunHeroesOut, `${id}-slide.webp`));
 }
 
+async function saveCardSilhouette(spec) {
+  const { data, info } = await sharp(path.join(srcDir, spec.src))
+    .trim({ threshold: 12 })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const out = path.join(heroesArtOut, `${spec.id}-silhouette.webp`);
+  await sharp(data)
+    .extract({ left: 0, top: 0, width: info.width, height: Math.round(info.height * spec.cardBottom) })
+    .resize({ height: 780, width: 640, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 86 })
+    .toFile(out);
+  return out;
+}
+
 async function main() {
+  if (process.argv.includes("--silhouettes")) {
+    for (const spec of HERO_SPECS) console.log(await saveCardSilhouette(spec));
+    return;
+  }
   console.log("1. Converting 4 Season 2 backdrops -> public/art/collection/ ...");
   for (const [src, dst] of BACKGROUNDS) {
     const out = path.join(collectionOut, dst);
@@ -529,13 +548,7 @@ async function main() {
     const spec = HERO_SPECS[idx];
     const srcPath = path.join(srcDir, spec.src);
 
-    // Silhouette WebP (max height 780, transparent)
-    const silOut = path.join(heroesArtOut, `${spec.id}-silhouette.webp`);
-    await sharp(srcPath)
-      .trim({ threshold: 12 })
-      .resize({ height: 780, width: 640, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 86 })
-      .toFile(silOut);
+    const silOut = await saveCardSilhouette(spec);
 
     // Portrait WebP (256x256 square)
     const [fx, fy, fSize] = spec.face;
