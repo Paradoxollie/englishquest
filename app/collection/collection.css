@@ -100,6 +100,7 @@ html[data-theme="dark"] .collection-item-details .eq-btn-primary { --pro-primary
 .collection-thumbnail { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.65; background: var(--pro-surface-2); overflow: hidden; }
 .collection-thumbnail img { object-fit: cover; object-position: center 33%; }
 .piece-ship_skin .collection-thumbnail img { padding: .32rem; object-position: center; }
+.piece-ornament .collection-thumbnail img { object-fit: contain; object-position: center; }
 .piece-title .collection-thumbnail { background-color: #26374d; background-image: repeating-linear-gradient(-48deg,transparent 0 8px,#33475a 9px 10px); }
 .piece-title .collection-thumbnail.is-trophy { background-color: #503d14; background-image: repeating-linear-gradient(-48deg,transparent 0 8px,#705823 9px 10px); }
 .collection-nameplate { max-width: 92%; border: 1.5px solid #172033; border-radius: 3px; padding: .3rem .4rem; text-align: center; color: #172033; background: #fff3d0; font-family: var(--font-display); font-weight: 700; font-size: clamp(.73rem,1vw,.9rem); line-height: 1.2; }
