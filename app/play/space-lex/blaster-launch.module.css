@@ -1,0 +1,166 @@
+.modes :global(legend.launch-label),
+.flight :global(legend.launch-label) {
+  margin-block-end: 6px;
+}
+
+.modes :global(.launch-choice-list) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.modes :global(.launch-choice) {
+  display: grid;
+  grid-template-columns: clamp(74px, 12vw, 124px) minmax(0, 1fr);
+  min-height: 76px;
+}
+
+.modes :global(.launch-choice-copy) {
+  align-content: center;
+  padding: 9px 13px;
+}
+
+.modeArt {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: #132635;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+.courier {
+  width: 77%;
+  height: auto;
+}
+
+.arcade {
+  background-image:
+    radial-gradient(circle at 21% 36%, #aed3db 1px, transparent 2px),
+    radial-gradient(circle at 66% 20%, #7cacbf 1px, transparent 2px),
+    radial-gradient(circle at 82% 66%, #bedde4 1px, transparent 2px),
+    radial-gradient(circle at 32% 78%, #8ab8dd 1px, transparent 2px);
+}
+
+.fighter {
+  width: min(52px, 70%);
+  height: auto;
+}
+
+.flight {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 16px 24px;
+  align-items: start;
+  border-top: 1px solid var(--launch-line);
+  padding-top: 14px;
+}
+
+.hangar,
+.levels {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.hangar :global(.launch-choice-list) {
+  grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
+}
+
+.hangar :global(.launch-choice) {
+  display: grid;
+  align-content: start;
+}
+
+.hangar :global(.launch-choice-copy) {
+  text-align: center;
+}
+
+.hangar :global(.launch-choice-copy strong) {
+  font-size: .875rem;
+}
+
+.ship {
+  display: block;
+  width: 100%;
+  height: 61px;
+  box-sizing: border-box;
+  padding: 7px;
+  object-fit: contain;
+  background: #263a51;
+}
+
+.hangarLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  font-size: .875rem;
+}
+
+.levels > fieldset > :global(.launch-choice-list) {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.levels > fieldset :global(.launch-choice-copy) {
+  justify-items: center;
+  padding-inline: 3px;
+}
+
+.levels > fieldset :global(.launch-choice-copy small) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.levels :global(.eq-level-chip > span) {
+  display: none;
+}
+
+.levels :global(.eq-level-picker-label .launch-current-level) {
+  display: inline;
+  color: var(--launch-muted);
+  font: 550 .875rem/1.35 var(--launch-display);
+}
+
+@media (max-width: 720px) {
+  .flight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .modes :global(.launch-choice-list) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modes :global(.launch-choice) {
+    min-height: 62px;
+  }
+}
+
+@media (max-width: 410px) {
+  .levels > fieldset > :global(.launch-choice-list) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .levels > fieldset :global(.launch-choice) {
+    flex: 1 1 calc((100% - 18px) / 4);
+  }
+
+  .levels :global(.eq-level-chip) {
+    padding-inline: 3px !important;
+  }
+}

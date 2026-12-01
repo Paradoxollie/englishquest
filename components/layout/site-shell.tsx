@@ -27,7 +27,7 @@ export function SiteShell({
           <nav className="eq-footer-links" aria-label="Pied de page">
             <Link href="/tous-les-cours" prefetch={false}>Cours</Link>
             <Link href="/play" prefetch={false}>Jeux</Link>
-            <Link href="/boutique" prefetch={false}>Boutique</Link>
+            <Link href="/recompenses" prefetch={false}>Récompenses</Link>
             <Link href="/leaderboard" prefetch={false}>Classements</Link>
             <Link href="/quest" prefetch={false}>Aventure</Link>
             <Link href="/about" prefetch={false}>À propos</Link>

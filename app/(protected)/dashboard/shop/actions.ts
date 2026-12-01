@@ -20,7 +20,7 @@ function refreshShop() {
   updateTag("shop-catalogue");
   revalidatePath("/dashboard/shop");
   revalidatePath("/profile");
-  revalidatePath("/boutique");
+  revalidatePath("/recompenses");
 }
 
 export interface ShopItemActionResult {

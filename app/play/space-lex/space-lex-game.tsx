@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { recordClassHits } from "@/components/classes/live-activity-events";
 import { recentGameItems, rememberGameItem } from "@/lib/games/recent-items";
 import { SALVO_LEVELS, type SalvoLevel } from "@/lib/games/blaster-levels";
@@ -9,6 +10,7 @@ import { salvoPoints } from "@/lib/games/blaster-salvo-rules";
 import { BlasterSalvoFlight } from "./salvo-flight";
 import { PatrolReview } from "./patrol-review";
 import "./salvo.css";
+import launch from "./blaster-launch.module.css";
 
 import { useRefreshAfterScore } from "@/components/play/use-refresh-after-score";
 
@@ -789,7 +791,7 @@ export function SpaceLexGame({
   // Start screen
   if (!gameState.isRunning && !gameState.gameOver) {
     return (
-      <div className="pt-launch"><GameStart
+      <GameStart
         title="Lexicon Blaster"
         startScroll="instant"
         intro={mode === "salves" ? "Un groupe de mots par secteur. Pilote ton vaisseau et intercepte tous les mots anglais qui en font partie." :
@@ -811,56 +813,66 @@ export function SpaceLexGame({
             : isMobile ? "À pleine charge, touche EMP pour éliminer les distracteurs." : "À pleine charge, appuie sur E ou sur le bouton EMP pour éliminer les distracteurs.",
         ]}
       >
-        <div className="launch-columns">
+        <div className={launch.modes}>
           <LaunchChoices title="Mode de jeu" value={mode} onChange={setMode} options={[
-            { value: "salves", label: "Patrouille orbitale", detail: "Thèmes, familles et liens logiques",
-              preview: <img className="launch-choice-image" src={patrolArt.sky} alt="" /> },
-            { value: "arcade", label: "Arcade classique", detail: "Familles de mots",
-              preview: <img className="launch-choice-image" src={patrolArt.cover} alt="" /> },
+            { value: "salves", label: "Patrouille orbitale", detail: "Thèmes, familles et connecteurs",
+              preview: (
+                <span className={launch.modeArt} aria-hidden="true">
+                  <img className={launch.orbit} src={patrolArt.sky} alt="" />
+                  <img className={launch.courier} src={patrolArt.courier} alt="" />
+                </span>
+              ) },
+            { value: "arcade", label: "Arcade classique", detail: "Familles de mots par vagues",
+              preview: (
+                <span className={`${launch.modeArt} ${launch.arcade}`} aria-hidden="true">
+                  <img className={launch.fighter} src={patrolArt.ship} alt="" />
+                </span>
+              ) },
           ]} />
-          <div className="launch-setting-list">
+        </div>
+        <div className={launch.flight}>
+          <div className={launch.hangar}>
             <LaunchChoices title="Vaisseau" value={selectedShip.id}
               onChange={id => setShipChoice({ id, equipped: equippedShipId })}
               options={ships.map(ship => ({ value: ship.id, label: ship.name,
-                preview: <img className="launch-choice-image launch-ship-image" src={ship.image} alt="" width="120" height="80"
+                preview: <img className={launch.ship} src={ship.image} alt="" width="112" height="64"
                   onError={event => { if (event.currentTarget.getAttribute("src") !== patrolShip.image) event.currentTarget.src = patrolShip.image; }} />,
               }))} />
-            {isLoggedIn && <a className="launch-text-action" href="/boutique?categorie=vaisseaux">Voir les vaisseaux de la boutique</a>}
+            {isLoggedIn && <Link className={`launch-text-action ${launch.hangarLink}`} href="/recompenses?categorie=vaisseaux">Tous les vaisseaux</Link>}
+          </div>
+          <div className={launch.levels}>
+            {mode === "salves" ? <>
+              <LaunchChoices title="Niveau du vocabulaire" value={salvoLevel}
+                onChange={next => { setSalvoLevel(next); setFirstGroup(""); }}
+                options={SALVO_LEVELS.map(tier => ({ value: tier.value, label: tier.cefr, detail: tier.label }))} />
+              <p className="launch-note">{SALVO_LEVELS.find(tier => tier.value === salvoLevel)?.label}</p>
+              <div className="launch-actions">
+                <LaunchDialog label="Options d’entraînement" title="Entraînement de la patrouille">
+                  <LaunchChoices title="Type de vocabulaire" value={focus}
+                    onChange={next => { setFocus(next as SortieFocus); setFirstGroup(""); }}
+                    options={Object.entries(focusLabels).map(([value, label]) => ({ value, label }))} />
+                  <LaunchChoices title="Premier groupe" value={firstGroup} onChange={setFirstGroup}
+                    options={[{ value: "", label: "Surprise à chaque sortie" }, ...groupChoices.map(group => ({ value: group.id, label: group.titleFr }))]} />
+                </LaunchDialog>
+              </div>
+            </> : <>
+              <LevelPicker
+                value={level}
+                onChange={next => {
+                  setLevel(next);
+                  const fresh = createGameState(next);
+                  gameStateRef.current = fresh;
+                  setGameState(fresh);
+                }}
+                suggested={suggestedLevel}
+              />
+              <p className="launch-note">{level <= 2
+                ? "Missions guidées en français."
+                : "Missions en anglais, avec un boss toutes les 5 vagues."}</p>
+            </>}
           </div>
         </div>
-        {mode === "salves" && <>
-          <LaunchChoices title="Niveau de la sortie" value={salvoLevel}
-            onChange={next => { setSalvoLevel(next); setFirstGroup(""); }}
-            options={SALVO_LEVELS.map(tier => ({ value: tier.value, label: tier.cefr, detail: tier.label }))} />
-          <div className="launch-actions">
-            <LaunchDialog label="Options d’entraînement" title="Entraînement de la patrouille">
-              <LaunchChoices title="Type de vocabulaire" value={focus}
-                onChange={next => { setFocus(next as SortieFocus); setFirstGroup(""); }}
-                options={Object.entries(focusLabels).map(([value, label]) => ({ value, label }))} />
-              <LaunchChoices title="Premier groupe" value={firstGroup} onChange={setFirstGroup}
-                options={[{ value: "", label: "Surprise à chaque sortie" }, ...groupChoices.map(group => ({ value: group.id, label: group.titleFr }))]} />
-            </LaunchDialog>
-          </div>
-        </>}
-        {mode === "arcade" && <><LevelPicker
-          value={level}
-          onChange={(next) => {
-            setLevel(next);
-            const fresh = createGameState(next);
-            gameStateRef.current = fresh;
-            setGameState(fresh);
-          }}
-          suggested={suggestedLevel}
-        />
-        <div className="eq-space-setup-note">
-          <span>Départ niveau {getGameLevelLabel(level)}</span>
-          {level <= 2 ? (
-            <span>Missions guidées en français • Zéro connecteurs pièges</span>
-          ) : (
-            <span>Missions en anglais • Boss toutes les 5 vagues</span>
-          )}
-        </div></>}
-      </GameStart></div>
+      </GameStart>
     );
   }
 

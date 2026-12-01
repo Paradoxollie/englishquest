@@ -86,13 +86,13 @@ export function ShopSection({ initialKey, initialCategory, initialAlbum, initial
     <section id="boutique" className="wardrobe" aria-labelledby="shop-heading">
       <div className="wardrobe-heading">
         <div>
-          <h1 id="shop-heading" className="eq-h1">Boutique</h1>
-          <p className="eq-muted">Recrute tes héros et personnalise ta carte d’aventure.</p>
+          <h1 id="shop-heading" className="eq-h1">Récompenses</h1>
+          <p className="eq-muted">Tes cours et tes parties te rapportent des pièces d’or pour débloquer de nouveaux objets.</p>
         </div>
         {state.signedIn ? <div className="wardrobe-wallet">
           <span><GoldIcon /> <b>{formatGold(state.gold)}</b></span>
           <span>Niveau {state.level}</span>
-        </div> : <Link className="eq-btn eq-btn-ghost" href={withNextParam("/auth/login", "/boutique")} prefetch={false}>Se connecter</Link>}
+        </div> : <Link className="eq-btn eq-btn-ghost" href={withNextParam("/auth/login", "/recompenses")} prefetch={false}>Se connecter</Link>}
       </div>
 
       {state.signedIn && <div className="wardrobe-equipped">
@@ -126,7 +126,7 @@ export function ShopSection({ initialKey, initialCategory, initialAlbum, initial
         </div>
       </div>}
 
-      <div id="personnages" className="wardrobe-catalog" ref={catalogue} tabIndex={-1} aria-label="Catalogue de la boutique">
+      <div id="personnages" className="wardrobe-catalog" ref={catalogue} tabIndex={-1} aria-label="Catalogue des récompenses">
         <div className="wardrobe-filters">
           {state.signedIn && <div className="wardrobe-scope" role="group" aria-label="Objets à afficher">
             {scopes.map(({ value, label }) => (
@@ -134,8 +134,8 @@ export function ShopSection({ initialKey, initialCategory, initialAlbum, initial
             ))}
           </div>}
           <label id="albums" className="wardrobe-album-filter">
-            <span>Album</span>
-            <select value={albumKey} onChange={event => setAlbumKey(event.target.value)}>
+            <span id="wardrobe-album-label">Album</span>
+            <select aria-labelledby="wardrobe-album-label" value={albumKey} onChange={event => setAlbumKey(event.target.value)}>
               <option value="">Tous les albums</option>
               {COLLECTION_ALBUMS.map(entry => <option key={entry.key} value={entry.key}>{entry.name}</option>)}
             </select>
@@ -156,7 +156,7 @@ export function ShopSection({ initialKey, initialCategory, initialAlbum, initial
         )}
         {state.unavailable ? (
           <div className="wardrobe-empty" role="alert">
-            <p>La boutique n’a pas pu charger tous les objets.</p>
+            <p>Le catalogue des récompenses n’a pas pu être chargé.</p>
             <button type="button" onClick={() => router.refresh()} className="wardrobe-text-link">Réessayer</button>
           </div>
         ) : items.length === 0 ? (

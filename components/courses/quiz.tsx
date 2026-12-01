@@ -334,7 +334,7 @@ export function Quiz({ questions }: QuizProps) {
         ) : null}
         {passed && mission && saveState === "saved" ? (
           <p className="eq-quiz-sync">
-            <Link href="/boutique" className="eq-text-link">
+            <Link href="/recompenses" className="eq-text-link">
               {mission.isAuthenticated ? "Voir ma collection" : "Découvrir les récompenses"}
             </Link>
           </p>

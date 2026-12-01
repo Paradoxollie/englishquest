@@ -286,7 +286,7 @@ export default async function AdminDashboardPage() {
                 <>
                   <QuickAction href="/dashboard/users" label="Utilisateurs" Icon={UsersIcon} variant="eq-btn-primary" />
                   <QuickAction href="/dashboard/messages" label="Messages" Icon={EnvelopeIcon} variant="eq-btn-ghost" />
-                  <QuickAction href="/dashboard/shop" label="Boutique" Icon={GiftIcon} variant="eq-btn-gold" />
+                  <QuickAction href="/dashboard/shop" label="Récompenses" Icon={GiftIcon} variant="eq-btn-gold" />
                 </>
               )}
               <QuickAction href="/tous-les-cours" label="Cours" Icon={BookIcon} variant="eq-btn-ghost" />

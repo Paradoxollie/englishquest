@@ -5392,11 +5392,11 @@ function bootWordRun() {
     el.btnStart.hidden = !canPlay;
     el.btnStart.disabled = waitingForRoster || (siteFrame && (!site?.mode || Boolean(pendingChoice)));
     shop.hidden = canPlay || site?.mode === "classroom";
-    shop.href = entry?.key ? "/boutique?objet=" + encodeURIComponent(entry.key) : "/boutique?categorie=personnages";
-    shop.textContent = member ? "Recruter " + curChar.name + " dans la boutique" : "Ouvrir la boutique";
+    shop.href = entry?.key ? "/recompenses?objet=" + encodeURIComponent(entry.key) : "/recompenses?categorie=personnages";
+    shop.textContent = member ? "Recruter " + curChar.name : "Voir les récompenses";
     notice.textContent = waitingForRoster ? "Chargement de tes personnages…" :
       collectionUnavailable ? "Collection indisponible. Maya et Sam restent jouables." :
-      !canPlay && entry ? `Niveau ${entry.level} · ${entry.gold} pièces d’or dans la boutique.` :
+      !canPlay && entry ? `Niveau ${entry.level} · ${entry.gold} pièces d’or` :
       !canPlay ? "Connecte-toi pour retrouver tes personnages." :
       freeRehearsal ? "Essai libre · tous les personnages sont jouables." :
       member && !starters.has(curChar.id) ? "Personnage de ta collection." : "";

@@ -53,7 +53,7 @@ export function WelcomeGoldNotice({ userId, gold }: { userId: string; gold: numb
         </p>
       </div>
       <div className="eq-welcome-actions">
-        <Link href="/boutique" className="eq-btn eq-btn-gold eq-btn-sm">
+        <Link href="/recompenses" className="eq-btn eq-btn-gold eq-btn-sm">
           Choisir un objet
         </Link>
         <button type="button" className="eq-btn eq-btn-ghost eq-btn-sm" onClick={dismiss}>

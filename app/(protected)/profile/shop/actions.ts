@@ -14,24 +14,24 @@ async function currentUserId() {
 export async function purchaseShopItemAction(shopItemId: string): Promise<ShopPurchaseResult> {
   try {
     const userId = await currentUserId();
-    if (!userId) return { success: false, error: "Connecte-toi pour acheter cette pièce." };
+    if (!userId) return { success: false, error: "Connecte-toi pour débloquer cette récompense." };
 
     const { data, error } = await createSupabaseAdminClient().rpc("purchase_shop_item", {
       p_user_id: userId, p_shop_item_id: shopItemId,
     });
     if (error || !data) {
       console.error("Achat de collection indisponible", error?.code);
-      return { success: false, error: "L’achat n’a pas pu être confirmé. Tu peux réessayer." };
+      return { success: false, error: "Cette récompense n’a pas pu être débloquée. Réessaie." };
     }
     const receipt: ShopPurchaseResult = data;
     if (receipt.success) {
       revalidatePath("/profile");
-      revalidatePath("/boutique");
+      revalidatePath("/recompenses");
       if (receipt.purchasedItem?.item_type === "ship_skin") revalidatePath("/play/space-lex");
     }
     return receipt;
   } catch {
-    return { success: false, error: "Impossible de confirmer l’achat pour le moment. Tu peux réessayer." };
+    return { success: false, error: "Impossible de débloquer cette récompense pour le moment. Réessaie." };
   }
 }
 
@@ -49,7 +49,7 @@ export async function equipItemAction(shopItemId: string | null, itemType: ShopI
     const receipt: EquipItemResult = data;
     if (receipt.success) {
       revalidatePath("/profile");
-      revalidatePath("/boutique");
+      revalidatePath("/recompenses");
       revalidatePath("/leaderboard");
       if (itemType === "ship_skin") revalidatePath("/play/space-lex");
     }

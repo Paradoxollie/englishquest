@@ -51,7 +51,7 @@ export default async function ProfilePage({
   const shop = new URLSearchParams();
   if (typeof params.objet === "string" && params.objet) shop.set("objet", params.objet);
   if (typeof params.categorie === "string" && params.categorie) shop.set("categorie", params.categorie);
-  if (shop.size) redirect(`/boutique?${shop}`);
+  if (shop.size) redirect(`/recompenses?${shop}`);
   const user = await getServerUser();
 
   if (!user) {
@@ -120,7 +120,7 @@ export default async function ProfilePage({
           <h1 className="eq-h1">{profile.username}</h1>
           <TitleDisplay />
           <p className="eq-muted">Membre depuis {memberSince}</p>
-          <Link href="/boutique?vue=mes-objets" className="wardrobe-text-link" prefetch={false}>Mes objets</Link>
+          <Link href="/recompenses?vue=mes-objets" className="wardrobe-text-link" prefetch={false}>Mes objets</Link>
         </div>
         <div className="eq-profile-level">
           <span className="eq-ring eq-ring-lg" data-level={level} style={{ "--p": standardProgress ? progress.percent : 0 } as React.CSSProperties} aria-hidden="true" />
@@ -215,7 +215,7 @@ export default async function ProfilePage({
         <div className="wardrobe-loadout">
           <h2 id="profile-player-card">Ma carte d’aventure</h2>
           <div className="eq-home-actions">
-            <Link href="/boutique" className="eq-btn eq-btn-gold" prefetch={false}>Ouvrir la boutique</Link>
+            <Link href="/recompenses" className="eq-btn eq-btn-gold" prefetch={false}>Voir les récompenses</Link>
           </div>
         </div>
       </section>

@@ -176,23 +176,40 @@ async function pickAlternative(game, settings, slug, device) {
     return;
   }
   if (slug === "space-lex") {
+    const modes = settings.getByRole("group", { name: "Mode de jeu" });
+    const patrol = modes.getByRole("button", { name: /Patrouille orbitale/ });
+    const arcade = modes.getByRole("button", { name: /Arcade classique/ });
+    for (const card of [patrol, arcade]) {
+      const art = card.locator("img").first();
+      assert.ok(await art.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+    }
+    const [modeBox, shipBox, levelBox] = await Promise.all([
+      modes.boundingBox(),
+      settings.getByRole("group", { name: "Vaisseau", exact: true }).boundingBox(),
+      settings.getByRole("group", { name: "Niveau du vocabulaire" }).boundingBox(),
+    ]);
+    assert.ok(modeBox && shipBox && levelBox && modeBox.y + modeBox.height < shipBox.y);
+    if (device.touch) {
+      assert.ok(shipBox.y + shipBox.height < levelBox.y, "Phone settings stack in play order");
+    } else {
+      assert.ok(Math.abs(shipBox.y - levelBox.y) < 2 && shipBox.x + shipBox.width < levelBox.x, "Desktop shows the ship and level side by side");
+    }
     const ship = settings.getByRole("button", { name: "Comète", exact: true });
     await ship.click();
     assert.equal(await ship.getAttribute("aria-pressed"), "true");
     assert.equal(await ship.locator("img").getAttribute("src"), "/art/collection/vaisseau-comete.webp");
-    const level = settings.getByRole("group", { name: "Niveau de la sortie" }).getByRole("button", { name: /^B2\+/ });
+    const level = settings.getByRole("group", { name: "Niveau du vocabulaire" }).getByRole("button", { name: /^B2\+/ });
     await level.click();
     assert.equal(await level.getAttribute("aria-pressed"), "true");
     await settings.getByRole("button", { name: "Options d’entraînement" }).click();
     const extra = game.getByRole("dialog", { name: "Entraînement de la patrouille" });
     const training = extra.getByRole("group", { name: "Type de vocabulaire" });
-    await training.getByRole("button", { name: /Connecteurs/i }).click();
+    await training.getByRole("button", { name: "Liens logiques", exact: true }).click();
     const group = extra.getByRole("group", { name: "Premier groupe" }).getByRole("button").nth(1);
     await group.click();
     assert.equal(await group.getAttribute("aria-pressed"), "true", "The first vocabulary group can be chosen");
     await extra.getByRole("button", { name: "Fermer", exact: true }).click();
     if (device.touch) return;
-    const arcade = settings.getByRole("button", { name: /Arcade classique/ });
     await arcade.click();
     assert.equal(await arcade.getAttribute("aria-pressed"), "true");
   }
@@ -324,6 +341,14 @@ async function launch(page, slug, device) {
     await page.setViewportSize({ width: 320, height: 568 });
     await checkFit(page, panel);
     if (frames[slug]) await checkFit(game, panel);
+    if (slug === "space-lex") {
+      const shipNames = settings.getByRole("group", { name: "Vaisseau", exact: true }).locator("button strong");
+      assert.equal(await shipNames.evaluateAll(names => names.every(name => {
+        const text = document.createRange();
+        text.selectNodeContents(name);
+        return text.getClientRects().length === 1;
+      })), true, "The starter ships' names fit on one line at 320px");
+    }
     await page.setViewportSize({ width: device.width, height: device.height });
   }
   await button.click();
@@ -353,6 +378,17 @@ async function launch(page, slug, device) {
   assert.equal(new URL(page.url()).pathname, "/play/" + slug, "Back returns to this game's setup");
   assert.equal(await playScreen(page, slug).isVisible(), false);
   assert.equal(await catalogueLink.isVisible(), true);
+  if (slug === "space-lex") {
+    assert.equal(await settings.getByRole("button", { name: "Comète", exact: true }).getAttribute("aria-pressed"), "true");
+    assert.equal(await settings.getByRole("button", { name: device.touch ? /Patrouille orbitale/ : /Arcade classique/ }).getAttribute("aria-pressed"), "true");
+    await settings.getByRole("button", { name: device.touch ? /Arcade classique/ : /Patrouille orbitale/ }).click();
+    await button.click();
+    const ship = game.locator(device.touch ? ".eq-space-ship-img" : ".pt-plane");
+    await ship.waitFor();
+    assert.equal(await ship.getAttribute("src"), "/art/collection/vaisseau-comete.webp");
+    await menu.click();
+    await button.waitFor();
+  }
   if (slug === "inkbound-arena" || slug === "brewmaster") {
     await button.click();
     await playScreen(page, slug).waitFor();
@@ -372,21 +408,49 @@ async function launch(page, slug, device) {
   }
 }
 
-async function guestShop(page) {
+async function guestRewards(page) {
+  const legacy = await page.request.get(origin + "/boutique?categorie=vaisseaux&vue=mes-objets", { maxRedirects: 0 });
+  assert.equal(legacy.status(), 308);
+  const destination = new URL(legacy.headers().location, origin);
+  assert.equal(destination.pathname, "/recompenses");
+  assert.equal(destination.searchParams.get("categorie"), "vaisseaux");
+  assert.equal(destination.searchParams.get("vue"), "mes-objets");
   const response = await page.goto(origin + "/collection?album=depart&personnage=eq_depart_maya");
   assert.ok(response?.ok());
-  assert.equal(new URL(page.url()).pathname, "/boutique");
+  assert.equal(new URL(page.url()).pathname, "/recompenses");
   assert.equal(new URL(page.url()).searchParams.get("album"), "depart");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("heading", { name: /Maya/ }).waitFor();
   const login = await dialog.getByRole("link", { name: "Se connecter" }).getAttribute("href");
-  assert.equal(new URL(login, origin).searchParams.get("next"), "/boutique?objet=eq_depart_maya");
+  assert.equal(new URL(login, origin).searchParams.get("next"), "/recompenses?objet=eq_depart_maya");
   await page.keyboard.press("Escape");
-  await page.getByRole("heading", { level: 1, name: "Boutique" }).waitFor();
-  assert.equal(await page.getByLabel("Album", { exact: true }).inputValue(), "depart");
+  await page.getByRole("heading", { level: 1, name: "Récompenses" }).waitFor();
+  const navigation = page.getByRole("navigation", { name: "Navigation principale" });
+  const rewards = navigation.getByRole("link", { name: "Récompenses", exact: true });
+  assert.equal(await rewards.getAttribute("aria-current"), "page");
+  assert.equal(await rewards.getAttribute("href"), "/recompenses");
+  assert.equal(await page.getByRole("combobox", { name: "Album", exact: true }).inputValue(), "depart");
   assert.equal(await page.getByRole("button", { name: "Mes objets", exact: true }).count(), 0);
   await page.getByRole("button", { name: "Personnages", exact: true }).click();
   assert.ok(await page.locator(".wardrobe-grid .wardrobe-tile").count());
+  const viewport = page.viewportSize();
+  if (viewport.width < 420) {
+    for (const width of [320, 360, 420]) {
+      await page.setViewportSize({ width, height: 568 });
+      await page.waitForFunction(size => matchMedia(`(width: ${size}px)`).matches, width);
+      await page.evaluate(() => document.fonts.ready);
+      const clipped = await navigation.locator("a:visible").evaluateAll(links => links.filter(link => {
+        const bounds = link.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const label = range.getBoundingClientRect();
+        return bounds.left < -1 || bounds.right > innerWidth + 1 ||
+          label.left < bounds.left - 1 || label.right > bounds.right + 1;
+      }).map(link => link.textContent));
+      assert.deepEqual(clipped, [], `The longer rewards label fits in the navigation bar at ${width}px`);
+    }
+    await page.setViewportSize(viewport);
+  }
 }
 
 async function classroom(page, slug) {
@@ -440,13 +504,12 @@ async function memberCharacters(page) {
   const start = game.locator("#btn-start");
   try { assert.ok(await start.isDisabled(), "Play waits for the equipped character"); }
   finally { release(); }
-  await game.locator("#crew-choice").filter({ hasText: "Rowan" }).waitFor();
+  await game.locator("#hero-badge-name").filter({ hasText: "Rowan" }).waitFor();
   const locked = game.locator('[data-char="atlas"]');
-  await reveal(locked);
   await locked.click();
   assert.ok(await start.isHidden());
   const shop = game.locator("#crew-shop");
-  assert.equal(await shop.getAttribute("href"), "/boutique?objet=fixture-atlas");
+  assert.equal(await shop.getAttribute("href"), "/recompenses?objet=fixture-atlas");
   assert.equal(await shop.getAttribute("target"), "_top");
   await game.locator('[data-char="k7"]').click();
   assert.ok(await shop.isHidden());
@@ -513,7 +576,7 @@ async function main() {
       const context = await createContext(browser, device);
       try {
         if (!process.env.GAME_LAUNCH_FILTER) await check(context, device.name + "-catalogue", page => catalogue(page, device));
-        if (!process.env.GAME_LAUNCH_FILTER) await check(context, device.name + "-boutique-invite", guestShop);
+        if (!process.env.GAME_LAUNCH_FILTER) await check(context, device.name + "-recompenses-invite", guestRewards);
         for (const slug of filteredGames) {
           await check(context, device.name + "-" + slug, page => launch(page, slug, device));
         }

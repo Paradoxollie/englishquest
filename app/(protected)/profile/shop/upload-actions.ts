@@ -12,7 +12,7 @@ export interface UploadResult {
 }
 
 // Upload libre désactivé (2026-10-10) : aucune modération n'existe et le site
-// s'adresse à des mineurs. Les avatars et fonds passent par la boutique,
+// s'adresse à des mineurs. Les avatars et fonds passent par les récompenses,
 // alimentée par l'admin. L'ancienne logique est conservée ci-dessous, inactive.
 const CUSTOM_UPLOADS_ENABLED = false;
 
@@ -23,7 +23,7 @@ export async function uploadCustomImageAction(
   if (!CUSTOM_UPLOADS_ENABLED) {
     return {
       success: false,
-      error: "L'ajout d'images personnalisées est désactivé. Choisis un avatar dans la boutique.",
+      error: "L'ajout d'images personnalisées est désactivé. Choisis un personnage dans les récompenses.",
     };
   }
 
@@ -163,7 +163,7 @@ export async function uploadCustomImageAction(
     }
 
     revalidatePath("/profile");
-    revalidatePath("/boutique");
+    revalidatePath("/recompenses");
     revalidatePath("/dashboard/shop");
 
     return {

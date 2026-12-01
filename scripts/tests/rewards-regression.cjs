@@ -521,7 +521,7 @@ const chapterDefinitions = [1, 2, 3, 4, 5].map((id) => ({ id, courseIds: Array.f
     assert.equal(chooseLevelUnlock([newLook, title]), title);
     assert.equal(chooseLevelUnlock([decor, newLook]), newLook);
     assert.equal(chooseLevelUnlock([]), null);
-    assert.equal(wardrobeItemHref("sam"), "/boutique?objet=sam");
+    assert.equal(wardrobeItemHref("sam"), "/recompenses?objet=sam");
   });
 
   await test("New accounts receive the welcome gold everywhere a profile is created", () => {

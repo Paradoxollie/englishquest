@@ -451,7 +451,7 @@ export function GameEnd({
       {rewardStatus === "guest" ? (
         <p className="eq-game-end-note">
           Avec un compte, tes prochaines parties peuvent te rapporter de l&apos;XP et des pièces d&apos;or pour ta collection.{" "}
-          <Link href="/boutique" className="eq-text-link">
+          <Link href="/recompenses" className="eq-text-link">
             Découvrir les récompenses
           </Link>{" · "}
           <Link href="/auth/signup" className="eq-text-link">
@@ -555,7 +555,7 @@ export function GameEnd({
               ) : null}
               {totalXp > 0 || totalGold > 0 ? (
                 <p className="eq-game-end-note eq-game-reward-breakdown">
-                  <Link href="/boutique?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
+                  <Link href="/recompenses?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
                 </p>
               ) : null}
               {rewards.newBadges && rewards.newBadges.length > 0 ? (

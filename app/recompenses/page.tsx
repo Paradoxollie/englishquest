@@ -11,14 +11,14 @@ import "@/app/(protected)/profile/collection-profile.css";
 export const dynamic = "force-dynamic";
 
 export const metadata = publicPageMetadata({
-  path: "/boutique",
-  title: "Boutique English Quest",
-  description: "Recrute les héros d’English Quest, équipe tes ailes et tes décors, choisis tes vaisseaux et complète tes albums.",
+  path: "/recompenses",
+  title: "Récompenses English Quest",
+  description: "Recrute des héros, débloque des ailes, des décors et des vaisseaux avec l’or gagné dans English Quest, puis complète tes albums.",
   image: "/art/collection/couverture.webp",
   imageAlt: "Maya et Sam sur les quais de Londres.",
 });
 
-export default async function BoutiquePage({ searchParams }: {
+export default async function RewardsPage({ searchParams }: {
   searchParams: Promise<{ objet?: string; categorie?: string; album?: string; vue?: string }>;
 }) {
   const [params, user] = await Promise.all([searchParams, getServerUser()]);
@@ -36,7 +36,7 @@ export default async function BoutiquePage({ searchParams }: {
     <div className="eq-container eq-section eq-shop">
       {userId && !player ? (
         <div className="eq-card">
-          <h1 className="eq-h1">Boutique</h1>
+          <h1 className="eq-h1">Récompenses</h1>
           <p>Ton profil est momentanément indisponible.</p>
           <Link className="wardrobe-text-link" href="/profile">Ouvrir mon profil</Link>
         </div>

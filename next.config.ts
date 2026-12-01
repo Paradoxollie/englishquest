@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
     "/play/brewmaster": ["./prototypes/brewmaster/art/**", "./public/**"],
     "/play/word-run": ["./prototypes/word-run/art/**", "./public/**"],
   },
+  async redirects() {
+    return [{ source: "/boutique", destination: "/recompenses", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },

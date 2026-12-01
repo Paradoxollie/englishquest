@@ -33,7 +33,9 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
   const missingGold = Math.max(0, item.price_gold - state.gold);
   const missingXp = Math.max(0, (item.required_level - 1) * XP_PER_LEVEL - state.xp);
   const needsLevel = state.level < item.required_level;
-  const canBuy = state.signedIn && isPublicShopItem(item) && !item.is_collection_reward && !needsLevel && !missingGold;
+  const canUnlock = state.signedIn && isPublicShopItem(item) && !item.is_collection_reward && !needsLevel && !missingGold;
+  const unlockLabel = item.item_type === "avatar" ? "Recruter" : "Débloquer";
+  const unlockAction = item.price_gold > 0 ? `${unlockLabel} pour ${formatGold(item.price_gold)}` : unlockLabel;
   const preview = { ...state.outfit, [item.item_type]: item };
 
   useEffect(() => {
@@ -48,7 +50,7 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
   }, []);
 
   async function applyItem() {
-    if (inFlight.current || state.unavailable || (!available && !canBuy)) return;
+    if (inFlight.current || state.unavailable || (!available && !canUnlock)) return;
     inFlight.current = true;
     setPending(true);
     setError("");
@@ -66,7 +68,7 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
       } else {
         const result = await purchaseShopItemAction(item.id);
         if (!result.success) {
-          setError(result.error || "L’achat a échoué. Réessaie.");
+          setError(result.error || "Cette récompense n’a pas pu être débloquée. Réessaie.");
           return;
         }
         const titles = result.unlockedTitles ?? [];
@@ -137,11 +139,11 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
               <Link className="eq-btn eq-btn-primary" href={withNextParam("/auth/login", wardrobeItemHref(item.item_key))}>Se connecter</Link>
               <Link className="eq-btn eq-btn-ghost" href={withNextParam("/auth/signup", wardrobeItemHref(item.item_key))}>Créer un compte</Link>
             </div>
-          ) : available || canBuy ? (
+          ) : available || canUnlock ? (
             <button type="button" onClick={applyItem} className={`eq-btn ${worn ? "eq-btn-ghost" : available ? "eq-btn-primary" : "eq-btn-gold"} wardrobe-apply`}
               disabled={pending || state.unavailable}>
               {pending ? "Enregistrement…" : worn ? "Retirer de mon équipement" : available ? "Équiper"
-                : `${item.item_type === "avatar" ? "Recruter" : "Acheter"} pour ${formatGold(item.price_gold)}`}
+                : unlockAction}
             </button>
           ) : null}
           <div className="wardrobe-detail-feedback">

@@ -8,7 +8,7 @@ const ADMIN_LINKS = [
   { href: "/dashboard/suivi", label: "Suivi des joueurs", exact: false },
   { href: "/dashboard/users", label: "Utilisateurs", exact: false },
   { href: "/dashboard/messages", label: "Messages", exact: false },
-  { href: "/dashboard/shop", label: "Boutique", exact: false },
+  { href: "/dashboard/shop", label: "Récompenses", exact: false },
   { href: "/dashboard/promote-admin", label: "Promotion", exact: false },
   { href: "/teachers", label: "Espace profs", exact: false },
 ] as const;

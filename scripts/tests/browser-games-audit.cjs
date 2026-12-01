@@ -98,11 +98,11 @@ async function readyChoices(page) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, slug + ' mobile overflow');
       if (slug === 'space-lex') {
         await page.getByRole('button', { name: /Arcade classique/ }).click();
-        const rules = page.locator('.launch-rules summary');
-        await rules.click();
-        await page.getByText('Touche le mot que tu choisis pour tirer dessus.', { exact: true }).waitFor();
-        assert.match(await page.locator('.eq-game-main').textContent(), /déplacer le vaisseau avec les flèches/);
-        await rules.click();
+        await page.getByRole('button', { name: 'Règles du jeu', exact: true }).click();
+        const rules = page.getByRole('dialog', { name: 'Règles du jeu', exact: true });
+        await rules.getByText('Touche le mot que tu choisis pour tirer dessus.', { exact: true }).waitFor();
+        assert.match(await rules.textContent(), /déplacer le vaisseau avec les flèches/);
+        await rules.getByRole('button', { name: 'Fermer', exact: true }).click();
       }
       await shot(page, slug + '-mobile-start');
       await start(page);
@@ -617,7 +617,7 @@ async function readyChoices(page) {
     const nav = header.getByRole('navigation', { name: 'Navigation principale' });
     const rankings = nav.getByRole('link', { name: 'Classements', exact: true });
     const home = header.getByRole('link', { name: 'English Quest, accueil' });
-    const destinations = ['Aventure', 'Cours', 'Jeux', 'Classements', 'Boutique'];
+    const destinations = ['Aventure', 'Cours', 'Jeux', 'Classements', 'Récompenses'];
     for (const width of [320, 360, 390, 419, 420, 768, 899, 900, 1024, 1119, 1120, 1199, 1200, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       const visible = await nav.locator('a:visible').allTextContents();

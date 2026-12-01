@@ -2,6 +2,34 @@
 
 **Mise à jour du mardi 1er décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Lexicon Blaster et Récompenses — 1er décembre 2026
+
+Lexicon Blaster affiche les deux modes en cartes illustrées. Sur ordinateur, les vaisseaux et le niveau du vocabulaire sont côte à côte sous les modes. Sur téléphone, les trois réglages se suivent dans l’ordre. Le bouton « Options d’entraînement » ouvre le choix du type de vocabulaire et du premier groupe de la Patrouille orbitale.
+
+« Récompenses » figure dans la navigation, le profil et les jeux. La page `/recompenses` présente les objets à débloquer avec les pièces d’or gagnées dans English Quest. Les liens `/boutique` conservent leurs paramètres vers la nouvelle page. Les liens de collection et les retours après connexion conduisent à l’objet demandé.
+
+TypeScript, le lint sur les fichiers modifiés, la compilation et les 24 suites de tests ont réussi. Le navigateur a vérifié le lancement des douze jeux en invité sur ordinateur et téléphone simulé, les deux modes de Lexicon Blaster avec la Comète, l’ouverture des règles au clavier, le retour au menu et le démarrage au signal du professeur avec une classe fictive. Lexicon Blaster a aussi été vérifié sous WebKit sur ordinateur et téléphone simulé. Le parcours des Récompenses a conservé l’album et l’objet d’un ancien lien, et le menu tenait aux largeurs de 320, 360 et 420 px. Avec un compte de test, la Comète équipée était présélectionnée et figurait dans les objets du joueur.
+
+Cette finition suit les accueils publiés sur Omega dans la révision `f9c4c1d`. Un essai avec un élève sur un téléphone physique et le déblocage d’un objet sur son compte restent à observer en usage réel.
+
+## Accueils illustrés des jeux — 1er décembre 2026
+
+Les douze accueils reprennent l’ordre de Brewmaster. Les choix sont visibles avant de jouer, et les règles s’ouvrent depuis un bouton. Inkbound Arena présente trois créatures sur ses cartes de difficulté. Enigma Scroll montre la longueur du mot en tuiles. Word Run présente le personnage et le lieu de départ, et ouvre l’atelier à la demande. Lexicon Blaster affiche les vaisseaux et laisse les options d’entraînement dans une fenêtre dédiée. Les bandeaux sont plus courts et les boutons de sélection utilisent les mêmes bordures et couleurs d’état.
+
+TypeScript, le lint, les 24 suites de tests et les vérifications de Word Run et Brewmaster ont réussi. Sur Omega, les douze accueils étaient lisibles à 390 px, avec des choix accessibles directement. Les règles s’ouvrent au clavier. Une partie intermédiaire d’Inkbound Arena et un départ dans l’Alambic avec Sam au niveau A2 ont conservé leurs choix au retour. Un départ en direct avec une classe et l’ouverture du suivi de mission avec un compte élève restent à observer en usage réel.
+
+Sur la révision `f9c4c1d`, qui inclut la reprise des accueils (`1841ac0`), le bouton « Fermer » des règles restait accessible après défilement à 390 px dans Word Run, Brewmaster et Inkbound Arena. Les niveaux de Word Run se répartissent sur deux rangées de quatre et trois. Le choix du vaisseau Comète et l’ouverture de la fenêtre d’entraînement ont été vérifiés dans Lexicon Blaster.
+
+## Accueils des jeux et Boutique — 1er décembre 2026
+
+Les douze jeux utilisent le même accueil avec les règles, les réglages et le bouton Jouer. En partie, le jeu occupe la fenêtre sur ordinateur comme sur téléphone. « Retour au menu » revient aux réglages de ce jeu. Le lien « Tous les jeux » mène ensuite au catalogue et les tableaux de scores restent accessibles dans Classements. Les retours au menu d’une partie abandonnent la session en cours.
+
+La Boutique (`/boutique`) réunit l’aperçu des objets, la bourse, les filtres « Tout », « Mes objets » et « À obtenir », les albums et l’équipement de la carte. Les invités peuvent consulter le catalogue et revenir à un objet après connexion. Les anciens liens de collection et les liens d’objet du profil sont redirigés vers la Boutique. La carte et l’accès à « Mes objets » figurent sur le profil.
+
+TypeScript, les 24 suites de régression et les vérifications de Word Run et Brewmaster ont réussi. Sur Omega, les douze jeux ont été lancés en invité à 1 280 et 390 px de large. La zone de jeu occupait la fenêtre et « Retour au menu » ouvrait les réglages du même jeu. Le catalogue est accessible depuis ces réglages. L’aperçu d’Ollie, le retour après connexion proposé au visiteur et la redirection d’un ancien lien d’album ont été vérifiés. La boutique était lisible à 320 px. Un achat sur un compte élève et un départ en direct en classe restent à essayer en conditions réelles.
+
+Sur la révision `ce2592d`, qui incluait la Boutique et les accueils communs (`59b9768`) ainsi que le bouton tactile de 44 px (`16ab391`), la difficulté de Word Run restait active au retour au menu. Le lien Classements d’un invité conserve sa destination après la connexion.
+
 ## Collection Saison 2, ailes animées et 9 nouveaux héros jouables — 1er décembre 2026
 
 Toutes les illustrations générées pour la Saison 2 ont été optimisées en WebP (`9,45 Mo` au total pour `164` fichiers, PNG bruts exclus de Git) et intégrées de bout en bout :
