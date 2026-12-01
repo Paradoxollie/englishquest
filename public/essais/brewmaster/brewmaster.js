@@ -6387,10 +6387,13 @@ function mountApp(rootEl) {
       </div>`;
     const levelPicker = `
       <div class="bm-start-level">
-        <h3 id="bm-level-title">${embedded ? "Choisis ton niveau d’anglais" : "Niveau de départ"}</h3>
+        ${embedded ? `<div class="launch-level-heading">
+          <h3 id="bm-level-title">Choisis ton niveau d’anglais</h3>
+          <span class="launch-selection">Palier ${getStartStageIdxForCefr(profile.mode, activeLevel.id) + 1}</span>
+        </div>` : `<h3 id="bm-level-title">Niveau de départ</h3>`}
         <div class="bm-pill-group" role="group" aria-labelledby="bm-level-title">
           ${CEFR_OPTIONS.map((c) => `
-            <button type="button" class="bm-pill ${activeLevel.id === c.id ? "is-active" : ""}" data-cefr="${esc(c.id)}" title="${esc(c.descFr)}" aria-pressed="${activeLevel.id === c.id}">
+            <button type="button" class="bm-pill ${activeLevel.id === c.id ? "is-active" : ""}" data-cefr="${esc(c.id)}" title="Démarrer au palier ${getStartStageIdxForCefr(profile.mode, c.id) + 1}" aria-pressed="${activeLevel.id === c.id}">
               ${esc(c.label)}
             </button>
           `).join("")}

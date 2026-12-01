@@ -175,6 +175,13 @@ async function checkLevelChoices(panel, slug) {
 async function pickAlternative(game, settings, slug, device) {
   if (slug === "brewmaster") {
     assert.deepEqual(await settings.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero)), ["maya", "sam"]);
+    for (const [mode, starts] of [["cafe", [1, 5, 9, 13]], ["lab", [1, 3, 5, 8]]]) {
+      await settings.locator('[data-mode="' + mode + '"]').click();
+      const levels = settings.locator("[data-cefr]");
+      assert.deepEqual(await levels.evaluateAll(buttons => buttons.map(button => button.title)), starts.map(n => "Démarrer au palier " + n));
+      await levels.nth(2).click();
+      assert.equal(await settings.locator(".launch-level-heading .launch-selection").innerText(), "Palier " + starts[2]);
+    }
     for (const selector of ['[data-mode="lab"]', '[data-cefr="A2"]', '[data-hero="sam"]']) {
       const option = settings.locator(selector);
       await option.press("Enter");
