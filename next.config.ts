@@ -5,6 +5,11 @@ const STATIC_MEDIA_CACHE = "public, max-age=86400, stale-while-revalidate=604800
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
+    localPatterns: [
+      { pathname: "**", search: "" },
+      { pathname: "/art/personnages/*-silhouette.webp", search: "?v=2" },
+      { pathname: "/art/personnages/ollie-visage.webp", search: "?v=2" },
+    ],
     // Garde les miniatures optimisées 31 jours sur le CDN Vercel (limite gratuite : 5 000 transformations/mois).
     minimumCacheTTL: 2678400,
   },
