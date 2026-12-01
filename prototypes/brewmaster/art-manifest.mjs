@@ -16,7 +16,6 @@ export const BREWMASTER_ART_KEYS = [
   "bg-quays", "bg-lab", "floor-cafe", "floor-lab",
   "counter-cafe-top", "counter-cafe-front", "counter-lab-top", "counter-lab-front",
   ...Object.keys(BREWMASTER_SHARED_ART),
-  "hero-ollie", "face-ollie",
   ...Object.keys(KITCHEN_ITEMS).map((id) => `item-${id}`),
   ...Object.keys(TASTE_CONCEPTS).map((id) => `taste-${id}`),
   ...[...prepKinds].map((kind) => `prep-${kind}`),

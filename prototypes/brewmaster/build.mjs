@@ -181,7 +181,7 @@ async function resolveArt() {
   const webMap = {};
   const inlineMap = {};
   const versionedKeys = new Set([
-    "cover", "hero-ollie", "face-ollie",
+    "cover", "hero-ollie", "face-ollie", "motion-ollie",
     "hero-leo", "hero-nora", "hero-milo", "hero-sora", "hero-vega",
     "hero-toby", "hero-ollie-chef", "hero-griff", "hero-yuki",
     "motion-leo", "motion-nora", "motion-milo", "motion-sora", "motion-vega",

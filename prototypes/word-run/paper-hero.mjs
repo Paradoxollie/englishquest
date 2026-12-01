@@ -6,8 +6,9 @@ const strideRows = STRIDE_FRAMES / STRIDE_COLUMNS;
 const paperHeroes = new Map();
 const strideGround = 236 / 256;
 
-const SEASON2_HERO_ART_VERSION = "3";
-const SEASON2_HERO_IDS = new Set([
+const HERO_ART_VERSION = "4";
+const VERSIONED_HERO_IDS = new Set([
+  "ollie",
   "leo", "nora", "milo", "sora", "vega",
   "toby", "ollie-chef", "griff", "yuki",
 ]);
@@ -15,7 +16,7 @@ const SEASON2_HERO_IDS = new Set([
 export function heroArtUrl(id, pose) {
   const path = `art/heroes/${id}-${pose}.webp`;
   if (window.wordRunMedia?.[path]) return window.wordRunMedia[path];
-  return SEASON2_HERO_IDS.has(id) ? `${path}?v=${SEASON2_HERO_ART_VERSION}` : path;
+  return VERSIONED_HERO_IDS.has(id) ? `${path}?v=${HERO_ART_VERSION}` : path;
 }
 
 // Read all accessory anchors in one small pass when the image loads. Running

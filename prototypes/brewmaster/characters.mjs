@@ -82,7 +82,6 @@ export const HEROES = [
     ring: "#f6c332",
     featured: true,
     isQuadruped: true,
-    noCycle: true,
     quipsOk: ["Woof! Best cup ever!", "Tail-wagging brew!"],
     quipsSlip: ["Woof-whoa!", "Paws slipping!"],
   },
