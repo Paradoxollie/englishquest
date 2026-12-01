@@ -214,7 +214,7 @@ export function GameLeaderboard({
               {entries.map((entry) => (
                 <li
                   key={entry.user_id}
-                  className={`eq-board-row${compact ? " is-compact" : ""}${entry.user_id === currentUserId ? " is-me" : ""}${entry.rank <= 3 ? ` is-top-${entry.rank}` : ""}`}
+                  className={`eq-board-row${compact ? " is-compact" : ""}${entry.user_id === currentUserId ? " is-me" : ""}${entry.rank <= 3 ? ` is-top-${entry.rank}` : ""}${entry.equipped_ornament ? " has-ornament" : ""}`}
                 >
                   <span className="eq-board-rank">{entry.rank}</span>
                   <span className="eq-board-avatar">
@@ -222,7 +222,7 @@ export function GameLeaderboard({
                       equippedAvatar={entry.equipped_avatar ?? null}
                       equippedBackground={entry.equipped_background ?? null}
                       equippedOrnament={entry.equipped_ornament ?? null}
-                      size={compact ? 36 : 48}
+                      size={compact ? 34 : 44}
                     />
                   </span>
                   <span className="eq-board-name">
@@ -230,10 +230,15 @@ export function GameLeaderboard({
                       {entry.username}
                       {entry.user_id === currentUserId ? <span className="eq-league-you"> (toi)</span> : null}
                     </b>
-                    <small>
-                      {entry.equipped_title ? `${entry.equipped_title.name} · ` : ""}
-                      {entry.games_played} partie{entry.games_played > 1 ? "s" : ""}
-                    </small>
+                    <span className="eq-board-meta">
+                      <small>
+                        {entry.equipped_title ? `${entry.equipped_title.name} · ` : ""}
+                        {entry.games_played} partie{entry.games_played > 1 ? "s" : ""}
+                      </small>
+                      {entry.equipped_ornament ? (
+                        <span className="eq-ornament-tag">{entry.equipped_ornament.name}</span>
+                      ) : null}
+                    </span>
                   </span>
                   <span className="eq-board-score">{formatLeaderboardScore(meta.format, entry.best_score)}</span>
                 </li>

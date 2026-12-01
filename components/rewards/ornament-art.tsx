@@ -5,7 +5,7 @@ import type { CharacterOrnamentAnchor } from "@/lib/shop/ornament-anchors";
 import type { ShopItem } from "@/types/shop";
 import styles from "./ornament-art.module.css";
 
-type OrnamentVariant = "scene" | "anchored" | "tile" | "portrait" | "avatar";
+type OrnamentVariant = "scene" | "anchored" | "tile" | "portrait" | "avatar" | "leaderboard";
 
 type OrnamentKind = "ink" | "copper" | "electric" | "phoenix" | "aurora" | "astral";
 

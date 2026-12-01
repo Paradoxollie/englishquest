@@ -60,6 +60,30 @@
   z-index: 1;
 }
 
+/* Unclipped prestige wings spreading wide behind Leaderboard & Navbar avatars */
+.leaderboard {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 215%;
+  height: 175%;
+  transform: translate(-50%, -52%);
+}
+
+.leaderboard.modeElectric {
+  width: 150%;
+  height: 150%;
+  transform: translate(-50%, -50%);
+}
+
+.leaderboard.modeAstral {
+  top: 44%;
+  width: 215%;
+  height: 185%;
+  transform: translate(-50%, -50%);
+}
+
 .stage {
   position: absolute;
   inset: 0;

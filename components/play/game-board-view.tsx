@@ -89,7 +89,7 @@ export function GameBoardView({
           {active.entries.map((entry) => (
             <li
               key={entry.user_id}
-              className={`eq-board-row is-compact${entry.user_id === currentUserId ? " is-me" : ""}${entry.rank <= 3 ? ` is-top-${entry.rank}` : ""}`}
+              className={`eq-board-row is-compact${entry.user_id === currentUserId ? " is-me" : ""}${entry.rank <= 3 ? ` is-top-${entry.rank}` : ""}${entry.equipped_ornament ? " has-ornament" : ""}`}
             >
               <span className="eq-board-rank">{entry.rank}</span>
               <span className="eq-board-avatar">
@@ -97,12 +97,17 @@ export function GameBoardView({
                   equippedAvatar={entry.equipped_avatar}
                   equippedBackground={entry.equipped_background}
                   equippedOrnament={entry.equipped_ornament}
-                  size={36}
+                  size={34}
                 />
               </span>
               <span className="eq-board-name">
                 <b>{entry.username}</b>
-                {entry.equipped_title ? <small>{entry.equipped_title.name}</small> : null}
+                {entry.equipped_title || entry.equipped_ornament ? (
+                  <span className="eq-board-meta">
+                    {entry.equipped_title ? <small>{entry.equipped_title.name}</small> : null}
+                    {entry.equipped_ornament ? <span className="eq-ornament-tag">{entry.equipped_ornament.name}</span> : null}
+                  </span>
+                ) : null}
               </span>
               <span className="eq-board-score">{formatBoardScore(format, entry.best_score)}</span>
             </li>

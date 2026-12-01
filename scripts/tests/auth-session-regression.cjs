@@ -109,6 +109,7 @@ async function navigation() {
     "@/app/(protected)/actions": { logoutAction() {} },
     "@/components/layout/theme-toggle": { ThemeToggle: "theme-toggle" },
     "@/components/rewards/character-face": { CharacterFace: "character-face" },
+    "@/components/rewards/ornament-art": { OrnamentArt: "ornament-art" },
     "@/lib/navigation/header-state-types": { guestHeaderState },
   }, before);
 

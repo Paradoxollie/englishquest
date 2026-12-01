@@ -7,6 +7,7 @@ import { useAuth } from "@/components/auth/auth-provider";
 import { logoutAction } from "@/app/(protected)/actions";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { CharacterFace } from "@/components/rewards/character-face";
+import { OrnamentArt } from "@/components/rewards/ornament-art";
 import { guestHeaderState, type HeaderState } from "@/lib/navigation/header-state-types";
 
 const baseNavLinks = [
@@ -30,9 +31,13 @@ function isActivePath(pathname: string, href: string) {
 
 function ProfileRing({ state }: { state: HeaderState }) {
   const progress = Math.max(0, Math.min(100, Math.round(state.completionRate)));
+  const ornament = state.ornament?.image_url ? state.ornament : null;
   return (
-    <span className="eq-ring" aria-hidden="true" style={{ ["--p" as string]: progress }}>
-      <CharacterFace src={state.avatarUrl} size={32} className="eq-ring-portrait" />
+    <span className={`eq-ring-wrap${ornament ? " has-ornament" : ""}`} aria-hidden="true">
+      {ornament && <OrnamentArt item={ornament} variant="leaderboard" eager />}
+      <span className="eq-ring" style={{ ["--p" as string]: progress }}>
+        <CharacterFace src={state.avatarUrl} size={32} className="eq-ring-portrait" />
+      </span>
     </span>
   );
 }

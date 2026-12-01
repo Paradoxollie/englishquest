@@ -8,7 +8,7 @@ import type { LeagueEntry, WeeklyLeague } from "@/lib/profile/league-server";
 function LeagueRow({ entry, isMe }: { entry: LeagueEntry; isMe: boolean }) {
   return (
     <li
-      className={`eq-board-row${isMe ? " is-me" : ""}${entry.rank <= 3 ? ` is-top-${entry.rank}` : ""}`}
+      className={`eq-board-row${isMe ? " is-me" : ""}${entry.rank <= 3 ? ` is-top-${entry.rank}` : ""}${entry.ornament ? " has-ornament" : ""}`}
       aria-current={isMe ? "true" : undefined}
     >
       <span className="eq-board-rank">
@@ -20,7 +20,7 @@ function LeagueRow({ entry, isMe }: { entry: LeagueEntry; isMe: boolean }) {
           equippedAvatar={entry.avatar}
           equippedBackground={entry.background}
           equippedOrnament={entry.ornament}
-          size={48}
+          size={44}
         />
       </span>
       <span className="eq-board-name">
@@ -28,7 +28,12 @@ function LeagueRow({ entry, isMe }: { entry: LeagueEntry; isMe: boolean }) {
           {entry.username}
           {isMe ? <span className="eq-league-you"> (toi)</span> : null}
         </b>
-        {entry.title ? <small>{entry.title.name}</small> : null}
+        {entry.title || entry.ornament ? (
+          <span className="eq-board-meta">
+            {entry.title ? <small>{entry.title.name}</small> : null}
+            {entry.ornament ? <span className="eq-ornament-tag">{entry.ornament.name}</span> : null}
+          </span>
+        ) : null}
       </span>
       <span className="eq-board-score">
         {entry.xp.toLocaleString("fr-FR")} <small>XP</small>

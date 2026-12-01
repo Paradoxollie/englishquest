@@ -12,10 +12,17 @@ export type HeaderFocusGame = {
   href: string;
 };
 
+export type HeaderOrnament = {
+  item_key: string;
+  image_url: string;
+  name?: string;
+};
+
 export type HeaderState = {
   isAuthenticated: boolean;
   username: string | null;
   avatarUrl: string | null;
+  ornament?: HeaderOrnament | null;
   role: ProfileRole | null;
   completionRate: number;
   canAccessDashboard: boolean;
@@ -29,6 +36,7 @@ export const guestHeaderState: HeaderState = {
   isAuthenticated: false,
   username: null,
   avatarUrl: null,
+  ornament: null,
   role: null,
   completionRate: 0,
   canAccessDashboard: false,

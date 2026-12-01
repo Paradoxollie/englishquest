@@ -60,9 +60,9 @@ export const CHARACTER_ORNAMENT_ANCHORS: Record<string, CharacterOrnamentAnchor>
   },
   griff: {
     ratio: 1.168,
-    wingX: 54, wingY: 36, wingSize: 146,
-    auraX: 55, auraY: 44, auraSize: 136,
-    haloX: 60, haloY: -4, haloSize: 78,
+    wingX: 52, wingY: 30, wingSize: 178,
+    auraX: 54, auraY: 43, auraSize: 162,
+    haloX: 60, haloY: -6, haloSize: 82,
   },
   iona: {
     ratio: 0.667,
@@ -108,15 +108,15 @@ export const CHARACTER_ORNAMENT_ANCHORS: Record<string, CharacterOrnamentAnchor>
   },
   "ollie-chef": {
     ratio: 1.151,
-    wingX: 54, wingY: 47, wingSize: 142,
-    auraX: 56, auraY: 46, auraSize: 132,
-    haloX: 67, haloY: -5, haloSize: 74,
+    wingX: 50, wingY: 36, wingSize: 176,
+    auraX: 55, auraY: 46, auraSize: 162,
+    haloX: 67, haloY: -7, haloSize: 78,
   },
   ollie: {
     ratio: 1.196,
-    wingX: 52, wingY: 46, wingSize: 144,
-    auraX: 56, auraY: 46, auraSize: 134,
-    haloX: 73, haloY: 2, haloSize: 78,
+    wingX: 48, wingY: 35, wingSize: 178,
+    auraX: 55, auraY: 46, auraSize: 164,
+    haloX: 73, haloY: -2, haloSize: 82,
   },
   rowan: {
     ratio: 0.667,
@@ -144,9 +144,9 @@ export const CHARACTER_ORNAMENT_ANCHORS: Record<string, CharacterOrnamentAnchor>
   },
   toby: {
     ratio: 1.076,
-    wingX: 54, wingY: 49, wingSize: 138,
-    auraX: 57, auraY: 48, auraSize: 130,
-    haloX: 66, haloY: -1, haloSize: 76,
+    wingX: 51, wingY: 37, wingSize: 172,
+    auraX: 56, auraY: 47, auraSize: 158,
+    haloX: 66, haloY: -4, haloSize: 78,
   },
   vega: {
     ratio: 0.861,
@@ -156,9 +156,9 @@ export const CHARACTER_ORNAMENT_ANCHORS: Record<string, CharacterOrnamentAnchor>
   },
   yuki: {
     ratio: 0.754,
-    wingX: 56, wingY: 50, wingSize: 116,
-    auraX: 56, auraY: 49, auraSize: 110,
-    haloX: 58, haloY: -3, haloSize: 66,
+    wingX: 56, wingY: 44, wingSize: 134,
+    auraX: 56, auraY: 48, auraSize: 120,
+    haloX: 58, haloY: -4, haloSize: 68,
   },
   zenith: {
     ratio: 0.667,

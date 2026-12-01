@@ -44,14 +44,19 @@ export function LeaderboardAvatar({
 
   return (
     <span
-      className="eq-avatar"
-      style={style}
-      data-backdrop={Boolean(background?.image_url || background?.color_theme) || undefined}
-      data-ornament={Boolean(ornament) || undefined}
+      className={`eq-avatar-stage${ornament ? " has-ornament" : ""}`}
+      style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      {ornament && <OrnamentArt item={ornament} variant="avatar" />}
-      <CharacterFace src={characterFaceUrl(equippedAvatar)} size={size} />
+      {ornament && <OrnamentArt item={ornament} variant="leaderboard" />}
+      <span
+        className="eq-avatar"
+        style={style}
+        data-backdrop={Boolean(background?.image_url || background?.color_theme) || undefined}
+        data-ornament={Boolean(ornament) || undefined}
+      >
+        <CharacterFace src={characterFaceUrl(equippedAvatar)} size={size} />
+      </span>
     </span>
   );
 }
