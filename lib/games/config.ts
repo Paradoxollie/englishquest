@@ -39,6 +39,17 @@ export type GameConfig = {
  */
 export const games: GameConfig[] = [
   {
+    slug: "brewmaster",
+    name: "Brewmaster",
+    description: "Lis les commandes en anglais, cuisine au café du port ou assemble des potions. Choisis ton atelier et ton niveau de départ.",
+    difficulty: "medium",
+    tags: ["Vocabulaire", "Grammaire", "Arcade"],
+    icon: "BM",
+    gradient: "linear-gradient(135deg, rgba(174, 99, 48, 0.24), rgba(31, 99, 109, 0.22))",
+    iconBg: "bg-gradient-to-br from-amber-500 to-amber-800",
+    iconColor: "text-amber-400",
+  },
+  {
     slug: "word-run",
     name: "Word Run",
     description: "Cours avec Ollie, attrape les lettres d’un mot anglais et choisis le bon passage pour répondre aux questions de ton niveau.",

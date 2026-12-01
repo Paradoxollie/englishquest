@@ -114,6 +114,10 @@ async function setup() {
   await db.exec(wordRunMigration);
   await db.exec(wordRunMigration);
   assert.equal((await first("select public_game_slug('word-run') as visible")).visible, true);
+  const brewmasterMigration = read("supabase/migrations/20261201112000_brewmaster.sql");
+  await db.exec(brewmasterMigration);
+  await db.exec(brewmasterMigration);
+  assert.equal((await first("select public_game_slug('brewmaster') as visible")).visible, true);
   await db.exec(read("supabase/migrations/20261119185629_retain_verified_placement.sql"));
   await db.exec("grant select,insert,update,delete on all tables in schema public to service_role");
   for (const row of await query("select oid from pg_proc where proname in ('finish_game_score','public_game_slug','import_guest_quiz_results','admin_dashboard_summary','apply_verified_placement')")) {
@@ -257,6 +261,47 @@ async function arenaTests() {
   assert.deepEqual(scores.map(r=>[r.difficulty,r.max_score]),[["easy",5],["medium",6],["hard",7],["easy",0],["easy",0],["hard",7]]);
 }
 
+async function brewmasterBoardTests() {
+  const { saveGameScore } = load("lib/games/score-settlement.ts");
+  const { BREWMASTER_LEVEL_BUCKETS, BREWMASTER_MODES, getModeLeaderboard } = load("lib/games/leaderboard-config.ts");
+  const { computeGameRewards } = load("lib/profile/economy.ts");
+  const base = { userId, slug: "brewmaster", maxScore: null, durationMs: 16_000,
+    performance: 0.4, recordEligible: true };
+  let plays = 0;
+  for (const mode of Object.keys(BREWMASTER_MODES)) {
+    for (const { key } of BREWMASTER_LEVEL_BUCKETS) {
+      const { bucket } = getModeLeaderboard("brewmaster", key, mode);
+      const run = { ...base, sessionId: await start("brewmaster"), score: 200 - plays,
+        difficulty: key === "a1" ? "easy" : key === "b2" ? "hard" : "medium",
+        brewmasterLevel: bucket.cefrLevel, brewmasterMode: mode };
+      const saved = await saveGameScore(run);
+      const retried = await saveGameScore(run);
+      assert.ok(saved.ok && retried.ok && retried.receipt.replayed);
+      assert.equal(saved.receipt.previousBest, null);
+      assert.ok(saved.receipt.isNewPersonalBest && saved.receipt.isNewGlobalBest);
+      assert.equal(saved.receipt.playsToday, plays);
+      assert.deepEqual(saved.receipt.rewards, computeGameRewards({
+        difficulty: run.difficulty, performance: base.performance, playsToday: plays,
+        isNewPersonalBest: false, isNewGlobalBest: false,
+      }));
+      plays++;
+    }
+  }
+  const boards = await query(`select cefr_level,brewmaster_mode,word_run_mode,score from game_scores s
+    join games g on g.id=s.game_id where g.slug='brewmaster' and s.user_id=$1`, [userId]);
+  assert.equal(new Set(boards.map(row => row.cefr_level + "/" + row.brewmaster_mode)).size, 8);
+  assert.equal(boards.length, 8);
+  assert.ok(boards.every(row => row.word_run_mode === null));
+  const attempt = { ...base, brewmasterLevel: 1, brewmasterMode: "cafe", difficulty: "easy", score: 205,
+    userId: otherId, sessionId: await start("brewmaster", otherId) };
+  assert.equal((await saveGameScore({ ...attempt, brewmasterLevel: 3 })).ok, false);
+  const unranked = await saveGameScore({ ...attempt, recordEligible: false, performance: 0 });
+  assert.ok(unranked.ok && !unranked.receipt.isNewGlobalBest);
+  const firstRank = await saveGameScore({ ...attempt, score: 201, sessionId: await start("brewmaster", otherId) });
+  assert.ok(firstRank.ok && firstRank.receipt.isNewGlobalBest);
+  assert.equal(firstRank.receipt.previousBest, null);
+}
+
 async function wordRunBoardTests() {
   const { saveGameScore } = load("lib/games/score-settlement.ts");
   const { WORD_RUN_LEVEL_BUCKETS, WORD_RUN_MODES, getWordRunBoard } = load("lib/games/leaderboard-config.ts");
@@ -293,7 +338,7 @@ async function wordRunBoardTests() {
   assert.equal(partitions.length, 28);
   assert.ok(partitions.every(row => row.n === 1));
   assert.equal((await first(`select count(*)::int n from game_scores s join games g on g.id=s.game_id
-    where g.slug <> 'word-run' and (s.cefr_level is not null or s.word_run_mode is not null)`)).n, 0);
+    where g.slug not in ('word-run','brewmaster') and (s.cefr_level is not null or s.word_run_mode is not null)`)).n, 0);
   const lowerRun = { ...firstRun, score: 5 };
   const replayInAnotherMode = await saveGameScore({ ...firstRun, wordRunMode: "riddles" });
   assert.equal(replayInAnotherMode.ok, false);
@@ -603,6 +648,8 @@ async function retryControlsTest() {
     console.log("PASS Role permissions and complete audience aggregates beyond the 1,000-row API limit");
     await wordRunBoardTests();
     console.log("PASS Word Run 28 independent records, session replay, shared daily rewards and rejected categories");
+    await brewmasterBoardTests();
+    console.log("PASS Brewmaster eight independent records, session replay, shared daily rewards and rejected categories");
   } finally {
     await db.close();
   }

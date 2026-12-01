@@ -4,7 +4,7 @@ import { loginForCurrentPage } from "@/lib/navigation/login-return";
 import { PageHead } from "@/components/comic/page-head";
 import { WeeklyLeagueSection } from "@/components/rewards/weekly-league";
 import { games as gameCatalog } from "@/lib/games/config";
-import { getGameLeaderboardMeta, getWordRunBoard } from "@/lib/games/leaderboard-config";
+import { getGameLeaderboardMeta, getModeLeaderboard } from "@/lib/games/leaderboard-config";
 import { getGameStandings } from "@/lib/games/leaderboard-service";
 import { getWeeklyLeague } from "@/lib/profile/league-server";
 import { getServerUser } from "@/lib/supabase/auth-cache";
@@ -34,13 +34,14 @@ export default async function LeaderboardPage({
   const initialMeta = getGameLeaderboardMeta(initialSlug);
   const difficulty = Array.isArray(params.difficulty) ? params.difficulty[0] : params.difficulty;
   const mode = Array.isArray(params.mode) ? params.mode[0] : params.mode;
+  const board = getModeLeaderboard(initialSlug, difficulty, mode);
 
   const [league, initialBuckets] = await Promise.all([
     getWeeklyLeague(user.id),
     initialSlug
       ? getGameStandings({
           slug: initialSlug,
-          buckets: initialSlug === "word-run" ? [getWordRunBoard(difficulty, mode)] : initialMeta.buckets,
+          buckets: board ? [board.bucket] : initialMeta.buckets,
           userId: user.id,
           scoreOrder: initialMeta.scoreOrder,
           limit: 10,

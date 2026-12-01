@@ -19,8 +19,9 @@ const games = {
   "space-lex": "Lexicon Blaster",
   "inkbound-arena": "Inkbound Arena",
   "word-run": "Word Run",
+  brewmaster: "Brewmaster",
 };
-const frames = { "word-run": "Word Run", "inkbound-arena": "Inkbound Arena" };
+const frames = { "word-run": "Word Run", "inkbound-arena": "Inkbound Arena", brewmaster: "Brewmaster" };
 const devices = [
   { name: "ordinateur", width: 1280, height: 800, theme: "light", touch: false },
   { name: "telephone", width: 390, height: 844, theme: "dark", touch: true },
@@ -55,6 +56,7 @@ function surface(parent, slug) {
 
 function playScreen(parent, slug) {
   const game = surface(parent, slug);
+  if (slug === "brewmaster") return game.locator("#game-canvas");
   if (slug === "word-run") return game.locator("#screen-play");
   if (slug === "inkbound-arena") return game.locator("#battle-controls");
   return game.locator(".eq-game-play");
@@ -79,6 +81,9 @@ async function catalogue(page, device) {
   };
   const image = await cover(arena.locator("img"));
   assert.equal(image, "/inkbound-arena/art/arena-cover-print.webp");
+  const brewmaster = cards.filter({ has: page.getByRole("heading", { name: "Brewmaster", exact: true }) });
+  await brewmaster.scrollIntoViewIfNeeded();
+  assert.equal(await cover(brewmaster.locator("img")), "/art/bd/heros-jeu-brewmaster.webp");
   if (shots) await arena.screenshot({ path: path.join(shots, device.name + "-carte-inkbound.png") });
   await arena.click();
   await page.getByRole("heading", { level: 1, name: "Inkbound Arena" }).waitFor();
@@ -150,6 +155,14 @@ async function checkDrawers(settings) {
 }
 
 async function pickAlternative(settings, slug, device) {
+  if (slug === "brewmaster") {
+    for (const selector of ['[data-mode="lab"]', '[data-cefr="A2"]', '[data-hero="ollie"]']) {
+      const option = settings.locator(selector);
+      await option.press("Enter");
+      assert.equal(await option.getAttribute("aria-pressed"), "true");
+    }
+    return "Ollie";
+  }
   if (slug === "word-run") {
     const level = settings.locator('[data-level="3"]');
     await reveal(level);
@@ -332,6 +345,15 @@ async function launch(page, slug, device) {
     assert.match(await game.locator("#chapter").innerText(), /Act 1\s*\/\s*6/);
     await checkArenaTurn(page, game, device);
   }
+  if (slug === "brewmaster") {
+    assert.match(await game.locator("#game-canvas").getAttribute("aria-label"), /Alambic/);
+    await game.locator("#bm-art-loading").waitFor({ state: "hidden" });
+    if (device.touch) assert.ok(await game.locator("#bm-touch-pad").isVisible());
+    await game.locator("#btn-pause").click();
+    await game.locator("#btn-end-now").click();
+    assert.equal(await game.getByRole("link", { name: "Voir le classement" }).getAttribute("href"),
+      "/leaderboard?game=brewmaster&difficulty=a2&mode=lab");
+  }
 }
 
 async function classroom(page, slug) {
@@ -351,7 +373,7 @@ async function classroom(page, slug) {
   await page.waitForFunction(() => window.ready, undefined, { timeout: 50000 });
   const classroomFrame = page.frameLocator('iframe[title="Activité"]');
   await classroomFrame.locator(".eq-live-preparing").waitFor();
-  assert.equal(await classroomFrame.locator(".eq-game-play,iframe[title='Word Run'],iframe[title='Inkbound Arena']").count(), 0);
+  assert.equal(await classroomFrame.locator(".eq-game-play,iframe[title='Word Run'],iframe[title='Inkbound Arena'],iframe[title='Brewmaster']").count(), 0);
   await page.evaluate(() => window.activate());
   await playScreen(classroomFrame, slug).waitFor();
   assert.equal(await surface(classroomFrame, slug).locator(".launch-play:visible").count(), 0,

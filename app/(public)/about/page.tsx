@@ -30,7 +30,7 @@ export default function AboutPage() {
           <section>
             <h2 className="eq-h2">Ce qu&apos;il y a dedans</h2>
             <p>
-              Cinquante cours de grammaire, du niveau A1 au niveau B1+, chacun avec un quiz de dix questions. Onze jeux
+              Cinquante cours de grammaire, du niveau A1 au niveau B1+, chacun avec un quiz de dix questions. Des jeux
               qui travaillent le vocabulaire, la conjugaison, la traduction, la mémoire, l&apos;orthographe et l&apos;écoute. Une carte
               de missions qui enchaîne cours, quiz et jeu. Le parcours suit le niveau, pas l&apos;âge : un collégien
               avancé et un adulte qui reprend y trouvent chacun leur place.

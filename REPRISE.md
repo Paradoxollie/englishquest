@@ -2,6 +2,20 @@
 
 **Mise à jour du lundi 30 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Brewmaster · refonte visuelle — 1er décembre 2026
+
+La page `/play/brewmaster` reprend la fiche des jeux d’English Quest, avec la couverture d’origine et un peu plus de blanc sous la truffe d’Ollie. Brewmaster figure dans les catalogues public et connecté, sur la page d’essai, dans les classements et dans les activités de classe. L’accueil du jeu affiche ses règles, les deux ateliers, le niveau de départ et les personnages avant le bouton Jouer.
+
+Les joueurs connectés ont huit classements, par atelier et par niveau de départ (A1, A2, B1, B2). Une commande réussie ouvre l’accès au classement. Le serveur recalcule le score, et le même reçu protège l’XP et l’or si le navigateur doit le renvoyer. Les essais PostgreSQL ont contrôlé les huit catégories et les récompenses. Dans le navigateur local, un invité a choisi Alambic A2 et Ollie au clavier, puis ouvert le bilan et vérifié la destination de son classement.
+
+L’essai local de Brewmaster s’ouvre dans `output/brewmaster/Brewmaster.html`. La version web correspondante se trouve dans `public/essais/brewmaster/index.html`. Pierre a choisi de remettre l’illustration d’origine dans l’accueil. Les choix d’atelier, de niveau et de personnage se trouvent sous la couverture. Le bandeau du titre affiche le bouton Jouer.
+
+Les douze héros partagent leurs dessins en pied et leurs 32 poses de course avec Word Run, et leurs portraits avec le catalogue du site. La cadence de la foulée suit la vitesse du personnage. Les quelques poils blancs d’Ollie sur le museau sont visibles sur la couverture, sur son dessin jouable et sur son portrait.
+
+Les 206 visuels couvrent les personnages, les 91 aliments, boissons et contenants, les gestes et appareils, les décors et le lexique. Les images du palier sont chargées à l’ouverture de la partie. Le premier essai à froid en B2 a vérifié l’affichage des ingrédients, de la poêle et de la casserole illustrés. La vignette indiquant le palier est réservée à l’écran large pour dégager les libellés des postes sur mobile.
+
+Le 1er décembre, les essais ont parcouru les 16 paliers de cuisine et les huit tables de l’Alambic. Le contrôle a comparé les 206 visuels aux images de l’essai hors connexion et vérifié la foulée des douze héros en partie. Chromium a vérifié le lancement des ateliers sur ordinateur et en mobile simulé jusqu’à 320 pixels. WebKit a ouvert le fichier autonome servi localement en 390 pixels. Le confort des gestes reste à vérifier sur un téléphone physique. [Fichiers et commandes de l’essai](prototypes/brewmaster/ART-LIST.md)
+
 ## Connexion et espace professeur · 30 novembre 2026
 
 Après une connexion, l’accueil pouvait afficher l’or et l’XP alors que la barre du haut utilisait encore la session invitée de l’onglet. La barre relit la session après la navigation et reprend le profil vérifié par le serveur. Elle conserve le dernier rôle confirmé lors d’une erreur de lecture passagère. Quand une page nécessite le renouvellement de la session, le serveur transmet les cookies renouvelés à la page et au navigateur.

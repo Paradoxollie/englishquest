@@ -29,11 +29,13 @@ function visitReferrer(request: NextRequest) {
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const pathname = request.nextUrl.pathname;
-  const wordRunFolder = pathname === "/essais/word-run" || pathname === "/essais/word-run/";
-  if (wordRunFolder || (pathname === "/essais/word-run/index.html" && request.nextUrl.searchParams.get("embed") !== "1")) {
-    return NextResponse.redirect(new URL("/play/word-run", request.url));
+  const gameFrame = pathname.match(/^\/essais\/(word-run|brewmaster)(\/index\.html|\/)?$/);
+  if (gameFrame) {
+    if (gameFrame[2] !== "/index.html" || request.nextUrl.searchParams.get("embed") !== "1") {
+      return NextResponse.redirect(new URL(`/play/${gameFrame[1]}`, request.url));
+    }
+    return NextResponse.next();
   }
-  if (pathname === "/essais/word-run/index.html") return NextResponse.next();
 
   function forwardPage() {
     const path = request.nextUrl.clone();
@@ -76,6 +78,8 @@ export const config = {
   matcher: [
     "/essais/word-run",
     "/essais/word-run/index.html",
-    "/((?!api|_next|favicon\\.ico|audio/|art/|inkbound-arena/|essais/word-run/|(?:sitemap\\.xml|ads\\.txt|robots\\.txt)$|.*\\.(?:ico|png|jpg|jpeg|svg|gif|webp|css|js|json|woff|woff2|ttf|eot|txt)$).*)",
+    "/essais/brewmaster",
+    "/essais/brewmaster/index.html",
+    "/((?!api|_next|favicon\\.ico|audio/|art/|inkbound-arena/|essais/word-run/|essais/brewmaster/|(?:sitemap\\.xml|ads\\.txt|robots\\.txt)$|.*\\.(?:ico|png|jpg|jpeg|svg|gif|webp|css|js|json|woff|woff2|ttf|eot|txt)$).*)",
   ],
 };

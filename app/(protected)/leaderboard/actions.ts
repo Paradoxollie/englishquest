@@ -5,7 +5,7 @@
  */
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { getGameLeaderboardMeta, getWordRunBoard } from "@/lib/games/leaderboard-config";
+import { getGameLeaderboardMeta, getModeLeaderboard } from "@/lib/games/leaderboard-config";
 import { getGameStandings, type BucketStandings, type PublicLeaderboardEntry } from "@/lib/games/leaderboard-service";
 import { getServerUser } from "@/lib/supabase/auth-cache";
 
@@ -41,9 +41,10 @@ export async function getGameLeaderboard(gameSlugOrId: string, level?: string, m
   }
 
   const meta = getGameLeaderboardMeta(slug);
+  const board = getModeLeaderboard(slug, level, mode);
   const buckets = await getGameStandings({
     slug,
-    buckets: slug === "word-run" ? [getWordRunBoard(level, mode)] : meta.buckets,
+    buckets: board ? [board.bucket] : meta.buckets,
     userId: user.id,
     scoreOrder: meta.scoreOrder,
     limit: 10,

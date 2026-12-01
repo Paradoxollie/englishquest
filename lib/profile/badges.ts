@@ -72,6 +72,7 @@ export const BADGE_GAMES = [
   { slug: "echo-signal", name: "Echo Signal", badgeName: "Oreille d'aigle" },
   { slug: "inkbound-arena", name: "Inkbound Arena", badgeName: "Maître de l’arène" },
   { slug: "word-run", name: "Word Run", badgeName: "Foulée des mots" },
+  { slug: "brewmaster", name: "Brewmaster", badgeName: "Chef du port" },
 ] as const;
 
 export const GAME_BADGE_TARGET = 10;

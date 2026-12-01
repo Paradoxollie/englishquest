@@ -35,7 +35,7 @@ const steps = [
   {
     pose: "duo-victoire",
     title: "Entraîne-toi en jouant",
-    copy: "Onze jeux pour fixer le vocabulaire, la grammaire, les verbes irréguliers, l'orthographe et l'écoute.",
+    copy: "Des jeux pour pratiquer le vocabulaire, la grammaire, les verbes irréguliers, l’orthographe et l’écoute.",
   },
 ] as const;
 
@@ -215,7 +215,7 @@ export default async function PublicHomePage({
             <div>
               <span className="eq-caption">Entraînement</span>
               <h2 id="home-games" className="eq-h2">
-                Onze jeux pour pratiquer l’anglais
+                {games.length} jeux pour pratiquer l’anglais
               </h2>
             </div>
             <Link href="/play" className="eq-text-link">

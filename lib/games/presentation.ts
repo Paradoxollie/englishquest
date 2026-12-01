@@ -18,6 +18,17 @@ export type GamePresentation = {
 };
 
 const manualPresentations: Record<string, GamePresentation> = {
+  brewmaster: {
+    mark: "BM",
+    emblem: "scroll",
+    skill: "Compréhension et vocabulaire",
+    hook: "Lis les tickets en anglais, prépare les commandes de la Cuisine ou compose les formules de l’Alambic.",
+    duration: "A1 à B2+",
+    primary: "#aa6336",
+    secondary: "#efbd61",
+    artworkSrc: "/art/bd/heros-jeu-brewmaster.webp",
+    imageAlt: "Maya, Sam et Ollie au comptoir du café du port.",
+  },
   "word-run": {
     mark: "WR",
     emblem: "tiles",

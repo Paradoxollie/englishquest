@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LeaderboardAvatar } from "@/components/play/leaderboard-avatar";
 import {
-  formatLeaderboardScore, getGameLeaderboardMeta, getWordRunBoard, WORD_RUN_LEVEL_BUCKETS, WORD_RUN_MODES,
+  formatLeaderboardScore, getGameLeaderboardMeta, getModeLeaderboard,
 } from "@/lib/games/leaderboard-config";
 import { getGameLeaderboard, type LeaderboardData } from "../actions";
 
@@ -38,14 +38,16 @@ export function GameLeaderboard({
   const selectedGame = games.find((game) => game.slug === selectedSlug) ?? games[0] ?? null;
 
   const meta = getGameLeaderboardMeta(selectedGame?.slug ?? "");
-  const isWordRun = selectedGame?.slug === "word-run";
-  const initialBoard = getWordRunBoard(initialDifficulty, initialMode);
-  const [mode, setMode] = useState(initialBoard.wordRunMode);
+  const initialBoard = getModeLeaderboard(initialGame?.slug ?? "", initialDifficulty, initialMode);
+  const [chosenMode, setMode] = useState<string>(initialBoard?.mode ?? "");
   const [selectedBucketKey, setSelectedBucketKey] = useState<string>(
-    isWordRun ? initialBoard.key :
+    initialBoard?.bucket.key ??
       meta.buckets.find((bucket) => bucket.difficulty === initialDifficulty)?.key ?? meta.buckets[0]?.key ?? "all"
   );
-  const cacheKey = isWordRun ? `word-run/${mode}/${selectedBucketKey}` : selectedSlug;
+  const modeBoard = getModeLeaderboard(selectedSlug, selectedBucketKey, chosenMode);
+  const mode = modeBoard?.mode;
+  const modeOptions = modeBoard?.modes;
+  const cacheKey = modeBoard ? `${selectedSlug}/${mode}/${selectedBucketKey}` : selectedSlug;
   const [cache, setCache] = useState<Record<string, LeaderboardData>>(() =>
     initialData?.slug ? { [cacheKey]: initialData } : {}
   );
@@ -73,30 +75,31 @@ export function GameLeaderboard({
   }, [selectedSlug, cacheKey, activeData, mode, selectedBucketKey, revision]);
 
   useEffect(() => {
-    if (!compact || !isWordRun) return;
+    if (!compact || !modeOptions) return;
     function scoreSaved(event: Event) {
       const detail = (event as CustomEvent).detail;
-      const level = WORD_RUN_LEVEL_BUCKETS.find(bucket => bucket.cefrLevel === detail?.level);
-      if (!level || !Object.hasOwn(WORD_RUN_MODES, detail.mode)) return;
+      const level = meta.buckets.find(bucket => bucket.cefrLevel === detail?.level);
+      if (!level || !modeOptions || !Object.hasOwn(modeOptions, detail.mode)) return;
       setMode(detail.mode);
       setSelectedBucketKey(level.key);
       setRevision(value => value + 1);
       setCache(prev => {
         const next = { ...prev };
-        delete next[`word-run/${detail.mode}/${level.key}`];
+        delete next[`${selectedSlug}/${detail.mode}/${level.key}`];
         return next;
       });
     }
-    window.addEventListener("eq-word-run-score-saved", scoreSaved);
-    return () => window.removeEventListener("eq-word-run-score-saved", scoreSaved);
-  }, [compact, isWordRun]);
+    const eventType = `eq-${selectedSlug}-score-saved`;
+    window.addEventListener(eventType, scoreSaved);
+    return () => window.removeEventListener(eventType, scoreSaved);
+  }, [compact, modeOptions, meta.buckets, selectedSlug]);
 
   useEffect(() => {
     if (!selectedGame || compact) return;
     const url = new URL(window.location.href);
     url.searchParams.set("game", selectedGame.slug);
     const bucket = meta.buckets.find((entry) => entry.key === selectedBucketKey);
-    if (isWordRun) {
+    if (mode) {
       url.searchParams.set("difficulty", selectedBucketKey);
       url.searchParams.set("mode", mode);
     } else {
@@ -105,7 +108,7 @@ export function GameLeaderboard({
       else url.searchParams.delete("difficulty");
     }
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
-  }, [selectedGame, meta.buckets, selectedBucketKey, compact, isWordRun, mode]);
+  }, [selectedGame, meta.buckets, selectedBucketKey, compact, mode]);
 
   if (games.length === 0) {
     return (
@@ -149,7 +152,7 @@ export function GameLeaderboard({
         <section className={compact ? "eq-card eq-game-board" : "eq-card eq-board-panel"} aria-label={compact ? "Classement" : undefined} aria-live="polite">
           {compact ? <div className="flex flex-wrap items-center justify-between gap-2">
             <h3>Classement</h3>
-            <Link href={`/leaderboard?game=word-run&difficulty=${selectedBucketKey}&mode=${mode}`} className="eq-text-link text-xs">Tout voir →</Link>
+            <Link href={`/leaderboard?game=${selectedSlug}&difficulty=${selectedBucketKey}&mode=${mode}`} className="eq-text-link text-xs">Tout voir →</Link>
           </div> : <div className="eq-board-head">
             <div>
               <h2 className="eq-h3">{selectedGame.name}</h2>
@@ -160,15 +163,15 @@ export function GameLeaderboard({
             </Link>
           </div>}
 
-          {isWordRun && <label className="flex flex-wrap items-center gap-2 text-sm">
-            Parcours
+          {modeBoard && <label className="flex flex-wrap items-center gap-2 text-sm">
+            {modeBoard.label}
             <select className="eq-input min-w-0 max-w-full" value={mode}
-              onChange={event => setMode(getWordRunBoard(selectedBucketKey, event.target.value).wordRunMode)}>
-              {Object.entries(WORD_RUN_MODES).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+              onChange={event => setMode(event.target.value)}>
+              {Object.entries(modeBoard.modes).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
             </select>
           </label>}
           {meta.hasDifficultyTabs ? (
-            <div className="eq-board-difficulty" role="tablist" aria-label={isWordRun ? "Niveau d’anglais" : "Difficulté"}>
+            <div className="eq-board-difficulty" role="tablist" aria-label={modeBoard ? "Niveau d’anglais" : "Difficulté"}>
               {meta.buckets.map((bucket) => (
                 <button
                   key={bucket.key}
@@ -184,7 +187,8 @@ export function GameLeaderboard({
             </div>
           ) : null}
 
-          {isWordRun && <p className="eq-muted text-sm">Attrape une bonne lettre ou choisis une réponse juste pour entrer au classement.</p>}
+          {selectedSlug === "word-run" && <p className="eq-muted text-sm">Attrape une bonne lettre ou choisis une réponse juste pour entrer au classement.</p>}
+          {selectedSlug === "brewmaster" && <p className="eq-muted text-sm">Sers au moins une commande pour entrer au classement de ton atelier et de ton niveau de départ.</p>}
 
           {!loading && currentUserId && personalBest != null ? (
             <p className="eq-game-board-me">

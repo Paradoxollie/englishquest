@@ -658,7 +658,7 @@ async function readyChoices(page) {
     assert.equal(await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Classements' }).isVisible(), true);
     await page.goto(base + '/play');
     const cards = page.locator('.eq-games-grid a[href^="/play/"]');
-    assert.equal(await cards.count(), 11, 'all 11 games listed on /play');
+    assert.equal(await cards.count(), 12, 'all 12 games listed on /play');
     for (const [width, columns] of [[320, 1], [768, 2], [1024, 3], [1200, 4], [1440, 4]]) {
       await page.setViewportSize({ width, height: 900 });
       const rowSizes = await cards.evaluateAll(links => {

@@ -179,7 +179,7 @@ test("Game sessions: unknown, foreign, used, wrong game, too fast and expired se
   assert.equal(rules.checkGameSession(row, { ...expected, claimedDurationMs: NaN }).reason, "invalid");
   assert.equal(rules.isSessionId("4f6c1b0e-8a2d-4c3b-9f1e-2a7d5c9b0e11"), true);
   assert.equal(rules.isSessionId("not-a-uuid"), false);
-  assert.deepEqual([...rules.GAME_SESSION_SLUGS].sort(), ["echo-signal", "enigma-scroll", "flash-translation", "flashback", "grammar-rush", "inkbound-arena", "space-lex", "speed-verb-challenge", "spell-strike", "word-run", "wordfall"]);
+  assert.deepEqual([...rules.GAME_SESSION_SLUGS].sort(), ["brewmaster", "echo-signal", "enigma-scroll", "flash-translation", "flashback", "grammar-rush", "inkbound-arena", "space-lex", "speed-verb-challenge", "spell-strike", "word-run", "wordfall"]);
   for (const reason of ["missing", "invalid", "unknown", "foreign", "wrong_game", "used", "too_fast", "expired"]) {
     assert.ok(rules.sessionRejectionMessage(reason).length > 10);
   }

@@ -1,4 +1,5 @@
 import type { Difficulty } from "@/lib/profile/leveling";
+import type { BrewmasterMode } from "./brewmaster-score";
 
 export type LeaderboardScoreFormat = "points" | "seconds";
 export type LeaderboardScoreOrder = "asc" | "desc";
@@ -9,6 +10,7 @@ export type GameLeaderboardBucketConfig = {
   difficulty?: Difficulty;
   cefrLevel?: number;
   wordRunMode?: WordRunMode;
+  brewmasterMode?: BrewmasterMode;
 };
 
 export type GameLeaderboardMeta = {
@@ -48,7 +50,36 @@ export function getWordRunBoard(levelKey?: string, mode?: string) {
   return { ...level, wordRunMode };
 }
 
+export const BREWMASTER_LEVEL_BUCKETS = [
+  { key: "a1", label: "A1", cefrLevel: 1 },
+  { key: "a2", label: "A2", cefrLevel: 2 },
+  { key: "b1", label: "B1", cefrLevel: 4 },
+  { key: "b2", label: "B2", cefrLevel: 6 },
+];
+export const BREWMASTER_MODES: Record<BrewmasterMode, string> = { cafe: "Cuisine", lab: "Alambic" };
+
+export function getModeLeaderboard(slug: string, levelKey?: string, mode?: string) {
+  if (slug === "word-run") {
+    const bucket = getWordRunBoard(levelKey, mode);
+    return { bucket, mode: bucket.wordRunMode, modes: WORD_RUN_MODES, label: "Parcours" };
+  }
+  if (slug === "brewmaster") {
+    const level = BREWMASTER_LEVEL_BUCKETS.find(bucket => bucket.key === levelKey) ?? BREWMASTER_LEVEL_BUCKETS[0];
+    const brewmasterMode: BrewmasterMode = mode === "lab" ? "lab" : "cafe";
+    return { bucket: { ...level, brewmasterMode }, mode: brewmasterMode, modes: BREWMASTER_MODES, label: "Atelier" };
+  }
+  return null;
+}
+
 const GAME_LEADERBOARD_META: Record<string, GameLeaderboardMeta> = {
+  brewmaster: {
+    slug: "brewmaster",
+    hasDifficultyTabs: true,
+    scoreOrder: "desc",
+    format: "points",
+    boardTitle: "Classement",
+    buckets: BREWMASTER_LEVEL_BUCKETS,
+  },
   "word-run": {
     slug: "word-run",
     hasDifficultyTabs: true,
@@ -145,11 +176,11 @@ const GAME_LEADERBOARD_META: Record<string, GameLeaderboardMeta> = {
   },
   "echo-signal": {
     slug: "echo-signal",
-    hasDifficultyTabs: true,
+    hasDifficultyTabs: false,
     scoreOrder: "desc",
     format: "points",
     boardTitle: "Classement",
-    buckets: DEFAULT_DIFFICULTY_BUCKETS,
+    buckets: SINGLE_BUCKET,
   },
 };
 

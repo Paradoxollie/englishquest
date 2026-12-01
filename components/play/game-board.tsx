@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GameLeaderboard } from "@/app/(protected)/leaderboard/components/game-leaderboard";
-import { getGameLeaderboardMeta, getWordRunBoard, type LeaderboardScoreFormat, type LeaderboardScoreOrder } from "@/lib/games/leaderboard-config";
+import { getGameLeaderboardMeta, getModeLeaderboard, type LeaderboardScoreFormat, type LeaderboardScoreOrder } from "@/lib/games/leaderboard-config";
+import { getGameBySlug } from "@/lib/games/config";
 import { getGameStandings, type BucketStandings } from "@/lib/games/leaderboard-service";
 import type { Difficulty } from "@/lib/profile/leveling";
 import { GameBoardView, type BoardBucketView } from "./game-board-view";
@@ -27,6 +28,7 @@ export async function GameBoard({
   title?: string;
 }) {
   const meta = getGameLeaderboardMeta(slug);
+  const board = getModeLeaderboard(slug);
   const resolvedBuckets = buckets ?? meta.buckets;
   const resolvedOrder = scoreOrder ?? meta.scoreOrder;
   const resolvedFormat = format ?? meta.format;
@@ -57,7 +59,7 @@ export async function GameBoard({
   try {
     standings = await getGameStandings({
       slug,
-      buckets: slug === "word-run" ? [getWordRunBoard()] : resolvedBuckets,
+      buckets: board ? [board.bucket] : resolvedBuckets,
       userId,
       scoreOrder: resolvedOrder,
       limit: 10,
@@ -66,8 +68,8 @@ export async function GameBoard({
     console.error(`[GameBoard] ${slug}`, error);
   }
 
-  if (slug === "word-run") return <GameLeaderboard compact
-    games={[{ slug, name: "Word Run", description: null }]} currentUserId={userId}
+  if (board) return <GameLeaderboard compact
+    games={[{ slug, name: getGameBySlug(slug)?.name ?? slug, description: null }]} currentUserId={userId}
     initialSlug={slug} initialData={{ slug, buckets: standings }} />;
 
   const view: BoardBucketView[] = resolvedBuckets.map((bucket) => {

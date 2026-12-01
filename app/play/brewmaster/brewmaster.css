@@ -1,0 +1,25 @@
+.eq-game-grid:has(.eq-brewmaster-frame) {
+  padding-top: 16px;
+}
+
+.eq-brewmaster-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius, 12px);
+  background: transparent;
+  scroll-margin-top: 5rem;
+}
+
+.eq-brewmaster-frame[data-playing] {
+  position: fixed;
+  inset: var(--eq-vv-top, 0px) 0 auto;
+  z-index: 55;
+  height: var(--eq-vv-height, 100dvh);
+  border-radius: 0;
+  background: #0c1220;
+}
+
+body:has(.eq-brewmaster-frame[data-playing]) {
+  overflow: hidden;
+}
