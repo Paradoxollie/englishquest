@@ -299,7 +299,7 @@ async function launch(page, slug, device) {
   assert.ok(response?.ok(), "Public game page is available");
   const title = page.getByRole("heading", { name: games[slug], level: 1, exact: true });
   await title.waitFor();
-  const catalogueLink = page.getByRole("link", { name: "Tous les jeux", exact: true });
+  const catalogueLink = page.getByRole("link", { name: /Tous les jeux$/ });
   assert.equal(await catalogueLink.getAttribute("href"), "/play");
   assert.equal(await page.locator(".eq-game .eq-board-panel").count(), 0, "Rankings have their own page");
   assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1, "One visible page title");
@@ -374,6 +374,7 @@ async function launch(page, slug, device) {
     assert.ok(await ship.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
   }
   const menu = page.getByRole("button", { name: "Retour au menu", exact: true });
+  assert.ok((await menu.boundingBox())?.height >= 44, "The back button has a comfortable touch target");
   await menu.click();
   await title.waitFor();
   await button.waitFor();

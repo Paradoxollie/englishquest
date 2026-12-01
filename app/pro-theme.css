@@ -509,6 +509,8 @@ html[data-theme="dark"] .eq-text-link {
 }
 
 @media (max-width: 359px) {
+  .eq-header .eq-header-row { column-gap: 8px; }
+  .eq-header .eq-brand-text { font-size: .875rem !important; }
   .eq-header .eq-nav { margin-inline: -6px; }
   .eq-header .eq-nav-link { padding-inline: 1.5px !important; }
 }
@@ -4099,8 +4101,7 @@ html[data-theme="dark"] .eq-shop-title-plate span {
     gap: 4px;
   }
 
-  body.eq-game-focus .eq-sound-btn,
-  body.eq-game-focus .eq-game-quit {
+  body.eq-game-focus .eq-sound-btn {
     min-height: 28px;
     padding: 3px 9px !important;
     border-radius: 8px !important;
