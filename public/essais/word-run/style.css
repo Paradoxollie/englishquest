@@ -727,10 +727,10 @@ kbd {
 }
 .guide-face {
   position: absolute; left: 8px; top: 5px; height: 31px; width: 31px;
-  overflow: hidden; transform: scaleX(-1);
+  overflow: hidden;
   border-radius: 50%; background: #f6ce64; border: 1px solid #796130;
 }
-.guide-face img { display: block; width: 158%; max-width: none; height: auto; }
+.guide-face img { display: block; width: 100%; height: auto; }
 .hero-bubble[data-trail] { max-width: min(355px, calc(100% - 20px)); grid-template: auto / minmax(0, 1fr); }
 .hero-bubble[data-model] .bubble-prompt strong { font-size: 1.18em; color: #143b83; }
 .hero-bubble[data-side] { max-width: min(348px, 30vw); }

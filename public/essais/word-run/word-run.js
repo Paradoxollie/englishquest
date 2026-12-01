@@ -726,18 +726,29 @@ for (const [place, levels] of Object.entries(lessons)) {
 }
 
 // --- engine.mjs ---
-const WORLD_H = 540;const GROUND_Y = 450;const MID_Y = 354;const HIGH_Y = 256;const PLAYER_W = 36;const PLAYER_H_STAND = 60;const PLAYER_H_SLIDE = 34;const COIN_GAUGE_MAX = 15;const RUN_POINTS = {
+const WORLD_H = 540;
+const GROUND_Y = 450;
+const MID_Y = 354;
+const HIGH_Y = 256;
+const PLAYER_W = 36;
+const PLAYER_H_STAND = 60;
+const PLAYER_H_SLIDE = 34;
+const COIN_GAUGE_MAX = 15;
+const RUN_POINTS = {
   coin: 10, fullGauge: 150, world: 150, boost: 35,
   letter: combo => 30 + Math.min(30, combo * 3),
   spelling: combo => 120 + Math.min(80, combo * 10),
   gate: (kind, combo) => (kind === "riddle" ? 180 : 110) + Math.min(75, combo * 10),
   stomp: (character, star) => star ? 100 : character === "atlas" ? 75 : 50,
-};const CEFR_LABELS = ["", "A1", "A2", "A2+", "B1", "B1+", "B2", "B2+"];
+};
+const CEFR_LABELS = ["", "A1", "A2", "A2+", "B1", "B1+", "B2", "B2+"];
 
 const guidedSpelling = { lettersPerRow: 2, previewWords: true, modelSeconds: 3.4 };
-const independentSpelling = { lettersPerRow: 3, previewWords: false, modelSeconds: 2.8 };function languageSupport(tier) {
+const independentSpelling = { lettersPerRow: 3, previewWords: false, modelSeconds: 2.8 };
+function languageSupport(tier) {
   return tier <= 2 ? guidedSpelling : independentSpelling;
-}const CHARACTERS = [
+}
+const CHARACTERS = [
   {
     id: "maya",
     name: "Maya",
@@ -817,6 +828,12 @@ const independentSpelling = { lettersPerRow: 3, previewWords: false, modelSecond
     extraAirJump: false,
   },
   {
+    id: "ollie", name: "Ollie", role: "Éclaireuse des quais",
+    perk: "Attire les pièces de plus loin.", accent: "#dba635",
+    face: "/art/personnages/ollie-visage.webp",
+    magnetRadius: 78,
+  },
+  {
     id: "alma", name: "Alma", role: "Messagère des quais",
     perk: "Gagne 10 % de points en plus sur les défis.", accent: "#25645d",
     face: "/art/personnages/alma-visage.webp",
@@ -852,15 +869,18 @@ const independentSpelling = { lettersPerRow: 3, previewWords: false, modelSecond
     face: "/art/personnages/zenith-visage.webp",
     extraAirJump: true,
   },
-];const SHOP_BOOSTS = [
+];
+const SHOP_BOOSTS = [
   { id: "shield", name: "Bouclier", icon: "shield", cost: 15, desc: "Absorbe 1 erreur ou ennemi" },
   { id: "magnet", name: "Aimant or", icon: "magnet", cost: 20, desc: "Attire les pièces de plus loin" },
   { id: "zen", name: "Lecture Zen", icon: "zen", cost: 20, desc: "Ralenti lecture extra-calme" },
-];const SHOP_COSMETICS = [
+];
+const SHOP_COSMETICS = [
   { id: "crown", name: "Couronne 3D", icon: "crown", cost: 40, desc: "Couronne royale sur ton héros" },
   { id: "wings", name: "Ailes d’étoile", icon: "wings", cost: 60, desc: "Ailes dorées animées" },
   { id: "rainbow", name: "Sillage stellaire", icon: "spark", cost: 80, desc: "Traînée d’étincelles arc-en-ciel" },
-];const BIOMES = [
+];
+const BIOMES = [
   {
     id: "quais", name: "Les Quais de Londres", en: "London Quays",
     backdrop: "art/worlds/quays.webp",
@@ -885,7 +905,8 @@ const independentSpelling = { lettersPerRow: 3, previewWords: false, modelSecond
     skyZenith: "#0c1836", skyMid: "#1b4a6e", skyHorizon: "#5bd39a", fog: "#162d47",
     grass: "#79e3c6", dirt: "#2d3c59", brick: "#455b82", water: "#1e567a",
   },
-];const MYSTERY_REWARDS = [
+];
+const MYSTERY_REWARDS = [
   "star",
   "coinrain",
   "magnet",
@@ -941,14 +962,16 @@ function placeAnswers(state, choices) {
   const correct = choices.find(choice => choice.correct);
   arranged.splice(nextLane(state.quizLanes, state.rng), 0, correct);
   return arranged;
-}function getCharacterSpec(id) {
+}
+function getCharacterSpec(id) {
   const character = CHARACTERS.find(c => c.id === id) || CHARACTERS[0];
   return { comboMul: 1, doubleJumpMul: 1, magnetRadius: 56, startShield: false, extraAirJump: false, ...character };
 }
 
 // The slope of log(speed) increases with active play time, so each minute
 // adds a larger percentage. At top speed, longer and closer obstacle chains
-// continue the progression. Study, corrections and pauses stop this clock.function speedForTime(seconds) {
+// continue the progression. Study, corrections and pauses stop this clock.
+function speedForTime(seconds) {
   const minutes = Math.min(8, Math.max(0, seconds) / 60);
   return 250 * Math.min(6.4, Math.exp(minutes * (0.22 + 0.022 * minutes)));
 }
@@ -958,16 +981,19 @@ function placeAnswers(state, choices) {
 const MAX_LETTER_SPEED = 510;
 
 // Authored introductory routes can contain two obstacles. As active playing
-// time increases, extend each route to this minimum number of obstacles.function trailLengthForTime(seconds) {
+// time increases, extend each route to this minimum number of obstacles.
+function trailLengthForTime(seconds) {
   if (seconds < 165) return 1;
   if (seconds < 285) return 2;
   return Math.min(7, 3 + Math.floor((seconds - 285) / 60));
 }
 
 // The runner lengthens its stride as the landscape speeds up. This also lets
-// the deliberate reading slowdown carry through to the feet.function strideCyclesPerSecond(speed) {
+// the deliberate reading slowdown carry through to the feet.
+function strideCyclesPerSecond(speed) {
   return Math.min(2.72, speed / (64 + speed * 0.28));
-}function computeWordRunRewards(state) {
+}
+function computeWordRunRewards(state) {
   const solved = state.wordsCompleted + state.gatesSolved + state.riddlesSolved;
   const perf = Math.min(1.5, solved / 6 + (state.world - 1) * 0.12);
   if (solved <= 0 && state.coins < 5) return { xp: 0, gold: 0 };
@@ -976,7 +1002,8 @@ const MAX_LETTER_SPEED = 510;
   return { xp, gold };
 }
 
-// ---------- Rich Pedagogical French Mistake Explainer (English Quest Coach!) ----------function buildGrammarExplanation(prompt, answer, chosen) {
+// ---------- Rich Pedagogical French Mistake Explainer (English Quest Coach!) ----------
+function buildGrammarExplanation(prompt, answer, chosen) {
   const a = (answer || "").toLowerCase().trim();
   const c = (chosen || "").toLowerCase().trim();
   const p = prompt || "";
@@ -1042,7 +1069,8 @@ const MAX_LETTER_SPEED = 510;
     return `Dans cette phrase, « ${c} » ne convient pas au contexte grammatical : la forme attendue est « ${answer} ».`;
   }
   return `La forme correcte attendue ici est « ${answer} ». Observe bien le sujet et le temps de la phrase !`;
-}function buildCoachCardForCrest(ch, choice) {
+}
+function buildCoachCardForCrest(ch, choice) {
   const answer = ch.answer.toLowerCase() === "no article" ? "∅" : ch.answer;
   const filledSentence = ch.prompt.includes("___") ? ch.prompt.replace("___", `[${answer}]`) : "";
   let why;
@@ -1062,7 +1090,8 @@ const MAX_LETTER_SPEED = 510;
     chosenFr: choice?.fr ?? "Aucune pancarte traversée", answerEn: ch.answer, answerFr: ch.answerFr,
     why, course: ch.course, retryTip: ch.example ? `Autre exemple · ${ch.example}` : "",
   };
-}function buildCoachCardForSpell(ch, wrongChar) {
+}
+function buildCoachCardForSpell(ch, wrongChar) {
   const expected = ch.word[ch.progress];
   const pattern = ch.word.split("").map((l, idx) => (idx < ch.progress ? l : idx === ch.progress ? `[${l}]` : "·")).join(" ");
   return {
@@ -1502,7 +1531,8 @@ function addTrailFeature(state, type, x) {
       for (const dx of [44, 84, 124]) addCoin(state, x + dx, GROUND_Y - 37);
       break;
   }
-}function baseTrailFor(world, biomeIndex, stageInWorld) {
+}
+function baseTrailFor(world, biomeIndex, stageInWorld) {
   const circuit = Math.floor((world - 1) / BIOMES.length);
   const routes = circuit % 2 === 0 ? TRAILS : RETURN_TRAILS;
   return routes[biomeIndex][stageInWorld];
@@ -1872,7 +1902,8 @@ function learningMistake(state, card) {
   state.input.diveHeld = false;
   state.input.dashHeld = false;
   emitEvent(state, "coach", { card });
-}function dismissCoach(state) {
+}
+function dismissCoach(state) {
   if (state.phase !== "coach") return;
   state.coachCard = null;
   if (state.coachPendingEnd || state.hearts <= 0) {
@@ -1883,7 +1914,8 @@ function learningMistake(state, card) {
   if (state.challenge.resolved) completeChallenge(state, false);
   // Generous post-coach grace invulnerability so hero never gets hit immediately on resume!
   state.player.invuln = Math.max(state.player.invuln, 1.8);
-}function createRun({
+}
+function createRun({
   level = 1,
   mode = "adventure",
   character = "maya",
@@ -2000,17 +2032,20 @@ function learningMistake(state, card) {
   state.challenge = pickChallenge(state);
   ensureWorldAhead(state);
   return state;
-}function pressJump(state) {
+}
+function pressJump(state) {
   if (state.phase !== "run") return;
   state.input.jumpHeld = true;
   state.input.jumpBuffer = JUMP_BUFFER;
-}function releaseJump(state) {
+}
+function releaseJump(state) {
   if (!state.input.jumpHeld || state.phase !== "run") return;
   state.input.jumpHeld = false;
   if (state.player.vy < -230) {
     state.player.vy *= 0.56;
   }
-}function pressDive(state) {
+}
+function pressDive(state) {
   if (state.phase !== "run") return;
   state.input.diveHeld = true;
   const p = state.player;
@@ -2030,19 +2065,23 @@ function learningMistake(state, card) {
     p.vy = Math.max(p.vy, FAST_FALL_VY);
     p.dropTimer = 0.16;
   }
-}function releaseDive(state) {
+}
+function releaseDive(state) {
   state.input.diveHeld = false;
-}function setDash(state, active) {
+}
+function setDash(state, active) {
   if (state.phase !== "run") return;
   if (active && !state.input.dashHeld && state.inFocus) {
     emitEvent(state, "dash");
   }
   state.input.dashHeld = Boolean(active);
-}function isModelOnApproach(state) {
+}
+function isModelOnApproach(state) {
   const ch = state.challenge;
   return Boolean(ch?.showModel && !ch.resolved && (ch.kind !== "spell" || ch.progress === 0) &&
     (ch.modelUntilX == null || state.player.x < ch.modelUntilX));
-}function toggleChallengeHint(state) {
+}
+function toggleChallengeHint(state) {
   const ch = state.challenge;
   if (!ch || state.trailCue || !["run", "study"].includes(state.phase)) return;
   if (ch.kind === "spell" || isModelOnApproach(state)) {
@@ -2086,7 +2125,8 @@ function executeJump(state) {
     return true;
   }
   return false;
-}function filledChallengePrompt(ch) {
+}
+function filledChallengePrompt(ch) {
   const word = ch.answer.toLowerCase() === "no article" ? "" : ch.answer;
   return ch.prompt.replace("___", word).replace(/ {2,}/g, " ").trim();
 }
@@ -2544,7 +2584,8 @@ function tickOne(state, dt) {
   state.enemies = state.enemies.filter(en => en.x + 80 > cullX && en.squashAge < 0.6);
   state.items = state.items.filter(it => !it.taken && it.x + 140 > cullX);
   ensureWorldAhead(state);
-}function stepRun(state, seconds) {
+}
+function stepRun(state, seconds) {
   if (!Number.isFinite(seconds) || seconds <= 0 || state.phase !== "run") return [];
   const allEvents = [];
   let rem = Math.min(seconds, 0.08);
@@ -2558,10 +2599,14 @@ function tickOne(state, dt) {
 }
 
 // --- paper-hero.mjs ---
-const PAPER_HERO_SIDE = 98;const STRIDE_FRAMES = 32;const STRIDE_COLUMNS = 8;const STRIDE_TILE = 256;
+const PAPER_HERO_SIDE = 98;
+const STRIDE_FRAMES = 32;
+const STRIDE_COLUMNS = 8;
+const STRIDE_TILE = 256;
 const strideRows = STRIDE_FRAMES / STRIDE_COLUMNS;
 const paperHeroes = new Map();
-const strideGround = 236 / 256;function heroArtUrl(id, pose) {
+const strideGround = 236 / 256;
+function heroArtUrl(id, pose) {
   const path = `art/heroes/${id}-${pose}.webp`;
   return window.wordRunMedia?.[path] ?? path;
 }
@@ -2615,7 +2660,8 @@ function singleDrawing(id, pose) {
   };
   image.src = heroArtUrl(id, pose);
   return frame;
-}function getPaperHero(id) {
+}
+function getPaperHero(id) {
   const cached = paperHeroes.get(id);
   if (cached) return cached;
   const hero = { jump: singleDrawing(id, "jump"), slide: singleDrawing(id, "slide"),
@@ -2643,11 +2689,13 @@ function singleDrawing(id, pose) {
   if (paperHeroes.size >= 2) paperHeroes.delete(paperHeroes.keys().next().value);
   paperHeroes.set(id, hero);
   return hero;
-}function paperPose(player) {
+}
+function paperPose(player) {
   if (!player.onGround) return "jump";
   if (player.slideTimer > 0) return "slide";
   return "run";
-}function paperFrame(hero, pose, cycle) {
+}
+function paperFrame(hero, pose, cycle) {
   if (pose === "run") {
     const index = Math.floor(cycle * STRIDE_FRAMES) % STRIDE_FRAMES;
     if (hero.cycle[index].ready) return hero.cycle[index];
@@ -2657,15 +2705,18 @@ function singleDrawing(id, pose) {
     return hero[pose];
   }
   return hero.stride0;
-}function drawPaperFrame(ctx, frame, x, y, width, height) {
+}
+function drawPaperFrame(ctx, frame, x, y, width, height) {
   if (!frame.ready) return;
   if (frame.index == null) ctx.drawImage(frame.image, x, y, width, height);
   else ctx.drawImage(frame.image, frame.sx, frame.sy, STRIDE_TILE, STRIDE_TILE, x, y, width, height);
-}function hitVisibility(player, time) {
+}
+function hitVisibility(player, time) {
   return 1 - Math.min(1, player.invuln * 4) * .32 * (.5 + .5 * Math.cos(time * 12));
 }
 
-// Distance from the physics contact point to the nearest platform underneath it.function runnerShadowHeight(state) {
+// Distance from the physics contact point to the nearest platform underneath it.
+function runnerShadowHeight(state) {
   const { x, y } = state.player;
   let distance = Infinity;
   for (const pl of state.platforms) {
@@ -2681,7 +2732,8 @@ const panoramas = new Map();
 const groundTiles = new Map();
 
 // Pan up with a high jump only as it reaches the reserved reading space.
-// The short quadratic transition joins both camera speeds without a kink.function jumpCameraOffset(heroTop, minimumTop) {
+// The short quadratic transition joins both camera speeds without a kink.
+function jumpCameraOffset(heroTop, minimumTop) {
   const missing = minimumTop - heroTop;
   if (missing <= -10) return 0;
   if (missing >= 10) return missing;
@@ -2689,7 +2741,8 @@ const groundTiles = new Map();
 }
 
 // The course continues beyond the next question. Only an authored pit
-// interrupts its surface. Keep those edges stable as the viewport changes.function visibleTrackFloor(gaps, left, right) {
+// interrupts its surface. Keep those edges stable as the viewport changes.
+function visibleTrackFloor(gaps, left, right) {
   const spans = [];
   let start = left;
   for (const gap of gaps) {
@@ -2700,7 +2753,8 @@ const groundTiles = new Map();
   }
   if (start < right) spans.push({ x: start, w: right - start });
   return spans;
-}function getPanorama(biome) {
+}
+function getPanorama(biome) {
   if (!panoramas.has(biome.id)) {
     const image = new Image();
     image.src = window.wordRunMedia?.[biome.backdrop] ?? biome.backdrop;
@@ -2710,7 +2764,8 @@ const groundTiles = new Map();
 }
 
 // Paint the artwork in viewport coordinates. The camera and the 3D ground can
-// travel indefinitely without ever moving the background out of view.function createLandscape(canvas, biomes) {
+// travel indefinitely without ever moving the background out of view.
+function createLandscape(canvas, biomes) {
   const ctx = canvas.getContext("2d", { alpha: false });
   let previous = null;
   let signature = "";
@@ -2757,7 +2812,8 @@ const groundTiles = new Map();
       ctx.restore();
     }
   };
-}function getGroundTile(biome) {
+}
+function getGroundTile(biome) {
   if (groundTiles.has(biome.id)) return groundTiles.get(biome.id);
   const tile = document.createElement("canvas");
   tile.width = 192;
@@ -3607,6 +3663,8 @@ function createRenderer2D(canvas) {
 
 // --- renderer3d.mjs ---
 
+
+
 let THREE;
 
 function buildHeroMesh3D(charId, cosmeticsSet) {
@@ -3762,7 +3820,8 @@ function makeCopingTex(topHex) {
     g.fillStyle = "rgba(14, 21, 38, 0.24)";
     g.fillRect(0, h - 14, w, 14);
   }, true);
-}async function createRenderer3D(glCanvas, fxCanvas, context) {
+}
+async function createRenderer3D(glCanvas, fxCanvas, context) {
   THREE ??= await import("./vendor/three.module.js");
   if (context.isContextLost()) throw new Error("Contexte graphique perdu");
   const U = 1 / 48;

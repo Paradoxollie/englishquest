@@ -37,8 +37,8 @@ const manualPresentations: Record<string, GamePresentation> = {
     duration: "A1 à B2+",
     primary: "#245785",
     secondary: "#efbd61",
-    artworkSrc: "/essais/word-run/art/cover.jpg",
-    imageAlt: "Maya et Sam courent vers les lettres B, U et S au-dessus d’un bus londonien.",
+    artworkSrc: "/essais/word-run/art/cover-ollie.webp",
+    imageAlt: "Maya, Sam et Ollie courent sur les quais de Londres, sous les lettres B, U et S.",
   },
   "inkbound-arena": {
     mark: "IB",
@@ -48,7 +48,7 @@ const manualPresentations: Record<string, GamePresentation> = {
     duration: "5 à 7 actes",
     primary: "#d79c46",
     secondary: "#f2d5a0",
-    artworkSrc: "/inkbound-arena/art/arena-cover-print.webp",
+    artworkSrc: "/inkbound-arena/art/arena-cover-ollie.webp",
     imageAlt: "Maya, Sam et Ollie, leur petite chihuahua noire, affrontent un dragon de papier avec les lettres du mot WORD.",
   },
   "enigma-scroll": {

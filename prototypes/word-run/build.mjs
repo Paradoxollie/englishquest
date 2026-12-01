@@ -353,7 +353,7 @@ function bundleModules(files, bank, mp3Words) {
     `const WORD_RUN_AUDIO_MP3S = new Set(${JSON.stringify(mp3Words)});`,
   ];
   for (const file of files) {
-    let code = fs.readFileSync(path.join(here, file), "utf8");
+    let code = fs.readFileSync(path.join(here, file), "utf8").replaceAll("\r\n", "\n");
     code = code
       .replace(/^\s*import\s+[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
       .replace(/^\s*export\s+(?=(?:function|const|let|var|class|async)\b)/gm, "");

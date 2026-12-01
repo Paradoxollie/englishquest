@@ -80,7 +80,7 @@ async function catalogue(page, device) {
     } finally { await handle.dispose(); }
   };
   const image = await cover(arena.locator("img"));
-  assert.equal(image, "/inkbound-arena/art/arena-cover-print.webp");
+  assert.equal(image, "/inkbound-arena/art/arena-cover-ollie.webp");
   const brewmaster = cards.filter({ has: page.getByRole("heading", { name: "Brewmaster", exact: true }) });
   await brewmaster.scrollIntoViewIfNeeded();
   assert.equal(await cover(brewmaster.locator("img")), "/art/bd/heros-jeu-brewmaster-pelage.webp");
@@ -445,13 +445,13 @@ async function brewmasterCharacters(page) {
   const game = surface(page, "brewmaster");
   assert.equal(await game.locator("[data-hero]").count(), 0, "The collection is required before showing characters");
   assert.equal(await game.getByRole("button", { name: "Jouer", exact: true }).isEnabled(), false);
-  await page.evaluate(() => window.fixtureRoster(["maya", "sam", "iona"]));
-  await game.locator('[data-hero="iona"]').waitFor();
-  assert.deepEqual(await game.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero)), ["maya", "sam", "iona"]);
+  await page.evaluate(() => window.fixtureRoster(["maya", "sam", "ollie"]));
+  await game.locator('[data-hero="ollie"]').waitFor();
+  assert.deepEqual(await game.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero)), ["maya", "sam", "ollie"]);
   assert.equal(await game.locator('[data-hero="maya"]').getAttribute("aria-pressed"), "true");
-  await game.locator('[data-hero="iona"]').press("Enter");
+  await game.locator('[data-hero="ollie"]').press("Enter");
   await game.getByRole("button", { name: "Jouer", exact: true }).press("Enter");
-  await page.waitForFunction(() => window.fixtureSelection === "iona");
+  await page.waitForFunction(() => window.fixtureSelection === "ollie");
 }
 
 async function check(context, label, work) {

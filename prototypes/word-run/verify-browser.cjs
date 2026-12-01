@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, "../../public");
 const output = path.resolve(__dirname, "../../output/word-run/qa");
 const origin = "https://word-run.test";
 const heroIds = ["maya", "sam", "k7", "rowan", "silex", "atlas"];
-const secondCrew = ["alma", "basile", "brune", "juno", "iona", "zenith"];
+const secondCrew = ["ollie", "alma", "basile", "brune", "juno", "iona"];
 const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
   ".mjs": "text/javascript", ".webp": "image/webp", ".jpg": "image/jpeg",
@@ -207,6 +207,7 @@ async function check({ name, width, height, level = 1, touch = false, noGL = fal
     const inventory = {member:true,characters: [
       {id:"atlas",key:"eq_aurore_sam",playable:true,equipped:true,gold:120,level:13},
       {id:"k7",key:"eq_studio_sam",playable:false,equipped:false,gold:65,level:6},
+      {id:"ollie",key:"eq_depart_ollie",playable:false,equipped:false,gold:35,level:2},
     ]};
     page.on("pageerror", error => errors.push(error.message));
     await page.route("**/*", async route => {
@@ -269,6 +270,11 @@ async function check({ name, width, height, level = 1, touch = false, noGL = fal
     }
     await page.locator("#crew-next").click();
     assert.deepEqual(await buttons.evaluateAll(items=>items.map(b=>b.dataset.char)),secondCrew);
+    await page.locator('[data-char="ollie"]').click();
+    assert.equal(await page.locator("#btn-start").isVisible(), false, "Ollie must be recruited before racing");
+    await page.locator("#crew-next").click();
+    assert.deepEqual(await buttons.evaluateAll(items => items.map(b => b.dataset.char)), ["zenith"]);
+    await page.locator("#crew-prev").click();
     await page.locator('[data-char="basile"]').click();
     assert.equal(await page.locator("#btn-start").isVisible(),false);
     assert.ok(await page.locator("#crew-shop").isVisible());
@@ -283,7 +289,15 @@ async function check({ name, width, height, level = 1, touch = false, noGL = fal
       assert.equal(await page.locator("#btn-start").innerText(), "Jouer");
       assert.match(await page.locator("#crew-choice").innerText(), /K7/);
     }
-    const hero = name === "desktop" ? "sam" : "maya";
+    const hero = name === "desktop" ? "ollie" : "maya";
+    if (hero === "ollie") {
+      await page.locator("#crew-next").click();
+      await page.locator('[data-char="ollie"]').click();
+      assert.match(await page.locator("#crew-shop").getAttribute("href"), /eq_depart_ollie/);
+      inventory.characters.find(item => item.id === "ollie").playable = true;
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await page.locator("#btn-start").waitFor();
+    }
     await page.locator('[data-char="' + hero + '"]').click();
     await page.locator("#crew-options > summary").click();
     await page.locator('[data-level="' + level + '"]').click();

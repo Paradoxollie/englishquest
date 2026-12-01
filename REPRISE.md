@@ -2,6 +2,12 @@
 
 **Mise à jour du mardi 1er décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Ollie sur les couvertures de Word Run et d’Inkbound Arena — 1er décembre 2026
+
+Sur les deux nouvelles couvertures, Ollie sourit en courant et sa petite cape jaune flotte derrière elle. Quelques poils brun foncé forment une marque discrète au-dessus de son œil.
+
+Les deux illustrations WebP de 1 080 × 720 ont été relues en entier et leur présence a été vérifiée dans la galerie de l’aperçu hors ligne. La migration de la boutique prévoit Ollie à 35 or dès le niveau 2. Word Run lui permet d’attirer les pièces de plus loin. Les essais Word Run et PostgreSQL ont vérifié sa foulée, ses conditions d’achat, son équipement et la conservation des titres d’album déjà acquis. L’essai d’achat et de jeu depuis un compte élève reste à faire.
+
 ## Rééquilibrage XP et or sur les 12 jeux — 1er décembre 2026
 
 Après analyse anonymisée des 108 profils et des 86 parties enregistrées, l’économie commune (`lib/profile/economy.ts`) et les normalisations de performance ont été harmonisées sans toucher aux plafonds anti-farm (`40 XP` max de base, `3 or` max par partie, 5 parties plein tarif par jour et par jeu) ni à la priorité donnée aux cours (`80–160 XP`, `6–14 or`) :

@@ -106,6 +106,12 @@ export const CHARACTERS = [
     extraAirJump: false,
   },
   {
+    id: "ollie", name: "Ollie", role: "Éclaireuse des quais",
+    perk: "Attire les pièces de plus loin.", accent: "#dba635",
+    face: "/art/personnages/ollie-visage.webp",
+    magnetRadius: 78,
+  },
+  {
     id: "alma", name: "Alma", role: "Messagère des quais",
     perk: "Gagne 10 % de points en plus sur les défis.", accent: "#25645d",
     face: "/art/personnages/alma-visage.webp",

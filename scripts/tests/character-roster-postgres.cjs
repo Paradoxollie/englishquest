@@ -8,6 +8,8 @@ const dir = path.join(root, "supabase/migrations");
 const files = fs.readdirSync(dir).filter(name => name.endsWith("_character_roster_and_starter_avatars.sql"));
 assert.equal(files.length, 1);
 const roster = fs.readFileSync(path.join(dir, files[0]), "utf8");
+const ollieFile = fs.readdirSync(dir).find(name => name.endsWith("_ollie_character.sql"));
+const ollieMigration = fs.readFileSync(path.join(dir, ollieFile), "utf8");
 const veteran = "00000000-0000-4000-8000-000000000053";
 const newcomer = "00000000-0000-4000-8000-000000000054";
 
@@ -90,7 +92,33 @@ async function run() {
     await db.query("update profiles set gold=220 where id=$1",[newcomer]);
     assert.equal((await buy(newcomer,legendary)).result.newGold,0);
     assert.equal((await equip(newcomer,"avatar",legendary)).result.success,true);
-    console.log("PASS 12 distinct characters, 24 illustrations, level and gold gates, original purchase receipts, earned album titles and legacy default replacements.");
+    const docksTitle = await id("eq_depart_album");
+    await db.query("insert into user_items(user_id,shop_item_id,price_paid) values($1,$2,18)", [veteran, bg]);
+    const beforeOllie = await wallets();
+    await db.exec(ollieMigration);
+    await db.exec(ollieMigration);
+    assert.deepEqual(await wallets(), beforeOllie);
+    assert.equal((await row("select price_paid from user_items where user_id=$1 and shop_item_id=$2", [veteran, docksTitle])).price_paid, 0);
+    const ollie = await id("eq_depart_ollie");
+    const character = await row("select collection_key,image_url,required_level,price_gold from shop_items where id=$1", [ollie]);
+    assert.deepEqual(character, {
+      collection_key: "depart", image_url: "/art/personnages/ollie-visage.webp", required_level: 2, price_gold: 35,
+    });
+    for (const suffix of ["-visage.webp", "-silhouette.webp"]) {
+      const file = fs.readFileSync(path.join(root, "public/art/personnages/ollie" + suffix));
+      assert.equal(file.toString("ascii", 8, 12), "WEBP");
+      assert.ok(file.includes(Buffer.from("ALPH")) || file.toString("ascii", 12, 16) === "VP8L");
+    }
+    await db.query("update profiles set level=1,gold=35 where id=$1", [newcomer]);
+    assert.equal((await buy(newcomer, ollie)).result.success, false);
+    await db.query("update profiles set level=2,gold=34 where id=$1", [newcomer]);
+    assert.equal((await buy(newcomer, ollie)).result.success, false);
+    assert.equal((await equip(newcomer, "avatar", ollie)).result.success, false);
+    await db.query("update profiles set gold=35 where id=$1", [newcomer]);
+    assert.equal((await buy(newcomer, ollie)).result.newGold, 0);
+    assert.equal((await buy(newcomer, ollie)).result.newGold, 0);
+    assert.equal((await equip(newcomer, "avatar", ollie)).result.success, true);
+    console.log("PASS 13 characters and their illustrations, Ollie recruitment and equipment, level and gold gates, original receipts, earned album titles and legacy defaults.");
   } finally {
     await db.close();
   }

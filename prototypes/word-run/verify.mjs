@@ -124,9 +124,9 @@ console.log("✓ Linguistic bank invariants verified across all 7 CEFR levels");
   console.log("✓ Sonic boostpad, bouncy mushroom, Star-smash & independent language controls verified");
 }
 
-// 4. Verify 15-coin gauge, Focus Slow-Mo + Dash, and all 12 official English Quest heroes
+// 4. Verify 15-coin gauge, Focus Slow-Mo + Dash, and the English Quest crew
 {
-  assert.equal(CHARACTERS.length, 12, "Must have all 12 official English Quest heroes");
+  assert.equal(CHARACTERS.length, 13, "Must have all 13 official English Quest heroes");
   assert.deepEqual(BIOMES.map(b => b.id), ["quais", "archives", "studio", "observatoire"], "Must use all 4 official English Quest worlds");
 
   const k7Run = createRun({ character: "k7", rng: mulberry32(1) });
@@ -141,6 +141,9 @@ console.log("✓ Linguistic bank invariants verified across all 7 CEFR levels");
   assert.equal(atlasRun.shield, true, "Atlas must start with a shield");
   const mayaRun = createRun({ character: "maya", rng: mulberry32(7) });
   assert.ok(mayaRun.charSpec.comboMul >= 1.15, "Maya must boost combo score");
+  const ollieRun = createRun({ character: "ollie", rng: mulberry32(8) });
+  assert.equal(ollieRun.character, "ollie");
+  assert.ok(ollieRun.magnetRadius > samRun.magnetRadius && ollieRun.magnetRadius < silexRun.magnetRadius);
 
   const focusRun = createRun({ level: 1, mode: "riddles", rng: mulberry32(5) });
   let minFocusSpeed = Infinity, dashedSpeed = 0;
