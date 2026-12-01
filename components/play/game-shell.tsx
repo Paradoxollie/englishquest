@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { GameConfig } from "@/lib/games/config";
 import { getGamePresentation } from "@/lib/games/presentation";
-import { ResponsiveDetails } from "@/components/ui/responsive-details";
 import { resolveArt } from "@/lib/art-server";
 import type { GameMissionInfo } from "@/lib/courses/mission-for-game";
+import { LaunchDialog } from "./launch-dialog";
 import "../../public/game-ui/launch.css";
 
 type GameShellProps = {
@@ -30,9 +30,19 @@ export function GameShell({ game, mission, isLoggedIn, children }: GameShellProp
     <div className="eq-game" data-game={game.slug} style={{ ["--game-accent" as string]: presentation.primary }}>
       <header className="eq-game-head">
         <div className="eq-container eq-game-head-body">
-          <Link href="/play" className="eq-game-back">
-            Tous les jeux
-          </Link>
+          <div className="launch-page-tools">
+            <Link href="/play" className="eq-game-back">Tous les jeux</Link>
+            {mission && (
+              <LaunchDialog label={`Suivi de la mission ${mission.courseId}`} title={`Mission ${mission.courseId}`}>
+                <p><b>{mission.courseTitle}</b></p>
+                <p>
+                  {mission.quizPassed ? "Quiz réussi." : `Lis le cours et réussis son quiz à 80 % pour gagner ${mission.rewardXp} XP et ${mission.rewardGold} pièces d’or.`}
+                  {mission.alreadyReached ? " Ton objectif de jeu est atteint." : null}
+                </p>
+                <Link href={`/cours/${mission.courseId}`} className="eq-text-link">Ouvrir le cours</Link>
+              </LaunchDialog>
+            )}
+          </div>
           <div className="eq-game-title-row launch-cover">
             <div className="launch-cover-copy">
               <h1 className="eq-game-title">{game.name}</h1>
@@ -47,21 +57,6 @@ export function GameShell({ game, mission, isLoggedIn, children }: GameShellProp
               </div>
             ) : null}
           </div>
-          {mission ? (
-            <ResponsiveDetails summary={`Suivi de la mission ${mission.courseId}`} className="eq-mission-details">
-              <div className="eq-game-mission">
-                <span className="eq-chip eq-chip-gold">Mission {mission.courseId}</span>
-                <span className="eq-game-mission-text">
-                  <b>{mission.courseTitle}</b>.{" "}
-                  {mission.quizPassed ? "Quiz réussi." : `Lis le cours et réussis son quiz à 80 % pour gagner ${mission.rewardXp} XP et ${mission.rewardGold} pièces d’or.`}
-                  {mission.alreadyReached ? " Ton objectif de jeu est atteint." : null}
-                </span>
-                <Link href={`/cours/${mission.courseId}`} className="eq-btn eq-btn-ghost eq-btn-sm">
-                  Ouvrir le cours
-                </Link>
-              </div>
-            </ResponsiveDetails>
-          ) : null}
         </div>
       </header>
 

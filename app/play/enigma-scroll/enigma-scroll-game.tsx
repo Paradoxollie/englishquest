@@ -38,6 +38,7 @@ import {
   type RewardSummary,
 } from "@/components/play/game-screens";
 import { LevelPicker } from "@/components/play/level-picker";
+import { LaunchChoices } from "@/components/play/launch-choices";
 import { useGameFocusMode } from "@/components/play/use-game-focus-mode";
 import { useGameSession } from "@/components/play/use-game-session";
 import { submitEnigmaScrollScore } from "./actions";
@@ -71,10 +72,10 @@ const KEY_LAYOUTS: Record<KeyboardLayout, string[][]> = {
   ],
 };
 
-const LENGTHS: { value: WordLength; label: string; detail: string }[] = [
-  { value: 4, label: "4 lettres", detail: "5 essais, 10 points par mot" },
-  { value: 5, label: "5 lettres", detail: "6 essais, 15 points par mot" },
-  { value: 6, label: "6 lettres", detail: "7 essais, 20 points par mot" },
+const LENGTHS: { value: WordLength; label: string; detail: string; example: string }[] = [
+  { value: 4, label: "4 lettres", detail: "5 essais · 10 points par mot", example: "TIME" },
+  { value: 5, label: "5 lettres", detail: "6 essais · 15 points par mot", example: "TRAIN" },
+  { value: 6, label: "6 lettres", detail: "7 essais · 20 points par mot", example: "PLANET" },
 ];
 
 /* ---------- dictionnaire des propositions, chargé à la demande ---------- */
@@ -501,8 +502,9 @@ export function EnigmaScrollGame({
     return (
       <GameStart
         title="Enigma Scroll"
-        intro={`Un mot anglais secret de ${length} lettres et ${attemptsForLength} essais pour le déchiffrer. Une lettre verte ✓ est bien placée, une lettre dorée ↔ est présente ailleurs et une lettre grise × est absente.`}
+        intro={`Déchiffre un mot anglais de ${length} lettres en ${attemptsForLength} essais. Chaque proposition te donne des indices.`}
         rules={[
+          "Une lettre marquée ✓ est bien placée, ↔ indique qu’elle est ailleurs dans le mot et × qu’elle en est absente.",
           "90 secondes par mot. Chaque mot trouvé rapporte des points et lance le suivant.",
           "Trouver vite rapporte un bonus de temps ; les séries montent le multiplicateur jusqu'à x2,5.",
           "Besoin d'un coup de pouce ? Tu peux afficher l'indice français à tout moment.",
@@ -520,22 +522,13 @@ export function EnigmaScrollGame({
           suggested={suggestedLevel}
           label="Niveau des mots à trouver"
         />
-        <p className="launch-label">Longueur du mot</p>
-        <div className="eq-game-options" role="radiogroup" aria-label="Longueur du mot">
-          {LENGTHS.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              role="radio"
-              aria-checked={length === option.value}
-              className="eq-game-option"
-              onClick={() => setLength(option.value)}
-            >
-              <b>{option.label}</b>
-              <span>{option.detail}</span>
-            </button>
-          ))}
-        </div>
+        <LaunchChoices title="Longueur du mot" value={length} onChange={setLength}
+          options={LENGTHS.map(({ example, ...option }) => ({
+            ...option,
+            preview: <span className="launch-word-preview" aria-hidden="true">
+              {[...example].map((letter, index) => <span key={index}>{letter}</span>)}
+            </span>,
+          }))} />
         {dictionary === "fallback" ? (
           <p className="eq-game-end-note is-error" role="status">
             Le dictionnaire complet n&apos;a pas pu être chargé : seuls les mots de la liste du jeu sont acceptés comme propositions.

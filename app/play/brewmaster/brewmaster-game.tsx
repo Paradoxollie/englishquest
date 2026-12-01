@@ -171,7 +171,7 @@ export function BrewmasterGame({ userId, classroom = false, heroIds = null }: {
       }}>Recharger le jeu</button></p>}
     <GameFrame playing={playing} onBack={classroom ? undefined : () => post("return-to-setup")}>
       <iframe ref={frame} title="Brewmaster" className="eq-brewmaster-frame" data-playing={playing || undefined}
-        src="/essais/brewmaster/index.html?embed=1&v=7" allow="autoplay" referrerPolicy="no-referrer"
+        src="/essais/brewmaster/index.html?embed=1&v=8" allow="autoplay" referrerPolicy="no-referrer"
         style={{ height: playing ? undefined : height }} onLoad={configure} onError={() => setLoadFailed(true)} />
     </GameFrame>
   </>;

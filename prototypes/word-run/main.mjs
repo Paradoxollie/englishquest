@@ -108,7 +108,6 @@ function bootWordRun() {
     posterBackdrop: $("poster-backdrop"),
     placeName: $("place-name"),
     poseDemo: $("pose-demo"),
-    activeMode: $("active-mode"),
     homeWallet: $("home-wallet"),
     btnHomeMusic: $("btn-home-music"),
     heroBadgeName: $("hero-badge-name"),
@@ -464,7 +463,6 @@ function bootWordRun() {
     notice.hidden = !notice.textContent;
     const boostCost = selectedBoostCost();
     el.btnStart.textContent = boostCost > 0 ? `Jouer · ${boostCost} pièces` : "Jouer";
-    $("crew-choice").textContent = curChar.name + " · " + (BIOMES.find(place => place.id === store.place) || BIOMES[0]).name;
   }
 
   function compareLevels() {
@@ -520,7 +518,6 @@ function bootWordRun() {
     const best = store.bestByLevel[siteFrame ? lvl + "/" + store.mode : String(lvl)];
     el.homeBest.hidden = !(best && best.score > 0);
     el.homeBest.textContent = el.homeBest.hidden ? "" : `Record ${cefr} · ${best.score} pts · Monde ${best.world}`;
-    el.activeMode.textContent = MODE_LABELS[store.mode];
     showStartPlace();
 
     for (const btn of el.levelGrid.querySelectorAll("button[data-level]")) {
@@ -1063,6 +1060,9 @@ function bootWordRun() {
   });
 
   $("compare-levels").addEventListener("click", compareLevels);
+  for (const trigger of el.screenHome.querySelectorAll("[data-launch-dialog]")) {
+    trigger.addEventListener("click", () => $(trigger.dataset.launchDialog).showModal());
+  }
   el.levelGrid.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-level]");
     if (!btn) return;

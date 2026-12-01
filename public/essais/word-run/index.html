@@ -7,7 +7,7 @@
   <title>Word Run · English Quest</title>
   <meta name="description" content="Dans Word Run, attrape les lettres pour épeler des mots anglais, puis traverse le passage qui complète la phrase. Choisis ton héros et ton niveau de A1 à B2+.">
   <link rel="stylesheet" href="style.css?v=15">
-  <link rel="stylesheet" href="/game-ui/launch.css">
+  <link rel="stylesheet" href="/game-ui/launch.css?v=2">
 </head>
 <body data-screen="home">
 
@@ -35,16 +35,6 @@
             <h2>But du jeu</h2>
             <p>Attrape les lettres pour épeler des mots anglais. Quand Ollie te pose une question, saute ou glisse vers le passage qui porte ta réponse.</p>
           </div>
-            <details class="launch-rules">
-              <summary>Règles du jeu</summary>
-              <div class="drawer-body">
-                <p>En Aventure, Ollie te présente le mot du lieu. Attrape ses lettres puis retrouve-le dans une phrase. En A1 et A2, elle te montre aussi les deux mots avant un défi de traduction. « Revoir le mot » suspend la course pendant l’épellation.</p>
-                <p><strong>Sauter.</strong> Appuie sur <kbd>Espace</kbd> ou <kbd>↑</kbd>, ou touche la moitié droite de l’écran. Recommence en l’air pour sauter encore.</p>
-                <p><strong>Glisser ou descendre.</strong> Appuie sur <kbd>↓</kbd> ou <kbd>S</kbd>, ou touche la moitié gauche. Pendant un ralenti de lecture, <kbd>→</kbd> permet d’accélérer.</p>
-                <p><strong>Choisir un passage.</strong> Lis la consigne au ralenti. Monte ou descends pour traverser la pancarte de ton choix. La piste accélère dès la première minute.</p>
-                <p><strong>Les trois cœurs.</strong> Une mauvaise lettre, une mauvaise réponse ou un passage manqué coûte un cœur. Un bouclier absorbe une erreur. Tu peux lire la correction même après ton dernier cœur. Pour regagner un cœur, rassemble 15 pièces ou réussis le dernier défi d’un monde.</p>
-              </div>
-            </details>
           <div class="launch-settings" role="group" aria-label="Réglages de la partie">
           <div class="panel-block">
             <div class="level-heading">
@@ -62,22 +52,17 @@
             </div>
             <p id="level-summary" aria-live="polite"></p>
           </div>
-            <div class="course-options">
-            <details>
-              <summary>Mode de jeu <span id="active-mode">Aventure</span></summary>
-              <div class="drawer-body">
-                <div id="mode-grid" class="mode-grid" role="group" aria-label="Mode de jeu">
+            <section class="panel-block" aria-labelledby="word-run-mode-title">
+              <h2 id="word-run-mode-title">Mode de jeu</h2>
+                <div id="mode-grid" class="mode-grid" role="group" aria-labelledby="word-run-mode-title">
                   <button type="button" data-mode="adventure" class="seg-btn is-active" aria-pressed="true">Aventure</button>
                   <button type="button" data-mode="letters" class="seg-btn" aria-pressed="false">Lettres</button>
                   <button type="button" data-mode="words" class="seg-btn" aria-pressed="false">Mots et grammaire</button>
                   <button type="button" data-mode="riddles" class="seg-btn" aria-pressed="false">Énigmes</button>
                 </div>
                 <p id="bank-summary"></p>
-              </div>
-            </details>
-              <details id="crew-options">
-                <summary>Héros et lieu <span id="crew-choice">Maya</span></summary>
-                <div class="drawer-body crew-drawer">
+            </section>
+            <div class="crew-drawer" id="crew-options">
         <section class="poster" aria-label="Aperçu de la course">
           <div class="paper-stage">
             <img id="poster-backdrop" class="quays-backdrop" src="art/quays-stage.webp" width="1062" height="708" alt="">
@@ -99,7 +84,7 @@
         </section>
           <div class="panel-block">
             <div class="crew-heading">
-              <h2>Choisis ton héros</h2>
+              <h2>Personnage</h2>
               <div class="crew-pages" aria-label="Pages de personnages">
                 <button id="crew-prev" type="button" aria-label="Personnages précédents">‹</button>
                 <span id="crew-page" aria-live="polite">1 / 2</span>
@@ -108,23 +93,42 @@
             </div>
             <div id="char-grid" class="char-grid" role="group" aria-label="Personnages jouables"></div>
           </div>
-                </div>
-              </details>
-            <details>
-              <summary>Atelier <span id="home-wallet"></span></summary>
-              <div class="drawer-body">
-                <h3>Pouvoirs pour une course</h3>
-                <div id="boost-grid" class="shop-grid" role="group" aria-label="Pouvoirs pour une course"></div>
-                <h3>Accessoires permanents</h3>
-                <div id="cosmetic-grid" class="shop-grid" role="group" aria-label="Accessoires permanents"></div>
-              </div>
-            </details>
             </div>
           </div>
-          <button id="btn-start" type="button" class="launch-play">Jouer</button>
           <p id="crew-state" class="crew-state" hidden role="status"></p>
           <a id="crew-shop" class="play-cta" hidden>Voir dans la boutique</a>
+          <div class="launch-actions">
+            <button id="btn-start" type="button" class="launch-play">Jouer</button>
+            <button type="button" class="launch-action" data-launch-dialog="word-run-rules" aria-haspopup="dialog" aria-controls="word-run-rules">Règles du jeu</button>
+            <button type="button" class="launch-action" data-launch-dialog="word-run-workshop" aria-haspopup="dialog" aria-controls="word-run-workshop">Atelier</button>
+          </div>
           <strong id="home-best" class="home-best" hidden></strong>
+          <dialog id="word-run-rules" class="launch-dialog" aria-labelledby="word-run-rules-title">
+            <header class="launch-dialog-head">
+              <h2 id="word-run-rules-title">Règles du jeu</h2>
+              <form method="dialog"><button type="submit" class="launch-action" autofocus>Fermer</button></form>
+            </header>
+            <div class="launch-dialog-body">
+              <p>En Aventure, Ollie te présente le mot du lieu. Attrape ses lettres puis retrouve-le dans une phrase. En A1 et A2, elle te montre aussi les deux mots avant un défi de traduction. « Revoir le mot » suspend la course pendant l’épellation.</p>
+              <p><strong>Sauter.</strong> Appuie sur <kbd>Espace</kbd> ou <kbd>↑</kbd>, ou touche la moitié droite de l’écran. Recommence en l’air pour sauter encore.</p>
+              <p><strong>Glisser ou descendre.</strong> Appuie sur <kbd>↓</kbd> ou <kbd>S</kbd>, ou touche la moitié gauche. Pendant un ralenti de lecture, <kbd>→</kbd> permet d’accélérer.</p>
+              <p><strong>Choisir un passage.</strong> Lis la consigne au ralenti. Monte ou descends pour traverser la pancarte de ton choix. La piste accélère dès la première minute.</p>
+              <p><strong>Les trois cœurs.</strong> Une mauvaise lettre, une mauvaise réponse ou un passage manqué coûte un cœur. Un bouclier absorbe une erreur. Tu peux lire la correction même après ton dernier cœur. Pour regagner un cœur, rassemble 15 pièces ou réussis le dernier défi d’un monde.</p>
+            </div>
+          </dialog>
+          <dialog id="word-run-workshop" class="launch-dialog" aria-labelledby="word-run-workshop-title">
+            <header class="launch-dialog-head">
+              <h2 id="word-run-workshop-title">Atelier</h2>
+              <form method="dialog"><button type="submit" class="launch-action" autofocus>Fermer</button></form>
+            </header>
+            <div class="launch-dialog-body">
+              <p id="home-wallet"></p>
+              <h3>Pouvoirs pour une course</h3>
+              <div id="boost-grid" class="shop-grid" role="group" aria-label="Pouvoirs pour une course"></div>
+              <h3>Accessoires permanents</h3>
+              <div id="cosmetic-grid" class="shop-grid" role="group" aria-label="Accessoires permanents"></div>
+            </div>
+          </dialog>
         </section>
       </div>
     </div>
@@ -309,6 +313,6 @@
     </article>
   </main>
 
-  <script type="module" src="word-run.js?v=25"></script>
+  <script type="module" src="word-run.js?v=26"></script>
 </body>
 </html>

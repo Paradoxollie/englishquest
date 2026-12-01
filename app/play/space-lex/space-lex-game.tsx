@@ -2,7 +2,7 @@
 import { recordClassHits } from "@/components/classes/live-activity-events";
 import { recentGameItems, rememberGameItem } from "@/lib/games/recent-items";
 import { SALVO_LEVELS, type SalvoLevel } from "@/lib/games/blaster-levels";
-import { patrolShip, starterShip, type BlasterShip } from "@/lib/games/blaster-patrol-art";
+import { patrolArt, patrolShip, starterShip, type BlasterShip } from "@/lib/games/blaster-patrol-art";
 import { knownFrench } from "@/lib/games/blaster-glosses";
 import { focusLabels, groupsAt, launchFamilyFlight, type FamilyFlight, type SortieFocus } from "@/lib/games/blaster-family-flight";
 import { salvoPoints } from "@/lib/games/blaster-salvo-rules";
@@ -61,6 +61,8 @@ import {
   type RewardSummary,
 } from "@/components/play/game-screens";
 import { LevelPicker } from "@/components/play/level-picker";
+import { LaunchChoices } from "@/components/play/launch-choices";
+import { LaunchDialog } from "@/components/play/launch-dialog";
 import { useGameFocusMode } from "@/components/play/use-game-focus-mode";
 import { useGameSession } from "@/components/play/use-game-session";
 import { DEFAULT_GAME_LEVEL, getGameLevelLabel, type GameLevel } from "@/lib/games/levels";
@@ -809,48 +811,37 @@ export function SpaceLexGame({
             : isMobile ? "À pleine charge, touche EMP pour éliminer les distracteurs." : "À pleine charge, appuie sur E ou sur le bouton EMP pour éliminer les distracteurs.",
         ]}
       >
-        <div className="eq-salvo-setup">
-          <p className="launch-label">Mode de jeu</p>
-          <div className="eq-salvo-modes" role="group" aria-label="Type de vol">
-            <button type="button" aria-pressed={mode === "salves"} onClick={() => setMode("salves")}><b>Patrouille orbitale</b><small>Thèmes, familles et liens logiques</small></button>
-            <button type="button" aria-pressed={mode === "arcade"} onClick={() => setMode("arcade")}><b>Arcade classique</b><small>Familles de mots</small></button>
-          </div>
-          {mode === "salves" && <><label className="eq-salvo-level"><span>Niveau de la sortie</span>
-            <select aria-label="Niveau de la sortie" value={salvoLevel} onChange={e => {setSalvoLevel(Number(e.target.value) as SalvoLevel); setFirstGroup("");}}>
-              {SALVO_LEVELS.map(t => <option value={t.value} key={t.value}>{t.label} · {t.cefr}</option>)}
-            </select>
-          </label>
-          <details className="launch-rules launch-extra">
-            <summary>Entraînement et premier groupe</summary>
-            <div className="drawer-body">
-              <label className="eq-salvo-level"><span id="patrol-training-label">Entraînement</span>
-                <select aria-labelledby="patrol-training-label" value={focus} onChange={e => {setFocus(e.target.value as SortieFocus); setFirstGroup("");}}>
-                  {Object.entries(focusLabels).map(([id,title]) => <option key={id} value={id}>{title}</option>)}
-                </select>
-              </label>
-              <label className="eq-salvo-level"><span id="patrol-group-label">Premier groupe</span>
-                <select aria-labelledby="patrol-group-label" value={firstGroup} onChange={e => setFirstGroup(e.target.value)}>
-                  <option value="">Surprise à chaque sortie</option>
-                  {groupChoices.map(g => <option value={g.id} key={g.id}>{g.titleFr}</option>)}
-                </select>
-              </label>
-              <p className="launch-note">{groupChoices.length} groupes, {new Set(groupChoices.flatMap(g => g.members.map(w => w.en.toLowerCase()))).size} mots et expressions cibles.</p>
-            </div>
-          </details></>}
-        </div>
-        <details className="launch-rules ship-hangar">
-          <summary><img src={selectedShip.image} alt="" width="40" height="40"
-            onError={e => { if (e.currentTarget.getAttribute("src") !== patrolShip.image) e.currentTarget.src = patrolShip.image; }} />
-            <span>Vaisseau <strong>{selectedShip.name}</strong></span></summary>
-          <div className="drawer-body">
-            <label className="launch-select"><span>Vaisseau de cette partie</span>
-              <select value={selectedShip.id} onChange={e => setShipChoice({ id:e.target.value, equipped:equippedShipId })}>
-                {ships.map(ship => <option key={ship.id} value={ship.id}>{ship.name}</option>)}
-              </select>
-            </label>
+        <div className="launch-columns">
+          <LaunchChoices title="Mode de jeu" value={mode} onChange={setMode} options={[
+            { value: "salves", label: "Patrouille orbitale", detail: "Thèmes, familles et liens logiques",
+              preview: <img className="launch-choice-image" src={patrolArt.sky} alt="" /> },
+            { value: "arcade", label: "Arcade classique", detail: "Familles de mots",
+              preview: <img className="launch-choice-image" src={patrolArt.cover} alt="" /> },
+          ]} />
+          <div className="launch-setting-list">
+            <LaunchChoices title="Vaisseau" value={selectedShip.id}
+              onChange={id => setShipChoice({ id, equipped: equippedShipId })}
+              options={ships.map(ship => ({ value: ship.id, label: ship.name,
+                preview: <img className="launch-choice-image launch-ship-image" src={ship.image} alt="" width="120" height="80"
+                  onError={event => { if (event.currentTarget.getAttribute("src") !== patrolShip.image) event.currentTarget.src = patrolShip.image; }} />,
+              }))} />
             {isLoggedIn && <a className="launch-text-action" href="/boutique?categorie=vaisseaux">Voir les vaisseaux de la boutique</a>}
           </div>
-        </details>
+        </div>
+        {mode === "salves" && <>
+          <LaunchChoices title="Niveau de la sortie" value={salvoLevel}
+            onChange={next => { setSalvoLevel(next); setFirstGroup(""); }}
+            options={SALVO_LEVELS.map(tier => ({ value: tier.value, label: tier.cefr, detail: tier.label }))} />
+          <div className="launch-actions">
+            <LaunchDialog label="Options d’entraînement" title="Entraînement de la patrouille">
+              <LaunchChoices title="Type de vocabulaire" value={focus}
+                onChange={next => { setFocus(next as SortieFocus); setFirstGroup(""); }}
+                options={Object.entries(focusLabels).map(([value, label]) => ({ value, label }))} />
+              <LaunchChoices title="Premier groupe" value={firstGroup} onChange={setFirstGroup}
+                options={[{ value: "", label: "Surprise à chaque sortie" }, ...groupChoices.map(group => ({ value: group.id, label: group.titleFr }))]} />
+            </LaunchDialog>
+          </div>
+        </>}
         {mode === "arcade" && <><LevelPicker
           value={level}
           onChange={(next) => {

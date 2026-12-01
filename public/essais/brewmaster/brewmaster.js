@@ -6273,9 +6273,7 @@ function mountApp(rootEl) {
     const memorizedCount = Object.values(profile.wordHits).filter((n) => n >= FADE_OUT_THRESHOLD).length;
     const rulesOpen = rootEl.querySelector(".bm-rules")?.open;
     const goal = "Déchiffre les commandes en anglais, cours d’un poste à l’autre et sers tes clients.";
-    const rules = `
-      <details class="bm-rules${embedded ? " launch-rules" : ""}" ${rulesOpen ? "open" : ""}>
-        <summary>${embedded ? "Règles du jeu" : "Comment jouer"}</summary>
+    const rulesContent = `
         <p>${alchemy
           ? "Lis l’indice en anglais, prends les bons éléments et mélange-les au chaudron. Apporte la potion au client."
           : "Lis le ticket, récupère les ingrédients et prépare le plat demandé. Clique sur un mot du ticket pour le traduire. Après deux réussites, l’image seule te sert d’indice au poste."}</p>
@@ -6284,7 +6282,18 @@ function mountApp(rootEl) {
           <span><strong>Espace / Maj</strong> accélérer</span>
           <span><strong>E / Entrée / Clic</strong> prendre, préparer, servir</span>
           <span><strong>Tactile</strong> joystick et boutons à l’écran</span>
-        </div>
+        </div>`;
+    const rules = embedded ? `
+      <dialog id="bm-launch-rules" class="launch-dialog" aria-labelledby="bm-launch-rules-title">
+        <header class="launch-dialog-head">
+          <h2 id="bm-launch-rules-title">Règles du jeu</h2>
+          <form method="dialog"><button type="submit" class="launch-action" autofocus>Fermer</button></form>
+        </header>
+        <div class="launch-dialog-body">${rulesContent}</div>
+      </dialog>` : `
+      <details class="bm-rules" ${rulesOpen ? "open" : ""}>
+        <summary>Comment jouer</summary>
+        ${rulesContent}
       </details>`;
     const launchStatus = `<p class="bm-site-status" id="bm-site-status" role="status" hidden></p>`;
 
@@ -6293,8 +6302,7 @@ function mountApp(rootEl) {
         ${renderHeader(false)}
         <main class="bm-lobby">
           ${embedded ? `<section class="launch-panel" aria-labelledby="bm-goal">
-            <div class="launch-intro"><h2 id="bm-goal">But du jeu</h2><p>${goal}</p></div>
-            ${rules}` : `<section class="bm-hero-panel" aria-labelledby="bm-title">
+            <div class="launch-intro"><h2 id="bm-goal">But du jeu</h2><p>${goal}</p></div>` : `<section class="bm-hero-panel" aria-labelledby="bm-title">
             <div class="bm-hero-copy">
               <p class="bm-hero-subtitle">The Quest Café &amp; Lab</p>
               <h1 id="bm-title">Brewmaster</h1>
@@ -6318,14 +6326,14 @@ function mountApp(rootEl) {
                 <button type="button" class="bm-mode-btn ${!alchemy ? "is-active" : ""}" data-mode="cafe" aria-pressed="${!alchemy}">
                   <img class="bm-mode-art" src="${esc(artUrl("bg-quays"))}" alt="" />
                   <span class="bm-mode-body">
-                    <img src="${esc(artUrl("item-tea"))}" alt="" />
+                    ${embedded ? "" : `<img src="${esc(artUrl("item-tea"))}" alt="" />`}
                     <span><strong>Cuisine des héros</strong><small>Prépare les commandes</small></span>
                   </span>
                 </button>
                 <button type="button" class="bm-mode-btn ${alchemy ? "is-active" : ""}" data-mode="lab" aria-pressed="${alchemy}">
                   <img class="bm-mode-art" src="${esc(artUrl("bg-lab"))}" alt="" />
                   <span class="bm-mode-body">
-                    <img src="${esc(artUrl("item-potion-ready"))}" alt="" />
+                    ${embedded ? "" : `<img src="${esc(artUrl("item-potion-ready"))}" alt="" />`}
                     <span><strong>Alambic des potions</strong><small>Assemble les formules</small></span>
                   </span>
                 </button>
@@ -6374,8 +6382,11 @@ function mountApp(rootEl) {
             </section>
           </div>
 
-          ${embedded ? `<button type="button" class="launch-play" id="btn-start" data-start>Jouer</button>
-            ${launchStatus}</section>` : `<div class="bm-lobby-bottom">
+          ${embedded ? `<div class="launch-actions">
+              <button type="button" class="launch-play" id="btn-start" data-start>Jouer</button>
+              <button type="button" class="launch-action" id="bm-rules-open" aria-haspopup="dialog" aria-controls="bm-launch-rules">Règles du jeu</button>
+            </div>
+            ${rules}${launchStatus}</section>` : `<div class="bm-lobby-bottom">
             ${rules}
             <button type="button" class="bm-primary-btn" id="btn-start-config" data-start>
               ${svgIcon("play")} <span>Jouer avec ${esc(activeHero?.name)}</span>
@@ -6396,6 +6407,7 @@ function mountApp(rootEl) {
     `;
 
     bindCommonEvents();
+    rootEl.querySelector("#bm-rules-open")?.addEventListener("click", () => rootEl.querySelector("#bm-launch-rules").showModal());
     syncLaunchStatus();
     for (const [attribute, property] of [["data-mode", "mode"], ["data-cefr", "cefr"], ["data-hero", "heroId"]]) {
       for (const button of rootEl.querySelectorAll(`[${attribute}]`)) {

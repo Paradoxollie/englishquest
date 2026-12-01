@@ -32,6 +32,7 @@ import {
   type RewardSummary,
 } from "@/components/play/game-screens";
 import { useGameFocusMode } from "@/components/play/use-game-focus-mode";
+import { LaunchChoices } from "@/components/play/launch-choices";
 import { useGameSession } from "@/components/play/use-game-session";
 import { submitGrammarRushScore } from "./actions";
 
@@ -370,16 +371,13 @@ export function GrammarRushGame({
         startDisabled={changingChapter}
         onStart={start}
       >
-        {chapterChoices && <label className="launch-select">
-          <span>Niveau de grammaire</span>
-          <select value={bankChapter} disabled={changingChapter || chapterChoices.length === 1} onChange={event => {
+        {chapterChoices && chapterChoices.length > 0 && <LaunchChoices title="Niveau de grammaire"
+          value={bankChapter ?? chapterChoices[0].id} disabled={changingChapter || chapterChoices.length === 1}
+          options={chapterChoices.map(choice => ({ value: choice.id, label: choice.label }))} onChange={chapter => {
             const url = new URL(window.location.href);
-            url.searchParams.set("chapitre", event.target.value);
+            url.searchParams.set("chapitre", String(chapter));
             changeChapter(() => router.replace(url.pathname + url.search, { scroll: false }));
-          }}>
-            {chapterChoices.map(choice => <option key={choice.id} value={choice.id}>{choice.label}</option>)}
-          </select>
-        </label>}
+          }} />}
         <p className="launch-note">Au programme, {levelLabel}.</p>
       </GameStart>
     );

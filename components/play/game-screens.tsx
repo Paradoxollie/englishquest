@@ -14,6 +14,7 @@ import {
 } from "@/lib/games/audio";
 import { buildGameRewardDetail, dispatchReward, type RewardBadge } from "@/lib/profile/reward-events";
 import { GameBackButton } from "./game-back-button";
+import { LaunchDialog } from "./launch-dialog";
 
 /* Écrans partagés par les jeux : démarrage, fin de partie, HUD. */
 
@@ -342,30 +343,29 @@ export function GameStart({
         <h2>But du jeu</h2>
         <p id={introId}>{intro}</p>
       </div>
-      <details className="launch-rules">
-        <summary>Règles du jeu</summary>
-        <ul>{rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
-      </details>
       {children && <div className="launch-settings" role="group" aria-label="Réglages de la partie">{children}</div>}
-      <button
-        type="button"
-        onClick={() => {
-          onStart();
-          if (typeof window !== "undefined") {
+      <div className="launch-actions">
+        <button
+          type="button"
+          onClick={() => {
+            onStart();
             window.requestAnimationFrame(() => {
               const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : startScroll;
               document.querySelector(".eq-game-main")?.scrollIntoView({ block: "start", behavior });
             });
-          }
-        }}
-        className="launch-play"
-        data-testid="game-start"
-        disabled={startDisabled}
-        aria-busy={startDisabled || undefined}
-        aria-describedby={introId}
-      >
-        {startLabel}
-      </button>
+          }}
+          className="launch-play"
+          data-testid="game-start"
+          disabled={startDisabled}
+          aria-busy={startDisabled || undefined}
+          aria-describedby={introId}
+        >
+          {startLabel}
+        </button>
+        <LaunchDialog label="Règles du jeu">
+          <ul>{rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
+        </LaunchDialog>
+      </div>
     </section>
   );
 }

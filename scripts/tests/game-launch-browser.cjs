@@ -117,44 +117,23 @@ async function checkReadability(frame, panel) {
   });
   assert.deepEqual(violations, [], "Text contrast and accessible controls");
   const metrics = await panel.evaluate(node => {
-    const rules = node.querySelector(".launch-rules > summary");
+    const rules = node.querySelector(".launch-actions:has(> .launch-play) > [aria-haspopup='dialog']");
     const intro = node.querySelector(".launch-intro");
     const play = node.querySelector(".launch-play");
     const settings = node.querySelector(".launch-settings");
     const before = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     return {
-      order: before(intro, rules) && before(rules, play) && (!settings || (before(intro, settings) && before(settings, play))),
+      order: before(intro, play) && before(play, rules) && (!settings || (before(intro, settings) && before(settings, play))),
       text: [intro, rules, play].map(el => parseFloat(getComputedStyle(el).fontSize)),
       playHeight: play.getBoundingClientRect().height,
     };
   });
-  assert.ok(metrics.order, "Aims, instructions and options precede Play in reading order");
+  assert.ok(metrics.order, "The aim, choices, Play and rules follow the same reading order");
   assert.ok(metrics.text[0] >= 15 && metrics.text[1] >= 14 && metrics.text[2] >= 14, "Readable type on the main controls: " + metrics.text);
   assert.ok(metrics.playHeight >= 44, "Play has a 44px touch target: " + metrics.playHeight);
 }
 
-async function reveal(control) {
-  // Exercise the actual disclosure control, including settings hidden at this screen size.
-  while (!await control.isVisible()) {
-    const closed = control.locator("xpath=ancestor::details[not(@open)]").first();
-    if (!await closed.count()) break;
-    await closed.locator(":scope > summary").click();
-  }
-}
-
-async function checkDrawers(settings) {
-  for (const drawer of await settings.locator("details").all()) {
-    const summary = drawer.locator(":scope > summary");
-    await reveal(summary);
-    const initiallyOpen = await drawer.evaluate(el => el.open);
-    await summary.press("Enter");
-    assert.equal(await drawer.evaluate(el => el.open), !initiallyOpen, await summary.innerText());
-    await summary.press("Enter");
-    assert.equal(await drawer.evaluate(el => el.open), initiallyOpen, "The setting can be reopened");
-  }
-}
-
-async function pickAlternative(settings, slug, device) {
+async function pickAlternative(game, settings, slug, device) {
   if (slug === "brewmaster") {
     assert.deepEqual(await settings.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero)), ["maya", "sam"]);
     for (const selector of ['[data-mode="lab"]', '[data-cefr="A2"]', '[data-hero="sam"]']) {
@@ -166,15 +145,13 @@ async function pickAlternative(settings, slug, device) {
   }
   if (slug === "word-run") {
     const level = settings.locator('[data-level="3"]');
-    await reveal(level);
     await level.click();
     assert.equal(await level.getAttribute("aria-pressed"), "true");
     const mode = settings.locator('[data-mode="letters"]');
-    await reveal(mode);
     await mode.click();
     assert.equal(await mode.getAttribute("aria-pressed"), "true");
     const heroes = settings.locator("#crew-page");
-    await reveal(heroes);
+    assert.ok(await heroes.isVisible(), "The character choices are visible on the launch page");
     const firstPage = await heroes.innerText();
     await settings.locator("#crew-next").click();
     assert.notEqual(await heroes.innerText(), firstPage, "The second page of characters is reachable");
@@ -183,65 +160,65 @@ async function pickAlternative(settings, slug, device) {
     const teammate = settings.locator('[data-char]:not([data-locked])[aria-pressed="false"]').first();
     const name = await teammate.getAttribute("aria-label");
     await teammate.click();
-    assert.ok((await settings.locator("#crew-choice").innerText()).includes(name), "The chosen hero is named on the closed drawer");
+    assert.equal(await settings.locator("#hero-badge-name").innerText(), name);
     const place = await settings.locator("#place-name").innerText();
     await settings.locator("#place-next").click();
     const newPlace = await settings.locator("#place-name").innerText();
     assert.notEqual(newPlace, place);
-    const openDrawer = settings.locator("details[open]").first();
-    while (await openDrawer.count()) await openDrawer.locator(":scope > summary").click();
-    assert.equal(await settings.locator("#crew-choice").innerText(), name + " · " + newPlace);
-    assert.equal(await mode.getAttribute("aria-pressed"), "true", "A chosen mode survives closing its drawer");
+    assert.equal(await mode.getAttribute("aria-pressed"), "true", "The selected mode stays active after switching location");
     return name;
   }
   if (slug === "inkbound-arena") {
     const difficulty = settings.locator('input[value="intermediate"]');
-    await reveal(difficulty);
+    assert.equal(await settings.locator(".arena-choice-art").count(), 3);
     await difficulty.check();
     assert.ok(await difficulty.isChecked());
     return;
   }
   if (slug === "space-lex") {
-    const hangar = settings.locator(".ship-hangar");
-    const ship = hangar.locator("select");
-    await reveal(ship);
-    await ship.selectOption({ label: "Comète" });
-    const preview = hangar.locator("summary img");
-    assert.equal(await preview.getAttribute("src"), "/art/collection/vaisseau-comete.webp");
-    await hangar.locator("summary").click();
-    await settings.getByLabel("Niveau de la sortie", { exact: true }).selectOption("7");
-    const extra = settings.locator(".launch-extra");
-    const training = extra.getByLabel("Entraînement", { exact: true });
-    await reveal(training);
-    await training.selectOption("connector");
-    const group = extra.getByLabel("Premier groupe", { exact: true });
-    await group.selectOption({ index: 1 });
-    assert.ok(await group.inputValue(), "The first vocabulary group can be chosen");
-    await extra.locator("summary").click();
+    const ship = settings.getByRole("button", { name: "Comète", exact: true });
+    await ship.click();
+    assert.equal(await ship.getAttribute("aria-pressed"), "true");
+    assert.equal(await ship.locator("img").getAttribute("src"), "/art/collection/vaisseau-comete.webp");
+    const level = settings.getByRole("group", { name: "Niveau de la sortie" }).getByRole("button", { name: /^B2\+/ });
+    await level.click();
+    assert.equal(await level.getAttribute("aria-pressed"), "true");
+    await settings.getByRole("button", { name: "Options d’entraînement" }).click();
+    const extra = game.getByRole("dialog", { name: "Entraînement de la patrouille" });
+    const training = extra.getByRole("group", { name: "Type de vocabulaire" });
+    await training.getByRole("button", { name: /Connecteurs/i }).click();
+    const group = extra.getByRole("group", { name: "Premier groupe" }).getByRole("button").nth(1);
+    await group.click();
+    assert.equal(await group.getAttribute("aria-pressed"), "true", "The first vocabulary group can be chosen");
+    await extra.getByRole("button", { name: "Fermer", exact: true }).click();
     if (device.touch) return;
     const arcade = settings.getByRole("button", { name: /Arcade classique/ });
     await arcade.click();
     assert.equal(await arcade.getAttribute("aria-pressed"), "true");
   }
+  if (slug === "enigma-scroll") {
+    const word = settings.getByRole("group", { name: "Longueur du mot" }).getByRole("button", { name: /^6 lettres/ });
+    await word.click();
+    assert.equal(await word.getAttribute("aria-pressed"), "true");
+    assert.equal(await word.locator(".launch-word-preview > span").count(), 6);
+    return;
+  }
+  if (slug === "grammar-rush") {
+    const next = settings.getByRole("group", { name: "Niveau de grammaire" }).locator('button[aria-pressed="false"]:enabled').first();
+    if (await next.count()) {
+      await next.click();
+      await settings.getByRole("group", { name: "Niveau de grammaire" }).locator('button[aria-pressed="true"]:enabled').waitFor();
+    }
+    return;
+  }
   for (const radio of await settings.getByRole("radio", { includeHidden: true }).all()) {
     if (await radio.isChecked()) continue;
-    await reveal(radio);
     await radio.click();
     await radio.evaluate(el => new Promise(resolve => requestAnimationFrame(resolve)));
     assert.ok(await radio.isChecked(), "The selected difficulty or mode is exposed to assistive technology");
     return;
   }
-  const select = settings.locator("select:enabled").first();
-  if (await select.count()) {
-    await reveal(select);
-    const next = await select.locator("option:enabled").evaluateAll(options =>
-      options.find(option => !option.selected)?.value);
-    assert.notEqual(next, undefined, "The selector offers an alternative");
-    await select.selectOption(next);
-    assert.equal(await select.inputValue(), next);
-    return;
-  }
-  assert.equal(slug, "grammar-rush", "A configurable game offers its real settings");
+  assert.fail("A configurable game offers its real settings");
 }
 
 async function checkArenaTurn(page, game, device) {
@@ -314,18 +291,18 @@ async function launch(page, slug, device) {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: path.join(shots, device.name + "-" + slug + ".png"), animations: "disabled" });
   }
-  const rule = panel.locator(":scope > details.launch-rules");
-  const summary = rule.locator(":scope > summary");
-  assert.match(await summary.innerText(), /Règles du jeu/i);
-  if (await rule.evaluate(el => el.open)) await summary.click();
-  await summary.focus();
-  await page.keyboard.press("Enter");
-  assert.ok(await rule.evaluate(el => el.open && el.innerText.trim().length > 35), "The instructions open by keyboard");
+  assert.equal(await panel.locator("details, select").count(), 0, "Launch choices are buttons and cards");
+  const rules = panel.getByRole("button", { name: "Règles du jeu", exact: true });
+  await rules.press("Enter");
+  const instructions = game.getByRole("dialog", { name: "Règles du jeu", exact: true });
+  await instructions.waitFor();
+  assert.ok((await instructions.innerText()).trim().length > 35, "The instructions open by keyboard");
+  await instructions.getByRole("button", { name: "Fermer", exact: true }).press("Enter");
+  await instructions.waitFor({ state: "hidden" });
   const settings = panel.locator(".launch-settings");
   let selectedHero;
   if (await settings.count()) {
-    await checkDrawers(settings);
-    selectedHero = await pickAlternative(settings, slug, device);
+    selectedHero = await pickAlternative(game, settings, slug, device);
   }
   else assert.equal(slug, "grammar-rush", "The game exposes a settings section");
   await checkFit(page, panel);
@@ -334,20 +311,7 @@ async function launch(page, slug, device) {
   const actualFrame = await handle.ownerFrame();
   await handle.dispose();
   assert.equal(await actualFrame.locator("html").getAttribute("data-theme"), device.theme, "The panel follows the site theme");
-  if (slug === "word-run") {
-    for (const drawer of await settings.locator("details").all()) {
-      if (!await drawer.evaluate(el => el.open)) await drawer.locator(":scope > summary").click();
-    }
-    await checkFit(game, panel);
-  }
   await checkReadability(actualFrame, panel);
-  if (slug === "word-run") {
-    const open = settings.locator("details[open]").first();
-    while (await open.count()) await open.locator(":scope > summary").click();
-  }
-  await summary.focus();
-  await page.keyboard.press("Enter");
-  assert.ok(!await rule.evaluate(el => el.open), "Rules can be closed again");
   if (device.touch) {
     await page.setViewportSize({ width: 320, height: 568 });
     await checkFit(page, panel);
