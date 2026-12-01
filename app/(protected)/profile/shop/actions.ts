@@ -48,6 +48,7 @@ export async function equipItemAction(shopItemId: string | null, itemType: ShopI
     const receipt: EquipItemResult = data;
     if (receipt.success) {
       revalidatePath("/profile");
+      revalidatePath("/leaderboard");
       if (itemType === "ship_skin") revalidatePath("/play/space-lex");
     }
     return receipt;

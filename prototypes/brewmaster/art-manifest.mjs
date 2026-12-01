@@ -4,7 +4,7 @@ import { KITCHEN_ITEMS, PREP_VERBS, TASTE_CONCEPTS } from "./content-cafe.mjs";
 const prepKinds = new Set(Object.values(PREP_VERBS).map(({ kind }) => kind));
 
 export const BREWMASTER_SHARED_ART = {
-  ...Object.fromEntries(HEROES.filter((hero) => !hero.isQuadruped).flatMap(({ id }) => [
+  ...Object.fromEntries(HEROES.filter((hero) => !hero.noCycle).flatMap(({ id }) => [
     [`hero-${id}`, `public/essais/word-run/art/heroes/${id}-run.webp`],
     [`face-${id}`, `public/art/personnages/${id}-visage.webp`],
     [`motion-${id}`, `public/essais/word-run/art/heroes/${id}-cycle.webp`],

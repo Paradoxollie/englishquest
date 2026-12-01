@@ -10,6 +10,9 @@ assert.equal(files.length, 1);
 const roster = fs.readFileSync(path.join(dir, files[0]), "utf8");
 const ollieFile = fs.readdirSync(dir).find(name => name.endsWith("_ollie_character.sql"));
 const ollieMigration = fs.readFileSync(path.join(dir, ollieFile), "utf8");
+const season2File = fs.readdirSync(dir).find(name => name.endsWith("_season2_collection_and_wings.sql"));
+assert.ok(season2File, "Season 2 migration must exist");
+const season2Migration = fs.readFileSync(path.join(dir, season2File), "utf8");
 const veteran = "00000000-0000-4000-8000-000000000053";
 const newcomer = "00000000-0000-4000-8000-000000000054";
 
@@ -118,7 +121,63 @@ async function run() {
     assert.equal((await buy(newcomer, ollie)).result.newGold, 0);
     assert.equal((await buy(newcomer, ollie)).result.newGold, 0);
     assert.equal((await equip(newcomer, "avatar", ollie)).result.success, true);
-    console.log("PASS 13 characters and their illustrations, Ollie recruitment and equipment, level and gold gates, original receipts, earned album titles and legacy defaults.");
+
+    // Season 2: 9 new heroes, 6 animated ornaments, 4 backdrops, 1 ship, 6 fun titles & ornament equipment slot.
+    await db.exec("reset role");
+    const beforeSeason2Wallets = await wallets();
+    await db.exec(season2Migration);
+    await db.exec(season2Migration);
+    assert.deepEqual(await wallets(), beforeSeason2Wallets);
+    const allPublicHeroes = await all("select * from shop_items where is_public and is_active and item_type='avatar'");
+    assert.equal(allPublicHeroes.length, 22, "13 Season 1 + 9 Season 2 heroes");
+    const ornaments = await all("select * from shop_items where is_public and is_active and item_type='ornament' order by required_level");
+    assert.equal(ornaments.length, 6, "6 animated wings and auras");
+    const season2Items = await all("select * from shop_items where item_key in ('eq_depart_leo','eq_depart_toby','eq_depart_ollie_chef','eq_enquete_nora','eq_enquete_milo','eq_studio_yuki','eq_studio_sora','eq_aurore_vega','eq_aurore_griff','eq_depart_ailes_encre','eq_enquete_ailes_cuivre','eq_studio_aura_electrique','eq_studio_ailes_phenix','eq_aurore_ailes_aurore','eq_aurore_ailes_astral','eq_depart_cafe','eq_enquete_serre','eq_studio_toits_neon','eq_aurore_citadelle','eq_enquete_eclair_cuivre','eq_depart_verbes','eq_enquete_chef_etoile','eq_studio_as_lexique','eq_studio_maitre_temps','eq_aurore_chasseur_aurores','eq_aurore_legende_tamise')");
+    assert.equal(season2Items.length, 26);
+    for (const item of season2Items) {
+      assert.ok(!/[–—]/.test(item.name) && !/[–—]/.test(item.description ?? ""), `no en/em dash in ${item.item_key}`);
+      assert.ok(!/\p{Extended_Pictographic}/u.test(item.name + (item.description ?? "")), `no emoji in ${item.item_key}`);
+      if (item.image_url) {
+        const file = fs.readFileSync(path.join(root, "public", item.image_url));
+        assert.equal(file.toString("ascii", 8, 12), "WEBP", item.item_key);
+      }
+      if (item.item_type === "avatar") {
+        const slug = item.image_url.match(/^\/art\/personnages\/([a-z0-9-]+)-visage\.webp$/)?.[1];
+        assert.ok(slug, item.item_key);
+        for (const asset of [
+          `public/art/personnages/${slug}-silhouette.webp`,
+          `public/essais/word-run/art/heroes/${slug}-cycle.webp`,
+          `public/essais/word-run/art/heroes/${slug}-run.webp`,
+          `public/essais/word-run/art/heroes/${slug}-jump.webp`,
+          `public/essais/word-run/art/heroes/${slug}-slide.webp`,
+        ]) {
+          const buf = fs.readFileSync(path.join(root, asset));
+          assert.equal(buf.toString("ascii", 8, 12), "WEBP", asset);
+        }
+      }
+    }
+    for (const role of ["anon", "authenticated"]) {
+      assert.equal((await row("select has_function_privilege($1,'equip_shop_item(uuid,uuid,text)','execute') as allowed", [role])).allowed, false);
+    }
+    await db.exec("set role service_role");
+    const inkWings = await id("eq_depart_ailes_encre");
+    const astralWings = await id("eq_aurore_ailes_astral");
+    const leoHero = await id("eq_depart_leo");
+    await db.query("update profiles set level=3, gold=100 where id=$1", [newcomer]);
+    assert.equal((await buy(newcomer, inkWings)).result.success, false, "Level 4 required for ink wings");
+    assert.equal((await equip(newcomer, "ornament", inkWings)).result.success, false);
+    assert.equal((await equip(newcomer, "ornament", leoHero)).result.success, false, "Type mismatch rejected");
+    await db.query("update profiles set level=4, gold=45 where id=$1", [newcomer]);
+    assert.equal((await buy(newcomer, inkWings)).result.newGold, 0);
+    assert.equal((await equip(newcomer, "ornament", inkWings)).result.success, true);
+    const equippedWithWings = await row("select equipped_avatar_id, equipped_ornament_id from user_equipped_items where user_id=$1", [newcomer]);
+    assert.deepEqual(equippedWithWings, { equipped_avatar_id: ollie, equipped_ornament_id: inkWings });
+    assert.equal((await equip(newcomer, "ornament", null)).result.success, true);
+    assert.equal((await row("select equipped_ornament_id from user_equipped_items where user_id=$1", [newcomer])).equipped_ornament_id, null);
+    await db.query("update profiles set level=20, gold=195 where id=$1", [newcomer]);
+    assert.equal((await buy(newcomer, astralWings)).result.newGold, 0);
+    assert.equal((await equip(newcomer, "ornament", astralWings)).result.success, true);
+    console.log("PASS 22 characters, 6 animated wings/auras, Season 2 items, ornament slot, Ollie recruitment, level and gold gates, original receipts, earned album titles and legacy defaults.");
   } finally {
     await db.close();
   }

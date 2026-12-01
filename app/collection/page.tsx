@@ -56,7 +56,7 @@ export default async function CollectionPage({ searchParams }: { searchParams: P
       <section className="collection-cover">
         <div className="collection-intro">
           <h1>Recrute ton <span>équipe d’aventure</span></h1>
-          <p>Maya et Sam t’attendent sur les quais. Gagne de l’expérience et de l’or pour recruter d’autres héros, choisir le décor de ta carte et piloter de nouveaux vaisseaux dans Lexicon Blaster.</p>
+          <p>Maya et Sam t’attendent sur les quais. Gagne de l’expérience et de l’or pour recruter de nouveaux héros, équiper des ailes animées, choisir le décor de ta carte et piloter tes vaisseaux dans Lexicon Blaster.</p>
           <div className="collection-cover-actions">
             <a className="eq-btn eq-btn-gold" href="#personnages">Rencontrer les personnages</a>
             <a className="collection-text-link" href="#albums">Explorer les albums</a>

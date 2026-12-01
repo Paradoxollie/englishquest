@@ -89,6 +89,7 @@ const HEROES = [
     ring: "#f6c332",
     featured: true,
     isQuadruped: true,
+    noCycle: true,
     quipsOk: ["Woof! Best cup ever!", "Tail-wagging brew!"],
     quipsSlip: ["Woof-whoa!", "Paws slipping!"],
   },
@@ -157,6 +158,108 @@ const HEROES = [
     featured: false,
     quipsOk: ["Piping hot!", "Fiery speed!"],
     quipsSlip: ["Watch the claws!", "Whoa!"],
+  },
+  {
+    id: "leo",
+    name: "Léo",
+    roleFr: "Skateur des Quais",
+    roleEn: "Quays Skater",
+    accent: "#1d4ed8",
+    ring: "#facc15",
+    featured: true,
+    quipsOk: ["Kickflip delivery!", "Rolling hot!"],
+    quipsSlip: ["Whoa, wheel wobble!", "Watch the ramp!"],
+  },
+  {
+    id: "toby",
+    name: "Toby",
+    roleFr: "Renard Messager",
+    roleEn: "Fox Courier",
+    accent: "#c2410c",
+    ring: "#fbbf24",
+    featured: true,
+    isQuadruped: true,
+    quipsOk: ["Special delivery!", "Swift as a fox!"],
+    quipsSlip: ["Tail spin!", "Mind the papers!"],
+  },
+  {
+    id: "ollie-chef",
+    name: "Ollie Maître-Chef",
+    roleFr: "Chef Étoilé",
+    roleEn: "Head Chef",
+    accent: "#b91c1c",
+    ring: "#fde047",
+    featured: true,
+    isQuadruped: true,
+    quipsOk: ["Five-star woof!", "Chef's special!"],
+    quipsSlip: ["Hold my toque!", "Slippery sauce!"],
+  },
+  {
+    id: "nora",
+    name: "Nora",
+    roleFr: "Apothicaire",
+    roleEn: "Greenhouse Alchemist",
+    accent: "#15803d",
+    ring: "#86efac",
+    featured: false,
+    quipsOk: ["Freshly brewed!", "Botanical perfection!"],
+    quipsSlip: ["Careful with the herbs!", "Puddle alert!"],
+  },
+  {
+    id: "milo",
+    name: "Milo",
+    roleFr: "Gardien des Lettres",
+    roleEn: "Golden Quill",
+    accent: "#b45309",
+    ring: "#fde047",
+    featured: false,
+    quipsOk: ["Written to perfection!", "Top marks!"],
+    quipsSlip: ["Mind the ink!", "Steady nib!"],
+  },
+  {
+    id: "yuki",
+    name: "Yuki",
+    roleFr: "Chouette des Archives",
+    roleEn: "Archive Owl",
+    accent: "#475569",
+    ring: "#fbbf24",
+    featured: false,
+    quipsOk: ["Hoo-ray! Served!", "Wise choice!"],
+    quipsSlip: ["Ruffled feathers!", "Hold the lantern!"],
+  },
+  {
+    id: "sora",
+    name: "Sora",
+    roleFr: "Aviatrice des Toits",
+    roleEn: "Rooftop Aviator",
+    accent: "#dc2626",
+    ring: "#e2e8f0",
+    featured: false,
+    quipsOk: ["Cleared for service!", "Sky-high speed!"],
+    quipsSlip: ["Rough landing!", "Crosswind!"],
+  },
+  {
+    id: "vega",
+    name: "Vega",
+    roleFr: "Capitaine Céleste",
+    roleEn: "Star Captain",
+    accent: "#1e3a8a",
+    ring: "#fcd34d",
+    featured: false,
+    quipsOk: ["Stars aligned!", "Smooth sailing!"],
+    quipsSlip: ["Charting a detour!", "Hold the helm!"],
+  },
+  {
+    id: "griff",
+    name: "Griff",
+    roleFr: "Griffon Royal",
+    roleEn: "Royal Griffin",
+    accent: "#a16207",
+    ring: "#fde68a",
+    featured: false,
+    isQuadruped: true,
+    quipsOk: ["Royal banquet ready!", "Noble speed!"],
+    quipsSlip: ["Steady talons!", "Whoa there!"],
   },
 ];
 const HEROES_BY_ID = Object.fromEntries(HEROES.map((h) => [h.id, h]));
@@ -4385,7 +4488,7 @@ function createBrewRenderer(canvas, artMap) {
   }
 
   function getStride(id) {
-    if (reduceMotion || HEROES_BY_ID[id]?.isQuadruped) return null;
+    if (reduceMotion || HEROES_BY_ID[id]?.noCycle) return null;
     return getImg(`motion-${id}`);
   }
 
@@ -5706,7 +5809,7 @@ function createBrewRenderer(canvas, artMap) {
     const heroMeta = HEROES_BY_ID[state.heroId] || { ring: "#f6c332" };
     const sprite = getImg(`hero-${state.heroId}`);
     const stride = getStride(state.heroId);
-    const targetH = heroMeta.isQuadruped ? 52 : 92;
+    const targetH = heroMeta.noCycle ? 52 : 92;
 
     if (p.facingX > 0.18) lastFacingSign = 1;
     else if (p.facingX < -0.18) lastFacingSign = -1;

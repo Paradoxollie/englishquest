@@ -80,9 +80,9 @@ html[data-theme="dark"] .collection-roster .eq-btn-ghost { --pro-primary: var(--
 .collection-scene { position: relative; isolation: isolate; aspect-ratio: 1.97; min-height: 13rem; margin: 0; overflow: hidden; background: #192843; }
 .collection-scene:not(.is-flight) { aspect-ratio: 1.8; }
 .collection-scene-backdrop { object-fit: cover; }
-.collection-scene-title { position: absolute; bottom: 6%; right: 4%; max-width: 42%; overflow-wrap: anywhere; border: 2px solid #172033; padding: .3rem .6rem; border-radius: 3px; background: #ffcf48; color: #172033; font: 750 clamp(.79rem,1.4vw,1.05rem)/1.2 var(--font-display); }
-.collection-scene figcaption { position: absolute; top: .65rem; right: .65rem; font-size: .76rem; font-weight: 650; background: #101e34; color: #fff; border: 1px solid #9aa5b9; border-radius: 99px; padding: .22rem .6rem; }
-.collection-scene.is-flight, .piece-ship_skin .collection-thumbnail { background-color: #131f38; background-image: radial-gradient(circle at 28% 22%,#f7daa3 1px,transparent 2px), radial-gradient(circle at 75% 61%,#a9c7de 1px,transparent 2px), radial-gradient(ellipse at 42% 85%,#264562,transparent 64%); background-size: 5.4rem 4.6rem,3.6rem 5rem,cover; }
+.collection-scene-title { position: absolute; z-index: 3; bottom: 6%; right: 4%; max-width: 42%; overflow-wrap: anywhere; border: 2px solid #172033; padding: .3rem .6rem; border-radius: 3px; background: #ffcf48; color: #172033; font: 750 clamp(.79rem,1.4vw,1.05rem)/1.2 var(--font-display); }
+.collection-scene figcaption { position: absolute; z-index: 3; top: .65rem; right: .65rem; font-size: .76rem; font-weight: 650; background: #101e34; color: #fff; border: 1px solid #9aa5b9; border-radius: 99px; padding: .22rem .6rem; }
+.collection-scene.is-flight, .piece-ship_skin .collection-thumbnail, .piece-ornament .collection-thumbnail { background-color: #131f38; background-image: radial-gradient(circle at 28% 22%,#f7daa3 1px,transparent 2px), radial-gradient(circle at 75% 61%,#a9c7de 1px,transparent 2px), radial-gradient(ellipse at 42% 85%,#264562,transparent 64%); background-size: 5.4rem 4.6rem,3.6rem 5rem,cover; }
 .collection-flight-sprite { position: absolute; width: 28%; height: 70%; top: 15%; left: 36%; }
 .collection-flight-sprite img, .piece-ship_skin .collection-thumbnail img { object-fit: contain; }
 .collection-item-details { align-content: center; padding: clamp(1rem,2.2vw,2.15rem); }

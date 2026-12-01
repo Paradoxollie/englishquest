@@ -88,7 +88,7 @@ export function createBrewRenderer(canvas, artMap) {
   }
 
   function getStride(id) {
-    if (reduceMotion || HEROES_BY_ID[id]?.isQuadruped) return null;
+    if (reduceMotion || HEROES_BY_ID[id]?.noCycle) return null;
     return getImg(`motion-${id}`);
   }
 
@@ -1409,7 +1409,7 @@ export function createBrewRenderer(canvas, artMap) {
     const heroMeta = HEROES_BY_ID[state.heroId] || { ring: "#f6c332" };
     const sprite = getImg(`hero-${state.heroId}`);
     const stride = getStride(state.heroId);
-    const targetH = heroMeta.isQuadruped ? 52 : 92;
+    const targetH = heroMeta.noCycle ? 52 : 92;
 
     if (p.facingX > 0.18) lastFacingSign = 1;
     else if (p.facingX < -0.18) lastFacingSign = -1;

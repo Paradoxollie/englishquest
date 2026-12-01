@@ -221,6 +221,7 @@ export function GameLeaderboard({
                     <LeaderboardAvatar
                       equippedAvatar={entry.equipped_avatar ?? null}
                       equippedBackground={entry.equipped_background ?? null}
+                      equippedOrnament={entry.equipped_ornament ?? null}
                       size={compact ? 36 : 48}
                     />
                   </span>

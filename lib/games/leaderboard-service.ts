@@ -34,6 +34,7 @@ export interface PublicLeaderboardEntry {
   equipped_avatar?: ShopItem | null;
   equipped_background?: ShopItem | null;
   equipped_title?: ShopItem | null;
+  equipped_ornament?: ShopItem | null;
 }
 
 type ScoreRow = {
@@ -47,7 +48,13 @@ type EquippedItemRow = {
   equipped_avatar?: ShopItem | ShopItem[] | null;
   equipped_background?: ShopItem | ShopItem[] | null;
   equipped_title?: ShopItem | ShopItem[] | null;
+  equipped_ornament?: ShopItem | ShopItem[] | null;
 };
+
+function isMissingOrnamentSchema(error: { code?: string; message?: string } | null) {
+  if (!error) return false;
+  return error.code === "PGRST200" || error.code === "42703" || Boolean(error.message?.includes("equipped_ornament_id"));
+}
 
 function createEmptyResult<TKey extends string>(
   buckets: readonly LeaderboardBucket<TKey>[]
@@ -178,7 +185,7 @@ async function computeBucketRanking<TKey extends string>({
     return { totalPlayers, entries: [], personalBest, myRank };
   }
 
-  const [{ data: profiles, error: profilesError }, { data: equippedItems, error: equippedError }] =
+  const [{ data: profiles, error: profilesError }, initialEquipped] =
     await Promise.all([
       adminClient.from("profiles").select("id, username").in("id", userIds),
       adminClient
@@ -188,11 +195,25 @@ async function computeBucketRanking<TKey extends string>({
             user_id,
             equipped_avatar:shop_items!equipped_avatar_id(*),
             equipped_background:shop_items!equipped_background_id(*),
-            equipped_title:shop_items!equipped_title_id(*)
+            equipped_title:shop_items!equipped_title_id(*),
+            equipped_ornament:shop_items!equipped_ornament_id(*)
           `
         )
         .in("user_id", userIds),
     ]);
+  const { data: equippedItems, error: equippedError } = isMissingOrnamentSchema(initialEquipped.error)
+    ? await adminClient
+        .from("user_equipped_items")
+        .select(
+          `
+            user_id,
+            equipped_avatar:shop_items!equipped_avatar_id(*),
+            equipped_background:shop_items!equipped_background_id(*),
+            equipped_title:shop_items!equipped_title_id(*)
+          `
+        )
+        .in("user_id", userIds)
+    : initialEquipped;
 
   if (profilesError) {
     console.error(`[leaderboard] Unable to fetch profiles for "${slug}" (${bucket.key})`, profilesError);
@@ -204,7 +225,7 @@ async function computeBucketRanking<TKey extends string>({
   const profileMap = new Map((profiles || []).map((profile) => [profile.id, profile.username]));
   const equippedMap = new Map<
     string,
-    { avatar?: ShopItem | null; background?: ShopItem | null; title?: ShopItem | null }
+    { avatar?: ShopItem | null; background?: ShopItem | null; title?: ShopItem | null; ornament?: ShopItem | null }
   >();
 
   for (const item of (equippedItems || []) as EquippedItemRow[]) {
@@ -212,6 +233,7 @@ async function computeBucketRanking<TKey extends string>({
       avatar: leaderboardItem(item.equipped_avatar),
       background: leaderboardItem(item.equipped_background),
       title: leaderboardItem(item.equipped_title),
+      ornament: leaderboardItem(item.equipped_ornament),
     });
   }
 
@@ -229,6 +251,7 @@ async function computeBucketRanking<TKey extends string>({
         equipped_avatar: equipped?.avatar || null,
         equipped_background: equipped?.background || null,
         equipped_title: equipped?.title || null,
+        equipped_ornament: equipped?.ornament || null,
       };
     })
     .sort((a, b) => (scoreOrder === "asc" ? a.best_score - b.best_score : b.best_score - a.best_score))

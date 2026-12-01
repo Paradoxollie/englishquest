@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CharacterCardArt, CharacterFigure } from "@/components/rewards/character-art";
+import { OrnamentArt } from "@/components/rewards/ornament-art";
 import { compareCharacterProgression, DEFAULT_CHARACTER_FACE } from "@/lib/shop/characters";
 import { formatGold } from "@/lib/shop/format-gold";
 import { getAlbumProgress, isCollectionItemAvailable } from "@/lib/shop/collection";
@@ -19,7 +20,13 @@ type GalleryProps = {
   initialCharacterId?: string;
 };
 
-const labels: Record<ShopItemType, string> = { avatar: "Personnage", title: "Titre", background: "Décor", ship_skin: "Vaisseau" };
+const labels: Record<ShopItemType, string> = {
+  avatar: "Personnage",
+  title: "Titre",
+  background: "Décor",
+  ship_skin: "Vaisseau",
+  ornament: "Ailes & Aura",
+};
 
 function PieceImage({ item, sizes, className }: { item?: ShopItem; sizes: string; className?: string }) {
   if (!item?.image_url) return null;
@@ -35,6 +42,7 @@ export function AlbumGallery({ pieces, ownedIds, player, signedIn, initialCharac
   const [selected, setSelected] = useState(initial ?? characters[0] ?? pieces[0]);
   const [portrait, setPortrait] = useState(initial ?? characters[0]);
   const [backdrop, setBackdrop] = useState(pieces.find(item => item.item_type === "background"));
+  const [ornament, setOrnament] = useState<ShopItem | undefined>(() => pieces.find(item => item.item_type === "ornament"));
   const [title, setTitle] = useState(pieces.find(item => item.item_type === "title" && !item.is_collection_reward));
   const own = new Set(ownedIds);
   const progress = getAlbumProgress(pieces, own, player?.level ?? 0, selected.collection_key ?? "");
@@ -59,6 +67,7 @@ export function AlbumGallery({ pieces, ownedIds, player, signedIn, initialCharac
       window.history.replaceState(null, "", url);
     }
     if (piece.item_type === "background") setBackdrop(piece);
+    if (piece.item_type === "ornament") setOrnament(piece);
     if (piece.item_type === "title") setTitle(piece);
     const preview = fitting.current;
     if (preview && window.matchMedia("(max-width: 700px)").matches && preview.getBoundingClientRect().top < 0) {
@@ -80,6 +89,7 @@ export function AlbumGallery({ pieces, ownedIds, player, signedIn, initialCharac
           ) : (
             <>
               <PieceImage item={backdrop} className="collection-scene-backdrop" sizes="(max-width: 700px) 93vw, 55vw" />
+              {ornament && <OrnamentArt item={ornament} variant="scene" eager />}
               <CharacterFigure face={portrait?.image_url ?? DEFAULT_CHARACTER_FACE} eager />
               {title && <span className="collection-scene-title">{title.name}</span>}
             </>
@@ -118,7 +128,13 @@ export function AlbumGallery({ pieces, ownedIds, player, signedIn, initialCharac
         {accessories.map(item => (
           <button type="button" key={item.id} className={`collection-piece piece-${item.item_type}`} aria-pressed={selected.id === item.id} onClick={() => tryPiece(item)}>
             <span aria-hidden="true" className={`collection-thumbnail${item.is_collection_reward ? " is-trophy" : ""}`}>
-              {item.image_url ? <PieceImage item={item} sizes="(max-width: 500px) 40vw, 165px" /> : <span className="collection-nameplate">{item.name}</span>}
+              {item.item_type === "ornament" && item.image_url ? (
+                <OrnamentArt item={item} variant="tile" />
+              ) : item.image_url ? (
+                <PieceImage item={item} sizes="(max-width: 500px) 40vw, 165px" />
+              ) : (
+                <span className="collection-nameplate">{item.name}</span>
+              )}
             </span>
             <span className="collection-piece-copy">
               <small>{item.is_collection_reward ? "Album complet" : labels[item.item_type]}</small>

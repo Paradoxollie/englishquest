@@ -19,18 +19,32 @@ function joinedItem(value: ShopItem | ShopItem[] | null | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
+function isMissingOrnamentSchema(error: { code?: string; message?: string } | null) {
+  if (!error) return false;
+  return error.code === "PGRST200" || error.code === "42703" || Boolean(error.message?.includes("equipped_ornament_id"));
+}
+
 export async function loadProfileCollection(userId: string): Promise<ProfileCollection> {
   const db = createSupabaseAdminClient();
-  const [catalogue, ownership, worn] = await Promise.all([
+  const [catalogue, ownership, initialWorn] = await Promise.all([
     db.from("shop_items").select(fields).eq("is_public", true).eq("is_active", true),
     db.from("user_items").select(`shop_item_id,item:shop_items(${fields})`).eq("user_id", userId),
     db.from("user_equipped_items").select(`
       avatar:shop_items!equipped_avatar_id(${fields}),
       background:shop_items!equipped_background_id(${fields}),
       title:shop_items!equipped_title_id(${fields}),
-      ship_skin:shop_items!equipped_ship_skin_id(${fields})
+      ship_skin:shop_items!equipped_ship_skin_id(${fields}),
+      ornament:shop_items!equipped_ornament_id(${fields})
     `).eq("user_id", userId).maybeSingle(),
   ]);
+  const worn = isMissingOrnamentSchema(initialWorn.error)
+    ? await db.from("user_equipped_items").select(`
+        avatar:shop_items!equipped_avatar_id(${fields}),
+        background:shop_items!equipped_background_id(${fields}),
+        title:shop_items!equipped_title_id(${fields}),
+        ship_skin:shop_items!equipped_ship_skin_id(${fields})
+      `).eq("user_id", userId).maybeSingle()
+    : initialWorn;
   const items = new Map<string, ShopItem>();
   const byKey = new Map<string, ShopItem>();
   for (const item of catalogue.data ?? []) {
@@ -51,9 +65,10 @@ export async function loadProfileCollection(userId: string): Promise<ProfileColl
       items.set(item.id, item);
     }
   }
-  const equipment: Equipment = { avatar: null, background: null, title: null, ship_skin: null };
+  const equipment: Equipment = { avatar: null, background: null, title: null, ship_skin: null, ornament: null };
+  const wornRow = worn.data as Partial<Record<ShopItemType, ShopItem | ShopItem[] | null>> | null;
   for (const type of Object.keys(equipment) as ShopItemType[]) {
-    const item = currentEdition(joinedItem(worn.data?.[type]));
+    const item = currentEdition(joinedItem(wornRow?.[type]));
     if (item) {
       equipment[type] = item.id;
       items.set(item.id, item);

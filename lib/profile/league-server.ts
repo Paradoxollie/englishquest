@@ -11,6 +11,7 @@ export type LeagueEntry = LeagueStanding & {
   avatar: ShopItem | null;
   background: ShopItem | null;
   title: ShopItem | null;
+  ornament: ShopItem | null;
 };
 
 export type WeeklyLeague = {
@@ -30,7 +31,13 @@ type EquippedRow = {
   equipped_avatar?: ShopItem | ShopItem[] | null;
   equipped_background?: ShopItem | ShopItem[] | null;
   equipped_title?: ShopItem | ShopItem[] | null;
+  equipped_ornament?: ShopItem | ShopItem[] | null;
 };
+
+function isMissingOrnamentSchema(error: { code?: string; message?: string } | null) {
+  if (!error) return false;
+  return error.code === "PGRST200" || error.code === "42703" || Boolean(error.message?.includes("equipped_ornament_id"));
+}
 
 function isMissingFunction(error: { code?: string; message?: string } | null) {
   return Boolean(error && (error.code === "PGRST202" || error.code === "42883" || error.code === "42P01"));
@@ -77,7 +84,7 @@ export async function getWeeklyLeague(
     const equipped = new Map<string, EquippedRow>();
 
     if (withProfiles && ids.length > 0) {
-      const [profilesResult, equippedResult] = await Promise.all([
+      const [profilesResult, initialEquippedResult] = await Promise.all([
         admin.from("profiles").select("id, username").in("id", ids),
         admin
           .from("user_equipped_items")
@@ -86,11 +93,25 @@ export async function getWeeklyLeague(
               user_id,
               equipped_avatar:shop_items!equipped_avatar_id(*),
               equipped_background:shop_items!equipped_background_id(*),
-              equipped_title:shop_items!equipped_title_id(*)
+              equipped_title:shop_items!equipped_title_id(*),
+              equipped_ornament:shop_items!equipped_ornament_id(*)
             `
           )
           .in("user_id", ids),
       ]);
+      const equippedResult = isMissingOrnamentSchema(initialEquippedResult.error)
+        ? await admin
+            .from("user_equipped_items")
+            .select(
+              `
+                user_id,
+                equipped_avatar:shop_items!equipped_avatar_id(*),
+                equipped_background:shop_items!equipped_background_id(*),
+                equipped_title:shop_items!equipped_title_id(*)
+              `
+            )
+            .in("user_id", ids)
+        : initialEquippedResult;
       if (profilesResult.error) console.error("[league] profiles", profilesResult.error);
       if (equippedResult.error) console.error("[league] equipped items", equippedResult.error);
       for (const row of (profilesResult.data ?? []) as Array<{ id: string; username: string | null }>) {
@@ -109,6 +130,7 @@ export async function getWeeklyLeague(
         avatar: leaderboardItem(items?.equipped_avatar),
         background: leaderboardItem(items?.equipped_background),
         title: leaderboardItem(items?.equipped_title),
+        ornament: leaderboardItem(items?.equipped_ornament),
       };
     };
 

@@ -1,5 +1,6 @@
 import type { ShopItem } from "@/types/shop";
 import { CharacterFace } from "@/components/rewards/character-face";
+import { OrnamentArt } from "@/components/rewards/ornament-art";
 import { characterFaceUrl } from "@/lib/shop/characters";
 
 const THEME_COLORS: Record<string, string> = {
@@ -21,13 +22,16 @@ function themeColor(theme: string | null | undefined) {
 export function LeaderboardAvatar({
   equippedAvatar,
   equippedBackground,
+  equippedOrnament,
   size = 40,
 }: {
   equippedAvatar?: ShopItem | null;
   equippedBackground?: ShopItem | null;
+  equippedOrnament?: ShopItem | null;
   size?: number;
 }) {
   const background = equippedBackground ?? null;
+  const ornament = equippedOrnament?.image_url ? equippedOrnament : null;
   const style: React.CSSProperties = {
     width: size,
     height: size,
@@ -39,7 +43,14 @@ export function LeaderboardAvatar({
   };
 
   return (
-    <span className="eq-avatar" style={style} data-backdrop={Boolean(background?.image_url || background?.color_theme) || undefined} aria-hidden="true">
+    <span
+      className="eq-avatar"
+      style={style}
+      data-backdrop={Boolean(background?.image_url || background?.color_theme) || undefined}
+      data-ornament={Boolean(ornament) || undefined}
+      aria-hidden="true"
+    >
+      {ornament && <OrnamentArt item={ornament} variant="avatar" />}
       <CharacterFace src={characterFaceUrl(equippedAvatar)} size={size} />
     </span>
   );

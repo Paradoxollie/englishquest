@@ -2,6 +2,14 @@
 
 **Mise à jour du mardi 1er décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Collection Saison 2, ailes animées et 9 nouveaux héros jouables — 1er décembre 2026
+
+Toutes les illustrations générées pour la Saison 2 ont été optimisées en WebP (`9,45 Mo` au total pour `164` fichiers, PNG bruts exclus de Git) et intégrées de bout en bout :
+- **9 nouveaux héros jouables** (`Léo`, `Toby`, `Ollie Maître-Chef`, `Nora`, `Milo`, `Yuki`, `Sora`, `Vega`, `Griff`) portant le casting officiel de `13` à `22` personnages : silhouettes, portraits et cycles de course articulés 32 images (`8 × 4`, saut et glissade inclus) branchés dans **Word Run** (client + replay anti-triche) et **Brewmaster** (`232` visuels vérifiés).
+- **Système Ailes & Auras animées (`ornament`)** : 6 pièces (*Ailes Plume et Encre*, *Ailes de Cuivre*, *Aura Électrique*, *Ailes Phénix Solaire*, *Ailes Aurore Boréale*, *Ailes et Halo Astral*) animées en CSS GPU à 60 FPS (battement séparé gauche/droite, halo astral en lévitation, aura électrique rotative, respect de `prefers-reduced-motion`) sur la carte de profil, le portrait d’en-tête, la galerie `/collection`, la boutique admin et tous les classements (ligue hebdomadaire + jeux).
+- **4 décors** (*Le café du port*, *La serre des potions*, *Les toits néon*, *La citadelle des nuages*), **1 vaisseau** (*Éclair de Cuivre*, jouable dans *Lexicon Blaster*) et **6 titres gratuits de paliers** (*Terreur des Verbes*, *Chef Étoilé de Londres*, *As du Lexique*, *Maître du Temps*, *Chasseur d’Aurores*, *Légende de la Tamise*).
+- **Compatibilité zéro coupure** : les requêtes de profil, ligue et classements basculent proprement sans erreur tant que les deux migrations SQL en attente (`20261201131500_ollie_character.sql` et `20261201161500_season2_collection_and_wings.sql`) n’ont pas été exécutées dans Supabase. TypeScript, ESLint, les 24 suites `npm test` (dont PostgreSQL sur la Saison 2), Word Run, Brewmaster et `npm run build` passent tous à 100 %.
+
 ## Ollie sur les couvertures de Word Run et d’Inkbound Arena — 1er décembre 2026
 
 Sur les deux nouvelles couvertures, Ollie sourit en courant et sa petite cape jaune flotte derrière elle. Quelques poils brun foncé forment une marque discrète au-dessus de son œil.

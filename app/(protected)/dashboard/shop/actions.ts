@@ -9,7 +9,7 @@ import { COLLECTION_ALBUMS } from "@/lib/shop/collection";
 import { isCustomItemKey } from "@/lib/shop/visibility";
 import { isAdmin } from "@/lib/auth/roles";
 import { revalidatePath, updateTag } from "next/cache";
-import type { ShopItem } from "@/types/shop";
+import type { ShopItem, ShopItemType } from "@/types/shop";
 
 function albumFromForm(form: FormData) {
   const key = form.get("collection_key");
@@ -33,7 +33,7 @@ export interface ShopItemActionResult {
  * Get all shop items for admin dashboard (bypasses RLS)
  */
 export async function getShopItemsAction(
-  itemType: "avatar" | "title" | "background" | "ship_skin"
+  itemType: ShopItemType
 ): Promise<{ success: boolean; items?: ShopItem[]; error?: string }> {
   try {
     if (!(await isAdmin())) {
@@ -298,13 +298,13 @@ export async function createShopItemAction(
 
     const adminClient = createSupabaseAdminClient();
 
-    const itemType = formData.get("item_type") as "avatar" | "title" | "background" | "ship_skin";
+    const itemType = formData.get("item_type") as ShopItemType;
     const name = formData.get("name") as string;
     const description = formData.get("description") as string;
     const priceGold = parseInt(formData.get("price_gold") as string);
     const requiredLevel = parseInt(formData.get("required_level") as string);
 
-    if (!["avatar", "background", "ship_skin", "title"].includes(itemType) || !name.trim() || !Number.isSafeInteger(priceGold) || priceGold < 0 || !Number.isSafeInteger(requiredLevel) || requiredLevel < 1) {
+    if (!["avatar", "background", "ship_skin", "title", "ornament"].includes(itemType) || !name.trim() || !Number.isSafeInteger(priceGold) || priceGold < 0 || !Number.isSafeInteger(requiredLevel) || requiredLevel < 1) {
       return { success: false, error: "Vérifie la catégorie, le nom, le prix et le niveau." };
     }
     // Generate unique item_key

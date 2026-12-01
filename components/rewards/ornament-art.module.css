@@ -1,0 +1,254 @@
+/* Animated Dofus-style wings, auras and halos powered by 60 FPS GPU CSS transforms. */
+
+.root {
+  position: relative;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Full-scene wings behind CharacterFigure on PlayerCard & AlbumGallery */
+.scene {
+  position: absolute;
+  z-index: 1;
+  top: -3%;
+  left: 27.5%;
+  width: 58%;
+  height: 92%;
+  transform: translateX(-50%);
+}
+
+/* Shop grid tile & album thumbnail preview */
+.tile {
+  position: absolute;
+  inset: 4%;
+  z-index: 1;
+}
+
+/* Medallion wings spreading behind Profile header portrait */
+.portrait {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 174%;
+  height: 146%;
+  transform: translate(-50%, -52%);
+}
+
+/* Compact badge wings/aura inside LeaderboardAvatar */
+.avatar {
+  position: absolute;
+  inset: -4%;
+  z-index: 1;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform, filter;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Standard 2-wing split (clean 50% vertical seam) */
+.wingLeft {
+  clip-path: inset(0 50% 0 0);
+  transform-origin: 50% 48%;
+  animation: eqWingFlapLeft var(--flap-speed, 3.2s) var(--flap-ease, ease-in-out) infinite;
+}
+
+.wingRight {
+  clip-path: inset(0 0 0 50%);
+  transform-origin: 50% 48%;
+  animation: eqWingFlapRight var(--flap-speed, 3.2s) var(--flap-ease, ease-in-out) infinite;
+}
+
+/* Astral 3-layer split: floating halo top + flapping wings without clipping wingtips */
+.astralHalo {
+  clip-path: inset(0% 24% 74% 24%);
+  transform-origin: 50% 15%;
+  animation: eqHaloFloat 3.4s ease-in-out infinite;
+}
+
+.astralWingLeft {
+  clip-path: polygon(0% 0%, 24% 0%, 24% 26%, 50% 26%, 50% 100%, 0% 100%);
+  transform-origin: 50% 48%;
+  animation: eqWingFlapLeft 3.8s ease-in-out infinite;
+}
+
+.astralWingRight {
+  clip-path: polygon(76% 0%, 100% 0%, 100% 100%, 50% 100%, 50% 26%, 76% 26%);
+  transform-origin: 50% 48%;
+  animation: eqWingFlapRight 3.8s ease-in-out infinite;
+}
+
+/* Electric Studio Ring Aura: dual counter-animated glowing layers */
+.auraBack {
+  opacity: 0.56;
+  transform-origin: 50% 50%;
+  animation: eqAuraSpin 18s linear infinite;
+  filter: blur(1px) saturate(1.35);
+}
+
+.auraFront {
+  transform-origin: 50% 50%;
+  animation: eqAuraPulse 2.4s ease-in-out infinite;
+}
+
+/* Subtle per-ornament motion personality & color glow */
+.modeInk .stage {
+  --flap-speed: 3.4s;
+  --flap-angle: 6.5deg;
+  --flap-squash: 0.94;
+  animation: eqFloatGentle 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(244, 198, 92, 0.42));
+}
+
+.modeCopper .stage {
+  --flap-speed: 2.9s;
+  --flap-ease: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --flap-angle: 5.5deg;
+  --flap-squash: 0.95;
+  animation: eqFloatGentle 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(217, 132, 62, 0.46));
+}
+
+.modeElectric .stage {
+  filter: drop-shadow(0 0 8px rgba(84, 214, 255, 0.65));
+}
+
+.modePhoenix .stage {
+  --flap-speed: 2.5s;
+  --flap-angle: 8deg;
+  --flap-squash: 0.92;
+  animation: eqPhoenixGlow 2.5s ease-in-out infinite;
+}
+
+.modeAurora .stage {
+  --flap-speed: 3.7s;
+  --flap-angle: 7deg;
+  --flap-squash: 0.93;
+  animation: eqAuroraShimmer 5.2s ease-in-out infinite;
+}
+
+.modeAstral .stage {
+  --flap-angle: 6deg;
+  --flap-squash: 0.95;
+  animation: eqAstralGlow 4.4s ease-in-out infinite;
+}
+
+/* Compact badge uses a calmer glow so small icons remain legible */
+.avatar .stage {
+  filter: drop-shadow(0 0 3px rgba(255, 224, 130, 0.45));
+}
+
+@keyframes eqWingFlapLeft {
+  0%, 100% {
+    transform: rotate(calc(var(--flap-angle, 6.5deg) * -1)) scaleX(var(--flap-squash, 0.94));
+  }
+  50% {
+    transform: rotate(calc(var(--flap-angle, 6.5deg) * 0.65)) scaleX(1.02);
+  }
+}
+
+@keyframes eqWingFlapRight {
+  0%, 100% {
+    transform: rotate(var(--flap-angle, 6.5deg)) scaleX(var(--flap-squash, 0.94));
+  }
+  50% {
+    transform: rotate(calc(var(--flap-angle, 6.5deg) * -0.65)) scaleX(1.02);
+  }
+}
+
+@keyframes eqHaloFloat {
+  0%, 100% {
+    transform: translateY(1.5%) scale(0.985);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 90, 0.55));
+  }
+  50% {
+    transform: translateY(-4.5%) scale(1.03);
+    filter: drop-shadow(0 0 11px rgba(255, 228, 128, 0.95));
+  }
+}
+
+@keyframes eqFloatGentle {
+  0%, 100% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(-2.4%);
+  }
+}
+
+@keyframes eqPhoenixGlow {
+  0%, 100% {
+    transform: translateY(0%);
+    filter: drop-shadow(0 0 6px rgba(255, 138, 36, 0.55));
+  }
+  50% {
+    transform: translateY(-2.8%);
+    filter: drop-shadow(0 0 13px rgba(255, 206, 78, 0.92));
+  }
+}
+
+@keyframes eqAuroraShimmer {
+  0%, 100% {
+    transform: translateY(0%);
+    filter: drop-shadow(0 0 7px rgba(64, 228, 210, 0.58)) hue-rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-2.6%);
+    filter: drop-shadow(0 0 12px rgba(138, 174, 255, 0.85)) hue-rotate(12deg);
+  }
+}
+
+@keyframes eqAstralGlow {
+  0%, 100% {
+    transform: translateY(0%);
+    filter: drop-shadow(0 0 6px rgba(248, 206, 98, 0.5));
+  }
+  50% {
+    transform: translateY(-2%);
+    filter: drop-shadow(0 0 12px rgba(255, 225, 136, 0.86));
+  }
+}
+
+@keyframes eqAuraSpin {
+  from {
+    transform: rotate(0deg) scale(1.03);
+  }
+  to {
+    transform: rotate(360deg) scale(1.03);
+  }
+}
+
+@keyframes eqAuraPulse {
+  0%, 100% {
+    transform: scale(0.965) rotate(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.035) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .layer {
+    animation: none !important;
+  }
+  .auraBack {
+    display: none;
+  }
+}

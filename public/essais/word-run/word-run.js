@@ -869,6 +869,62 @@ const CHARACTERS = [
     face: "/art/personnages/zenith-visage.webp",
     extraAirJump: true,
   },
+  {
+    id: "leo", name: "Léo", role: "Skateur des quais",
+    perk: "Saute plus haut au deuxième saut.", accent: "#2b6cb0",
+    face: "/art/personnages/leo-visage.webp",
+    doubleJumpMul: 1.08,
+  },
+  {
+    id: "toby", name: "Toby", role: "Renard messager",
+    perk: "Attire les pièces de plus loin.", accent: "#dd6b20",
+    face: "/art/personnages/toby-visage.webp",
+    magnetRadius: 96,
+  },
+  {
+    id: "ollie-chef", name: "Ollie Maître-Chef", role: "Chef étoilé des quais",
+    perk: "Gagne 12 % de points en plus sur les défis.", accent: "#c53030",
+    face: "/art/personnages/ollie-chef-visage.webp",
+    comboMul: 1.12,
+  },
+  {
+    id: "nora", name: "Nora", role: "Apothicaire de la serre",
+    perk: "Commence la course avec un bouclier.", accent: "#2f855a",
+    face: "/art/personnages/nora-visage.webp",
+    startShield: true,
+  },
+  {
+    id: "milo", name: "Milo", role: "Gardien des lettres",
+    perk: "Gagne 15 % de points en plus sur les défis.", accent: "#d69e2e",
+    face: "/art/personnages/milo-visage.webp",
+    comboMul: 1.15,
+  },
+  {
+    id: "yuki", name: "Yuki", role: "Chouette des archives",
+    perk: "Peut enchaîner trois sauts.", accent: "#64748b",
+    face: "/art/personnages/yuki-visage.webp",
+    extraAirJump: true,
+  },
+  {
+    id: "sora", name: "Sora", role: "Aviatrice des toits",
+    perk: "Peut enchaîner trois sauts.", accent: "#e53e3e",
+    face: "/art/personnages/sora-visage.webp",
+    extraAirJump: true,
+  },
+  {
+    id: "vega", name: "Vega", role: "Capitaine céleste",
+    perk: "Attire les pièces de plus loin et gagne 10 % de bonus.", accent: "#3182ce",
+    face: "/art/personnages/vega-visage.webp",
+    comboMul: 1.1,
+    magnetRadius: 105,
+  },
+  {
+    id: "griff", name: "Griff", role: "Griffon royal",
+    perk: "Bouclier au départ et triple saut royal.", accent: "#d49b3d",
+    face: "/art/personnages/griff-visage.webp",
+    startShield: true,
+    extraAirJump: true,
+  },
 ];
 const SHOP_BOOSTS = [
   { id: "shield", name: "Bouclier", icon: "shield", cost: 15, desc: "Absorbe 1 erreur ou ennemi" },

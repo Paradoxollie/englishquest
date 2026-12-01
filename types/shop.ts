@@ -1,8 +1,8 @@
 /**
- * Types for the shop system (avatars, titles, backgrounds)
+ * Types for the shop system (avatars, titles, backgrounds, ship skins, ornaments)
  */
 
-export type ShopItemType = "avatar" | "title" | "background" | "ship_skin";
+export type ShopItemType = "avatar" | "title" | "background" | "ship_skin" | "ornament";
 
 export interface ShopItem {
   id: string;
@@ -39,12 +39,14 @@ export interface UserEquippedItems {
   equipped_title_id: string | null;
   equipped_background_id: string | null;
   equipped_ship_skin_id: string | null;
+  equipped_ornament_id?: string | null;
   updated_at: string;
   // Joined data
   equipped_avatar?: ShopItem | null;
   equipped_title?: ShopItem | null;
   equipped_background?: ShopItem | null;
   equipped_ship_skin?: ShopItem | null;
+  equipped_ornament?: ShopItem | null;
 }
 
 export interface ShopPurchaseResult {

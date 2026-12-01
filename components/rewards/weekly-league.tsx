@@ -16,7 +16,12 @@ function LeagueRow({ entry, isMe }: { entry: LeagueEntry; isMe: boolean }) {
         {entry.rank}
       </span>
       <span className="eq-board-avatar">
-        <LeaderboardAvatar equippedAvatar={entry.avatar} equippedBackground={entry.background} size={48} />
+        <LeaderboardAvatar
+          equippedAvatar={entry.avatar}
+          equippedBackground={entry.background}
+          equippedOrnament={entry.ornament}
+          size={48}
+        />
       </span>
       <span className="eq-board-name">
         <b>

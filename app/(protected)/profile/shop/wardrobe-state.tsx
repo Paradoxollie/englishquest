@@ -84,7 +84,13 @@ export function WardrobeProvider({ collection, gold, level, xp, username, userId
     <WardrobeContext.Provider value={{
       items: collection.items, ownedIds, gold: current.gold, level, xp, username,
       unavailable: collection.unavailable,
-      outfit: { avatar: itemIn("avatar"), background: itemIn("background"), title: itemIn("title"), ship_skin: itemIn("ship_skin") },
+      outfit: {
+        avatar: itemIn("avatar"),
+        background: itemIn("background"),
+        title: itemIn("title"),
+        ship_skin: itemIn("ship_skin"),
+        ornament: itemIn("ornament"),
+      },
       purchased(itemIds, newGold) {
         save({ ...current, gold: newGold, ownedIds: [...new Set([...current.ownedIds, ...itemIds])] }, "itemPurchased");
       },

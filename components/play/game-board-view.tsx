@@ -96,6 +96,7 @@ export function GameBoardView({
                 <LeaderboardAvatar
                   equippedAvatar={entry.equipped_avatar}
                   equippedBackground={entry.equipped_background}
+                  equippedOrnament={entry.equipped_ornament}
                   size={36}
                 />
               </span>

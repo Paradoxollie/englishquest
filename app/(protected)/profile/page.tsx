@@ -208,7 +208,7 @@ export default async function ProfilePage({
       </div>
 
       <ShopSection key={params.objet ?? params.categorie ?? ""} initialKey={params.objet}
-        initialCategory={params.categorie === "vaisseaux" ? "ship_skin" : "avatar"} />
+        initialCategory={params.categorie === "vaisseaux" ? "ship_skin" : params.categorie === "ailes" ? "ornament" : "avatar"} />
       <BadgesSection earned={badges.all} stats={badges.stats} />
       {badges.newlyEarned.length > 0 ? <RewardOnMount detail={{ badges: badges.newlyEarned }} /> : null}
 

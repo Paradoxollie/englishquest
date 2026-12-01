@@ -9,7 +9,7 @@ import NextImage from "next/image";
 import { COLLECTION_ALBUMS } from "@/lib/shop/collection";
 import { isCustomItemKey } from "@/lib/shop/visibility";
 import { formatGold } from "@/lib/shop/format-gold";
-import type { ShopItem } from "@/types/shop";
+import type { ShopItem, ShopItemType } from "@/types/shop";
 import { uploadShopItemImageAction, updateShopItemAction, createShopItemAction, getShopItemsAction } from "./actions";
 import { addCacheBustingIfSupabase } from "@/lib/utils/image-cache";
 import { ImageCropper } from "@/components/ui/image-cropper";
@@ -17,7 +17,7 @@ import { ImageCropper } from "@/components/ui/image-cropper";
 export function ShopItemsManager() {
   const [shopItems, setShopItems] = useState<ShopItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedType, setSelectedType] = useState<"avatar" | "title" | "background" | "ship_skin">("avatar");
+  const [selectedType, setSelectedType] = useState<ShopItemType>("avatar");
   const [editingItem, setEditingItem] = useState<ShopItem | null>(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
@@ -172,7 +172,7 @@ export function ShopItemsManager() {
       <div className="eq-card p-4">
         <div className="flex flex-wrap gap-3 items-center justify-between">
           <div className="flex flex-wrap gap-2">
-            {(["avatar", "title", "background", "ship_skin"] as const).map((type) => (
+            {(["avatar", "ornament", "title", "background", "ship_skin"] as const).map((type) => (
               <button
                 key={type}
                 type="button"
@@ -187,7 +187,15 @@ export function ShopItemsManager() {
                   selectedType === type ? "eq-btn-primary" : "eq-btn-ghost"
                 }`}
               >
-                {type === "avatar" ? "Personnages" : type === "title" ? "Titres" : type === "background" ? "Décors" : "Vaisseaux"}
+                {type === "avatar"
+                  ? "Personnages"
+                  : type === "ornament"
+                    ? "Ailes & Auras"
+                    : type === "title"
+                      ? "Titres"
+                      : type === "background"
+                        ? "Décors"
+                        : "Vaisseaux"}
               </button>
             ))}
           </div>

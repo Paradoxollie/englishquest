@@ -15,6 +15,7 @@ import { useWardrobe } from "./wardrobe-state";
 
 const categories = [
   { type: "avatar", name: "Personnages", slot: "Personnage" },
+  { type: "ornament", name: "Ailes & Auras", slot: "Ailes & Aura" },
   { type: "background", name: "Décors", slot: "Décor" },
   { type: "title", name: "Titres", slot: "Titre" },
   { type: "ship_skin", name: "Vaisseaux", slot: "Vaisseau" },

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { CharacterFigure } from "@/components/rewards/character-art";
+import { OrnamentArt } from "@/components/rewards/ornament-art";
 import { GameEmblemIcon, ShopClassArt } from "@/components/ui/game-icons";
 import { LevelIcon, TrophyIcon } from "@/components/ui/icons";
 import { DEFAULT_CHARACTER_FACE } from "@/lib/shop/characters";
@@ -12,6 +13,9 @@ import type { Outfit } from "./wardrobe-state";
 
 export function ItemArt({ item, eager = false }: { item: ShopItem; eager?: boolean }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  if (item.item_type === "ornament" && item.image_url) {
+    return <OrnamentArt item={item} variant="tile" eager={eager} />;
+  }
   if (item.image_url && item.image_url !== failedUrl) {
     // Admin uploads and the packaged illustrations share the same catalogue.
     // eslint-disable-next-line @next/next/no-img-element
@@ -44,10 +48,13 @@ function Scene({ background, defaultPrint = false }: { background: ShopItem | nu
 
 export function PlayerPortrait({ outfit }: { outfit: Outfit }) {
   return (
-    <span className="wardrobe-portrait" aria-hidden="true">
-      <Scene background={outfit.background} />
-      <span className="wardrobe-portrait-face">
-        {outfit.avatar ? <ItemArt item={outfit.avatar} eager /> : <Image src={DEFAULT_CHARACTER_FACE} width={96} height={96} alt="" />}
+    <span className={`wardrobe-portrait-wrap${outfit.ornament ? " has-ornament" : ""}`} aria-hidden="true">
+      {outfit.ornament && <OrnamentArt item={outfit.ornament} variant="portrait" eager />}
+      <span className="wardrobe-portrait">
+        <Scene background={outfit.background} />
+        <span className="wardrobe-portrait-face">
+          {outfit.avatar ? <ItemArt item={outfit.avatar} eager /> : <Image src={DEFAULT_CHARACTER_FACE} width={96} height={96} alt="" />}
+        </span>
       </span>
     </span>
   );
@@ -57,6 +64,7 @@ export function PlayerCard({ outfit, username }: { outfit: Outfit; username: str
   return (
     <div className="wardrobe-pass">
       <Scene background={outfit.background} defaultPrint />
+      {outfit.ornament && <OrnamentArt item={outfit.ornament} variant="scene" eager />}
       <CharacterFigure face={outfit.avatar ? outfit.avatar.image_url : DEFAULT_CHARACTER_FACE} eager
         fallback={outfit.avatar ? <ItemArt item={outfit.avatar} eager /> : undefined} />
       <div className="wardrobe-pass-signature">
