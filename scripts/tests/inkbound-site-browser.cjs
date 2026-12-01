@@ -58,7 +58,16 @@ async function play(page, vocabulary, mode, { connected = false, win = true, ret
       }
     });
   }
-  for (let turn = 0; turn < 100; turn++) {
+  for (let turn = 0; turn < 140; turn++) {
+    if (await game.locator("#review").isVisible()) {
+      const allCount = await game.locator("#review-all-count").innerText();
+      assert.match(allCount, /\(\d+ mots traduits\)/);
+      const next = game.locator("#continue");
+      const done = /résultat/.test(await next.innerText());
+      await next.click();
+      if (done) break;
+      continue;
+    }
     await game.locator("#battle-controls").waitFor();
     const rack = (await game.locator("#tiles button").evaluateAll(nodes=>nodes.map(n=>n.dataset.letter))).join("");
     assert.equal(rack.length,8);
@@ -75,15 +84,9 @@ async function play(page, vocabulary, mode, { connected = false, win = true, ret
         await game.locator(`#tiles [data-letter="${ch}"]:enabled`).first().click();
       }
       await game.locator("#attack").click();
-      await game.locator("#review-words").getByText(word,{exact:true}).waitFor();
     } else {
       await game.locator("#draw").click();
     }
-    const next = game.locator("#continue");
-    await next.waitFor();
-    const done = /résultat/.test(await next.innerText());
-    await next.click();
-    if (done) break;
   }
   await game.locator("#ending").waitFor();
   const finished = /Parcours terminé/.test(await game.locator("#end-progress").innerText());

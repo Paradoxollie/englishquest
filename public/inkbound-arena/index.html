@@ -13,6 +13,7 @@
 <body>
 <header class="mast"><div class="mast-inner">
   <nav aria-label="Navigation du jeu">
+    <button type="button" id="sound" aria-pressed="true">Son</button>
     <button type="button" id="comfort" aria-pressed="false">Confort</button>
     <button type="button" id="rules">Règles</button>
   </nav>
@@ -43,23 +44,27 @@
       </div>
     </div>
     <div class="combat-log">
-        <div class="turn-stats"><span>Score <b id="score">0</b></span><span>Temps <b id="timer">0:00</b></span></div>
-        <p id="threat"></p>
+      <div class="turn-stats">
+        <span>Score <b id="score">0</b></span>
+        <span>Temps <b id="timer">0:00</b></span>
+        <span id="combo-chip" class="combo-chip" hidden>Combo <b id="combo-val">×1</b></span>
+      </div>
+      <p id="threat"></p>
     </div>
     <section id="setup" class="launch-panel" aria-labelledby="setup-title">
       <div class="launch-intro">
         <h2 id="setup-title">But du jeu</h2>
-        <p>Choisis tes lettres parmi les huit tuiles pour former un mot anglais. Affaiblis le boss, puis porte le dernier coup avec un mot assez long.</p>
+        <p>Forme des mots anglais avec tes huit tuiles pour vaincre chaque boss avant qu’il ne t’épuise. Enchaîne les combos, vise les cases <b>L×2</b> et <b>MOT×2</b> et profite des tuiles bonus !</p>
       </div>
       <details class="launch-rules">
         <summary>Règles du jeu</summary>
         <ul>
-          <li>Touche les tuiles ou tape les lettres au clavier. Valide ton mot pour attaquer.</li>
-          <li>Chaque nouveau mot refusé te coûte un point de vie. Tu gardes le tirage pour corriger ton mot.</li>
-          <li>Exploite le point faible de ton adversaire. Un indice peut t’aider à trouver un mot.</li>
-          <li>Après chaque tirage, découvre d’autres mots possibles et leur sens avant de poursuivre.</li>
+          <li>Chacun son tour : chaque mot attaque le boss, puis le boss riposte. Ne laisse pas le sablier tomber à zéro, sinon il t’attaque gratuitement !</li>
+          <li>Atteins la longueur conseillée pour activer le bouclier d’Ollie, et utilise les tuiles spéciales (<b>L×2</b>, <b>🔥</b>, <b>♥+3</b>, <b>⚡</b>, <b>MOT×2</b>).</li>
+          <li>Seuls les vrais mots anglais comptent : un mot inconnu coûte 1 PV et brise ton combo.</li>
+          <li>À la fin de chaque combat, découvre les meilleurs mots que tu aurais pu former ainsi que l’intégralité du vocabulaire des tirages.</li>
         </ul>
-        <button id="setup-all-rules" type="button" class="launch-text-action">Points, bonus et commandes</button>
+        <button id="setup-all-rules" type="button" class="launch-text-action">Points, bonus arcade et commandes</button>
       </details>
       <div class="launch-settings" role="group" aria-label="Réglages de la partie">
       <fieldset class="difficulty-picker">
@@ -87,12 +92,20 @@
     </section>
     <section id="battle-controls" aria-label="Jeu de lettres" hidden>
       <div class="desk">
+        <div class="turn-clock" id="turn-clock">
+          <div class="turn-clock-head">
+            <span id="turn-clock-label">Sablier d’attaque ennemie</span>
+            <b id="turn-seconds">26s</b>
+          </div>
+          <div class="turn-track" aria-hidden="true"><div id="turn-fill"></div></div>
+        </div>
         <p class="objective" id="instruction">Compose un mot anglais.</p>
         <p id="finisher-rule"></p>
         <p id="weak-rule" hidden></p>
         <div class="play-mat">
           <div id="tiles" role="group" aria-label="Lettres du tirage"></div>
-          <p class="score-rule">Un nouveau mot refusé coûte 1 PV et jusqu’à 2 points de score.</p>
+          <p class="score-rule" id="tile-legend">4ᵉ lettre : <b>L×2</b> · 6ᵉ lettre : <b>MOT×2</b> · Mot inconnu : −1 PV.</p>
+          <p id="power-preview" class="power-preview" hidden aria-live="polite"></p>
           <div class="cast-row">
             <div id="word" aria-label="Ton mot anglais" lang="en"></div>
             <button id="erase" type="button" class="quiet" title="Effacer" aria-label="Effacer"><svg viewBox="0 0 24 18" width="22" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 2h12v14H9L2 9zM11 6l6 6m0-6-6 6"/></svg><span>Effacer</span></button>
@@ -103,7 +116,7 @@
         <div class="bonus-row"><p id="bonus"></p></div>
         <div class="tool-row">
           <button id="shuffle" type="button">Mélanger</button>
-          <button id="draw" type="button">Changer le tirage</button>
+          <button id="draw" type="button">Renouveler</button>
           <button id="hint" type="button" aria-controls="hint-text">Indice</button>
         </div>
         <p id="hint-text" role="status"></p>
@@ -111,13 +124,36 @@
       </div>
     </section>
     <section id="review" hidden aria-labelledby="review-title">
-      <div class="review-head"><h2 id="review-title" lang="en">Word review</h2><p id="review-rack" lang="en" aria-label="Lettres du tirage terminé"></p></div>
+      <div class="review-head">
+        <div>
+          <h2 id="review-title" lang="en">Word review</h2>
+          <p id="review-rack-caption" class="review-rack-caption"></p>
+        </div>
+        <p id="review-rack" lang="en" aria-label="Lettres du tirage sélectionné"></p>
+      </div>
       <p id="review-note"></p>
-      <div class="review-grid"><div><p class="group-label">Ton mot</p><ul id="review-words" aria-label="Mot joué"></ul></div>
-        <div><p class="group-label">Autres mots possibles</p><ul id="review-suggestions" aria-label="Exemples de mots et leur sens"></ul></div></div>
+      <div class="review-grid">
+        <div>
+          <p class="group-label" id="played-group-label">Tes mots sur ce combat</p>
+          <ul id="review-words" aria-label="Mots joués durant ce combat"></ul>
+        </div>
+        <div>
+          <p class="group-label">Meilleurs mots possibles</p>
+          <ul id="review-suggestions" aria-label="Meilleurs mots de vocabulaire possibles"></ul>
+        </div>
+      </div>
       <p id="mini-lesson" aria-live="polite"></p>
+      <details id="review-all-wrap" class="review-all-wrap">
+        <summary>Tout le vocabulaire possible sur ce combat <span id="review-all-count"></span></summary>
+        <p class="review-all-help">Touche n’importe quel mot pour afficher le tirage correspondant et l’ordre de ses lettres. Les mots marqués ✓ ont été joués.</p>
+        <div id="review-all-vocab" class="review-bands"></div>
+        <details id="review-dict-wrap" class="review-dict-wrap">
+          <summary>Autres mots anglais valides du dictionnaire complet <span id="review-dict-count"></span></summary>
+          <div id="review-dict-words" class="review-chip-cloud" lang="en"></div>
+        </details>
+      </details>
       <aside id="next-act" hidden><strong id="next-heading"></strong><p id="next-tactic"></p></aside>
-      <button id="continue" type="button" class="primary">Tirage suivant <span aria-hidden="true">→</span></button>
+      <button id="continue" type="button" class="primary">Acte suivant <span aria-hidden="true">→</span></button>
     </section>
     <section id="ending" hidden aria-labelledby="end-title">
       <h2 id="end-title" lang="en">Curtain Call</h2>
@@ -141,15 +177,12 @@
 </main>
 <dialog id="rules-dialog" aria-labelledby="rules-title">
   <h2 id="rules-title" lang="en">How to play</h2>
-  <p>Compose un mot anglais d’au moins deux lettres avec les huit tuiles du tirage. Touche les lettres ou tape au clavier, puis choisis <b>Lancer le mot</b>. Les lettres rares et les mots longs frappent plus fort.</p>
-  <p>Chaque boss vaincu ouvre un nouvel acte. Pour enlever son dernier point de vie, cherche un mot de la longueur indiquée sous la scène, ou plus long. Cette longueur augmente au fil des actes. Un mot trop court peut affaiblir le boss. S’il est déjà à 1 PV, ce coup rapporte zéro point.</p>
-  <p>Chaque mot accepté donne un nouveau tirage. Il peut servir une seule fois dans la partie. Un mot absent du lexique coûte 1 PV, même avec un score à zéro, et jusqu’à 2 points de score. Chaque orthographe est pénalisée une seule fois par tirage. Tant qu’il te reste de la vie, tu peux la corriger avec les mêmes lettres. À zéro PV, la partie est terminée.</p>
-  <p><b>Mélanger</b> déplace les mêmes lettres gratuitement. <b>Renouveler</b> change les lettres et déclenche une riposte immédiate.</p>
-  <p>Le compte à rebours sous la scène annonce la prochaine riposte. Si ton mot atteint la longueur indiquée au moment où le boss riposte, Ollie bloque jusqu’à deux points de dégâts.</p>
-  <p>Au fil des actes, un point faible se dévoile juste avant la riposte. En <span lang="en">Beginner</span> et <span lang="en">Intermediate</span>, utilise la lettre <b>◆</b> dans un mot d’au moins trois lettres. En <span lang="en">Advanced</span>, traduis l’indice français en t’aidant de l’initiale <b>◆</b>. Ces parades peuvent bloquer jusqu’à deux dégâts ou porter le dernier coup.</p>
-  <p>Le bilan propose trois autres mots possibles avec leur traduction. Touche un exemple pour retrouver ses lettres dans le tirage. Le chrono reste en pause jusqu’à ce que tu continues.</p>
-  <p>En solo avec un compte, l’or et l’expérience dépendent de la vie retirée aux boss. Une victoire à plein tarif rapporte 1 pièce et 15 XP en <span lang="en">Beginner</span>, 2 pièces et 25 XP en <span lang="en">Intermediate</span> ou 3 pièces et 39 XP en <span lang="en">Advanced</span>. Après cinq parties de l’arène terminées dans la journée, les XP passent au quart et l’or reprend le lendemain.</p>
-  <p>Ton meilleur score enregistré sur ton compte entre dans le classement du niveau joué.</p>
+  <p>Compose de vrais mots anglais d’au moins deux lettres avec les huit tuiles du tirage (seuls les vrais mots anglais de deux lettres sont acceptés, pas le jargon de Scrabble). Touche les lettres ou tape au clavier, puis choisis <b>Lancer le mot</b>.</p>
+  <p><b>Chacun son tour &amp; Sablier :</b> chaque fois que tu joues un mot et que le boss survit, il riposte aussitôt ! Si le sablier d’action tombe à zéro avant que tu ne joues, le boss te porte une attaque gratuite. Atteins la longueur conseillée pour qu’Ollie lève son bouclier et bloque l’attaque normale du boss.</p>
+  <p><b>Bonus Arcade &amp; Scrabble :</b> sur ton pupitre, la <b>4ᵉ case (L×2)</b> double ta 4ᵉ lettre et la <b>6ᵉ case (MOT×2)</b> double toute la puissance du mot ! Les tuiles spéciales du tirage ajoutent des effets décisifs : <b>L×2</b> (lettre doublée), <b>🔥</b> (+6 dégâts), <b>♥+3</b> (+3 PV dès 3 lettres), <b>⚡</b> (étourdit le boss ce tour-ci dès 3 lettres) et <b>MOT×2</b> (encre d’or qui double l’attaque, gagnée aussi après un mot de 6+ lettres). Enchaîne les mots de 3+ lettres sans erreur pour faire grimper ton multiplicateur <b>Combo</b> !</p>
+  <p><b>Dernier coup &amp; Point faible :</b> pour achever un boss, forme un mot de la longueur minimale indiquée sous la scène, ou exploite son point faible <b>◆</b> lorsqu’il prépare sa Furie.</p>
+  <p><b>Bilan complet en fin de combat :</b> une fois le combat terminé, le jeu récapitule tes mots, met en avant les meilleurs mots possibles et te permet de parcourir l’intégralité des mots faisables sur tous les tirages de l’acte sans en oublier aucun.</p>
+  <p>En solo avec un compte, l’or et l’expérience dépendent des dégâts infligés aux boss, et ton meilleur score entre au classement du niveau joué.</p>
   <p id="dictionary-info"></p>
   <button id="close-rules" type="button" class="primary">Fermer les règles</button>
 </dialog>

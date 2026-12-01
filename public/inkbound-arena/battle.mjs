@@ -1,53 +1,80 @@
-import { isWord } from "./lexicon.mjs";
+import { isWord, WORDS } from "./lexicon.mjs";
 import { VOCAB, TEACHING_WORDS } from "./vocab.mjs";
 
-// The same opponent can appear in any difficulty. Its timing is relative to
-// the act, so a beginner can meet every character while learning short words.
+// The same opponent can appear in any difficulty. Every boss attacks on its
+// turn ("chacun son tour") and periodically telegraphs a Surge blow.
 export const BOSS_ROSTER = [
-  { id:"moth", name:"Moth of the Rafters", arena:"The Rafters", rhythm:"flutter", attack:"Battement d’ailes", advancedDelays:[-1,0] },
-  { id:"crab", name:"Ticket Crab", arena:"Box Office", rhythm:"steady", attack:"Coup de pince", advancedDelays:[0] },
-  { id:"dragon", name:"Inkwyrm", arena:"Ink Vault", rhythm:"charge", attack:"Souffle d’encre", advancedDelays:[1] },
-  { id:"fox", name:"Newsprint Fox", arena:"The Newsroom", rhythm:"flutter", attack:"Bond du renard", advancedDelays:[0,-1] },
-  { id:"frog", name:"Playbill Frog", arena:"Playbill Pond", rhythm:"steady", attack:"Coup de langue", advancedDelays:[1,0] },
-  { id:"hedgehog", name:"Quillback Hedgehog", arena:"Writing Desk", rhythm:"steady", attack:"Pluie de piquants", advancedDelays:[0,0,1] },
-  { id:"hare", name:"Ticket Hare", arena:"Ticket Booth", rhythm:"flutter", attack:"Ruade du lièvre", advancedDelays:[0,-1,-1] },
-  { id:"bat", name:"Fanwing Bat", arena:"Fly Loft", rhythm:"flutter", attack:"Cri des cintres", advancedDelays:[-1,0,0] },
-  { id:"turtle", name:"Letterpress Turtle", arena:"Press Room", rhythm:"charge", attack:"Coup de carapace", advancedDelays:[2,0] },
-  { id:"owl", name:"Masked Owl", arena:"Mask Room", rhythm:"steady", attack:"Serres du hibou", advancedDelays:[1,0,0] },
-  { id:"octopus", name:"Inkwell Octopus", arena:"Ink Cellar", rhythm:"steady", attack:"Coup de tentacule", advancedDelays:[0,1,1] },
-  { id:"stag", name:"Marquee Stag", arena:"The Marquee", rhythm:"charge", attack:"Charge du cerf", advancedDelays:[1,0,1] },
-  { id:"serpent", name:"Ribbon Serpent", arena:"Ribbon Gallery", rhythm:"flutter", attack:"Fouet de ruban", advancedDelays:[0,0,-1] },
-  { id:"griffin", name:"Bookbinder Griffin", arena:"The Bindery", rhythm:"charge", attack:"Griffe du relieur", advancedDelays:[0,2] },
-  { id:"whale", name:"Lantern Whale", arena:"Lantern Loft", rhythm:"charge", attack:"Vague de la lanterne", advancedDelays:[2,1,0] },
+  { id:"moth", name:"Moth of the Rafters", arena:"The Rafters", rhythm:"flutter", attack:"Battement d’ailes", surgeAttack:"Tempête de poussière" },
+  { id:"crab", name:"Ticket Crab", arena:"Box Office", rhythm:"steady", attack:"Coup de pince", surgeAttack:"Cisaille de guichet" },
+  { id:"dragon", name:"Inkwyrm", arena:"Ink Vault", rhythm:"charge", attack:"Souffle d’encre", surgeAttack:"Brasier d’encre noire" },
+  { id:"fox", name:"Newsprint Fox", arena:"The Newsroom", rhythm:"flutter", attack:"Bond du renard", surgeAttack:"Embuscade des rotatives" },
+  { id:"frog", name:"Playbill Frog", arena:"Playbill Pond", rhythm:"steady", attack:"Coup de langue", surgeAttack:"Fouet d’affiche" },
+  { id:"hedgehog", name:"Quillback Hedgehog", arena:"Writing Desk", rhythm:"steady", attack:"Pluie de piquants", surgeAttack:"Salve de plumes d’acier" },
+  { id:"hare", name:"Ticket Hare", arena:"Ticket Booth", rhythm:"flutter", attack:"Ruade du lièvre", surgeAttack:"Double ruade éclair" },
+  { id:"bat", name:"Fanwing Bat", arena:"Fly Loft", rhythm:"flutter", attack:"Cri des cintres", surgeAttack:"Onde des cintres" },
+  { id:"turtle", name:"Letterpress Turtle", arena:"Press Room", rhythm:"charge", attack:"Coup de carapace", surgeAttack:"Presse de plomb" },
+  { id:"owl", name:"Masked Owl", arena:"Mask Room", rhythm:"steady", attack:"Serres du hibou", surgeAttack:"Piqué silencieux" },
+  { id:"octopus", name:"Inkwell Octopus", arena:"Ink Cellar", rhythm:"steady", attack:"Coup de tentacule", surgeAttack:"Tourbillon d’encrier" },
+  { id:"stag", name:"Marquee Stag", arena:"The Marquee", rhythm:"charge", attack:"Charge du cerf", surgeAttack:"Impact du fronton" },
+  { id:"serpent", name:"Ribbon Serpent", arena:"Ribbon Gallery", rhythm:"flutter", attack:"Fouet de ruban", surgeAttack:"Étreinte de ruban" },
+  { id:"griffin", name:"Bookbinder Griffin", arena:"The Bindery", rhythm:"charge", attack:"Griffe du relieur", surgeAttack:"Piqué du relieur" },
+  { id:"whale", name:"Lantern Whale", arena:"Lantern Loft", rhythm:"charge", attack:"Vague de la lanterne", surgeAttack:"Raz-de-marée lumineux" },
 ];
+
 const rhythms = {
-  steady:  { strength:0,  delays:[0] },
-  flutter: { strength:-1, delays:[-1,0] },
-  charge:  { strength:1,  delays:[1] },
+  flutter: { strength: 0, surgeBonus: 1, surgePeriod: 3 },
+  steady:  { strength: 0, surgeBonus: 2, surgePeriod: 3 },
+  charge:  { strength: 1, surgeBonus: 2, surgePeriod: 2 },
 };
 
 const rackSize = 8;
-function act(finishLength,goalLength,hp,hit,interval,weakness = "none") {
-  return { finishLength,goalLength,hp,hit,interval,weakness };
+export const DESK_SLOTS = Object.freeze([null, null, null, "dl", null, "dw", null, "bingo"]);
+
+export const BONUS_TYPES = Object.freeze({
+  dl:   { id:"dl",   badge:"L×2",   label:"Lettre ×2",   desc:"Double les points de cette lettre" },
+  fire: { id:"fire", badge:"🔥+6",  label:"Braise",      desc:"+6 dégâts explosifs (dès 3 lettres)" },
+  heal: { id:"heal", badge:"♥+3",   label:"Soin",        desc:"+3 PV pour la troupe (dès 3 lettres)" },
+  zap:  { id:"zap",  badge:"⚡",    label:"Éclair",      desc:"Étourdit le boss ce tour-ci (dès 3 lettres)" },
+  dw:   { id:"dw",   badge:"MOT×2", label:"Encre d’Or",  desc:"Multiplie l’attaque par 2 (dès 3 lettres)" },
+});
+
+const BONUS_PRIORITY = { dw: 5, zap: 4, fire: 3, heal: 2, dl: 1 };
+
+function act(finishLength, goalLength, hp, hit, weakness = "none") {
+  return { finishLength, goalLength, hp, hit, interval: 1, weakness };
 }
+
 const difficulties = {
-  beginner: { health:12, heal:2, acts:[
-    act(2,3,32,1,4), act(3,3,43,1,3), act(3,4,54,2,3),
-    act(4,4,66,2,2,"letter"), act(4,5,80,3,2,"letter"),
+  beginner: { health: 20, heal: 4, turnMs: 26_000, acts: [
+    act(2, 3, 42, 2),
+    act(3, 3, 58, 3),
+    act(3, 4, 78, 3),
+    act(4, 4, 100, 4, "letter"),
+    act(4, 5, 126, 4, "letter"),
   ] },
-  intermediate: { health:11, heal:2, acts:[
-    act(3,4,36,1,3), act(4,4,44,2,3,"letter"), act(4,4,54,2,2,"letter"),
-    act(4,5,64,2,2,"letter"), act(5,5,74,3,2,"letter"), act(5,5,84,3,2,"letter"),
+  intermediate: { health: 18, heal: 4, turnMs: 22_000, acts: [
+    act(3, 4, 56, 3),
+    act(4, 4, 76, 3, "letter"),
+    act(4, 4, 98, 4, "letter"),
+    act(4, 5, 122, 4, "letter"),
+    act(5, 5, 148, 5, "letter"),
+    act(5, 5, 176, 5, "letter"),
   ] },
-  advanced: { health:10, heal:1, acts:[
-    act(4,4,38,1,3), act(5,5,45,2,3,"translation"), act(5,5,54,2,3,"translation"),
-    act(5,5,63,2,2,"translation"), act(6,6,72,3,2,"translation"),
-    act(6,6,81,3,2,"translation"), act(6,6,92,3,2,"translation"),
+  advanced: { health: 16, heal: 3, turnMs: 18_000, acts: [
+    act(4, 4, 72, 3),
+    act(5, 5, 96, 4, "translation"),
+    act(5, 5, 122, 4, "translation"),
+    act(5, 5, 150, 5, "translation"),
+    act(6, 6, 188, 5, "translation"),
+    act(6, 6, 224, 6, "translation"),
+    act(6, 6, 265, 6, "translation"),
   ] },
 };
+
 export function campaignStages(difficulty) {
-  return (Object.hasOwn(difficulties,difficulty) ? difficulties[difficulty] : difficulties.beginner).acts;
+  return (Object.hasOwn(difficulties, difficulty) ? difficulties[difficulty] : difficulties.beginner).acts;
 }
+
 export const RACK_MEMORY_LIMIT = 4096;
 export const BOSS_MEMORY_LIMIT = 30;
 
@@ -55,24 +82,31 @@ function makeBosses(difficulty, rng, recentBossIds) {
   const seen = recentBossIds.slice(-BOSS_MEMORY_LIMIT);
   const remaining = [...BOSS_ROSTER];
   return campaignStages(difficulty).map(stage => {
-    // Discover the entire cast first. Then draw among its four least recently
-    // seen members, so the theatre doesn't endlessly replay the first cycle.
     const unseen = remaining.filter(boss => !seen.includes(boss.id));
-    const pool = unseen.length ? unseen : [...remaining].sort((a,b) => seen.lastIndexOf(a.id) - seen.lastIndexOf(b.id)).slice(0,4);
-    const boss = pick(pool,rng);
-    remaining.splice(remaining.indexOf(boss),1);
+    const pool = unseen.length ? unseen : [...remaining].sort((a, b) => seen.lastIndexOf(a.id) - seen.lastIndexOf(b.id)).slice(0, 4);
+    const boss = pick(pool, rng);
+    remaining.splice(remaining.indexOf(boss), 1);
     const pattern = rhythms[boss.rhythm];
-    const delays = difficulty === "advanced" ? boss.advancedDelays : pattern.delays;
-    const intervals = delays.map(delay => Math.max(1, stage.interval + delay));
-    return { ...boss, ...stage, art:boss.id, rackSize,
-      hit:Math.max(1,stage.hit+pattern.strength), interval:intervals[0], intervals };
+    const baseHit = Math.max(2, stage.hit + pattern.strength);
+    return {
+      ...boss,
+      ...stage,
+      art: boss.id,
+      rackSize,
+      hit: baseHit,
+      surgeHit: baseHit + pattern.surgeBonus,
+      surgePeriod: pattern.surgePeriod,
+      interval: 1,
+      intervals: [1],
+    };
   });
 }
 
 const points = {};
 for (const [value, letters] of [
-  [1,"AEILNORSTU"], [2,"DG"], [3,"BCMP"], [4,"FHVWY"], [5,"K"], [8,"JX"], [10,"QZ"],
+  [1, "AEILNORSTU"], [2, "DG"], [3, "BCMP"], [4, "FHVWY"], [5, "K"], [8, "JX"], [10, "QZ"],
 ]) for (const letter of letters) points[letter] = value;
+
 export function tileValue(letter) {
   return points[String(letter).toUpperCase()] ?? 0;
 }
@@ -83,6 +117,7 @@ const normalise = raw => {
 };
 const pick = (values, rng) => values[Math.floor(rng() * values.length)];
 const wordKey = word => [...word].sort().join("");
+
 function shuffle(items, rng) {
   for (let i = items.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
@@ -102,8 +137,47 @@ for (const [word, fr] of Object.entries(VOCAB)) {
   lookup.set(key, families);
   if (teaching.has(word) && word.length >= 4) anchors.push(word);
 }
-// Familiar concrete words, school verbs and descriptors give each rack at least
-// one recognisable entry point. Legal submissions still use the full dictionary.
+
+// Lazy full-lexicon index so end-of-combat review never misses any valid word.
+let fullLexiconLookup = null;
+function getFullLookup() {
+  if (fullLexiconLookup) return fullLexiconLookup;
+  fullLexiconLookup = new Map();
+  for (const word of WORDS) {
+    const key = wordKey(word);
+    const list = fullLexiconLookup.get(key);
+    if (list) list.push(word);
+    else fullLexiconLookup.set(key, [word]);
+  }
+  return fullLexiconLookup;
+}
+
+export function glossForWord(word) {
+  if (VOCAB[word]) return VOCAB[word];
+  if (word.length >= 4 && word.endsWith("S")) {
+    if (word.endsWith("IES") && VOCAB[word.slice(0, -3) + "Y"]) return VOCAB[word.slice(0, -3) + "Y"] + " (pluriel / 3e pers.)";
+    if (word.endsWith("ES") && VOCAB[word.slice(0, -2)]) return VOCAB[word.slice(0, -2)] + " (pluriel / 3e pers.)";
+    if (VOCAB[word.slice(0, -1)]) return VOCAB[word.slice(0, -1)] + " (pluriel / 3e pers.)";
+  }
+  if (word.length >= 5 && word.endsWith("ED")) {
+    if (word.endsWith("IED") && VOCAB[word.slice(0, -3) + "Y"]) return VOCAB[word.slice(0, -3) + "Y"] + " (passé)";
+    if (VOCAB[word.slice(0, -2)]) return VOCAB[word.slice(0, -2)] + " (passé)";
+    if (VOCAB[word.slice(0, -1)]) return VOCAB[word.slice(0, -1)] + " (passé)";
+  }
+  if (word.length >= 6 && word.endsWith("ING")) {
+    if (VOCAB[word.slice(0, -3)]) return VOCAB[word.slice(0, -3)] + " (forme en -ing)";
+    if (VOCAB[word.slice(0, -3) + "E"]) return VOCAB[word.slice(0, -3) + "E"] + " (forme en -ing)";
+  }
+  if (word.length >= 5 && word.endsWith("ER")) {
+    if (VOCAB[word.slice(0, -2)]) return VOCAB[word.slice(0, -2)] + " (plus… / nom)";
+    if (VOCAB[word.slice(0, -1)]) return VOCAB[word.slice(0, -1)] + " (plus… / nom)";
+  }
+  if (word.length >= 5 && word.endsWith("LY") && VOCAB[word.slice(0, -2)]) {
+    return VOCAB[word.slice(0, -2)] + " (adverbe)";
+  }
+  return "";
+}
+
 const starters = new Set(`AIR ANT ARM ART ASK BAD BAG BALL BAND BANK BAT BATH BEAN BEAR BED BEE BELL BELT BEST BIG BIKE BIRD BLUE BOAT BODY BONE BOOK BOOT BOWL BOX BOY BUS BUSY BUY
 CAKE CALL CALM CAMP CAN CAP CAR CARD CARE CAT CAVE CHAT CHEF CITY CLAP CLUB CLUE COAT COIN COLD COME COOK COOL COPY CORN COW CRAB CRY CUP CUT
 DAD DARK DATE DAY DEEP DEER DESK DIG DIRT DISH DIVE DOG DOLL DOOR DOT DOWN DRAW DROP DRUM DRY DUCK DUST EAR EAST EASY EAT EGG END EXAM EXIT EYE
@@ -118,34 +192,41 @@ RACE RAFT RAG RAIL RAIN RAN RARE RAT RATE RAW RAY READ REAL RED RENT REST RIB RI
 SACK SAD SAFE SAIL SALE SALT SAME SAND SAT SAVE SAW SAY SEA SEAL SEAT SEE SEED SELL SEND SENT SET SEW SHIP SHOE SHOP SHOW SHUT SHY SICK SIDE SIGN SILK SING SINK SIP SIT SIX SIZE SKIN SKIP SKI SKY SLIP SLOW SNOW SOAP SOCK SODA SOFA SOFT SOIL SONG SON SOON SOUP SOUR SPIN SPOT SPY STAR STAY STEP STOP SUIT SUM SUN SURE SWAN SWAP SWIM
 TAIL TAKE TALE TALK TALL TANK TAPE TAP TASK TAX TAXI TEA TEAM TEAR TEEN TELL TENT TEN TEST TEXT THIN TIDY TIE TILE TIME TINY TIN TIP TOAD TOE TOLD TONE TOOK TOOL TOP TOUR TOWN TOY TRAM TRAP TRAY TREE TRIP TRUE TUBE TUB TUG TUNA TUNE TURN TWIN TWO TYPE
 UGLY UNIT USE VASE VERY VEST VET VIEW VOTE WAIT WAKE WALK WALL WANT WARM WARN WAR WASH WAVE WAX WAY WEAK WEAR WEB WEEK WELL WENT WEST WET WIDE WIFE WIG WILD WILL WIND WING WIN WIPE WIRE WISE WISH WOLF WON WOOD WOOL WORD WORK WORM WRAP YEAR YELL YES YET YOGA ZERO ZIP ZONE ZOOM ZOO`.split(/\s+/));
+
 const anchorsByGoal = new Map();
 for (const config of Object.values(difficulties)) {
-  for (const {goalLength:goal} of config.acts) {
+  for (const { goalLength: goal } of config.acts) {
     anchorsByGoal.set(goal, anchors.filter(w => w.length >= goal && w.length < rackSize));
   }
 }
 
-// A rack of eight tiles has at most 256 submultisets. Indexing bilingual words
-// by sorted letters avoids scanning the whole dictionary on every draw.
-function translatedOptions(rack) {
+function multisetKeys(rack) {
   const counts = new Map();
   for (const letter of rack) counts.set(letter, (counts.get(letter) ?? 0) + 1);
   let keys = [""];
-  for (const [letter, count] of [...counts].sort(([a], [b]) => alphabetical(a,b))) {
-    keys = keys.flatMap(prefix => Array.from({ length:count + 1 }, (_, n) => prefix + letter.repeat(n)));
+  for (const [letter, count] of [...counts].sort(([a], [b]) => alphabetical(a, b))) {
+    keys = keys.flatMap(prefix => Array.from({ length: count + 1 }, (_, n) => prefix + letter.repeat(n)));
   }
-  return keys.flatMap(key => lookup.get(key) ?? []);
+  return keys;
 }
 
-// Identical ordering in every browser locale and during server-side replay.
-function alphabetical(a,b) {
+function translatedOptions(rack) {
+  return multisetKeys(rack).flatMap(key => lookup.get(key) ?? []);
+}
+
+function allLexiconOptions(rack) {
+  const full = getFullLookup();
+  return multisetKeys(rack).flatMap(key => full.get(key) ?? []);
+}
+
+function alphabetical(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
 const vowels = "AAAAEEEEEEIIOOOU";
 const consonants = "TTTTNNNNSSSSRRRLLLDDDGGBBPPMMCCFFHHVVWWYYKJXQZ";
 function candidate(game) {
-  let word = game.rng() < .72 ? pick(game.anchors,game.rng) : "";
+  let word = game.rng() < .72 ? pick(game.anchors, game.rng) : "";
   while (word.length < game.boss.rackSize) {
     const vowelCount = [...word].filter(ch => vowels.includes(ch)).length;
     const needsVowel = vowelCount < 2 || (vowelCount < game.boss.rackSize / 2 && game.rng() < .36);
@@ -154,15 +235,12 @@ function candidate(game) {
   return word;
 }
 
-// A mark must have two short translated plays. At least one can actually
-// finish below the normal length on this act.
 function weakLetters(words, finishLength) {
   const candidates = words.filter(w => w.length >= 3 && w.length <= 4);
   const shorter = candidates.filter(w => w.length < finishLength);
   return [...new Set(shorter.join(""))].filter(ch => candidates.filter(w => w.includes(ch)).length >= 2);
 }
 
-// These short words have a clear classroom gloss that doesn't spell out the answer.
 const recallWords = new Set(`ANT BAG BALL BEAN BEAR BED BEE BELL BELT BIKE BIRD BOAT BODY BOOK BOOT BOWL BOY
 CAKE CAP CAR CAT CAVE COAT COIN COW CRAB CUP DEER DESK DOG DOLL DOOR DRUM DUST EAR EGG EYE FACE FARM
 FISH FOG FOOT FORK FOX FROG FUR GIFT GIRL GOAT HAIR HAND HAT HEAD HEN HILL HIVE HOLE HOOK HOUR HUT
@@ -172,9 +250,47 @@ RAIN RAKE RING ROAD ROOF ROOM ROPE RUG SALT SAND SEA SEAT SEED SHOE SHOP SKIN SK
 SOUP STAR STEM SUN SWAN TAIL TAPE TASK TEA TENT TIE TOAD TOE TOOL TOWN TOY TRAY TREE TUNA VET WALL WAND
 WASP WAX WEED WING WOLF WOOD WOOL WORM ZIP`.split(/\s+/));
 
+export function isBossSurge(game) {
+  return game.turn > 0 && game.turn % game.boss.surgePeriod === 0;
+}
+
+export function currentBossThreat(game) {
+  const surge = isBossSurge(game);
+  return {
+    surge,
+    attackName: surge ? game.boss.surgeAttack : game.boss.attack,
+    damage: surge ? game.boss.surgeHit : game.boss.hit,
+  };
+}
+
+function assignArcadeBonuses(tiles, game) {
+  const indices = tiles.map((_, i) => i);
+  shuffle(indices, game.rng);
+  const needHeal = game.playerHp <= Math.max(6, Math.floor(game.maxPlayerHp * 0.65));
+  const basePool = needHeal
+    ? ["dl", "heal", "heal", "fire", "zap"]
+    : ["dl", "dl", "fire", "fire", "zap", "heal"];
+
+  let cursor = 0;
+  // Reward earned from a 5+ or 6+ letter word on the previous turn.
+  if (game.pendingBonus && cursor < indices.length) {
+    tiles[indices[cursor++]].bonus = game.pendingBonus;
+    game.pendingBonus = null;
+  }
+
+  // Every rack has at least 1 arcade tile, with a 42% chance for a 2nd arcade tile.
+  const count = 1 + (game.rng() < 0.42 ? 1 : 0);
+  for (let n = 0; n < count && cursor < indices.length; n++) {
+    const roll = game.rng();
+    const kind = roll < 0.09 ? "dw" : pick(basePool, game.rng);
+    tiles[indices[cursor++]].bonus = kind;
+  }
+}
+
 function drawRack(game) {
   let selected = null;
   game.anchors = anchorsByGoal.get(game.boss.goalLength);
+  const surgeTurn = isBossSurge(game);
   function tryRack(rack) {
     const key = wordKey(rack);
     if (game.rackKeys.has(key) || game.recentKeys.has(key)) return false;
@@ -188,8 +304,8 @@ function drawRack(game) {
     if (useful.filter(w => w.length <= 4).length < 2) return false;
     if (useful.filter(w => w.length >= game.boss.goalLength).length < 2) return false;
     let marks = [], clues = [];
-    if (game.boss.weakness !== "none" && game.untilCounter === 1) {
-      marks = weakLetters(useful,game.boss.finishLength);
+    if (game.boss.weakness !== "none" && surgeTurn) {
+      marks = weakLetters(useful, game.boss.finishLength);
       if (!marks.length) return false;
       if (game.boss.weakness === "translation") {
         clues = useful.filter(w => recallWords.has(w) && marks.includes(w[0]));
@@ -201,130 +317,369 @@ function drawRack(game) {
   }
   let qualified = false;
   for (let n = 0; n < 96 && !qualified; n++) qualified = tryRack(candidate(game));
-  // Even a constant RNG or an extended classroom session can exhaust the random
-  // attempts. Explore short extensions lazily. Apply exactly the same guarantees.
   if (!selected) {
     function extend(stem, start = 0) {
       if (stem.length === game.boss.rackSize) return tryRack(stem);
       for (let i = start; i < rescueLetters.length; i++) {
-        if (extend(stem + rescueLetters[i],i)) return true;
+        if (extend(stem + rescueLetters[i], i)) return true;
       }
       return false;
     }
     const rescueLetters = "ESATINORLUDCMPHBGFYKWVJXZQ";
-    const byLength = [...game.anchors].sort((a,b) => b.length - a.length);
+    const byLength = [...game.anchors].sort((a, b) => b.length - a.length);
     byLength.some(stem => extend(stem));
   }
   if (!selected) throw new Error("Aucun nouveau tirage dans le lexique.");
   game.rackKeys.add(wordKey(selected.rack));
   const letters = shuffle([...selected.rack], game.rng);
-  game.tiles = letters.map((letter, id) => ({ id, letter, value:tileValue(letter) }));
+  game.tiles = letters.map((letter, id) => ({ id, letter, value: tileValue(letter), bonus: null }));
+  assignArcadeBonuses(game.tiles, game);
   game.rack = letters.join("");
   const seen = selected.clues.filter(w => game.seenSuggestions.has(w));
-  game.clueWord = selected.clues.length ? pick(seen.length ? seen : selected.clues,game.rng) : "";
-  game.weakLetter = game.clueWord ? game.clueWord[0] : selected.marks.length ? pick(selected.marks,game.rng) : "";
+  game.clueWord = selected.clues.length ? pick(seen.length ? seen : selected.clues, game.rng) : "";
+  game.weakLetter = game.clueWord ? game.clueWord[0] : selected.marks.length ? pick(selected.marks, game.rng) : "";
   game.rackWords = selected.words;
   game.found = [];
   game.turnWords = 0;
   game.triedMisses = new Set();
   const length = game.boss.goalLength;
-  game.objective = { id:"length", minLength:length, label:length + " lettres ou plus", description:"+2 points pour un mot d’au moins " + length + " lettres." };
+  game.objective = {
+    id: "length",
+    minLength: length,
+    label: length + " lettres ou plus",
+    description: "+2 en attaque et bouclier d’Ollie dès " + length + " lettres.",
+  };
+  game.actRacks.push({
+    turn: game.turn,
+    rack: game.rack,
+    tiles: game.tiles.map(t => ({ ...t })),
+    words: [...selected.words],
+    weakLetter: game.weakLetter,
+    clueWord: game.clueWord,
+    playedWord: null,
+    points: 0,
+    damage: 0,
+  });
 }
 
 export function createRun({ rng = Math.random, difficulty = "beginner", recentRackKeys = [], recentSuggestions = [], recentBossIds = [] } = {}) {
-  if (!Object.hasOwn(difficulties,difficulty)) difficulty = "beginner";
+  if (!Object.hasOwn(difficulties, difficulty)) difficulty = "beginner";
   const config = difficulties[difficulty];
-  const bosses = makeBosses(difficulty,rng,recentBossIds);
+  const bosses = makeBosses(difficulty, rng, recentBossIds);
   const game = {
-    rng, difficulty, bosses, bossIndex:0, boss:bosses[0], bossHp:bosses[0].hp,
-    maxPlayerHp:config.health, playerHp:config.health, healBetween:config.heal, counterBeat:0, untilCounter:bosses[0].interval,
-    recentKeys:new Set(recentRackKeys.slice(-RACK_MEMORY_LIMIT)),
-    turn:1, turnWords:0, score:0, scorePenalties:0, usedWords:new Set(), rackKeys:new Set(),
-    status:"playing", bossesCleared:0, history:[], seenSuggestions:new Set(recentSuggestions.slice(-96)),
+    rng,
+    difficulty,
+    bosses,
+    bossIndex: 0,
+    boss: bosses[0],
+    bossHp: bosses[0].hp,
+    maxPlayerHp: config.health,
+    playerHp: config.health,
+    healBetween: config.heal,
+    turnDurationMs: config.turnMs,
+    counterBeat: 0,
+    untilCounter: 1,
+    combo: 0,
+    maxCombo: 0,
+    pendingBonus: null,
+    recentKeys: new Set(recentRackKeys.slice(-RACK_MEMORY_LIMIT)),
+    turn: 1,
+    turnWords: 0,
+    score: 0,
+    scorePenalties: 0,
+    usedWords: new Set(),
+    rackKeys: new Set(),
+    actRacks: [],
+    status: "playing",
+    bossesCleared: 0,
+    history: [],
+    seenSuggestions: new Set(recentSuggestions.slice(-96)),
   };
   drawRack(game);
   return game;
 }
 
-function canForm(rack, word) {
-  let letters = rack;
+export function resolveTilesForWord(tiles, word) {
+  const pool = [...tiles].sort((a, b) => (BONUS_PRIORITY[b.bonus] ?? 0) - (BONUS_PRIORITY[a.bonus] ?? 0) || a.id - b.id);
+  const used = new Set();
+  const chosen = [];
   for (const ch of word) {
-    if (!letters.includes(ch)) return false;
-    letters = letters.replace(ch, "");
+    const match = pool.find(t => t.letter === ch && !used.has(t.id));
+    if (!match) return null;
+    used.add(match.id);
+    chosen.push(match);
   }
-  return true;
+  return chosen;
 }
 
 export function availableHints(game) {
   return game.rackWords.filter(word => !game.usedWords.has(word)).sort((a, b) =>
-    Number(teaching.has(b)) - Number(teaching.has(a)) || a.length - b.length || alphabetical(a,b));
+    Number(teaching.has(b)) - Number(teaching.has(a)) || a.length - b.length || alphabetical(a, b));
 }
 
 const functionWords = new Set(("A AN AM ARE AS AT BE BEEN BEING BY DID DO DOES HAD HAS HAVE HE HER HERS HIM HIS I IF IN INTO IS IT ITS ME MY OF ON OR OUR OURS SHE SO THAT THE THEIR THEM THEN THERE THESE THEY THIS THOSE TO US WAS WE WERE WHO WHY WITH YOU YOUR YOURS " +
   "AH AHA AHEM AW EH ER EW HA HEY HI HM HMM HO HUH OH OK OKAY OOH OOPS OW UH UM YEAH YEP YO YUP").split(" "));
+
 function reviewPriority(word) {
   if (word.length < 3 || functionWords.has(word)) return 0;
   return teaching.has(word) ? 3 : 2;
 }
-function glossLength(word) {
-  return VOCAB[word].trim().split(/\s+/).length;
+
+function estimateBaseWordScore(word) {
+  const base = 2 + word.length;
+  const rare = [...word].reduce((sum, ch) => sum + tileValue(ch) - 1, 0);
+  const slot4 = word.length >= 4 ? tileValue(word[3]) + 2 : 0;
+  const len = Math.max(0, word.length - 4) * 2;
+  const mult = word.length >= 6 ? 2 : 1;
+  return (base + rare + slot4 + len) * mult;
 }
 
-function reviewRack(game, finisherBlocked = false) {
-  const possible = availableHints(game);
-  const examples = new Set();
-  // Among words taught at the same level, a short French gloss is easier to read on the result card.
-  const ranked = [...possible].sort((a,b) =>
-    reviewPriority(b) - reviewPriority(a) || glossLength(a) - glossLength(b) || a.length - b.length || alphabetical(a,b));
-  function select(pool, chooseLengths) {
-    const options = ranked.filter(w => pool(w) && !examples.has(w));
-    if (chooseLengths) {
-      const bands = [w => w.length === 3, w => w.length === 4 || w.length === 5, w => w.length >= Math.max(5,game.boss.goalLength)];
-      for (const band of bands) {
-        if (examples.size === 3) return;
-        const word = options.find(w => !examples.has(w) && band(w));
-        if (word) examples.add(word);
+// End-of-combat full review: highlights the best words AND lists every single
+// valid word across all racks seen during the boss fight so nothing is missed.
+function buildCombatReview(game, finisherBlocked = false) {
+  const racks = game.actRacks.map((r, idx) => ({
+    index: idx,
+    turn: r.turn,
+    rack: r.rack,
+    tiles: r.tiles,
+    weakLetter: r.weakLetter,
+    clueWord: r.clueWord,
+    playedWord: r.playedWord,
+    points: r.points,
+    damage: r.damage,
+  }));
+
+  const playedList = game.actRacks
+    .filter(r => r.playedWord)
+    .map(r => ({
+      word: r.playedWord,
+      fr: glossForWord(r.playedWord),
+      points: r.points,
+      damage: r.damage,
+      rackIndex: game.actRacks.indexOf(r),
+    }));
+  const playedSet = new Set(playedList.map(p => p.word));
+
+  const vocabMap = new Map();
+  const otherMap = new Map();
+
+  game.actRacks.forEach((r, rackIndex) => {
+    const allWordsOnRack = allLexiconOptions(r.rack);
+    for (const word of allWordsOnRack) {
+      const fr = glossForWord(word);
+      const score = estimateBaseWordScore(word);
+      const played = playedSet.has(word);
+      if (fr) {
+        const prev = vocabMap.get(word);
+        if (!prev || (!prev.clueMatch && r.clueWord === word)) {
+          vocabMap.set(word, {
+            word,
+            fr,
+            score,
+            played,
+            rackIndex,
+            priority: VOCAB[word] ? reviewPriority(word) : 1,
+            clueMatch: r.clueWord === word,
+          });
+        }
+      } else if (!otherMap.has(word)) {
+        otherMap.set(word, { word, fr: "", score, played, rackIndex });
       }
     }
-    const missingLongExample = chooseLengths && examples.size < 3;
-    if (missingLongExample) {
-      const next = options.find(w => !examples.has(w) && w.length >= 4);
-      if (next) examples.add(next);
-    }
-    for (const word of options) {
-      if (examples.size === 3) break;
-      examples.add(word);
+  });
+
+  const allVocab = [...vocabMap.values()].sort((a, b) =>
+    b.word.length - a.word.length ||
+    b.score - a.score ||
+    b.priority - a.priority ||
+    alphabetical(a.word, b.word)
+  );
+
+  const otherValidWords = [...otherMap.values()].sort((a, b) =>
+    b.word.length - a.word.length ||
+    b.score - a.score ||
+    alphabetical(a.word, b.word)
+  );
+
+  // Pick up to 6 best unplayed vocabulary gems to spotlight at the top.
+  const missedVocab = allVocab.filter(entry => !entry.played);
+  const topCandidates = [...missedVocab].sort((a, b) =>
+    Number(b.clueMatch) - Number(a.clueMatch) ||
+    (b.priority >= 2 ? 1 : 0) - (a.priority >= 2 ? 1 : 0) ||
+    b.word.length - a.word.length ||
+    b.score - a.score ||
+    alphabetical(a.word, b.word)
+  );
+
+  const suggestions = [];
+  const picked = new Set();
+  // Ensure clueWord or finisher examples appear first if missed.
+  for (const entry of topCandidates) {
+    if (entry.clueMatch && suggestions.length < 6) {
+      suggestions.push(entry);
+      picked.add(entry.word);
     }
   }
-  if (game.clueWord && !game.found.some(w => hitsWeakPoint(w,game))) examples.add(game.clueWord);
-  if (finisherBlocked && !examples.size) {
-    const finishers = ranked.filter(w => w.length >= game.boss.finishLength || hitsWeakPoint(w,game));
-    const example = finishers.find(w => teaching.has(w) && !game.seenSuggestions.has(w)) ?? finishers[0];
-    if (example) examples.add(example);
+  if (finisherBlocked) {
+    const finisher = topCandidates.find(e => !picked.has(e.word) && e.word.length >= game.boss.finishLength);
+    if (finisher) {
+      suggestions.push(finisher);
+      picked.add(finisher.word);
+    }
   }
-  // Two-letter plays and interjections score normally. Keep classroom examples
-  // for less obvious, translatable vocabulary whenever the rack permits it.
-  const fresh = word => !game.seenSuggestions.has(word);
-  select(w => fresh(w) && reviewPriority(w) >= 2,true);
-  if (examples.size < 3) select(w => reviewPriority(w) >= 2,false);
-  if (examples.size < 3) select(fresh,false);
-  if (examples.size < 3) select(() => true,false);
-  for (const word of examples) game.seenSuggestions.add(word);
-  return { rack:game.rack, found:[...game.found], suggestions:[...examples].map(word => ({ word, fr:VOCAB[word] })) };
+  for (const entry of topCandidates) {
+    if (suggestions.length >= 6) break;
+    if (!picked.has(entry.word) && entry.word.length >= 3) {
+      suggestions.push(entry);
+      picked.add(entry.word);
+    }
+  }
+  for (const entry of topCandidates) {
+    if (suggestions.length >= 6) break;
+    if (!picked.has(entry.word)) {
+      suggestions.push(entry);
+      picked.add(entry.word);
+    }
+  }
+
+  for (const s of suggestions) game.seenSuggestions.add(s.word);
+
+  const lastRackIdx = Math.max(0, racks.length - 1);
+  return {
+    rack: game.rack,
+    defaultRackIndex: lastRackIdx,
+    racks,
+    found: playedList.map(p => p.word),
+    played: playedList,
+    suggestions,
+    allVocab,
+    otherValidWords,
+    totalPossibleCount: allVocab.length + otherValidWords.length,
+  };
 }
 
-function endRack(game, result) {
-  result.review = reviewRack(game,result.finisherBlocked);
-  if (result.countered) {
-    result.shield = result.kind === "hit" && (result.word.length >= game.boss.goalLength || result.weakHit);
-    const strength = game.boss.hit - (result.shield ? Math.min(2,game.boss.hit) : 0);
-    result.counterDamage = Math.min(game.playerHp,strength);
-    game.playerHp -= result.counterDamage;
-    game.counterBeat = (game.counterBeat + 1) % game.boss.intervals.length;
-    game.untilCounter = game.boss.intervals[game.counterBeat];
+export function hitsWeakPoint(word, { weakLetter, clueWord }) {
+  if (clueWord) return word.length === clueWord.length && word[0] === weakLetter && VOCAB[word] === VOCAB[clueWord];
+  return Boolean(weakLetter) && word.length >= 3 && word.includes(weakLetter);
+}
+
+export function computeWordBreakdown(game, word, chosenTiles, nextCombo) {
+  const L = word.length;
+  const basePoints = 2 + L;
+  const rareBonus = chosenTiles.reduce((sum, t) => sum + t.value - 1, 0);
+  const activeBonuses = [];
+  let tileBonusPoints = 0;
+  let healAmount = 0;
+  let stunned = false;
+  let hasDwTile = false;
+  let hasFire = false;
+
+  for (const tile of chosenTiles) {
+    if (tile.bonus === "dl") {
+      tileBonusPoints += Math.max(2, tile.value);
+      activeBonuses.push("L×2 (" + tile.letter + ")");
+    } else if (tile.bonus === "fire" && L >= 3) {
+      tileBonusPoints += 6;
+      hasFire = true;
+      activeBonuses.push("🔥 +6");
+    } else if (tile.bonus === "heal" && L >= 3) {
+      tileBonusPoints += 2;
+      healAmount += 3;
+      activeBonuses.push("♥ +3 PV");
+    } else if (tile.bonus === "zap" && L >= 3) {
+      tileBonusPoints += 3;
+      stunned = true;
+      activeBonuses.push("⚡ Boss étourdi");
+    } else if (tile.bonus === "dw" && L >= 3) {
+      hasDwTile = true;
+      activeBonuses.push("Encre d’Or ×2");
+    }
   }
+
+  let slotBonusPoints = 0;
+  let slotDw = false;
+  let bingoBonus = 0;
+  if (L >= 4) {
+    slotBonusPoints += chosenTiles[3].value + 2;
+    activeBonuses.push("Case 4 L×2");
+  }
+  if (L >= 6) {
+    slotDw = true;
+    activeBonuses.push("Case 6 MOT×2");
+  }
+  if (L >= 8) {
+    bingoBonus = 15;
+    healAmount += 2;
+    activeBonuses.push("SCRABBLE ! +15");
+  }
+
+  const lengthBonus = Math.max(0, L - 4) * 2;
+  const objectiveBonus = L >= game.objective.minLength ? 2 : 0;
+  const wordMultiplier = slotDw && hasDwTile ? 2.5 : (slotDw || hasDwTile) ? 2 : 1;
+  const comboMultiplier = nextCombo <= 1 ? 1 : Math.min(1.5, Number((1 + (nextCombo - 1) * 0.12).toFixed(2)));
+  const rawPower = basePoints + rareBonus + tileBonusPoints + slotBonusPoints + lengthBonus + objectiveBonus + bingoBonus;
+  const power = Math.max(1, Math.round(rawPower * wordMultiplier * comboMultiplier));
+  const weakHit = hitsWeakPoint(word, game);
+  const shieldReady = L >= game.boss.goalLength || weakHit;
+
+  return {
+    basePoints,
+    rareBonus,
+    tileBonusPoints,
+    slotBonusPoints,
+    lengthBonus,
+    objectiveBonus,
+    bingoBonus,
+    wordMultiplier,
+    comboMultiplier,
+    combo: nextCombo,
+    power,
+    healAmount,
+    stunned,
+    hasFire,
+    weakHit,
+    shieldReady,
+    activeBonuses,
+  };
+}
+
+export function previewPower(game, tileIds) {
+  if (!game || !Array.isArray(tileIds) || tileIds.length < 2) return null;
+  const chosenTiles = tileIds.map(id => game.tiles[id]).filter(Boolean);
+  if (chosenTiles.length < 2) return null;
+  const word = chosenTiles.map(t => t.letter).join("");
+  const nextCombo = word.length >= 3 ? game.combo + 1 : 0;
+  return computeWordBreakdown(game, word, chosenTiles, nextCombo);
+}
+
+function resolveBossTurn(game, result) {
+  const threat = currentBossThreat(game);
+  result.countered = true;
+  result.bossAttackName = threat.attackName;
+  result.bossSurge = threat.surge;
+
+  if (result.stunned) {
+    result.counterDamage = 0;
+    result.shield = false;
+  } else {
+    result.shield = result.kind === "hit" && (result.word.length >= game.boss.goalLength || result.weakHit);
+    let blocked = 0;
+    if (result.shield) {
+      // Weak-point hit blocks the entire Surge; normal Ollie shield blocks standard hit (leaving 1 chip dmg on heavy Surge).
+      blocked = result.weakHit ? threat.damage : game.boss.hit;
+    }
+    const strength = Math.max(0, threat.damage - blocked);
+    result.blockedDamage = threat.damage - strength;
+    result.counterDamage = Math.min(game.playerHp, strength);
+    game.playerHp -= result.counterDamage;
+  }
+
+  game.counterBeat = (game.counterBeat + 1) % game.boss.intervals.length;
+  game.untilCounter = 1;
+
   if (game.playerHp === 0) {
     game.status = "lost";
+    result.review = buildCombatReview(game, result.finisherBlocked);
   } else {
     game.turn++;
     drawRack(game);
@@ -332,45 +687,60 @@ function endRack(game, result) {
   }
 }
 
-export function hitsWeakPoint(word,{ weakLetter, clueWord }) {
-  if (clueWord) return word.length === clueWord.length && word[0] === weakLetter && VOCAB[word] === VOCAB[clueWord];
-  return Boolean(weakLetter) && word.length >= 3 && word.includes(weakLetter);
-}
-
 export function submitWord(game, raw) {
   const word = normalise(raw);
-  const result = { kind:"invalid", word, points:0, damage:0, basePoints:0, rareBonus:0,
-    lengthBonus:0, objectiveBonus:0, comboBonus:0, power:0, counterDamage:0, countered:false,
-    shield:false, newRack:false, bossDefeated:false, finisherBlocked:false, weakHit:false, weakLetter:game.weakLetter, clueWord:game.clueWord, review:null, unknownWord:false, repeatedMiss:false, mistakeDamage:0, scorePenalty:0 };
-  if (game.status !== "playing") return { ...result, kind:"closed" };
+  const result = {
+    kind: "invalid", word, points: 0, damage: 0, basePoints: 0, rareBonus: 0,
+    tileBonusPoints: 0, slotBonusPoints: 0, lengthBonus: 0, objectiveBonus: 0,
+    wordMultiplier: 1, comboMultiplier: 1, combo: game?.combo ?? 0, power: 0,
+    healAmount: 0, healed: 0, stunned: false, hasFire: false, activeBonuses: [],
+    counterDamage: 0, blockedDamage: 0, countered: false, bossAttackName: "", bossSurge: false,
+    shield: false, newRack: false, bossDefeated: false, finisherBlocked: false,
+    weakHit: false, weakLetter: game?.weakLetter ?? "", clueWord: game?.clueWord ?? "",
+    review: null, unknownWord: false, repeatedMiss: false, mistakeDamage: 0, scorePenalty: 0,
+  };
+  if (game.status !== "playing") return { ...result, kind: "closed" };
   if (!/^[A-Z]{2,8}$/.test(word)) return result;
-  if (game.usedWords.has(word)) return { ...result, kind:"duplicate" };
-  if (!canForm(game.rack, word)) return { ...result, kind:"unavailable" };
+  if (game.usedWords.has(word)) return { ...result, kind: "duplicate" };
+  const chosenTiles = resolveTilesForWord(game.tiles, word);
+  if (!chosenTiles) return { ...result, kind: "unavailable" };
+
   if (!isWord(word)) {
     result.unknownWord = true;
     result.repeatedMiss = game.triedMisses.has(word);
     if (!result.repeatedMiss) {
       game.triedMisses.add(word);
+      game.combo = 0;
+      result.combo = 0;
       result.mistakeDamage = 1;
       game.playerHp -= result.mistakeDamage;
-      result.scorePenalty = Math.min(game.score,2);
+      result.scorePenalty = Math.min(game.score, 2);
       game.score -= result.scorePenalty;
       game.scorePenalties += result.scorePenalty;
       if (game.playerHp === 0) {
         game.status = "lost";
-        result.review = reviewRack(game);
+        result.review = buildCombatReview(game);
       }
     }
     return result;
   }
 
   result.kind = "hit";
-  result.basePoints = 2 + word.length;
-  result.rareBonus = [...word].reduce((sum, ch) => sum + tileValue(ch) - 1, 0);
-  result.lengthBonus = Math.max(0, word.length - 4) * 2;
-  result.objectiveBonus = word.length >= game.objective.minLength ? 2 : 0;
-  result.power = result.basePoints + result.rareBonus + result.lengthBonus + result.objectiveBonus;
-  result.weakHit = hitsWeakPoint(word,game);
+  const nextCombo = word.length >= 3 ? game.combo + 1 : 0;
+  game.combo = nextCombo;
+  if (game.combo > game.maxCombo) game.maxCombo = game.combo;
+
+  const breakdown = computeWordBreakdown(game, word, chosenTiles, nextCombo);
+  Object.assign(result, breakdown);
+
+  if (result.healAmount > 0 && game.playerHp < game.maxPlayerHp) {
+    result.healed = Math.min(result.healAmount, game.maxPlayerHp - game.playerHp);
+    game.playerHp += result.healed;
+  }
+
+  if (word.length >= 6) game.pendingBonus = "dw";
+  else if (word.length === 5) game.pendingBonus = pick(["fire", "zap", "heal"], game.rng);
+
   result.finisherBlocked = result.power >= game.bossHp && word.length < game.boss.finishLength && !result.weakHit;
   const availableHp = game.bossHp - (result.finisherBlocked ? 1 : 0);
   result.damage = Math.min(availableHp, result.power);
@@ -380,24 +750,57 @@ export function submitWord(game, raw) {
   game.turnWords++;
   game.usedWords.add(word);
   game.found.push(word);
-  game.history.push({ bossId:game.boss.id, turn:game.turn, word, fr:VOCAB[word] ?? "", points:result.points });
+
+  const currentActRack = game.actRacks.at(-1);
+  if (currentActRack) {
+    currentActRack.playedWord = word;
+    currentActRack.points = result.points;
+    currentActRack.damage = result.damage;
+  }
+
+  const fr = glossForWord(word);
+  game.history.push({ bossId: game.boss.id, turn: game.turn, word, fr, points: result.points, damage: result.damage });
+
   if (game.bossHp === 0) {
     result.bossDefeated = true;
-    result.review = reviewRack(game);
     game.bossesCleared++;
     game.status = game.bossIndex === game.bosses.length - 1 ? "won" : "boss-cleared";
+    result.review = buildCombatReview(game, false);
   } else {
-    game.untilCounter--;
-    result.countered = game.untilCounter === 0;
-    endRack(game,result);
+    resolveBossTurn(game, result);
   }
   return result;
 }
 
 export function redraw(game) {
-  const result = { kind:"redraw", counterDamage:0, countered:true, shield:false, newRack:false, weakHit:false, weakLetter:game.weakLetter, clueWord:game.clueWord, review:null };
-  if (game.status !== "playing") return { ...result, kind:"closed" };
-  endRack(game, result);
+  const result = {
+    kind: "redraw", counterDamage: 0, blockedDamage: 0, countered: true, shield: false,
+    stunned: false, bossAttackName: "", bossSurge: false, newRack: false,
+    weakHit: false, weakLetter: game?.weakLetter ?? "", clueWord: game?.clueWord ?? "", review: null,
+  };
+  if (game.status !== "playing") return { ...result, kind: "closed" };
+  game.combo = 0;
+  resolveBossTurn(game, result);
+  return result;
+}
+
+export function idleAttack(game) {
+  const result = {
+    kind: "timeout", counterDamage: 0, blockedDamage: 0, countered: true, shield: false,
+    stunned: false, bossAttackName: "", bossSurge: false, newRack: false,
+    weakHit: false, weakLetter: game?.weakLetter ?? "", clueWord: game?.clueWord ?? "", review: null,
+  };
+  if (game.status !== "playing") return { ...result, kind: "closed" };
+  game.combo = 0;
+  const threat = currentBossThreat(game);
+  result.bossAttackName = threat.attackName;
+  result.bossSurge = threat.surge;
+  result.counterDamage = Math.min(game.playerHp, threat.damage);
+  game.playerHp -= result.counterDamage;
+  if (game.playerHp === 0) {
+    game.status = "lost";
+    result.review = buildCombatReview(game);
+  }
   return result;
 }
 
@@ -407,8 +810,9 @@ export function nextBoss(game) {
   game.bossHp = game.boss.hp;
   game.playerHp = Math.min(game.maxPlayerHp, game.playerHp + game.healBetween);
   game.counterBeat = 0;
-  game.untilCounter = game.boss.interval;
+  game.untilCounter = 1;
   game.turn = 1;
+  game.actRacks = [];
   game.status = "playing";
   drawRack(game);
   return true;

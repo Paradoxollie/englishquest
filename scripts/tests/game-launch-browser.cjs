@@ -246,6 +246,17 @@ async function pickAlternative(settings, slug, device) {
 
 async function checkArenaTurn(page, game, device) {
   const { rejectedWords } = await import("./inkbound-mistakes.mjs");
+  const { VOCAB } = await import("../../public/inkbound-arena/vocab.mjs");
+  const { isWord } = await import("../../public/inkbound-arena/lexicon.mjs");
+  const vocabList = Object.keys(VOCAB).filter(isWord).sort((a, b) => b.length - a.length);
+  const canSpell = (word, r) => {
+    let pool = r;
+    for (const ch of word) {
+      if (!pool.includes(ch)) return false;
+      pool = pool.replace(ch, "");
+    }
+    return true;
+  };
   const frame = page.locator('iframe[title="Inkbound Arena"][data-screen="battle"]');
   await frame.waitFor();
   const board = game.locator("#artboard");
@@ -265,6 +276,17 @@ async function checkArenaTurn(page, game, device) {
   await game.locator("#attack").click();
   assert.equal(await hp.evaluate(el => el.value), lives - 1, "A second submission of the same spelling is free");
   await game.locator("#draw").click();
+  assert.ok(await hp.evaluate(el => el.value) < lives - 1, "Redraw triggers a live boss attack");
+  const used = new Set();
+  for (let step = 0; step < 14; step++) {
+    if (await game.locator("#review").isVisible()) break;
+    const curRack = await rack();
+    const valid = vocabList.find(w => !used.has(w) && canSpell(w, curRack));
+    assert.ok(valid, "Rack contains a fresh vocabulary word");
+    used.add(valid);
+    for (const ch of valid) await game.locator('#tiles button[data-letter="' + ch + '"]:enabled').first().click();
+    await game.locator("#attack").click();
+  }
   await game.locator("#review").waitFor();
   await game.locator("#continue").click();
   await frame.waitFor();

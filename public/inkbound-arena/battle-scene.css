@@ -97,6 +97,16 @@
 #stage-frame[data-fx="counter"] :is(#sam-actor,#maya-actor) {
   animation:arena-hit-troupe .49s .36s ease-out both;
 }
+#stage-frame[data-fx="stun"] img[id^="boss-"] {
+  filter:drop-shadow(0 0 8px #facc15) brightness(1.15);
+  animation:arena-stun .58s ease-out both;
+}
+#stage-frame[data-fx="stun"] #impact {
+  color:#fef08a;
+}
+#stage-frame[data-shake="true"] #artboard {
+  animation:arena-shake .36s ease-out;
+}
 #stage-frame[data-fx="clear"] img[id^="boss-"] {
   animation:arena-fold .88s .22s cubic-bezier(.28,.06,.31,1) both;
 }
@@ -161,6 +171,19 @@
   0%{transform:none}
   44%{transform:translateX(-3%) rotate(-13deg) scaleY(.83)}
   100%{transform:rotate(-8deg) scaleY(.88)}
+}
+@keyframes arena-stun {
+  0%,100%{transform:none}
+  20%{transform:translateX(-3%) rotate(-3deg)}
+  40%{transform:translateX(3%) rotate(3deg)}
+  60%{transform:translateX(-2%) rotate(-2deg)}
+  80%{transform:translateX(2%) rotate(2deg)}
+}
+@keyframes arena-shake {
+  0%,100%{transform:none}
+  25%{transform:translate(-4px, 2px)}
+  50%{transform:translate(4px, -2px)}
+  75%{transform:translate(-2px, 1px)}
 }
 @media(prefers-reduced-motion:reduce){
   #stage-frame[data-fx] #impact::before {animation:none;opacity:0}
