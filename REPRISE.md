@@ -1,6 +1,15 @@
 # Reprendre English Quest Omega
 
-**Mise à jour du lundi 30 novembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+**Mise à jour du mardi 1er décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+
+## Ménage Git et quotas gratuits Vercel / Supabase — 1er décembre 2026
+
+Le dépôt local a été recalé proprement sur `origin/main` (les chantiers locaux Voix Breeze, Echo Radio et notes de conception sont conservés sans perte dans la branche locale `wip/voix-breeze-et-echo-radio`, et les prototypes non publiés restent intacts sur le disque via `.git/info/exclude`). Les 4 branches distantes déjà fusionnées ou obsolètes (`codex/brewmaster`, `codex/atlas-cinq-mondes`, `optimise-frequentation`, `vercel/react-server-components-cve-vu-d0bode`) ainsi que les 6 anciennes branches locales fusionnées ont été supprimées.
+
+Trois gains directs sur les offres gratuites Vercel et Supabase ont été appliqués et vérifiés :
+- **Préchargements Next.js 16 filtrés** : `lib/traffic/site-visit.ts` et `proxy.ts` ignorent désormais `next-router-segment-prefetch` (qui enregistrait à tort les liens de navigation et du pied de page dans `site_visits`), et `prefetch={false}` est posé sur les liens de `AppHeader` et `SiteShell` pour éviter une dizaine d’invocations serveur inutiles par page ouverte.
+- **Cache navigateur & CDN** : `next.config.ts` active `Cache-Control: public, max-age=86400, stale-while-revalidate=604800` sur `/art/*`, `/audio/*`, `/game-ui/*`, `/inkbound-arena/*` et `/essais/*/art/*`, porte `images.minimumCacheTTL` à 31 jours (`2678400` s) et exclut `prototypes/*/art/**` et `public/**` du traçage des fonctions serveur Brewmaster et Word Run.
+- **Suite de tests backend** : `scripts/test-game-backend.cjs` a été aligné sur `brewmaster-roster` et `replayBrewmaster` (`npx tsc --noEmit`, les 24 suites `npm test`, `prototypes/brewmaster/verify.mjs`, ESLint et `npm run build` passent tous à 100 %).
 
 ## Brewmaster · personnages de la collection — 1er décembre 2026
 

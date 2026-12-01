@@ -93,7 +93,7 @@ function HeaderMenu({ state, signedIn, loading, onLogout }: {
       </button>
       <div id="eq-site-menu" className="eq-mobile-menu" hidden={!open}>
         <nav className="eq-mobile-nav" aria-label="Menu du site">
-          {links.map(link => <Link key={link.href} href={link.href} className="eq-mobile-link"
+          {links.map(link => <Link key={link.href} href={link.href} prefetch={false} className="eq-mobile-link"
             aria-current={isActivePath(pathname, link.href) ? "page" : undefined} onNavigate={() => setOpen(false)}>
             {link.label}
           </Link>)}
@@ -199,7 +199,7 @@ export function AppHeader() {
   return (
     <header className="eq-header">
       <div className="eq-container eq-header-row">
-        <Link href={homeHref} className="eq-brand" aria-label="English Quest, accueil"
+        <Link href={homeHref} prefetch={false} className="eq-brand" aria-label="English Quest, accueil"
           aria-current={isActivePath(pathname, "/") ? "page" : undefined}>
           <span className="eq-brand-mark" aria-hidden="true">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -238,6 +238,7 @@ export function AppHeader() {
             <Link
               key={link.href}
               href={link.href === "/" ? homeHref : link.href}
+              prefetch={false}
               className={link.href === "/" ? "eq-nav-link eq-nav-home" : "eq-nav-link"}
               aria-current={isActivePath(pathname, link.href) ? "page" : undefined}
             >
@@ -248,19 +249,19 @@ export function AppHeader() {
 
         <div className="eq-header-actions">
           {resolvedLoading ? <span className="eq-header-skeleton" aria-hidden="true" /> : user ? <>
-            {staff && <Link className="eq-staff-shortcut" href={staffHref}
+            {staff && <Link className="eq-staff-shortcut" href={staffHref} prefetch={false}
               aria-label={headerState.canAccessDashboard ? "Tableau de bord admin" : "Espace prof"}
               aria-current={isActivePath(pathname, staffHref) ? "page" : undefined}>
               <span className="eq-staff-short">{headerState.canAccessDashboard ? "Admin" : "Profs"}</span>
               <span className="eq-staff-full">{headerState.canAccessDashboard ? "Tableau de bord" : "Espace prof"}</span>
             </Link>}
-            <Link href="/messages" className="eq-desktop-action eq-btn eq-btn-ghost eq-btn-sm">{messagesLabel}</Link>
-            <Link href="/profile" className={`eq-profile-link${staff ? " eq-desktop-action" : ""}`} aria-label="Mon profil">
+            <Link href="/messages" prefetch={false} className="eq-desktop-action eq-btn eq-btn-ghost eq-btn-sm">{messagesLabel}</Link>
+            <Link href="/profile" prefetch={false} className={`eq-profile-link${staff ? " eq-desktop-action" : ""}`} aria-label="Mon profil">
               <ProfileRing state={headerState} /><span className="eq-profile-name">{headerState.username ?? "Profil"}</span>
             </Link>
           </> : <>
-            <Link href="/auth/login" className="eq-login-shortcut">Connexion</Link>
-            <Link href="/auth/signup" className="eq-desktop-action eq-btn eq-btn-gold eq-btn-sm">Créer un compte</Link>
+            <Link href="/auth/login" prefetch={false} className="eq-login-shortcut">Connexion</Link>
+            <Link href="/auth/signup" prefetch={false} className="eq-desktop-action eq-btn eq-btn-gold eq-btn-sm">Créer un compte</Link>
           </>}
           <HeaderMenu key={pathname} state={headerState} signedIn={!!user} loading={resolvedLoading} onLogout={handleLogout} />
         </div>

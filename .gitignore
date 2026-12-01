@@ -48,3 +48,7 @@ progress.md
 
 # worktrees des agents de code
 /.claude/
+
+# cache Python des scripts locaux
+**/__pycache__/
+*.pyc

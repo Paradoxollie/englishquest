@@ -894,6 +894,8 @@ function inDays(days) {
     }
     await visit("/play/word-run", { cookie: "eq-class-guest=fixture" });
     await visit("/play/word-run", { "sec-purpose": "prefetch" });
+    await visit("/mentions-legales", { "next-router-prefetch": "1" });
+    await visit("/confidentialite", { "next-router-segment-prefetch": "/_tree" });
     await visit("/play/word-run", { "user-agent": "Playwright" });
     await visit("/play/word-run", { "x-forwarded-for": "127.0.0.1" });
     assert.equal(requests.length, 0);

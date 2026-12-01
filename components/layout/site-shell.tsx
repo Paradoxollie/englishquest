@@ -25,15 +25,15 @@ export function SiteShell({
             </div>
           </div>
           <nav className="eq-footer-links" aria-label="Pied de page">
-            <Link href="/tous-les-cours">Cours</Link>
-            <Link href="/play">Jeux</Link>
-            <Link href="/collection">Collection</Link>
-            <Link href="/leaderboard">Classements</Link>
-            <Link href="/quest">Aventure</Link>
-            <Link href="/about">À propos</Link>
-            <Link href="/contact">Contact</Link>
-            <Link href="/mentions-legales">Mentions légales</Link>
-            <Link href="/confidentialite">Confidentialité</Link>
+            <Link href="/tous-les-cours" prefetch={false}>Cours</Link>
+            <Link href="/play" prefetch={false}>Jeux</Link>
+            <Link href="/collection" prefetch={false}>Collection</Link>
+            <Link href="/leaderboard" prefetch={false}>Classements</Link>
+            <Link href="/quest" prefetch={false}>Aventure</Link>
+            <Link href="/about" prefetch={false}>À propos</Link>
+            <Link href="/contact" prefetch={false}>Contact</Link>
+            <Link href="/mentions-legales" prefetch={false}>Mentions légales</Link>
+            <Link href="/confidentialite" prefetch={false}>Confidentialité</Link>
           </nav>
         </div>
       </footer>

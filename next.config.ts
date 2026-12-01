@@ -1,10 +1,25 @@
 import type { NextConfig } from "next";
 
+const STATIC_MEDIA_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  // Ensure that protected routes are not statically generated
-  experimental: {
-    // This helps prevent static generation of dynamic routes
+  images: {
+    formats: ["image/webp"],
+    // Garde les miniatures optimisées 31 jours sur le CDN Vercel (limite gratuite : 5 000 transformations/mois).
+    minimumCacheTTL: 2678400,
+  },
+  outputFileTracingExcludes: {
+    "/play/brewmaster": ["./prototypes/brewmaster/art/**", "./public/**"],
+    "/play/word-run": ["./prototypes/word-run/art/**", "./public/**"],
+  },
+  async headers() {
+    return [
+      { source: "/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
+      { source: "/audio/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
+      { source: "/game-ui/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
+      { source: "/inkbound-arena/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
+      { source: "/essais/:game/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
+    ];
   },
 };
 

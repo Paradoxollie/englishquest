@@ -15,12 +15,21 @@ function referrerOrigin(referrer: string | null) {
   }
 }
 
+export function isPrefetchRequest(headers: Headers) {
+  const purpose = `${headers.get("purpose") ?? ""} ${headers.get("sec-purpose") ?? ""} ${headers.get("x-purpose") ?? ""}`;
+  return Boolean(
+    headers.get("next-router-prefetch")
+    || headers.get("next-router-segment-prefetch")
+    || headers.get("x-middleware-prefetch") === "1"
+    || /prefetch/i.test(purpose)
+  );
+}
+
 export async function recordSiteVisit(headers: Headers, pathname: string, referrer: string | null) {
   const userAgent = headers.get("user-agent") || null;
   if (userAgent && AUTO_VISITOR.test(userAgent)) return "bot";
 
-  const purpose = `${headers.get("purpose") ?? ""} ${headers.get("sec-purpose") ?? ""} ${headers.get("x-purpose") ?? ""}`;
-  if (headers.get("next-router-prefetch") || headers.get("x-middleware-prefetch") === "1" || /prefetch/i.test(purpose)) {
+  if (isPrefetchRequest(headers)) {
     return "prefetch";
   }
 

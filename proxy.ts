@@ -2,7 +2,7 @@ import type { NextFetchEvent, NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { REQUEST_PATH_HEADER } from "@/lib/navigation/safe-next";
 import { forwardWithSupabaseSession } from "@/lib/supabase/refresh-session";
-import { recordSiteVisit } from "@/lib/traffic/site-visit";
+import { isPrefetchRequest, recordSiteVisit } from "@/lib/traffic/site-visit";
 
 function isLiveClassPath(pathname: string) {
   return pathname === "/rejoindre" || pathname.startsWith("/rejoindre/") || pathname.startsWith("/activite-classe/")
@@ -62,8 +62,12 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   }
   if (request.method !== "GET") return forwardPage();
 
-  // Les essais locaux et les aperçus ont leur propre audience.
-  if (process.env.VERCEL_ENV === "preview" || ["localhost", "127.0.0.1", "[::1]"].includes(request.nextUrl.hostname)) {
+  // Les essais locaux, les aperçus et les préchargements ne comptent pas comme des visites.
+  if (
+    process.env.VERCEL_ENV === "preview"
+    || ["localhost", "127.0.0.1", "[::1]"].includes(request.nextUrl.hostname)
+    || isPrefetchRequest(request.headers)
+  ) {
     return forwardPage();
   }
 
