@@ -356,6 +356,7 @@ export function GameStart({
   title,
   intro,
   rules,
+  ready,
   children,
   onStart,
   startLabel = "Jouer",
@@ -365,6 +366,7 @@ export function GameStart({
   title: string;
   intro: string;
   rules: string[];
+  ready: ReactNode;
   children?: ReactNode;
   onStart: () => void;
   startLabel?: string;
@@ -374,20 +376,26 @@ export function GameStart({
 }) {
   const introId = useId();
   return (
-    <GameStartPanel title={title} onStart={onStart} startDisabled={startDisabled}>
-      <div className="launch-intro">
-        <h2>But du jeu</h2>
-        <p id={introId}>{intro}</p>
+    <GameStartPanel title={title} onStart={onStart} startDisabled={startDisabled} className="launch-layout">
+      <div className="launch-brief">
+        <div className="launch-intro">
+          <h2>But du jeu</h2>
+          <p id={introId}>{intro}</p>
+        </div>
+        {children && <div className="launch-settings">{children}</div>}
+        <div className="launch-tools">
+          <LaunchDialog label="Règles du jeu">
+            <ul>{rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
+          </LaunchDialog>
+        </div>
       </div>
-      {children && <div className="launch-settings" role="group" aria-label="Réglages de la partie">{children}</div>}
-      <div className="launch-actions">
+      <section className="launch-ready" aria-label="Ta partie">
+        <h2>Ta partie</h2>
+        {ready}
         <GameStartButton onStart={onStart} disabled={startDisabled} scroll={startScroll} describedBy={introId}>
           {startLabel}
         </GameStartButton>
-        <LaunchDialog label="Règles du jeu">
-          <ul>{rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
-        </LaunchDialog>
-      </div>
+      </section>
     </GameStartPanel>
   );
 }

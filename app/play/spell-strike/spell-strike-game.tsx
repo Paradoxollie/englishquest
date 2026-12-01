@@ -355,10 +355,10 @@ export function SpellStrikeGame({
           "Après une erreur, tu vois ce que tu as écrit, la bonne orthographe et la règle à retenir.",
         ]}
         onStart={startGame}
+        ready={<LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} />}
       >
         <div className="launch-setting-list">
           {!hasAudio && <p className="eq-game-notice">La dictée est indisponible sur cet appareil. Tu peux jouer avec la phrase et la phonétique.</p>}
-          <LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} label="Niveau de vocabulaire" />
           <p className="launch-label">Difficulté du défi</p>
           <div className="eq-game-options" role="radiogroup" aria-label="Difficulté">
             {([1, 2, 3] as SpellDifficulty[]).map((item) => {

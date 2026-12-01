@@ -265,13 +265,13 @@ async function build() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Brewmaster · The Quest Café &amp; Lab · English Quest</title>
-  <link rel="stylesheet" href="../../game-ui/launch.css?v=3">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="../../game-ui/launch.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
   <div id="brewmaster-root"></div>
   <script>window.__BREWMASTER_ART__ = ${JSON.stringify(webMap)};</script>
-  <script src="./brewmaster.js?v=2"></script>
+  <script src="./brewmaster.js?v=3"></script>
 </body>
 </html>
 `;

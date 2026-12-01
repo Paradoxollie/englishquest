@@ -300,8 +300,8 @@ export function FlashbackGame({
             : "Tous les mots vus sont listés à la fin avec audio pour réviser.",
         ]}
         onStart={start}
+        ready={<LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} />}
       >
-        <LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} />
         <label className="flex items-center gap-2 text-sm font-semibold">
           <input type="checkbox" checked={selfPaced} onChange={event => setSelfPaced(event.target.checked)} />
           Entraînement avec corrections à mon rythme, hors classement

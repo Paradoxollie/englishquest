@@ -118,22 +118,58 @@ async function checkReadability(frame, panel) {
   assert.deepEqual(violations, [], "Text contrast and accessible controls");
   const metrics = await panel.evaluate(node => {
     const play = node.querySelector(".launch-play");
-    const standardIntro = node.querySelector(".launch-intro");
-    const modes = standardIntro ? null : node.querySelector("[role=radiogroup]");
-    const intro = standardIntro ?? modes;
-    const rules = node.querySelector(".launch-actions:has(> .launch-play) > [aria-haspopup='dialog']") ?? modes?.parentElement.querySelector("button[aria-haspopup=dialog]");
-    const settings = node.querySelector(".launch-settings");
-    const before = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const brief = node.querySelector(".launch-brief");
+    const ready = node.querySelector(".launch-ready");
+    const intro = brief.querySelector(".launch-intro, [role=radiogroup]");
+    const rules = brief.querySelector(".launch-tools button[aria-haspopup=dialog]");
+    const briefBox = brief.getBoundingClientRect();
+    const readyBox = ready.getBoundingClientRect();
+    const stacked = node.ownerDocument.documentElement.clientWidth <= 740;
     return {
-      order: before(intro, play) && (modes ? before(modes, rules) && before(rules, play) :
-        before(play, rules) && (!settings || (before(intro, settings) && before(settings, play)))),
+      order: Boolean(intro.compareDocumentPosition(rules) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+        Boolean(rules.compareDocumentPosition(play) & Node.DOCUMENT_POSITION_FOLLOWING) && ready.contains(play),
+      layout: stacked ? readyBox.top >= briefBox.bottom : readyBox.left >= briefBox.right,
       text: [intro, rules, play].map(el => parseFloat(getComputedStyle(el).fontSize)),
       playHeight: play.getBoundingClientRect().height,
     };
   });
-  assert.ok(metrics.order, "The aim, choices, Play and rules follow the same reading order");
+  assert.ok(metrics.order, "The goal and rules precede the launch controls");
+  assert.ok(metrics.layout, "The two cards are side by side on desktop and stacked on phones");
   assert.ok(metrics.text[0] >= 15 && metrics.text[1] >= 14 && metrics.text[2] >= 14, "Readable type on the main controls: " + metrics.text);
   assert.ok(metrics.playHeight >= 44, "Play has a 44px touch target: " + metrics.playHeight);
+}
+
+async function checkLevelChoices(panel, slug) {
+  const ready = panel.getByRole("region", { name: "Ta partie" });
+  await ready.getByRole("heading", { name: "Ta partie", exact: true }).waitFor();
+  const expected = { "space-lex": 7, "word-run": 7, brewmaster: 4, "echo-signal": 5, "enigma-scroll": 5,
+    "flash-translation": 5, flashback: 5, "spell-strike": 5, wordfall: 5 };
+  if (!expected[slug]) return;
+  if (slug === "wordfall") await panel.getByRole("radio", { name: /Vocabulaire/ }).click();
+  await ready.getByText("Choisis ton niveau d’anglais", { exact: true }).waitFor();
+  const chips = ready.locator("[data-level], [data-cefr]");
+  assert.equal(await chips.count(), expected[slug]);
+  const selected = chips.and(ready.locator('[aria-checked="true"], [aria-pressed="true"]'));
+  const checkActive = async () => {
+    assert.equal(await selected.count(), 1);
+    await selected.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.ok(await selected.evaluate(el => parseFloat(getComputedStyle(el, "::after").borderRightWidth) > 0),
+      "The selected level has a visible checkmark independent of color");
+  };
+  await checkActive();
+  for (const chip of await chips.all()) {
+    const box = await chip.boundingBox();
+    assert.ok(box && box.width >= 43.9 && box.height >= 43.9, "Each level is visible and finger-sized");
+  }
+  await chips.nth(1).click();
+  await checkActive();
+  assert.ok(await selected.evaluate(el => el.textContent.trim() === "A2"));
+  if (await chips.first().getAttribute("role") === "radio") {
+    await selected.press("ArrowLeft");
+    assert.ok(await selected.evaluate(el => el.textContent.trim() === "A1"));
+  } else {
+    await chips.first().click();
+  }
 }
 
 async function pickAlternative(game, settings, slug, device) {
@@ -150,9 +186,17 @@ async function pickAlternative(game, settings, slug, device) {
     const level = settings.locator('[data-level="3"]');
     await level.click();
     assert.equal(await level.getAttribute("aria-pressed"), "true");
+    await settings.getByRole("button", { name: "Comparer les niveaux" }).click();
+    const guide = game.getByRole("dialog", { name: "Les niveaux d’anglais" });
+    await guide.getByRole("row", { name: /A2\+/ }).waitFor();
+    await guide.getByRole("button", { name: "Fermer" }).click();
     const mode = settings.locator('[data-mode="letters"]');
     await mode.click();
     assert.equal(await mode.getAttribute("aria-pressed"), "true");
+    await settings.getByRole("link", { name: "Choisir mon personnage et mon lieu de départ" }).click();
+    const galleryTitle = settings.getByRole("heading", { name: "Personnage et lieu de départ" });
+    const galleryBounds = await galleryTitle.boundingBox();
+    assert.ok(galleryBounds && galleryBounds.y >= 0 && galleryBounds.y < device.height, "The crew link brings the gallery into view");
     const heroes = settings.locator("#crew-page");
     assert.ok(await heroes.isVisible(), "The character choices are visible on the launch page");
     const firstPage = await heroes.innerText();
@@ -176,6 +220,7 @@ async function pickAlternative(game, settings, slug, device) {
     assert.equal(await settings.locator(".arena-choice-art").count(), 3);
     await difficulty.check();
     assert.ok(await difficulty.isChecked());
+    assert.equal(await settings.locator("#run-difficulty").innerText(), "Intermédiaire");
     return;
   }
   if (slug === "space-lex") {
@@ -209,8 +254,8 @@ async function pickAlternative(game, settings, slug, device) {
     const chosen = ready.getByRole("button", { name: "Changer de vaisseau, Comète" });
     await chosen.waitFor();
     await chosen.and(ready.locator(":focus")).waitFor();
-    const level = ready.getByRole("combobox", { name: "Niveau d’anglais" });
-    await level.selectOption("7");
+    const level = ready.getByRole("radiogroup", { name: "Choisis ton niveau d’anglais" });
+    await level.locator('[data-level="7"]').click();
     await settings.getByRole("button", { name: "Groupes de mots" }).click();
     const extra = game.getByRole("dialog", { name: "Entraînement de la patrouille" });
     const training = extra.getByRole("group", { name: "Type de vocabulaire" });
@@ -222,9 +267,9 @@ async function pickAlternative(game, settings, slug, device) {
     await settings.getByRole("button", { name: "Groupe de départ · " + groupName }).waitFor();
     if (device.touch) return;
     await arcade.check();
-    assert.equal(await level.locator("option").count(), 5);
-    assert.equal(await level.inputValue(), "1");
-    await level.selectOption("3");
+    assert.equal(await level.getByRole("radio").count(), 5);
+    assert.equal(await level.locator('[aria-checked="true"]').getAttribute("data-level"), "1");
+    await level.locator('[data-level="3"]').click();
     return;
   }
   if (slug === "enigma-scroll") {
@@ -235,10 +280,10 @@ async function pickAlternative(game, settings, slug, device) {
     return;
   }
   if (slug === "grammar-rush") {
-    const next = settings.getByRole("group", { name: "Niveau de grammaire" }).locator('button[aria-pressed="false"]:enabled').first();
+    const next = settings.getByRole("group", { name: /niveau de grammaire/i }).locator('button[aria-pressed="false"]:enabled').first();
     if (await next.count()) {
       await next.click();
-      await settings.getByRole("group", { name: "Niveau de grammaire" }).locator('button[aria-pressed="true"]:enabled').waitFor();
+      await settings.getByRole("group", { name: /niveau de grammaire/i }).locator('button[aria-pressed="true"]:enabled').waitFor();
     }
     return;
   }
@@ -348,12 +393,9 @@ async function launch(page, slug, device) {
   }
   await closeRules.press("Enter");
   await instructions.waitFor({ state: "hidden" });
-  const settings = blaster ? panel : panel.locator(".launch-settings");
-  let selectedHero;
-  if (await settings.count()) {
-    selectedHero = await pickAlternative(game, settings, slug, device);
-  }
-  else assert.equal(slug, "grammar-rush", "The game exposes a settings section");
+  const settings = panel;
+  await checkLevelChoices(panel, slug);
+  const selectedHero = await pickAlternative(game, settings, slug, device);
   await checkFit(page, panel);
   if (frames[slug]) await checkFit(game, panel);
   const handle = await panel.elementHandle();
@@ -408,11 +450,11 @@ async function launch(page, slug, device) {
   assert.equal(await catalogueLink.isVisible(), true);
   if (slug === "space-lex") {
     await settings.getByRole("button", { name: "Changer de vaisseau, Comète" }).waitFor();
-    const level = settings.getByRole("combobox", { name: "Niveau d’anglais" });
-    assert.equal(await level.inputValue(), device.touch ? "7" : "3");
+    const level = settings.getByRole("radiogroup", { name: "Choisis ton niveau d’anglais" });
+    assert.equal(await level.locator('[aria-checked="true"]').getAttribute("data-level"), device.touch ? "7" : "3");
     assert.ok(await settings.getByRole("radio", { name: device.touch ? "Patrouille orbitale" : "Arcade classique" }).isChecked());
     await settings.getByRole("radio", { name: device.touch ? "Arcade classique" : "Patrouille orbitale" }).check();
-    assert.equal(await level.inputValue(), device.touch ? "1" : "7");
+    assert.equal(await level.locator('[aria-checked="true"]').getAttribute("data-level"), device.touch ? "1" : "7");
     await button.click();
     const ship = game.locator(device.touch ? ".eq-space-ship-img" : ".pt-plane");
     await ship.waitFor();

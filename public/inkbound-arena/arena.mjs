@@ -399,6 +399,13 @@ function enterBattle(message = "") {
   sendHeight();
 }
 
+function showSelectedChallenge() {
+  const input = document.querySelector('input[name="difficulty"]:checked');
+  const stages = campaignStages(input.value);
+  $("run-difficulty").textContent = input.closest("label").querySelector("strong").textContent;
+  $("run-challenge").textContent = `${stages.length} boss à affronter. Pour vaincre le premier, termine avec un mot d’au moins ${stages[0].finishLength} lettres.`;
+}
+
 function setup() {
   clearTimeout(attackTimer); clearTimeout(effectTimer); clearTimeout(reviewTimer); reviewTimer = null;
   screen = "setup";
@@ -407,6 +414,7 @@ function setup() {
     option.querySelector(".boss-count").textContent = stages.length + " boss";
     option.querySelector(".finish-range").textContent = "De " + stages[0].finishLength + " à " + stages[stages.length - 1].finishLength + " lettres minimum";
   }
+  showSelectedChallenge();
   $("setup").hidden = false;
   for (const id of ["battle-controls", "ending", "review"]) $(id).hidden = true;
   const frame = $("stage-frame");
@@ -424,6 +432,7 @@ function requestStart(difficulty) {
   if (screen === "ending") {
     setup();
     document.querySelector('input[name="difficulty"][value="' + difficulty + '"]').checked = true;
+    showSelectedChallenge();
   }
   requestedDifficulty = difficulty;
   runId = crypto.randomUUID();
@@ -942,6 +951,7 @@ $("erase").onclick = () => { if (selected.length) remove(selected.length - 1); }
 $("attack").onclick = attack; $("shuffle").onclick = shuffle; $("hint").onclick = hint;
 $("draw").onclick = () => { if (screen === "battle" && !reviewTimer) { startClock(); afterMove(redraw(game)); } };
 $("continue").onclick = continueFromReview;
+document.querySelector(".difficulty-picker").addEventListener("change", showSelectedChallenge);
 $("start-run").onclick = () => requestStart(document.querySelector('input[name="difficulty"]:checked').value);
 $("again").onclick = () => requestStart(game.difficulty);
 $("change-level").onclick = () => { setup(); focusPanel($("setup-title")); };

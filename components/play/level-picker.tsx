@@ -3,32 +3,29 @@
 import { useId, useRef, type KeyboardEvent } from "react";
 import { GAME_LEVELS, getGameLevelLabel, type GameLevel } from "@/lib/games/levels";
 
-/**
- * Choix du niveau de vocabulaire sur l'écran de démarrage d'un jeu.
- * Un joueur connecté voit le niveau de son chapitre en cours, qu'il peut
- * changer pour la partie ; un invité commence au niveau Débutant.
- */
-export function LevelPicker({
-  value,
-  onChange,
-  suggested,
-  label = "Niveau du vocabulaire",
-}: {
-  value: GameLevel;
-  onChange: (level: GameLevel) => void;
+type LevelPickerProps<T extends number> = {
+  value: T;
+  onChange: (level: T) => void;
   suggested: GameLevel | null;
-  label?: string;
+};
+
+export function LevelPicker(props: LevelPickerProps<GameLevel>) {
+  return <LevelChoices {...props} levels={GAME_LEVELS} />;
+}
+
+export function LevelChoices<T extends number>({ value, onChange, suggested, levels }: LevelPickerProps<T> & {
+  levels: readonly { value: T; label: string; cefr: string }[];
 }) {
   const groupRef = useRef<HTMLDivElement>(null);
   const labelId = useId();
-  const selected = GAME_LEVELS.find(level => level.value === value);
+  const selected = levels.find(level => level.value === value);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     event.preventDefault();
-    const index = GAME_LEVELS.findIndex((level) => level.value === value);
-    const next = GAME_LEVELS[(index + step + GAME_LEVELS.length) % GAME_LEVELS.length];
+    const index = levels.findIndex((level) => level.value === value);
+    const next = levels[(index + step + levels.length) % levels.length];
     onChange(next.value);
     window.requestAnimationFrame(() => {
       groupRef.current?.querySelector<HTMLButtonElement>(`[data-level="${next.value}"]`)?.focus();
@@ -37,10 +34,10 @@ export function LevelPicker({
 
   return (
     <div className="eq-level-picker">
-      <p className="eq-level-picker-label">
-        <span id={labelId}>{label}</span>
-        <span className="launch-current-level">{selected?.label}</span>
-      </p>
+      <div className="launch-level-heading">
+        <p id={labelId} className="eq-level-picker-label">Choisis ton niveau d’anglais</p>
+        {selected && <span className="launch-selection" aria-live="polite">{selected.label}</span>}
+      </div>
       <div
         ref={groupRef}
         className="eq-level-picker-row"
@@ -48,7 +45,7 @@ export function LevelPicker({
         aria-labelledby={labelId}
         onKeyDown={onKeyDown}
       >
-        {GAME_LEVELS.map((level) => {
+        {levels.map((level) => {
           const checked = level.value === value;
           return (
             <button
@@ -63,7 +60,6 @@ export function LevelPicker({
               onClick={() => onChange(level.value)}
             >
               <b>{level.cefr}</b>
-              <span>{level.label}</span>
             </button>
           );
         })}

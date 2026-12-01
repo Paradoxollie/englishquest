@@ -1664,3 +1664,21 @@ html[data-theme="dark"] .bm-order-pill.is-ordered .bm-cefr-tag {
     font-size: 13px;
   }
 }
+
+.bm-embedded .launch-ready .bm-start-level { display: grid; gap: 9px; }
+.bm-embedded .launch-ready .bm-start-level h3 { margin: 0; color: inherit; font: 700 1rem/1.35 var(--display); }
+.bm-embedded .launch-ready .bm-card { padding: 12px; color: var(--launch-ink); }
+.bm-embedded .launch-ready .bm-card h2 { font-size: 1rem; }
+.bm-embedded .launch-ready .bm-hero-grid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+.bm-embedded .launch-brief .bm-level-desc { color: var(--launch-muted); font-size: .9rem; }
+.bm-embedded .launch-brief .bm-mode-art { aspect-ratio: 1.85; max-height: 160px; }
+.bm-embedded .launch-brief .bm-mode-btn[aria-pressed="true"] strong::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  margin: 0 7px 2px 2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}

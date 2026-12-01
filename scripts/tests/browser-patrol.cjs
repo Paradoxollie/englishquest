@@ -136,11 +136,11 @@ module.exports = async function auditPatrol({ scenario, open, start, shot, asser
     await end.getByRole('button',{name:'Mot suivant'}).click();
     assert.match(await end.locator('.pt-recall small').innerText(),/Mot 2 sur/);
     await page.getByRole('button',{name:'Changer de niveau ou de mode'}).click();
-    await page.getByRole('combobox',{name:'Niveau d’anglais'}).waitFor();
+    await page.getByRole('radiogroup',{name:'Choisis ton niveau d’anglais'}).waitFor();
   });
   await scenario('blaster-patrol-long-words-and-cockpit',async page=>{
     await page.setViewportSize({width:320,height:568});await open(page,'space-lex');
-    await page.getByRole('combobox',{name:'Niveau d’anglais',exact:true}).selectOption("7");
+    await page.getByRole('radio',{name:/^B2\+/}).click();
     await page.getByRole('button',{name:'Groupes de mots',exact:true}).click();
     const training=page.getByRole('dialog',{name:'Entraînement de la patrouille'});
     await training.getByRole('group',{name:'Type de vocabulaire',exact:true}).getByRole('button',{name:'Liens logiques',exact:true}).click();

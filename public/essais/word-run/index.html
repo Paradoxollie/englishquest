@@ -7,7 +7,7 @@
   <title>Word Run · English Quest</title>
   <meta name="description" content="Dans Word Run, attrape les lettres pour épeler des mots anglais, puis traverse le passage qui complète la phrase. Choisis ton héros et ton niveau de A1 à B2+.">
   <link rel="stylesheet" href="style.css?v=15">
-  <link rel="stylesheet" href="/game-ui/launch.css?v=3">
+  <link rel="stylesheet" href="/game-ui/launch.css?v=4">
 </head>
 <body data-screen="home">
 
@@ -30,30 +30,14 @@
 
       <p id="site-start-status" role="status" hidden></p>
       <div class="welcome-layout">
-        <section class="start-panel launch-panel" aria-label="Préparer la course">
-          <div class="launch-intro">
-            <h2>But du jeu</h2>
-            <p>Attrape les lettres pour épeler des mots anglais. Quand Ollie te pose une question, saute ou glisse vers le passage qui porte ta réponse.</p>
-          </div>
-          <div class="launch-settings" role="group" aria-label="Réglages de la partie">
-          <div class="panel-block">
-            <div class="level-heading">
-              <h2>Niveau d’anglais</h2>
-              <button id="compare-levels" type="button" aria-haspopup="dialog" aria-controls="level-guide">Comparer les niveaux</button>
+        <section class="start-panel launch-panel launch-layout" aria-label="Préparer la course">
+          <div class="launch-brief">
+            <div class="launch-intro">
+              <h2>But du jeu</h2>
+              <p>Attrape les lettres pour épeler des mots anglais. Quand Ollie te pose une question, saute ou glisse vers le passage qui porte ta réponse.</p>
             </div>
-            <div id="level-grid" class="level-grid" role="group" aria-label="Niveau d’anglais" aria-describedby="level-summary">
-              <button type="button" data-level="1" class="seg-btn is-active" aria-pressed="true">A1</button>
-              <button type="button" data-level="2" class="seg-btn" aria-pressed="false">A2</button>
-              <button type="button" data-level="3" class="seg-btn" aria-pressed="false">A2+</button>
-              <button type="button" data-level="4" class="seg-btn" aria-pressed="false">B1</button>
-              <button type="button" data-level="5" class="seg-btn" aria-pressed="false">B1+</button>
-              <button type="button" data-level="6" class="seg-btn" aria-pressed="false">B2</button>
-              <button type="button" data-level="7" class="seg-btn" aria-pressed="false">B2+</button>
-            </div>
-            <p id="level-summary" aria-live="polite"></p>
-          </div>
-            <section class="panel-block" aria-labelledby="word-run-mode-title">
-              <h2 id="word-run-mode-title">Mode de jeu</h2>
+            <section class="launch-settings" aria-labelledby="word-run-mode-title">
+              <h2 id="word-run-mode-title" class="launch-label">Mode de jeu</h2>
                 <div id="mode-grid" class="mode-grid" role="group" aria-labelledby="word-run-mode-title">
                   <button type="button" data-mode="adventure" class="seg-btn is-active" aria-pressed="true">Aventure</button>
                   <button type="button" data-mode="letters" class="seg-btn" aria-pressed="false">Lettres</button>
@@ -62,47 +46,70 @@
                 </div>
                 <p id="bank-summary"></p>
             </section>
-            <div class="crew-drawer" id="crew-options">
-        <section class="poster" aria-label="Aperçu de la course">
-          <div class="paper-stage">
-            <img id="poster-backdrop" class="quays-backdrop" src="art/quays-stage.webp" width="1062" height="708" alt="">
-            <img id="hero-preview" class="hero-preview" src="art/heroes/maya-stride0.webp" width="256" height="256" alt="">
-            <canvas id="run-preview" class="hero-preview" width="256" height="256" hidden aria-hidden="true"></canvas>
-            <div class="place-picker" role="group" aria-label="Lieu de départ">
-              <button id="place-prev" type="button" aria-label="Lieu de départ précédent">‹</button>
-              <button id="place-next" type="button" aria-label="Lieu de départ suivant">›</button>
+            <div class="launch-tools">
+              <button type="button" class="launch-action" data-launch-dialog="word-run-rules" aria-haspopup="dialog" aria-controls="word-run-rules">Règles du jeu</button>
+              <button type="button" class="launch-action" data-launch-dialog="word-run-workshop" aria-haspopup="dialog" aria-controls="word-run-workshop">Atelier</button>
             </div>
           </div>
-          <div class="poster-controls">
-            <span id="place-name" aria-live="polite">Les Quais de Londres</span>
-            <button id="pose-demo" type="button" class="pose-demo">Essayer le saut</button>
-          </div>
-          <div class="player-caption" aria-live="polite">
-            <strong id="hero-badge-name">Maya</strong>
-            <span id="hero-badge-perk">Bonus de combo de 15 %</span>
-          </div>
-        </section>
-          <div class="panel-block">
-            <div class="crew-heading">
-              <h2>Personnage</h2>
-              <div class="crew-pages" aria-label="Pages de personnages">
-                <button id="crew-prev" type="button" aria-label="Personnages précédents">‹</button>
-                <span id="crew-page" aria-live="polite">1 / 2</span>
-                <button id="crew-next" type="button" aria-label="Personnages suivants">›</button>
+          <section class="launch-ready" aria-label="Ta partie">
+            <h2>Ta partie</h2>
+            <div class="run-level">
+              <div class="level-heading">
+                <h2>Choisis ton niveau d’anglais</h2>
+                <button id="compare-levels" type="button" aria-haspopup="dialog" aria-controls="level-guide">Comparer les niveaux</button>
               </div>
+              <div id="level-grid" class="level-grid" role="group" aria-label="Niveau d’anglais" aria-describedby="level-summary">
+                <button type="button" data-level="1" class="seg-btn is-active" aria-pressed="true">A1</button>
+                <button type="button" data-level="2" class="seg-btn" aria-pressed="false">A2</button>
+                <button type="button" data-level="3" class="seg-btn" aria-pressed="false">A2+</button>
+                <button type="button" data-level="4" class="seg-btn" aria-pressed="false">B1</button>
+                <button type="button" data-level="5" class="seg-btn" aria-pressed="false">B1+</button>
+                <button type="button" data-level="6" class="seg-btn" aria-pressed="false">B2</button>
+                <button type="button" data-level="7" class="seg-btn" aria-pressed="false">B2+</button>
+              </div>
+              <p id="level-summary" aria-live="polite"></p>
             </div>
-            <div id="char-grid" class="char-grid" role="group" aria-label="Personnages jouables"></div>
-          </div>
-            </div>
-          </div>
-          <p id="crew-state" class="crew-state" hidden role="status"></p>
-          <a id="crew-shop" class="play-cta" hidden>Voir les récompenses</a>
-          <div class="launch-actions">
+            <a class="run-crew-link" href="#crew-options">Choisir mon personnage et mon lieu de départ</a>
             <button id="btn-start" type="button" class="launch-play">Jouer</button>
-            <button type="button" class="launch-action" data-launch-dialog="word-run-rules" aria-haspopup="dialog" aria-controls="word-run-rules">Règles du jeu</button>
-            <button type="button" class="launch-action" data-launch-dialog="word-run-workshop" aria-haspopup="dialog" aria-controls="word-run-workshop">Atelier</button>
-          </div>
-          <strong id="home-best" class="home-best" hidden></strong>
+            <strong id="home-best" class="home-best" hidden></strong>
+          </section>
+          <section class="launch-crew" id="crew-options" aria-labelledby="run-crew-title">
+            <h2 id="run-crew-title">Personnage et lieu de départ</h2>
+            <div class="crew-drawer">
+              <section class="poster" aria-label="Aperçu de la course">
+                <div class="paper-stage">
+                  <img id="poster-backdrop" class="quays-backdrop" src="art/quays-stage.webp" width="1062" height="708" alt="">
+                  <img id="hero-preview" class="hero-preview" src="art/heroes/maya-stride0.webp" width="256" height="256" alt="">
+                  <canvas id="run-preview" class="hero-preview" width="256" height="256" hidden aria-hidden="true"></canvas>
+                  <div class="place-picker" role="group" aria-label="Lieu de départ">
+                    <button id="place-prev" type="button" aria-label="Lieu de départ précédent">‹</button>
+                    <button id="place-next" type="button" aria-label="Lieu de départ suivant">›</button>
+                  </div>
+                </div>
+                <div class="poster-controls">
+                  <span id="place-name" aria-live="polite">Les Quais de Londres</span>
+                  <button id="pose-demo" type="button" class="pose-demo">Essayer le saut</button>
+                </div>
+                <div class="player-caption" aria-live="polite">
+                  <strong id="hero-badge-name">Maya</strong>
+                  <span id="hero-badge-perk">Bonus de combo de 15 %</span>
+                </div>
+              </section>
+                <div class="panel-block">
+                  <div class="crew-heading">
+                    <h2>Personnage</h2>
+                    <div class="crew-pages" aria-label="Pages de personnages">
+                      <button id="crew-prev" type="button" aria-label="Personnages précédents">‹</button>
+                      <span id="crew-page" aria-live="polite">1 / 2</span>
+                      <button id="crew-next" type="button" aria-label="Personnages suivants">›</button>
+                    </div>
+                  </div>
+                  <div id="char-grid" class="char-grid" role="group" aria-label="Personnages jouables"></div>
+                </div>
+            </div>
+            <p id="crew-state" class="crew-state" hidden role="status"></p>
+            <a id="crew-shop" class="play-cta" hidden>Voir les récompenses</a>
+          </section>
           <dialog id="word-run-rules" class="launch-dialog" aria-labelledby="word-run-rules-title">
             <header class="launch-dialog-head">
               <h2 id="word-run-rules-title">Règles du jeu</h2>

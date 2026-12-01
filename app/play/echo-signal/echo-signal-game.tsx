@@ -394,10 +394,10 @@ export function EchoSignalGame({
           "Lis l’explication après chaque réponse. En mode écoute, comprendre le message dès la première écoute complète rapporte un bonus.",
         ]}
         onStart={startGame}
+        ready={<LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} />}
       >
         <div className="launch-setting-list">
           {!hasAudio && <p className="eq-game-notice">L’audio est indisponible sur cet appareil. Tu peux lire les messages et gagner les points de compréhension.</p>}
-          <LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} label="Niveau de compréhension" />
           <p className="launch-label">Difficulté du défi</p>
           <div className="eq-game-options" role="radiogroup" aria-label="Difficulté">
             {([1, 2, 3] as EchoDifficulty[]).map((item) => {

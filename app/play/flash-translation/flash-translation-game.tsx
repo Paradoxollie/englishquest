@@ -338,8 +338,8 @@ export function FlashTranslationGame({
             : "Garde la série pour un chrono parfait.",
         ]}
         onStart={start}
+        ready={<LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} />}
       >
-        <LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} />
         <label className="flex items-center gap-2 text-sm font-semibold">
           <input type="checkbox" checked={practice} onChange={event => setPractice(event.target.checked)} />
           Entraînement sans attente, hors classement

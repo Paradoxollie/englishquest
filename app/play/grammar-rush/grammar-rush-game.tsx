@@ -370,15 +370,21 @@ export function GrammarRushGame({
         ]}
         startDisabled={changingChapter}
         onStart={start}
+        ready={<>
+          {chapterChoices && chapterChoices.length > 0 && <LaunchChoices title={chapterChoices.length > 1 ? "Choisis ton niveau de grammaire" : "Niveau de grammaire"}
+            value={bankChapter ?? chapterChoices[0].id} disabled={changingChapter || chapterChoices.length === 1}
+            options={chapterChoices.map(choice => ({ value: choice.id, label: choice.label }))} onChange={chapter => {
+              const url = new URL(window.location.href);
+              url.searchParams.set("chapitre", String(chapter));
+              changeChapter(() => router.replace(url.pathname + url.search, { scroll: false }));
+            }} />}
+          <p className="launch-note">Au programme, {levelLabel}.</p>
+        </>}
       >
-        {chapterChoices && chapterChoices.length > 0 && <LaunchChoices title="Niveau de grammaire"
-          value={bankChapter ?? chapterChoices[0].id} disabled={changingChapter || chapterChoices.length === 1}
-          options={chapterChoices.map(choice => ({ value: choice.id, label: choice.label }))} onChange={chapter => {
-            const url = new URL(window.location.href);
-            url.searchParams.set("chapitre", String(chapter));
-            changeChapter(() => router.replace(url.pathname + url.search, { scroll: false }));
-          }} />}
-        <p className="launch-note">Au programme, {levelLabel}.</p>
+        {queue.length > 0 && <div className="launch-sample">
+          <small>Exemple de question</small>
+          <p>{queue[0].question}</p>
+        </div>}
       </GameStart>
     );
   }

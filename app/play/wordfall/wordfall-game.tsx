@@ -567,6 +567,20 @@ export function WordfallGame({
             : "Enchaîne les mots sans erreur pour monter le combo (jusqu'à x3).",
         ]}
         onStart={start}
+        ready={mode === "exact" ? (
+          <LevelPicker
+            value={level}
+            onChange={(next) => {
+              setLevel(next);
+              const updated = createGameState({ mode: "exact", vocabLevel: next });
+              stateRef.current = updated;
+              setState(updated);
+            }}
+            suggested={suggestedLevel}
+          />
+        ) : (
+          <p className="launch-selection"><strong>Mot libre</strong><br />Tape un mot anglais de 3 à 20 lettres qui commence par la lettre du bloc.</p>
+        )}
       >
         <p className="launch-label">Mode de jeu</p>
         <div className="eq-game-options" role="radiogroup" aria-label="Mode">
@@ -584,18 +598,6 @@ export function WordfallGame({
             </button>
           ))}
         </div>
-        {mode === "exact" ? (
-          <LevelPicker
-            value={level}
-            onChange={(next) => {
-              setLevel(next);
-              const updated = createGameState({ mode: "exact", vocabLevel: next });
-              stateRef.current = updated;
-              setState(updated);
-            }}
-            suggested={suggestedLevel}
-          />
-        ) : null}
         {boot.error ? <p className="eq-game-end-note is-error">{boot.error}</p> : null}
       </GameStart>
     );

@@ -515,13 +515,8 @@ export function EnigmaScrollGame({
         onStart={start}
         startDisabled={dictionary === "loading"}
         startLabel={dictionary === "loading" ? "Chargement du dictionnaire…" : "Jouer"}
+        ready={<LevelPicker value={level} onChange={setLevel} suggested={suggestedLevel} />}
       >
-        <LevelPicker
-          value={level}
-          onChange={setLevel}
-          suggested={suggestedLevel}
-          label="Niveau des mots à trouver"
-        />
         <LaunchChoices title="Longueur du mot" value={length} onChange={setLength}
           options={LENGTHS.map(({ example, ...option }) => ({
             ...option,

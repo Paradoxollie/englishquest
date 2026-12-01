@@ -316,12 +316,88 @@ function mountApp(rootEl) {
       </details>`;
     const launchStatus = `<p class="bm-site-status" id="bm-site-status" role="status" hidden></p>`;
 
+    const workshops = `
+      <div class="bm-pillar-row" role="group" aria-labelledby="bm-workshop-title">
+        <button type="button" class="bm-mode-btn ${!alchemy ? "is-active" : ""}" data-mode="cafe" aria-pressed="${!alchemy}">
+          <img class="bm-mode-art" src="${esc(artUrl("bg-quays"))}" alt="" />
+          <span class="bm-mode-body">
+            ${embedded ? "" : `<img src="${esc(artUrl("item-tea"))}" alt="" />`}
+            <span><strong>Cuisine des héros</strong><small>Prépare les commandes</small></span>
+          </span>
+        </button>
+        <button type="button" class="bm-mode-btn ${alchemy ? "is-active" : ""}" data-mode="lab" aria-pressed="${alchemy}">
+          <img class="bm-mode-art" src="${esc(artUrl("bg-lab"))}" alt="" />
+          <span class="bm-mode-body">
+            ${embedded ? "" : `<img src="${esc(artUrl("item-potion-ready"))}" alt="" />`}
+            <span><strong>Alambic des potions</strong><small>Assemble les formules</small></span>
+          </span>
+        </button>
+      </div>`;
+    const levelPicker = `
+      <div class="bm-start-level">
+        <h3 id="bm-level-title">${embedded ? "Choisis ton niveau d’anglais" : "Niveau de départ"}</h3>
+        <div class="bm-pill-group" role="group" aria-labelledby="bm-level-title">
+          ${CEFR_OPTIONS.map((c) => `
+            <button type="button" class="bm-pill ${activeLevel.id === c.id ? "is-active" : ""}" data-cefr="${esc(c.id)}" title="${esc(c.descFr)}" aria-pressed="${activeLevel.id === c.id}">
+              ${esc(c.label)}
+            </button>
+          `).join("")}
+        </div>
+      </div>`;
+    const workshopDescription = `
+      <p class="bm-level-desc">
+        ${alchemy
+          ? "Combine des mots, des verbes et des affixes pour préparer tes potions."
+          : "Seize paliers, du café du QG à la haute cuisine. À chaque palier, de nouveaux mots et gestes."}
+      </p>`;
+    const cast = `
+      <section class="bm-card" aria-labelledby="bm-cast-title">
+        <div class="bm-card-head"><h2 id="bm-cast-title">Personnage</h2></div>
+        ${activeHero ? `<div class="bm-cast">
+          <figure class="bm-hero-spotlight">
+            <div class="bm-hero-plinth">
+              <img class="bm-hero-preview" src="${esc(artUrl("hero-" + activeHero.id))}" alt="" />
+            </div>
+            <figcaption class="bm-spotlight-tag">
+              <strong>${esc(activeHero.name)}</strong><small>${esc(activeHero.roleFr)}</small>
+            </figcaption>
+          </figure>
+          <div id="bm-hero-grid" class="bm-hero-grid" role="group" aria-labelledby="bm-cast-title">
+            ${heroList.map((h) => `
+              <button type="button" class="bm-hero-tile ${activeHero.id === h.id ? "is-active" : ""}" data-hero="${esc(h.id)}" aria-pressed="${activeHero.id === h.id}" title="${esc(h.roleFr)}">
+                <img src="${esc(artUrl("hero-" + h.id))}" alt="" />
+                <strong>${esc(h.name)}</strong>
+              </button>
+            `).join("")}
+          </div>
+        </div>` : `<p role="status">${!site ? "Chargement de ta collection…" : "Aucun personnage disponible."}</p>`}
+      </section>`;
+
     rootEl.innerHTML = `
       <div class="bm-shell bm-shell-lobby">
         ${renderHeader(false)}
         <main class="bm-lobby">
-          ${embedded ? `<section class="launch-panel" aria-labelledby="bm-goal">
-            <div class="launch-intro"><h2 id="bm-goal">But du jeu</h2><p>${goal}</p></div>` : `<section class="bm-hero-panel" aria-labelledby="bm-title">
+          ${embedded ? `<section class="launch-panel launch-layout" id="bm-setup" aria-labelledby="bm-goal">
+            <div class="launch-brief">
+              <div class="launch-intro"><h2 id="bm-goal">But du jeu</h2><p>${goal}</p></div>
+              <section class="launch-settings" aria-labelledby="bm-workshop-title">
+                <h3 id="bm-workshop-title" class="launch-label">Choisis ton atelier</h3>
+                ${workshops}
+                ${workshopDescription}
+              </section>
+              <div class="launch-tools">
+                <button type="button" class="launch-action" id="bm-rules-open" aria-haspopup="dialog" aria-controls="bm-launch-rules">Règles du jeu</button>
+              </div>
+            </div>
+            <section class="launch-ready" aria-label="Ta partie">
+              <h2>Ta partie</h2>
+              ${levelPicker}
+              ${cast}
+              <button type="button" class="launch-play" id="btn-start" data-start>Jouer</button>
+              ${launchStatus}
+            </section>
+            ${rules}
+          </section>` : `<section class="bm-hero-panel" aria-labelledby="bm-title">
             <div class="bm-hero-copy">
               <p class="bm-hero-subtitle">The Quest Café &amp; Lab</p>
               <h1 id="bm-title">Brewmaster</h1>
@@ -336,76 +412,16 @@ function mountApp(rootEl) {
             <div class="bm-hero-art-card">
               <img class="bm-cover-bg" src="${esc(artUrl("cover"))}" alt="Maya, Sam et Ollie au comptoir du café du port" fetchpriority="high" />
             </div>
-          </section>`}
-
-          <div class="bm-config-grid${embedded ? " launch-settings" : ""}" id="bm-setup">
+          </section>
+          <div class="bm-config-grid" id="bm-setup">
             <section class="bm-card" aria-labelledby="bm-workshop-title">
               <h2 id="bm-workshop-title">Atelier</h2>
-              <div class="bm-pillar-row" role="group" aria-labelledby="bm-workshop-title">
-                <button type="button" class="bm-mode-btn ${!alchemy ? "is-active" : ""}" data-mode="cafe" aria-pressed="${!alchemy}">
-                  <img class="bm-mode-art" src="${esc(artUrl("bg-quays"))}" alt="" />
-                  <span class="bm-mode-body">
-                    ${embedded ? "" : `<img src="${esc(artUrl("item-tea"))}" alt="" />`}
-                    <span><strong>Cuisine des héros</strong><small>Prépare les commandes</small></span>
-                  </span>
-                </button>
-                <button type="button" class="bm-mode-btn ${alchemy ? "is-active" : ""}" data-mode="lab" aria-pressed="${alchemy}">
-                  <img class="bm-mode-art" src="${esc(artUrl("bg-lab"))}" alt="" />
-                  <span class="bm-mode-body">
-                    ${embedded ? "" : `<img src="${esc(artUrl("item-potion-ready"))}" alt="" />`}
-                    <span><strong>Alambic des potions</strong><small>Assemble les formules</small></span>
-                  </span>
-                </button>
-              </div>
-
-              <div class="bm-sub-row">
-                <div class="bm-start-level">
-                  <h3 id="bm-level-title">Niveau de départ</h3>
-                  <div class="bm-pill-group" role="group" aria-labelledby="bm-level-title">
-                    ${CEFR_OPTIONS.map((c) => `
-                      <button type="button" class="bm-pill ${activeLevel.id === c.id ? "is-active" : ""}" data-cefr="${esc(c.id)}" title="${esc(c.descFr)}" aria-pressed="${activeLevel.id === c.id}">
-                        ${esc(c.label)}
-                      </button>
-                    `).join("")}
-                  </div>
-                </div>
-
-                <p class="bm-level-desc">
-                  ${alchemy
-                    ? "Combine des mots, des verbes et des affixes pour préparer tes potions."
-                    : "Seize paliers, du café du QG à la haute cuisine. À chaque palier, de nouveaux mots et gestes."}
-                </p>
-              </div>
+              ${workshops}
+              <div class="bm-sub-row">${levelPicker}${workshopDescription}</div>
             </section>
-
-            <section class="bm-card" aria-labelledby="bm-cast-title">
-              <div class="bm-card-head"><h2 id="bm-cast-title">Personnage</h2></div>
-              ${activeHero ? `<div class="bm-cast">
-                <figure class="bm-hero-spotlight">
-                  <div class="bm-hero-plinth">
-                    <img class="bm-hero-preview" src="${esc(artUrl("hero-" + activeHero.id))}" alt="" />
-                  </div>
-                  <figcaption class="bm-spotlight-tag">
-                    <strong>${esc(activeHero.name)}</strong><small>${esc(activeHero.roleFr)}</small>
-                  </figcaption>
-                </figure>
-                <div id="bm-hero-grid" class="bm-hero-grid" role="group" aria-labelledby="bm-cast-title">
-                  ${heroList.map((h) => `
-                    <button type="button" class="bm-hero-tile ${activeHero.id === h.id ? "is-active" : ""}" data-hero="${esc(h.id)}" aria-pressed="${activeHero.id === h.id}" title="${esc(h.roleFr)}">
-                      <img src="${esc(artUrl("hero-" + h.id))}" alt="" />
-                      <strong>${esc(h.name)}</strong>
-                    </button>
-                  `).join("")}
-                </div>
-              </div>` : `<p role="status">${!site ? "Chargement de ta collection…" : "Aucun personnage disponible."}</p>`}
-            </section>
+            ${cast}
           </div>
-
-          ${embedded ? `<div class="launch-actions">
-              <button type="button" class="launch-play" id="btn-start" data-start>Jouer</button>
-              <button type="button" class="launch-action" id="bm-rules-open" aria-haspopup="dialog" aria-controls="bm-launch-rules">Règles du jeu</button>
-            </div>
-            ${rules}${launchStatus}</section>` : `<div class="bm-lobby-bottom">
+          <div class="bm-lobby-bottom">
             ${rules}
             <button type="button" class="bm-primary-btn" id="btn-start-config" data-start>
               ${svgIcon("play")} <span>Jouer avec ${esc(activeHero?.name)}</span>

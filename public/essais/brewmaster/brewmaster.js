@@ -10,7 +10,10 @@ const VOCAB_RIDDLES = [{"level":1,"clueEn":"I have four legs, I say 'woof', and 
 /**
  * Playable heroes and customer cast for Brewmaster: The Quest Café & Lab.
  * All portraits and silhouettes map directly to English Quest's real WebP assets.
- */const HERO_STRIDE = { columns: 8, rows: 4, side: 128, ground: 236 / 256 };const BREWMASTER_STARTERS = Object.freeze(["maya", "sam"]);const HEROES = [
+ */
+const HERO_STRIDE = { columns: 8, rows: 4, side: 128, ground: 236 / 256 };
+const BREWMASTER_STARTERS = Object.freeze(["maya", "sam"]);
+const HEROES = [
   {
     id: "maya",
     name: "Maya",
@@ -257,19 +260,23 @@ const VOCAB_RIDDLES = [{"level":1,"clueEn":"I have four legs, I say 'woof', and 
     quipsOk: ["Royal banquet ready!", "Noble speed!"],
     quipsSlip: ["Steady talons!", "Whoa there!"],
   },
-];const HEROES_BY_ID = Object.fromEntries(HEROES.map((h) => [h.id, h]));const CUSTOMER_GREETINGS = [
+];
+const HEROES_BY_ID = Object.fromEntries(HEROES.map((h) => [h.id, h]));
+const CUSTOMER_GREETINGS = [
   "Hello!",
   "Quick please!",
   "Excuse me!",
   "Hi there!",
   "Ready to order!",
-];const CUSTOMER_HAPPY_LINES = [
+];
+const CUSTOMER_HAPPY_LINES = [
   "Cheers! Delicious!",
   "Spot on! Thank you!",
   "Brilliant! Just what I needed!",
   "Five stars! Thanks!",
   "You're a lifesaver!",
-];const CUSTOMER_VIP_LINES = [
+];
+const CUSTOMER_VIP_LINES = [
   "VIP speed! Double tip for you!",
   "Extraordinary brew! Merci & cheers!",
   "Golden service! Worth every coin!",
@@ -285,7 +292,8 @@ const VOCAB_RIDDLES = [{"level":1,"clueEn":"I have four legs, I say 'woof', and 
  *     * 15 Taste, Temperature & State Adjectives (FOOD 3 + core states: HOT, ICED, SWEET, SPICY, SOUR, SALTY, BITTER, RAW...)
  * - Ultra-short scannable 100%-English commands (3-7 words) + clickable French glossary
  * - Built for progressive label fade-out (Discovery Image+Word -> Memory Image-Only -> Concept Clues!)
- */const PREP_VERBS = {
+ */
+const PREP_VERBS = {
   // A1 (Paliers 1-4)
   heat: { id: "heat", label: "HEAT", past: "Hot", fr: "chauffer", color: "#ef4444", kind: "kettle" },
   pour: { id: "pour", label: "POUR", past: "Poured", fr: "verser", color: "#0284c7", kind: "jug" },
@@ -322,7 +330,8 @@ const VOCAB_RIDDLES = [{"level":1,"clueEn":"I have four legs, I say 'woof', and 
   glaze: { id: "glaze", label: "GLAZE", past: "Glazed", fr: "napper d'un glaçage", color: "#d946ef", kind: "brush" },
   reduce: { id: "reduce", label: "REDUCE", past: "Reduced", fr: "faire réduire", color: "#991b1b", kind: "pot" },
   ferment: { id: "ferment", label: "FERMENT", past: "Fermented", fr: "faire fermenter", color: "#65a30d", kind: "jar" },
-};const KITCHEN_ITEMS = {
+};
+const KITCHEN_ITEMS = {
   // Drinks (8)
   tea: { id: "tea", label: "Tea", short: "TEA", fr: "thé", color: "#22a06b", icon: "tea" },
   coffee: { id: "coffee", label: "Coffee", short: "COFFEE", fr: "café", color: "#7c3f1d", icon: "coffee" },
@@ -433,7 +442,8 @@ const VOCAB_RIDDLES = [{"level":1,"clueEn":"I have four legs, I say 'woof', and 
  * 15 Taste, Temperature & State concepts (FOOD 3 + core culinary adjectives)
  * STRICTLY logical: e.g. CREAMY = cream ONLY (never butter!), HOT = heat/boil/simmer on hot dishes,
  * ICED/COLD = ice on drinks only, SPICY = chili/pepper/ginger on savoury dishes only!
- */const TASTE_CONCEPTS = {
+ */
+const TASTE_CONCEPTS = {
   hot: { id: "hot", label: "HOT", fr: "chaud (fais chauffer !)", kind: "prep", preps: ["heat", "boil", "simmer"], mains: ["tea", "coffee", "cocoa", "soup", "broth", "pasta", "porridge", "rice", "sauce"] },
   toasted: { id: "toasted", label: "TOASTED", fr: "grillé (grille-pain !)", kind: "prep", preps: ["toast"], mains: ["bread", "croissant", "sandwich", "waffle"] },
   raw: { id: "raw", label: "RAW", fr: "cru (ne le cuis pas !)", kind: "no-prep", mains: ["carrot", "tomato", "cucumber", "mushroom", "salmon", "avocado", "cabbage", "radish", "apple", "pear", "spinach", "beetroot"] },
@@ -454,7 +464,8 @@ const VOCAB_RIDDLES = [{"level":1,"clueEn":"I have four legs, I say 'woof', and 
 /**
  * 16 Continuous Kitchen Stages (4 per CEFR band: A1 P1-P4 -> A2 P5-P8 -> B1 P9-P12 -> B2+ P13-P16)
  * Every single one of the 32 Cooking Action Verbs gets its own central station!
- */const KITCHEN_STAGES = [
+ */
+const KITCHEN_STAGES = [
   // --- A1 (Paliers 1-4: LIGHTER, CLEANER TABLES: 8 to 10 stations max!) ---
   {
     id: "stage-1", index: 1, cefr: "A1",
@@ -730,7 +741,8 @@ const ALLOWED_MODS_BY_MAIN = {
 };
 
 // Full instant French gloss dictionary for clickable words in English tickets!
-// Keeps dotted glosses on meaningful vocabulary (foods, verbs, tastes, containers, negations) — not noise like "a"/"in"const CLICKABLE_GLOSSARY = (() => {
+// Keeps dotted glosses on meaningful vocabulary (foods, verbs, tastes, containers, negations) — not noise like "a"/"in"
+const CLICKABLE_GLOSSARY = (() => {
   const dict = {
     no: "sans",
     not: "pas (ne mets pas !)",
@@ -756,7 +768,8 @@ const ALLOWED_MODS_BY_MAIN = {
     dict[tc.label.toLowerCase()] = tc.fr;
   }
   return dict;
-})();function getLexiconCount() {
+})();
+function getLexiconCount() {
   return (
     Object.keys(PREP_VERBS).length +
     Object.keys(KITCHEN_ITEMS).length +
@@ -1257,7 +1270,8 @@ function buildOrderedRecipeOrder(stage, rng, existingIds = new Set()) {
     twistRequiredMods: null,
     twistForbiddenMods: null,
   };
-}function generateKitchenOrder(stage, rng, existingIds = new Set(), recentPrompts = [], isVip = false) {
+}
+function generateKitchenOrder(stage, rng, existingIds = new Set(), recentPrompts = [], isVip = false) {
   const recentSet = new Set(recentPrompts || []);
   const orderedChance = stage.index < 3
     ? 0
@@ -1277,7 +1291,8 @@ function buildOrderedRecipeOrder(stage, rng, existingIds = new Set()) {
     if (!recentSet.has(candidate.prompt)) return candidate;
   }
   return candidate;
-}function applyCafeTwist(order) {
+}
+function applyCafeTwist(order) {
   if (!order.twistPrompt || order.hasTwisted) return false;
   order.hasTwisted = true;
   order.activePrompt = order.twistPrompt;
@@ -1290,7 +1305,8 @@ function buildOrderedRecipeOrder(stage, rng, existingIds = new Set()) {
  * Evaluates the hero's tray against the active Hero Kitchen order.
  * Returns { ok: true } OR { ok: false, needsTrash, lineEn, lineFr, revealWords: [...] }
  * `revealWords` temporarily reveals hidden labels on the exact stations involved!
- */function evaluateKitchenTray(tray, order) {
+ */
+function evaluateKitchenTray(tray, order) {
   if (!tray.drink && !tray.snack) {
     return {
       ok: false,
@@ -1561,7 +1577,8 @@ function buildOrderedRecipeOrder(stage, rng, existingIds = new Set()) {
  *  6. phrasals-1    (B1)  : 22 essential phrasal verbs (TURN, LOOK, RUN, PUT, GIVE, GET, TAKE, PICK)
  *  7. phrasals-2    (B1+) : 16 advanced phrasal verbs (BREAK, BRING, CARRY, COME, FIND, KEEP, SET, WORK)
  *  8. word-alchemy  (B2)  : 11 prefix & suffix morphology brews (UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL)
- */const ALCHEMY_TABLES = {
+ */
+const ALCHEMY_TABLES = {
   "daily-actions": {
     id: "daily-actions",
     titleFr: "Actions du Quotidien (A1)",
@@ -2423,26 +2440,36 @@ function buildOrderedRecipeOrder(stage, rng, existingIds = new Set()) {
       },
     ],
   },
-};const ALCHEMY_TABLE_LIST = Object.values(ALCHEMY_TABLES);
+};
+const ALCHEMY_TABLE_LIST = Object.values(ALCHEMY_TABLES);
 
-// Flat library of ALL 61+ curated alchemy recipes across all 4 tables for Grimoire & mastery trackingconst ALL_ALCHEMY_RECIPES = ALCHEMY_TABLE_LIST.flatMap((t) =>
+// Flat library of ALL 61+ curated alchemy recipes across all 4 tables for Grimoire & mastery tracking
+const ALL_ALCHEMY_RECIPES = ALCHEMY_TABLE_LIST.flatMap((t) =>
   t.recipes.map((r) => ({ ...r, tableId: t.id, tableTitle: t.titleFr }))
 );
 
-// Backwards-compatible exports for verify.mjs / Phrasal Pack 1const LAB_VERBS = ALCHEMY_TABLES["phrasals-1"].leftItems;const LAB_PARTICLES = ALCHEMY_TABLES["phrasals-1"].rightItems;const PHRASAL_RECIPES = ALCHEMY_TABLES["phrasals-1"].recipes;const RECIPE_MAP = new Map(PHRASAL_RECIPES.map((r) => [`${r.verb}+${r.particle}`, r]));const WORD_ALCHEMY_BONUS = [
+// Backwards-compatible exports for verify.mjs / Phrasal Pack 1
+const LAB_VERBS = ALCHEMY_TABLES["phrasals-1"].leftItems;
+const LAB_PARTICLES = ALCHEMY_TABLES["phrasals-1"].rightItems;
+const PHRASAL_RECIPES = ALCHEMY_TABLES["phrasals-1"].recipes;
+const RECIPE_MAP = new Map(PHRASAL_RECIPES.map((r) => [`${r.verb}+${r.particle}`, r]));
+const WORD_ALCHEMY_BONUS = [
   { formula: "UN + COMFORT + ABLE", result: "UNCOMFORTABLE", fr: "inconfortable (préfixe négatif UN + radical + suffixe ABLE)" },
   { formula: "DIS + HONEST", result: "DISHONEST", fr: "malhonnête (préfixe DIS = contraire)" },
   { formula: "IM + POSSIBLE", result: "IMPOSSIBLE", fr: "impossible (IN- devient IM- devant P, B, M)" },
   { formula: "CARE + LESS / FUL", result: "CARELESS / CAREFUL", fr: "-LESS = sans soin (imprudent) · -FUL = plein de soin (prudent)" },
-];const IDIOM_ELIXIRS_BONUS = [
+];
+const IDIOM_ELIXIRS_BONUS = [
   { idiom: "PIECE OF CAKE", meaningEn: "Super easy", fr: "C'est du gâteau (très facile) !" },
   { idiom: "SPILL THE BEANS", meaningEn: "Reveal a secret", fr: "Vendre la mèche (révéler un secret)" },
   { idiom: "UNDER THE WEATHER", meaningEn: "Feeling slightly ill", fr: "Ne pas être dans son assiette" },
   { idiom: "BREAK A LEG!", meaningEn: "Good luck before a show!", fr: "Bon courage avant de monter sur scène !" },
-];function getTableRecipeMap(tableId) {
+];
+function getTableRecipeMap(tableId) {
   const table = ALCHEMY_TABLES[tableId] || ALCHEMY_TABLES["daily-actions"];
   return new Map(table.recipes.map((r) => [`${r.verb}+${r.particle}`, r]));
-}function pickLabRecipe(levelSetting, servedCount, rng, tableId = "daily-actions", existingIds = new Set(), missedIds = [], recentIds = []) {
+}
+function pickLabRecipe(levelSetting, servedCount, rng, tableId = "daily-actions", existingIds = new Set(), missedIds = [], recentIds = []) {
   const table = ALCHEMY_TABLES[tableId] || ALCHEMY_TABLES["daily-actions"];
   let pool = table.recipes.filter((r) => r.level === levelSetting);
   if (!pool.length) pool = table.recipes;
@@ -2469,7 +2496,8 @@ function stripBoomPrefix(text) {
 
 /**
  * Evaluates a Cauldron combination (left + right) against active Lab customers on the current Alchemy Table.
- */function evaluateLabBrew(verb, particle, customers, tableId = "phrasals-1") {
+ */
+function evaluateLabBrew(verb, particle, customers, tableId = "phrasals-1") {
   const table = ALCHEMY_TABLES[tableId] || ALCHEMY_TABLES["phrasals-1"];
   const map = getTableRecipeMap(table.id);
   const key = `${verb}+${particle}`;
@@ -2539,7 +2567,8 @@ function stripBoomPrefix(text) {
  * ULTRA-SIMPLE single ruleset (no Arcade/Zen split, no global timer):
  *  - Kitchen: 16 continuous paliers (A1 -> B2+, 138 concrete words)
  *  - Alchemy Lab: 8 continuous paliers (True A1 Actions & Compounds -> A2 BE/HAVE/DO & Questions -> B1 Collocations & Phrasals -> B2 Affixes)
- */const LAB_STAGES = [
+ */
+const LAB_STAGES = [
   // --- A1 (6e — ZERO phrasal verbs!) ---
   {
     id: "lab-stage-1",
@@ -2640,19 +2669,22 @@ function stripBoomPrefix(text) {
     patienceSec: 35,
     enableRoamer: true,
   },
-];const CHEF_RANKS = [
+];
+const CHEF_RANKS = [
   { minWords: 0, title: "Apprenti du QG" },
   { minWords: 15, title: "Commis Bilingue" },
   { minWords: 35, title: "Chef du Port" },
   { minWords: 65, title: "Maître des Saveurs" },
   { minWords: 100, title: "Légende Brewmaster" },
-];function getChefRank(masteredCount) {
+];
+function getChefRank(masteredCount) {
   let current = CHEF_RANKS[0];
   for (const r of CHEF_RANKS) {
     if (masteredCount >= r.minWords) current = r;
   }
   return current;
-}function getStageForRun(mode, stageIdx) {
+}
+function getStageForRun(mode, stageIdx) {
   const list = mode === "lab" ? LAB_STAGES : KITCHEN_STAGES;
   const base = list[stageIdx % list.length];
   const loopNum = Math.floor(stageIdx / list.length);
@@ -2665,7 +2697,8 @@ function stripBoomPrefix(text) {
     maxCustomers: loopNum > 0 ? 3 : base.maxCustomers,
     enableRoamer: loopNum > 0 ? true : base.enableRoamer,
   };
-}function getStartStageIdxForCefr(mode, cefr) {
+}
+function getStartStageIdxForCefr(mode, cefr) {
   if (mode === "lab") {
     // 8 Lab stages: A1 (0-1), A2 (2-3), B1 (4-6), B2 (7)
     if (cefr === "A2") return 2;
@@ -2706,9 +2739,11 @@ function getCtx() {
   if (!audioCtx) audioCtx = new Ctor();
   if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
   return audioCtx;
-}function isMuted() {
+}
+function isMuted() {
   return muted;
-}function setMuted(next) {
+}
+function setMuted(next) {
   muted = Boolean(next);
   try {
     if (typeof window !== "undefined") {
@@ -2756,7 +2791,8 @@ function noiseBurst(duration, gainVal = 0.08, delay = 0, filterFreq = 1200) {
   filter.connect(gain);
   gain.connect(c.destination);
   src.start(c.currentTime + delay);
-}function playSfx(kind, combo = 1) {
+}
+function playSfx(kind, combo = 1) {
   if (muted) return;
   const lift = Math.min(1.4, 1 + Math.max(0, combo - 1) * 0.06);
   switch (kind) {
@@ -2848,12 +2884,22 @@ function noiseBurst(duration, gainVal = 0.08, delay = 0, filterFreq = 1200) {
  * - Real central Cooking/Prep stations (PEEL, SLICE, BOIL, FRY, BAKE, WHISK, CHOP, ROAST, BLEND, STEAM, SIMMER, SEAR, GLAZE, MARINATE)
  * - Wide spatial separation between Customer Counter (top) and Left/Right Stations (y >= 204)
  * - Full 4-table Alchemy Lab continuous loop (Phrasals I -> Collocations -> Phrasals II -> Word Alchemy)
- */const WORLD_W = 960;const WORLD_H = 540;const FLOOR_MIN_X = 148;const FLOOR_MAX_X = 812;const FLOOR_MIN_Y = 152;const FLOOR_MAX_Y = 418;const HERO_RADIUS = 24;const CAULDRON_POS = { x: 480, y: 288, radius: 40 };
+ */
+const WORLD_W = 960;
+const WORLD_H = 540;
+const FLOOR_MIN_X = 148;
+const FLOOR_MAX_X = 812;
+const FLOOR_MIN_Y = 152;
+const FLOOR_MAX_Y = 418;
+const HERO_RADIUS = 24;
+const CAULDRON_POS = { x: 480, y: 288, radius: 40 };
 
-// Two spacious central Cooking/Prep stations with wide 200px center aisle between them!const PREP_SLOTS = [
+// Two spacious central Cooking/Prep stations with wide 200px center aisle between them!
+const PREP_SLOTS = [
   { idx: 0, x: 375, y: 292, radius: 32 },
   { idx: 1, x: 585, y: 292, radius: 32 },
-];const CEFR_OPTIONS = [
+];
+const CEFR_OPTIONS = [
   { id: "A1", label: "A1", descFr: "Démarrer au Palier 1 (A1 → B2+)" },
   { id: "A2", label: "A2", descFr: "Démarrer au Palier 5 (A2 → B2+)" },
   { id: "B1", label: "B1", descFr: "Démarrer au Palier 9 (B1 → B2+)" },
@@ -2866,7 +2912,9 @@ function noiseBurst(duration, gainVal = 0.08, delay = 0, filterFreq = 1200) {
  *  - Memory (Image-Only): Once a word is successfully used 2+ times (or on Master Loop 2+),
  *    the English text fades away -> only the icon remains!
  *  - Mistake Safety Net: On any mistake, missed stations temporarily flash their text for 3.8s!
- */const FADE_OUT_THRESHOLD = 2;function isStationLabelHidden(state, station) {
+ */
+const FADE_OUT_THRESHOLD = 2;
+function isStationLabelHidden(state, station) {
   if (!state || !station) return false;
   if (state.mode !== "cafe") return false;
   if (station.kind === "trash" || station.kind === "cauldron") return false;
@@ -2874,16 +2922,19 @@ function noiseBurst(duration, gainVal = 0.08, delay = 0, filterFreq = 1200) {
   if ((state.stationRevealTimers?.[key] || 0) > 0) return false;
   if ((state.activeStage?.loopNum || 0) >= 1) return true;
   return (state.wordHits?.[key] || 0) >= FADE_OUT_THRESHOLD;
-}function isStationTemporarilyRevealed(state, station) {
+}
+function isStationTemporarilyRevealed(state, station) {
   if (!state || !station || state.mode !== "cafe") return false;
   return (state.stationRevealTimers?.[station.value] || 0) > 0;
-}function revealStationLabels(state, keys = [], duration = 3.8) {
+}
+function revealStationLabels(state, keys = [], duration = 3.8) {
   if (!state || !state.stationRevealTimers) return;
   for (const k of keys) {
     if (!k) continue;
     state.stationRevealTimers[k] = Math.max(state.stationRevealTimers[k] || 0, duration);
   }
-}const CUSTOMER_SLOTS = [
+}
+const CUSTOMER_SLOTS = [
   { slot: 0, x: 240, y: 92, ax: 240, ay: 136 },
   { slot: 1, x: 480, y: 92, ax: 480, ay: 136 },
   { slot: 2, x: 720, y: 92, ax: 720, ay: 136 },
@@ -2895,7 +2946,8 @@ function createSeededRng(seed) {
     s = (s * 1664525 + 1013904223) >>> 0;
     return s / 4294967296;
   };
-}function createEmptyTray() {
+}
+function createEmptyTray() {
   return {
     drink: null,    // main item id
     prep: null,     // latest applied cooking verb id (e.g. "boil", "roast", "simmer")
@@ -2908,7 +2960,8 @@ function createSeededRng(seed) {
     particle: null,
     potion: null,
   };
-}function buildStationsForStage(mode, stage) {
+}
+function buildStationsForStage(mode, stage) {
   if (mode === "cafe") {
     // Auto-centered variable layouts: lighter & airier in A1 (8-10 stations), full kitchen in A2-B2+!
     const leftYs = stage.mains.length === 3 ? [224, 304, 384] : [204, 274, 344, 414];
@@ -3043,7 +3096,8 @@ function createSeededRng(seed) {
     { id: "cauldron", kind: "cauldron", value: "cauldron", label: "CAULDRON", sub: "Chaudron", x: CAULDRON_POS.x, y: CAULDRON_POS.y, ax: CAULDRON_POS.x, ay: CAULDRON_POS.y, color: "#10b981" },
     { id: "trash", kind: "trash", value: "trash", label: "TRASH", sub: "Vider", x: 884, y: 472, ax: 832, ay: 436, color: "#dc2626" },
   ];
-}function formatTrayLabel(tray, mode) {
+}
+function formatTrayLabel(tray, mode) {
   if (mode === "lab") {
     if (tray.potion) return `Potion : ${tray.potion.verb} ${tray.potion.particle}`;
     const parts = [];
@@ -3070,7 +3124,8 @@ function createSeededRng(seed) {
   }
   if (tray.snack) parts.push(`+ ${KITCHEN_ITEMS[tray.snack]?.label || tray.snack}`);
   return parts.length ? parts.join(" · ") : "Plateau vide";
-}function createGameState({
+}
+function createGameState({
   mode = "cafe",
   cefr = "A1",
   heroId = "maya",
@@ -3235,7 +3290,8 @@ function pickCustomerCharacter(state) {
   const candidates = HEROES.filter((h) => h.id !== state.heroId && !activeIds.has(h.id));
   const pool = candidates.length ? candidates : HEROES.filter((h) => h.id !== state.heroId);
   return pool[Math.floor(state.rng() * pool.length)];
-}function spawnCustomer(state, slotIdx) {
+}
+function spawnCustomer(state, slotIdx) {
   if (slotIdx < 0 || slotIdx >= CUSTOMER_SLOTS.length || state.customers[slotIdx]) return null;
   state.spawnedTotal += 1;
   const isVip = state.spawnedTotal % 4 === 0;
@@ -3294,7 +3350,8 @@ function pickCustomerCharacter(state) {
   state.customers[slotIdx] = customer;
   if (isVip) pushEvent(state, "vip", { charId: char.id });
   return customer;
-}function getStationsForState(state) {
+}
+function getStationsForState(state) {
   return state.stations || [];
 }
 
@@ -3302,7 +3359,8 @@ function pickCustomerCharacter(state) {
  * Spatial-corridor aware nearest target selector:
  * - In the top service corridor (y <= 178): strictly prioritizes customers (no overlap with top stations!)
  * - In the main kitchen floor (y > 184): never accidentally triggers a customer behind you!
- */function getNearestInteractTarget(state, maxDist = 78) {
+ */
+function getNearestInteractTarget(state, maxDist = 78) {
   const { player, mode, customers } = state;
   const tray = player.tray;
 
@@ -3345,7 +3403,8 @@ function pickCustomerCharacter(state) {
   }
 
   return bestStation;
-}function triggerDash(state) {
+}
+function triggerDash(state) {
   if (state.phase !== "playing") return false;
   const p = state.player;
   if (p.dashCooldown > 0 || p.dashTimer > 0 || p.knockTimer > 0) return false;
@@ -3362,18 +3421,21 @@ function pickCustomerCharacter(state) {
   spawnBurst(state, p.x, p.y + 8, "#3ec6e8", 10, 130);
   pushEvent(state, "sfx", { kind: "dash" });
   return true;
-}function interactAtTarget(state, explicitTarget = null) {
+}
+function interactAtTarget(state, explicitTarget = null) {
   if (state.phase !== "playing") return null;
   const target = explicitTarget || getNearestInteractTarget(state, 78);
   if (!target) return null;
   if (target.kind === "customer") return serveCustomerSlot(state, target.slot);
   if (target.kind === "station") return interactWithStation(state, target.station);
   return null;
-}function interactByStationId(state, stationId) {
+}
+function interactByStationId(state, stationId) {
   const st = state.stations.find((s) => s.id === stationId);
   if (!st) return null;
   return interactWithStation(state, st);
-}function interactWithStation(state, st) {
+}
+function interactWithStation(state, st) {
   const p = state.player;
   const tray = p.tray;
 
@@ -3572,7 +3634,8 @@ function pickCustomerCharacter(state) {
   }
 
   return null;
-}function pourIntoCauldron(state) {
+}
+function pourIntoCauldron(state) {
   if (state.mode !== "lab") return null;
   const p = state.player;
   const tray = p.tray;
@@ -3667,7 +3730,8 @@ function pickCustomerCharacter(state) {
   });
   pushEvent(state, "sfx", { kind: "boom" });
   return { action: "boom", ...res };
-}function serveCustomerSlot(state, slotIdx) {
+}
+function serveCustomerSlot(state, slotIdx) {
   const c = state.customers[slotIdx];
   if (!c || c.leaving) return null;
 
@@ -3937,7 +4001,8 @@ function spawnRoamer(state) {
     warnTimer: 1.35,
     hitHero: false,
   };
-}function stepGame(state, rawDt, input = { moveX: 0, moveY: 0 }) {
+}
+function stepGame(state, rawDt, input = { moveX: 0, moveY: 0 }) {
   if (state.phase !== "playing") return;
   const dt = Math.min(0.05, Math.max(0, rawDt));
   state.elapsedSec += dt;
@@ -4246,7 +4311,8 @@ function spawnRoamer(state) {
     ft.y -= 28 * dt;
     if (ft.life <= 0) state.floatingTexts.splice(i, 1);
   }
-}function getShiftGrade(state) {
+}
+function getShiftGrade(state) {
   if (state.paliersCleared >= 4 || state.score >= 2800) return { grade: "S", label: "Légende de la Cuisine" };
   if (state.paliersCleared >= 2 || state.score >= 1400) return { grade: "A", label: "Chef Confirmé" };
   if (state.servedCount >= 4 || state.score >= 550) return { grade: "B", label: "Commis Prometteur" };
@@ -4255,11 +4321,18 @@ function spawnRoamer(state) {
 
 
 /* === replay.mjs === */
-const BREWMASTER_TICK = 1 / 60;const BREWMASTER_INPUT_SCALE = 16;const BREWMASTER_MAX_EVENTS = 30000;const BREWMASTER_MAX_TICKS = 60 * 60 * 60 * 2;const BREWMASTER_COMMAND = { move: 0, act: 1, dash: 2, station: 3, serve: 4 };function brewmasterSessionSeed(id) {
+const BREWMASTER_TICK = 1 / 60;
+const BREWMASTER_INPUT_SCALE = 16;
+const BREWMASTER_MAX_EVENTS = 30000;
+const BREWMASTER_MAX_TICKS = 60 * 60 * 60 * 2;
+const BREWMASTER_COMMAND = { move: 0, act: 1, dash: 2, station: 3, serve: 4 };
+function brewmasterSessionSeed(id) {
   return Number.parseInt(id.slice(0, 8), 16) || 1;
-}function brewmasterDuration(ticks) {
+}
+function brewmasterDuration(ticks) {
   return Math.round(ticks * BREWMASTER_TICK * 1000);
-}function applyBrewmasterCommand(state, type, value) {
+}
+function applyBrewmasterCommand(state, type, value) {
   if (state.phase !== "playing") return null;
   const { player } = state;
   switch (type) {
@@ -4279,7 +4352,8 @@ const BREWMASTER_TICK = 1 / 60;const BREWMASTER_INPUT_SCALE = 16;const BREWMAS
   }
 }
 
-/** Rebuild a ranked run from its session seed and the controls used at each tick. */function replayBrewmaster(input) {
+/** Rebuild a ranked run from its session seed and the controls used at each tick. */
+function replayBrewmaster(input) {
   if (!input || typeof input.sessionId !== "string" ||
       !["cafe", "lab"].includes(input.mode) ||
       !CEFR_OPTIONS.some(({ id }) => id === input.cefr) ||
@@ -4342,6 +4416,10 @@ const BREWMASTER_TICK = 1 / 60;const BREWMASTER_INPUT_SCALE = 16;const BREWMAS
  * Renders real central Overcooked Cooking/Prep islands (board, stove, pot, oven, blender),
  * 65+ food/seasoning comic icons, 4 Alchemy tables, and real English Quest heroes.
  */
+
+
+
+
 const INK = "#172033";
 const SHARED_IMAGES = new Map();
 
@@ -4378,7 +4456,8 @@ function wrapLines(ctx, text, maxW, maxLines = 2) {
     }
   }
   return lines;
-}function createBrewRenderer(canvas, artMap) {
+}
+function createBrewRenderer(canvas, artMap) {
   const ctx = canvas.getContext("2d");
   const images = SHARED_IMAGES;
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -6005,14 +6084,6 @@ function wrapLines(ctx, text, maxW, maxLines = 2) {
  * - Strict zero-layout-shift play layout (fixed-height order bar + floating in-canvas banners)
  * - Coherent French UI / 100% English in-game commands + clickable instant French word glosses
  */
-
-
-
-
-
-
-
-
 const PROFILE_KEY = "eq-brewmaster-profile-v4";
 const BREWMASTER_SITE_CHANNEL = "englishquest-brewmaster-v1";
 const TOTAL_KITCHEN_WORDS = getLexiconCount();
@@ -6297,12 +6368,88 @@ function mountApp(rootEl) {
       </details>`;
     const launchStatus = `<p class="bm-site-status" id="bm-site-status" role="status" hidden></p>`;
 
+    const workshops = `
+      <div class="bm-pillar-row" role="group" aria-labelledby="bm-workshop-title">
+        <button type="button" class="bm-mode-btn ${!alchemy ? "is-active" : ""}" data-mode="cafe" aria-pressed="${!alchemy}">
+          <img class="bm-mode-art" src="${esc(artUrl("bg-quays"))}" alt="" />
+          <span class="bm-mode-body">
+            ${embedded ? "" : `<img src="${esc(artUrl("item-tea"))}" alt="" />`}
+            <span><strong>Cuisine des héros</strong><small>Prépare les commandes</small></span>
+          </span>
+        </button>
+        <button type="button" class="bm-mode-btn ${alchemy ? "is-active" : ""}" data-mode="lab" aria-pressed="${alchemy}">
+          <img class="bm-mode-art" src="${esc(artUrl("bg-lab"))}" alt="" />
+          <span class="bm-mode-body">
+            ${embedded ? "" : `<img src="${esc(artUrl("item-potion-ready"))}" alt="" />`}
+            <span><strong>Alambic des potions</strong><small>Assemble les formules</small></span>
+          </span>
+        </button>
+      </div>`;
+    const levelPicker = `
+      <div class="bm-start-level">
+        <h3 id="bm-level-title">${embedded ? "Choisis ton niveau d’anglais" : "Niveau de départ"}</h3>
+        <div class="bm-pill-group" role="group" aria-labelledby="bm-level-title">
+          ${CEFR_OPTIONS.map((c) => `
+            <button type="button" class="bm-pill ${activeLevel.id === c.id ? "is-active" : ""}" data-cefr="${esc(c.id)}" title="${esc(c.descFr)}" aria-pressed="${activeLevel.id === c.id}">
+              ${esc(c.label)}
+            </button>
+          `).join("")}
+        </div>
+      </div>`;
+    const workshopDescription = `
+      <p class="bm-level-desc">
+        ${alchemy
+          ? "Combine des mots, des verbes et des affixes pour préparer tes potions."
+          : "Seize paliers, du café du QG à la haute cuisine. À chaque palier, de nouveaux mots et gestes."}
+      </p>`;
+    const cast = `
+      <section class="bm-card" aria-labelledby="bm-cast-title">
+        <div class="bm-card-head"><h2 id="bm-cast-title">Personnage</h2></div>
+        ${activeHero ? `<div class="bm-cast">
+          <figure class="bm-hero-spotlight">
+            <div class="bm-hero-plinth">
+              <img class="bm-hero-preview" src="${esc(artUrl("hero-" + activeHero.id))}" alt="" />
+            </div>
+            <figcaption class="bm-spotlight-tag">
+              <strong>${esc(activeHero.name)}</strong><small>${esc(activeHero.roleFr)}</small>
+            </figcaption>
+          </figure>
+          <div id="bm-hero-grid" class="bm-hero-grid" role="group" aria-labelledby="bm-cast-title">
+            ${heroList.map((h) => `
+              <button type="button" class="bm-hero-tile ${activeHero.id === h.id ? "is-active" : ""}" data-hero="${esc(h.id)}" aria-pressed="${activeHero.id === h.id}" title="${esc(h.roleFr)}">
+                <img src="${esc(artUrl("hero-" + h.id))}" alt="" />
+                <strong>${esc(h.name)}</strong>
+              </button>
+            `).join("")}
+          </div>
+        </div>` : `<p role="status">${!site ? "Chargement de ta collection…" : "Aucun personnage disponible."}</p>`}
+      </section>`;
+
     rootEl.innerHTML = `
       <div class="bm-shell bm-shell-lobby">
         ${renderHeader(false)}
         <main class="bm-lobby">
-          ${embedded ? `<section class="launch-panel" aria-labelledby="bm-goal">
-            <div class="launch-intro"><h2 id="bm-goal">But du jeu</h2><p>${goal}</p></div>` : `<section class="bm-hero-panel" aria-labelledby="bm-title">
+          ${embedded ? `<section class="launch-panel launch-layout" id="bm-setup" aria-labelledby="bm-goal">
+            <div class="launch-brief">
+              <div class="launch-intro"><h2 id="bm-goal">But du jeu</h2><p>${goal}</p></div>
+              <section class="launch-settings" aria-labelledby="bm-workshop-title">
+                <h3 id="bm-workshop-title" class="launch-label">Choisis ton atelier</h3>
+                ${workshops}
+                ${workshopDescription}
+              </section>
+              <div class="launch-tools">
+                <button type="button" class="launch-action" id="bm-rules-open" aria-haspopup="dialog" aria-controls="bm-launch-rules">Règles du jeu</button>
+              </div>
+            </div>
+            <section class="launch-ready" aria-label="Ta partie">
+              <h2>Ta partie</h2>
+              ${levelPicker}
+              ${cast}
+              <button type="button" class="launch-play" id="btn-start" data-start>Jouer</button>
+              ${launchStatus}
+            </section>
+            ${rules}
+          </section>` : `<section class="bm-hero-panel" aria-labelledby="bm-title">
             <div class="bm-hero-copy">
               <p class="bm-hero-subtitle">The Quest Café &amp; Lab</p>
               <h1 id="bm-title">Brewmaster</h1>
@@ -6317,76 +6464,16 @@ function mountApp(rootEl) {
             <div class="bm-hero-art-card">
               <img class="bm-cover-bg" src="${esc(artUrl("cover"))}" alt="Maya, Sam et Ollie au comptoir du café du port" fetchpriority="high" />
             </div>
-          </section>`}
-
-          <div class="bm-config-grid${embedded ? " launch-settings" : ""}" id="bm-setup">
+          </section>
+          <div class="bm-config-grid" id="bm-setup">
             <section class="bm-card" aria-labelledby="bm-workshop-title">
               <h2 id="bm-workshop-title">Atelier</h2>
-              <div class="bm-pillar-row" role="group" aria-labelledby="bm-workshop-title">
-                <button type="button" class="bm-mode-btn ${!alchemy ? "is-active" : ""}" data-mode="cafe" aria-pressed="${!alchemy}">
-                  <img class="bm-mode-art" src="${esc(artUrl("bg-quays"))}" alt="" />
-                  <span class="bm-mode-body">
-                    ${embedded ? "" : `<img src="${esc(artUrl("item-tea"))}" alt="" />`}
-                    <span><strong>Cuisine des héros</strong><small>Prépare les commandes</small></span>
-                  </span>
-                </button>
-                <button type="button" class="bm-mode-btn ${alchemy ? "is-active" : ""}" data-mode="lab" aria-pressed="${alchemy}">
-                  <img class="bm-mode-art" src="${esc(artUrl("bg-lab"))}" alt="" />
-                  <span class="bm-mode-body">
-                    ${embedded ? "" : `<img src="${esc(artUrl("item-potion-ready"))}" alt="" />`}
-                    <span><strong>Alambic des potions</strong><small>Assemble les formules</small></span>
-                  </span>
-                </button>
-              </div>
-
-              <div class="bm-sub-row">
-                <div class="bm-start-level">
-                  <h3 id="bm-level-title">Niveau de départ</h3>
-                  <div class="bm-pill-group" role="group" aria-labelledby="bm-level-title">
-                    ${CEFR_OPTIONS.map((c) => `
-                      <button type="button" class="bm-pill ${activeLevel.id === c.id ? "is-active" : ""}" data-cefr="${esc(c.id)}" title="${esc(c.descFr)}" aria-pressed="${activeLevel.id === c.id}">
-                        ${esc(c.label)}
-                      </button>
-                    `).join("")}
-                  </div>
-                </div>
-
-                <p class="bm-level-desc">
-                  ${alchemy
-                    ? "Combine des mots, des verbes et des affixes pour préparer tes potions."
-                    : "Seize paliers, du café du QG à la haute cuisine. À chaque palier, de nouveaux mots et gestes."}
-                </p>
-              </div>
+              ${workshops}
+              <div class="bm-sub-row">${levelPicker}${workshopDescription}</div>
             </section>
-
-            <section class="bm-card" aria-labelledby="bm-cast-title">
-              <div class="bm-card-head"><h2 id="bm-cast-title">Personnage</h2></div>
-              ${activeHero ? `<div class="bm-cast">
-                <figure class="bm-hero-spotlight">
-                  <div class="bm-hero-plinth">
-                    <img class="bm-hero-preview" src="${esc(artUrl("hero-" + activeHero.id))}" alt="" />
-                  </div>
-                  <figcaption class="bm-spotlight-tag">
-                    <strong>${esc(activeHero.name)}</strong><small>${esc(activeHero.roleFr)}</small>
-                  </figcaption>
-                </figure>
-                <div id="bm-hero-grid" class="bm-hero-grid" role="group" aria-labelledby="bm-cast-title">
-                  ${heroList.map((h) => `
-                    <button type="button" class="bm-hero-tile ${activeHero.id === h.id ? "is-active" : ""}" data-hero="${esc(h.id)}" aria-pressed="${activeHero.id === h.id}" title="${esc(h.roleFr)}">
-                      <img src="${esc(artUrl("hero-" + h.id))}" alt="" />
-                      <strong>${esc(h.name)}</strong>
-                    </button>
-                  `).join("")}
-                </div>
-              </div>` : `<p role="status">${!site ? "Chargement de ta collection…" : "Aucun personnage disponible."}</p>`}
-            </section>
+            ${cast}
           </div>
-
-          ${embedded ? `<div class="launch-actions">
-              <button type="button" class="launch-play" id="btn-start" data-start>Jouer</button>
-              <button type="button" class="launch-action" id="bm-rules-open" aria-haspopup="dialog" aria-controls="bm-launch-rules">Règles du jeu</button>
-            </div>
-            ${rules}${launchStatus}</section>` : `<div class="bm-lobby-bottom">
+          <div class="bm-lobby-bottom">
             ${rules}
             <button type="button" class="bm-primary-btn" id="btn-start-config" data-start>
               ${svgIcon("play")} <span>Jouer avec ${esc(activeHero?.name)}</span>

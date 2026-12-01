@@ -12,7 +12,7 @@ const modes = [
   {
     value: "salves",
     name: "Patrouille orbitale",
-    description: <>Pilote et tire sur les mots du groupe. Pour les transports, vise <i lang="en">bus</i> et <i lang="en">train</i>.</>,
+    description: <>Pilote et vise les mots du thème, comme <i lang="en">bus</i> et <i lang="en">train</i>.</>,
     art: <>
       <Image unoptimized className={styles.orbit} src={patrolArt.sky} width={1254} height={1254} alt="" />
       <Image unoptimized className={styles.courier} src={patrolArt.courier} width={225} height={81} alt="" />
@@ -21,7 +21,7 @@ const modes = [
   {
     value: "arcade",
     name: "Arcade classique",
-    description: "La consigne change à chaque vague. Touche les bons mots ou clique dessus.",
+    description: "À chaque vague, clique ou touche les mots demandés.",
     art: <Image unoptimized className={styles.fighter} src={patrolArt.ship} width={230} height={229} alt="" />,
   },
 ] as const;

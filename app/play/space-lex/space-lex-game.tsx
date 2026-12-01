@@ -9,7 +9,7 @@ import { salvoPoints } from "@/lib/games/blaster-salvo-rules";
 import { BlasterSalvoFlight } from "./salvo-flight";
 import { PatrolReview } from "./patrol-review";
 import "./salvo.css";
-import launch from "./blaster-launch.module.css";
+import { LevelChoices } from "@/components/play/level-picker";
 import { BlasterModePicker, BlasterShipPicker, PatrolTraining, type BlasterMode } from "./blaster-settings";
 
 import { useRefreshAfterScore } from "@/components/play/use-refresh-after-score";
@@ -815,10 +815,10 @@ export function SpaceLexGame({
     }
 
     return (
-      <GameStartPanel title="Lexicon Blaster" className={launch.setup} onStart={handleStartGame}>
-        <div className={launch.modes}>
+      <GameStartPanel title="Lexicon Blaster" className="launch-layout" onStart={handleStartGame}>
+        <div className="launch-brief">
           <BlasterModePicker value={mode} onChange={setMode} />
-          <div className={launch.tools}>
+          <div className="launch-tools">
             <LaunchDialog label="Règles du jeu">
               <p><strong>{patrolling ? "Patrouille orbitale" : "Arcade classique"}</strong></p>
               <ul>
@@ -830,19 +830,10 @@ export function SpaceLexGame({
               onFocusChange={next => { setFocus(next); setFirstGroup(""); }} onGroupChange={setFirstGroup} />}
           </div>
         </div>
-        <section className={launch.ready} aria-label="Ta partie">
+        <section className="launch-ready" aria-label="Ta partie">
           <h2>Ta partie</h2>
-          <label className={launch.levelField}>
-            <span>Niveau d’anglais</span>
-            <select value={patrolling ? salvoLevel : level}
-              onChange={event => changeLevel(Number(event.currentTarget.value) as SalvoLevel)}>
-              {(patrolling ? SALVO_LEVELS : GAME_LEVELS).map(tier => (
-                <option key={tier.value} value={tier.value}>
-                  {tier.cefr} · {tier.label}{tier.value === suggestedLevel ? " (ton chapitre)" : ""}
-                </option>
-              ))}
-            </select>
-          </label>
+          <LevelChoices levels={patrolling ? SALVO_LEVELS : GAME_LEVELS} value={patrolling ? salvoLevel : level}
+            suggested={suggestedLevel} onChange={changeLevel} />
           <BlasterShipPicker ships={ships} selected={selectedShip} isLoggedIn={isLoggedIn}
             onChange={id => setShipChoice({ id, equipped: equippedShipId })} />
           <GameStartButton onStart={handleStartGame} scroll="instant">

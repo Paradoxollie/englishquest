@@ -516,22 +516,28 @@ export function SpeedVerbGame({
             : "Tous les verbes manqués sont récapitulés à la fin pour réviser.",
         ]}
         onStart={start}
+        ready={<>
+          <p className="launch-label">Choisis ta difficulté</p>
+          <div className="eq-game-options" role="radiogroup" aria-label="Difficulté">
+            {DIFFICULTIES.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                role="radio"
+                aria-checked={difficulty === option.value}
+                className="eq-game-option"
+                onClick={() => setDifficultyChoice(option.value)}
+              >
+                <b>{option.label}</b>
+                <span>{option.detail}</span>
+              </button>
+            ))}
+          </div>
+        </>}
       >
-        <p className="launch-label">Difficulté</p>
-        <div className="eq-game-options" role="radiogroup" aria-label="Difficulté">
-          {DIFFICULTIES.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              role="radio"
-              aria-checked={difficulty === option.value}
-              className="eq-game-option"
-              onClick={() => setDifficultyChoice(option.value)}
-            >
-              <b>{option.label}</b>
-              <span>{option.detail}</span>
-            </button>
-          ))}
+        <div className="launch-sample">
+          <small>Exemple avec le verbe <i lang="en">go</i></small>
+          <p><span lang="en">{difficulty === 1 ? "go → went" : "go → went → gone"}</span>{difficulty === 3 && " · aller"}</p>
         </div>
       </GameStart>
     );

@@ -8,7 +8,7 @@
   <title>Inkbound Arena | English Quest</title>
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="battle-scene.css?v=3">
-  <link rel="stylesheet" href="/game-ui/launch.css?v=3">
+  <link rel="stylesheet" href="/game-ui/launch.css?v=4">
   <script type="importmap">
   {
     "imports": {
@@ -61,37 +61,44 @@
       </div>
       <p id="threat"></p>
     </div>
-    <section id="setup" class="launch-panel" aria-labelledby="setup-title">
-      <div class="launch-intro">
-        <h2 id="setup-title">But du jeu</h2>
-        <p>Compose des mots anglais avec tes huit tuiles pour battre les créatures de l’arène. À chaque tour, le sablier te donne le temps de préparer ton attaque.</p>
+    <section id="setup" class="launch-panel launch-layout" aria-labelledby="setup-title">
+      <div class="launch-brief">
+        <div class="launch-intro">
+          <h2 id="setup-title">But du jeu</h2>
+          <p>Compose des mots anglais avec tes huit tuiles pour battre les créatures de l’arène. À chaque tour, le sablier te donne le temps de préparer ton attaque.</p>
+        </div>
+        <fieldset class="difficulty-picker">
+          <legend class="launch-label">Choisis ta difficulté</legend>
+          <label class="difficulty-option">
+            <img class="launch-choice-image arena-choice-art" src="art/arena-moth.webp" alt="">
+            <input type="radio" name="difficulty" value="beginner" checked>
+            <span class="launch-choice-copy"><strong>Débutant</strong><small><span class="boss-count"></span> <span class="finish-range"></span></small></span>
+          </label>
+          <label class="difficulty-option">
+            <img class="launch-choice-image arena-choice-art" src="art/arena-fox.webp" alt="">
+            <input type="radio" name="difficulty" value="intermediate">
+            <span class="launch-choice-copy"><strong>Intermédiaire</strong><small><span class="boss-count"></span> <span class="finish-range"></span></small></span>
+          </label>
+          <label class="difficulty-option">
+            <img class="launch-choice-image arena-choice-art" src="art/arena-dragon.webp" alt="">
+            <input type="radio" name="difficulty" value="advanced">
+            <span class="launch-choice-copy"><strong>Avancé</strong><small><span class="boss-count"></span> <span class="finish-range"></span></small></span>
+          </label>
+        </fieldset>
+        <div class="launch-tools">
+          <button id="setup-all-rules" type="button" class="launch-action" aria-haspopup="dialog" aria-controls="rules-dialog">Règles du jeu</button>
+        </div>
       </div>
-      <div class="launch-settings" role="group" aria-label="Réglages de la partie">
-      <fieldset class="difficulty-picker">
-        <legend class="launch-label">Difficulté</legend>
-        <label class="difficulty-option">
-          <img class="launch-choice-image arena-choice-art" src="art/arena-moth.webp" alt="">
-          <input type="radio" name="difficulty" value="beginner" checked>
-          <span class="launch-choice-copy"><strong>Débutant</strong><small><span class="boss-count"></span> <span class="finish-range"></span></small></span>
-        </label>
-        <label class="difficulty-option">
-          <img class="launch-choice-image arena-choice-art" src="art/arena-fox.webp" alt="">
-          <input type="radio" name="difficulty" value="intermediate">
-          <span class="launch-choice-copy"><strong>Intermédiaire</strong><small><span class="boss-count"></span> <span class="finish-range"></span></small></span>
-        </label>
-        <label class="difficulty-option">
-          <img class="launch-choice-image arena-choice-art" src="art/arena-dragon.webp" alt="">
-          <input type="radio" name="difficulty" value="advanced">
-          <span class="launch-choice-copy"><strong>Avancé</strong><small><span class="boss-count"></span> <span class="finish-range"></span></small></span>
-        </label>
-      </fieldset>
-      </div>
-      <div class="launch-actions">
+      <section class="launch-ready" aria-label="Ta partie">
+        <h2>Ta partie</h2>
+        <div class="arena-run-summary" aria-live="polite">
+          <strong id="run-difficulty"></strong>
+          <p id="run-challenge" class="launch-selection"></p>
+        </div>
         <button id="start-run" type="button" class="launch-play" disabled>Jouer</button>
-        <button id="setup-all-rules" type="button" class="launch-action" aria-haspopup="dialog" aria-controls="rules-dialog">Règles du jeu</button>
-      </div>
-      <p id="start-status" role="status"></p>
-      <noscript>Active JavaScript pour jouer à Inkbound Arena.</noscript>
+        <p id="start-status" role="status"></p>
+        <noscript>Active JavaScript pour jouer à Inkbound Arena.</noscript>
+      </section>
     </section>
     <section id="battle-controls" aria-label="Jeu de lettres" hidden>
       <div class="desk">
@@ -211,6 +218,6 @@
   <img data-boss-id="griffin" src="art/arena-griffin.webp" alt="">
   <img data-boss-id="whale" src="art/arena-whale.webp" alt="">
 </template>
-<script type="module" src="arena.mjs?v=4"></script>
+<script type="module" src="arena.mjs?v=5"></script>
 </body>
 </html>
