@@ -8,6 +8,10 @@ La bibliothèque de vocabulaire utilise la révision `63b7ecf2764e`. Spell Strik
 
 Les 6 685 pistes se décodent en MP3 mono à 24 kHz. Sur une installation neuve, la restauration a reproduit chaque fichier à l’octet près, puis réparé une piste absente et une piste altérée de même taille. Les 55 départs de réplique tombent dans le bon message. La compilation de production, TypeScript et les suites de régression sont passés. La prise de *assessable* utilise l’enregistrement de *assess* et la terminaison *-able*. Sa distinction avec *accessible* reste à apprécier à l’oreille. [Contrôles des enregistrements](public/audio/README.md)
 
+Le 2 décembre à 9 h 03 (heure de Paris), la version `4b3f09c` a été mise en ligne sur Omega. Vercel a restauré les 6 685 pistes avant la compilation. Sur le site public, 36 MP3 couvrant les 23 archives, dont les 22 reprises, avaient la même taille et la même empreinte que sur le poste de préparation.
+
+En invité, Flash Translation a joué *sun hat* en version lente après la réponse et à vitesse naturelle au bilan. Spell Strike a joué *bottle*, puis sa phrase. Le bulletin météo d’Echo Signal et l’annonce pour Brighton du défi public sont allés jusqu’au bout. À 390 px de large, la pause et la reprise du bulletin ont conservé la position et les réponses se sont déverrouillées à la fin. Les 24 suites de régression sont passées. WebKit sous Windows a refusé le nouveau MP3, l’ancien et un fichier témoin. Une écoute dans Safari sur iPhone reste à vérifier. [Essayer l’annonce en gare](https://englishquest-omega.vercel.app/essayer)
+
 ## Enregistrements anglais préparés le 1er décembre 2026
 
 Le lot remis par Claude dans `output/pack-breeze` contient 6 685 MP3 en anglais américain. Il comprend 3 889 mots ou expressions à vitesse naturelle, 2 456 prises lentes, 150 dictées, 150 phrases d’exemple et 40 messages d’Echo Signal. Les 29 reprises retenues le soir sont présentes. Les révisions d’origine sont `a974ddba76a0` pour la bibliothèque et `87741e5f1ea8` pour les jeux. Les références de casting, les transcriptions de contrôle et les essais restent sur le poste de préparation.
