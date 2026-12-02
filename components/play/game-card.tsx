@@ -7,7 +7,7 @@ import { getGamePresentation } from "@/lib/games/presentation";
 
 type GameCardProps = {
   game: Pick<GameConfig, "slug" | "name">;
-  catalogueFilter?: CatalogueFilter;
+  catalogue?: { filter: CatalogueFilter; label: string; instruction?: string };
   /** Carte compacte (sans image), pour les listes denses. */
   compact?: boolean;
   /** Texte de mission affiché sous le titre, par exemple un objectif de score. */
@@ -24,7 +24,7 @@ type GameCardProps = {
 
 export function GameCard({
   game,
-  catalogueFilter,
+  catalogue,
   compact = false,
   missionLabel = null,
   highlighted = false,
@@ -33,7 +33,9 @@ export function GameCard({
   personalBestLabel = null,
 }: GameCardProps) {
   const presentation = getGamePresentation(game);
-  const href = `/play/${game.slug}${catalogueFilter ? catalogueQuery(catalogueFilter) : ""}`;
+  const href = `/play/${game.slug}${catalogue ? catalogueQuery(catalogue.filter) : ""}`;
+  const skill = catalogue?.label ?? presentation.skill;
+  const hook = catalogue?.instruction ?? presentation.hook;
 
   if (compact) {
     return (
@@ -56,11 +58,11 @@ export function GameCard({
 
   return (
     <Link
-      id={catalogueFilter ? `jeu-${game.slug}` : undefined}
-      prefetch={catalogueFilter ? false : undefined}
+      id={catalogue ? `jeu-${game.slug}` : undefined}
+      prefetch={catalogue ? false : undefined}
       href={href}
       className={`eq-game-card eq-card-link ${highlighted ? "is-highlighted" : ""}`}
-      aria-label={`${game.name} : ${presentation.hook}`}
+      aria-label={catalogue ? `${game.name}. ${skill}. ${hook}` : `${game.name} : ${hook}`}
     >
       <GamePoster priority={priority || !artSrc}>
         {artSrc ? (
@@ -78,9 +80,9 @@ export function GameCard({
         )}
       </GamePoster>
       <div className="eq-game-card-body">
-        <span className="eq-game-skill">{presentation.skill}</span>
+        <span className="eq-game-skill">{skill}</span>
         <h3 className="eq-h3">{game.name}</h3>
-        <p className="eq-game-card-hook text-sm text-[var(--muted)]">{presentation.hook}</p>
+        <p className="eq-game-card-hook text-sm text-[var(--muted)]">{hook}</p>
         {missionLabel ? <p className="eq-chip eq-chip-gold w-fit">{missionLabel}</p> : null}
         {personalBestLabel ? (
           <p className="eq-chip eq-chip-cyan w-fit">Record : {personalBestLabel}</p>

@@ -2,6 +2,7 @@ import { gameMetadata } from "@/lib/site/metadata";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { dialogueLineStarts, resolveAudioMap } from "@/lib/games/audio-manifest-server";
+import { readCatalogueFilter } from "@/lib/games/catalogue-skills";
 import { getGameBySlug } from "@/lib/games/config";
 import { ECHO_SIGNAL_SCENARIOS } from "@/lib/games/echoSignal";
 import { getPlayerGameLevel } from "@/lib/games/player-level-server";
@@ -18,13 +19,14 @@ export const metadata = gameMetadata(
 
 export const dynamic = "force-dynamic";
 
-export default async function EchoSignalPage() {
+export default async function EchoSignalPage({ searchParams }: PageProps<"/play/echo-signal">) {
   const game = getGameBySlug(SLUG);
   if (!game) {
     return null;
   }
 
-  const user = await getServerUser();
+  const [user, query] = await Promise.all([getServerUser(), searchParams]);
+  const startWithText = readCatalogueFilter(query.competence) === "comprehension-ecrite";
   const userId = user?.id ?? null;
   const [mission, suggestedLevel] = await Promise.all([
     getMissionForGame(userId, SLUG),
@@ -42,6 +44,8 @@ export default async function EchoSignalPage() {
       isLoggedIn={Boolean(user)}
     >
       <EchoSignalGame
+        key={startWithText ? "lecture" : "ecoute"}
+        startWithText={startWithText}
         isLoggedIn={Boolean(user)}
         missionTarget={mission && mission.quizPassed && !mission.alreadyReached ? mission.scoreTarget : null}
         suggestedLevel={suggestedLevel}

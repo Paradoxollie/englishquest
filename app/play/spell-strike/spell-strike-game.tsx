@@ -41,11 +41,13 @@ export function SpellStrikeGame({
   missionTarget,
   suggestedLevel,
   audioMap = {},
+  startWithText = false,
 }: {
   isLoggedIn: boolean;
   missionTarget: number | null;
   suggestedLevel: GameLevel | null;
   audioMap?: Record<string, string>;
+  startWithText?: boolean;
 }) {
   const inClass = Boolean(useClassActivity());
   const voiceStatus = useEnglishVoiceStatus();
@@ -53,7 +55,7 @@ export function SpellStrikeGame({
 
   const [difficulty, setDifficulty] = useState<SpellDifficulty>(2);
   const [level, setLevel] = useState<GameLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
-  const [silentChoice, setSilentChoice] = useState(false);
+  const [silentChoice, setSilentChoice] = useState(startWithText);
   const [textEntry, setTextEntry] = useState<string | null>(null);
   const [audioNotice, setAudioNotice] = useState("");
 

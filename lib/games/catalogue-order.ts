@@ -12,11 +12,12 @@ export function dailyCatalogueOrder(games: readonly GameConfig[], parisDay: stri
     .map(({ game }) => game);
 
   const leading = [first];
-  const skills = new Set([first.skills[0]]);
+  const skills = new Set([first.skills[0].skill]);
   for (const game of shuffled) {
-    if (skills.has(game.skills[0])) continue;
+    const principal = game.skills[0].skill;
+    if (skills.has(principal)) continue;
     leading.push(game);
-    skills.add(game.skills[0]);
+    skills.add(principal);
     if (leading.length === 3) break;
   }
   return [...leading, ...shuffled.filter(game => !leading.includes(game))];

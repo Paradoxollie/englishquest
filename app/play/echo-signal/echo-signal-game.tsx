@@ -48,6 +48,7 @@ export function EchoSignalGame({
   suggestedLevel,
   audioMap = {},
   lineStarts = {},
+  startWithText = false,
   adventure,
 }: {
   isLoggedIn: boolean;
@@ -55,6 +56,7 @@ export function EchoSignalGame({
   suggestedLevel: GameLevel | null;
   audioMap?: Record<string, string>;
   lineStarts?: Record<string, number[]>;
+  startWithText?: boolean;
   adventure?: AdventureRound & { scenario: EchoScenario; readRadio: boolean };
 }) {
   const inClass = Boolean(useClassActivity());
@@ -63,7 +65,7 @@ export function EchoSignalGame({
 
   const [difficulty, setDifficulty] = useState<EchoDifficulty>(adventure ? 1 : 2);
   const [level, setLevel] = useState<GameLevel>(suggestedLevel ?? DEFAULT_GAME_LEVEL);
-  const [silentChoice, setSilentChoice] = useState(false);
+  const [silentChoice, setSilentChoice] = useState(startWithText);
   const [textScenario, setTextScenario] = useState<string | null>(null);
   const [audioNotice, setAudioNotice] = useState("");
 

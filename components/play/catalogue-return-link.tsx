@@ -12,7 +12,7 @@ export function CatalogueReturnLink({ className, children }: { className: string
   const slug = pathname.match(/^\/play\/([^/]+)\/?$/)?.[1];
   const game = slug ? getGameBySlug(slug) : undefined;
   const requested = readCatalogueFilter(params.get("competence"));
-  const filter = requested !== "tous" && game?.skills.includes(requested) ? requested : "tous";
+  const filter = game?.skills.some(activity => activity.skill === requested) ? requested : "tous";
   const href = game ? `/play${catalogueQuery(filter)}#jeu-${game.slug}` : "/play";
   return <Link href={href} prefetch={false} className={className}>{filter === "tous" ? children : "Retour au catalogue"}</Link>;
 }

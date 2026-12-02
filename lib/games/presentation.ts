@@ -131,8 +131,8 @@ const manualPresentations: Record<string, GamePresentation> = {
   "spell-strike": {
     mark: "SS",
     emblem: "bolt",
-    skill: "Dictée",
-    hook: "Écoute un mot en anglais et tape-le comme dans une dictée. Un indice de contexte peut t’aider.",
+    skill: "Dictée et orthographe",
+    hook: "Écoute le mot dicté et écris-le en anglais. En mode écrit, retrouve-le grâce à la phrase et aux indices.",
     duration: "2 min",
     primary: "#facc15",
     secondary: "#fde68a",
@@ -142,8 +142,8 @@ const manualPresentations: Record<string, GamePresentation> = {
   "echo-signal": {
     mark: "EC",
     emblem: "arrows",
-    skill: "Compréhension orale",
-    hook: "Écoute une annonce ou un dialogue en anglais, puis retrouve les informations demandées.",
+    skill: "Écoute ou lecture",
+    hook: "Écoute une annonce ou un dialogue en anglais et retrouve les informations demandées. En mode lecture, le message s’affiche.",
     duration: "3 min",
     primary: "#38bdf8",
     secondary: "#bae6fd",
