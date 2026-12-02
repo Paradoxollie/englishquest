@@ -1,0 +1,551 @@
+{
+  "4": {
+    "title": "Le studio du mercredi",
+    "prompt": "Compare le travail habituel de Sam avec ce qu’il fait aujourd’hui. Reprends les deux verbes dans ta réponse.",
+    "model": "Sam usually takes photos on Wednesdays. Today he is recording the band.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "Do you take photos every Wednesday, Sam?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "I usually do. Today I'm recording the band. Can you hear the drums?"
+      }
+    ]
+  },
+  "7": {
+    "title": "Les affaires de répétition",
+    "prompt": "À qui appartiennent le manteau bleu et l’écharpe verte ? Réponds en anglais avec his, her, mine ou hers selon le point de vue.",
+    "model": "Sam says the blue coat is his. The green scarf is Maya’s. It’s hers.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "Is that blue coat yours, Sam? My coat is black."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Yes, the blue one is mine. And the green scarf is yours, Maya."
+      }
+    ]
+  },
+  "8": {
+    "title": "Le placard de l’atelier",
+    "prompt": "Décris ce que Sam trouve et indique ce qui manque. Choisis there is ou there are selon le nom.",
+    "model": "There are two brushes on the shelf. There is a jar by the door. There isn’t any paint.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "What can you see in the art cupboard?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "There are two brushes on the shelf. There's a jar by the door, but there's no paint."
+      }
+    ]
+  },
+  "10": {
+    "title": "La boîte du club",
+    "prompt": "Présente la boîte pour la première fois puis indique où elle se trouve avec le bon article. Que contient-elle ?",
+    "model": "There is a box under the desk. The box is under the desk and there is an apple inside.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "There's a box under the desk. Is it for the club?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "Yes. Open the box. There's an apple inside for our still life."
+      }
+    ]
+  },
+  "13": {
+    "title": "Avant la piste cyclable",
+    "prompt": "Compare les trajets de Maya autrefois et aujourd’hui. La piste existait-elle à l’époque ?",
+    "model": "Maya used to take the bus. Now she cycles to school. There didn’t use to be a cycle path.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "I used to take the bus to school. Now I ride my bike."
+      },
+      {
+        "speaker": "Sam",
+        "text": "What changed?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "There didn't use to be a cycle path. Now there's one by the river."
+      }
+    ]
+  },
+  "15": {
+    "title": "Le dernier entraînement",
+    "prompt": "Distingue la capacité ancienne de Maya de ce qu’elle a réussi à faire samedi.",
+    "model": "Maya could swim one length last term. On Saturday she managed to swim four lengths without stopping.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "Last term I could swim one length of the pool, but four was too far."
+      },
+      {
+        "speaker": "Sam",
+        "text": "How did you get on last Saturday?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "I managed to swim four lengths without stopping."
+      }
+    ]
+  },
+  "18": {
+    "title": "Deux chemins jusqu’au phare",
+    "prompt": "Compare les deux chemins en longueur et en difficulté, puis choisis celui qui convient à une famille avec une poussette.",
+    "model": "The cliff path is shorter but steeper. The river path is longer and flatter, so it’s better for a pushchair.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "The cliff path is shorter, but it's much steeper. Which way shall we go?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Let's take the river path. It's longer, but it's flatter and we've got the baby with us."
+      }
+    ]
+  },
+  "24": {
+    "title": "Un décor encore humide",
+    "prompt": "Quel indice visible explique la question de Sam ? Décris l’activité récente avec le present perfect continuous.",
+    "model": "There is blue paint on Maya’s sleeve. She has been painting waves for the school play.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "What have you been doing, Maya? There's blue paint on your sleeve."
+      },
+      {
+        "speaker": "Maya",
+        "text": "I've been painting waves for the school play."
+      }
+    ]
+  },
+  "26": {
+    "title": "Le concert de décembre",
+    "prompt": "Retrouve l’expérience de Maya puis l’événement daté. Réponds par une phrase à chaque temps.",
+    "model": "Maya has played in a concert before. She played the piano at the winter show last December.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "Have you ever played in a concert, Maya?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "Yes, I have. I played the piano at our winter show last December."
+      }
+    ]
+  },
+  "27": {
+    "title": "L’arrivée des visiteurs",
+    "prompt": "Qu’est-ce qui était déjà organisé ? Qui prend quelle décision en voyant les chaises ? Reprends les formes de futur utilisées.",
+    "model": "Maya is going to meet the visitors at the gate. Sam says he’ll bring the chairs inside.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "I'm going to meet the visitors at the gate. We agreed on that yesterday."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Oh, the chairs are still outside! I'll bring them in."
+      }
+    ]
+  },
+  "28": {
+    "title": "Le bateau penche",
+    "prompt": "Sépare la prévision fondée sur un indice immédiat de l’opinion de Maya sur le prochain essai.",
+    "model": "The boat is going to tip over because it is leaning. Maya thinks a wider base will help next time.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "Look at our model boat. It's leaning to one side. It's going to tip over!"
+      },
+      {
+        "speaker": "Maya",
+        "text": "I think a wider base will help next time. Let's draw a new one."
+      }
+    ]
+  },
+  "29": {
+    "title": "À l’affût de la chouette",
+    "prompt": "Qu’espère voir le club, et que sait-on de la météo ? Formule l’hypothèse sans la transformer en certitude.",
+    "model": "The owl might visit after sunset. It may rain, so the club might have to watch from indoors.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "The owl might visit the garden after sunset. Shall we wait outside?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Maybe. It may rain this evening, so let's keep a window seat free."
+      }
+    ]
+  },
+  "30": {
+    "title": "Un étui pour le théâtre",
+    "prompt": "Qu’est-ce qui empêche le théâtre d’entrer dans la valise ? Reformule le problème avec too et la solution avec enough.",
+    "model": "The theatre is too wide for the case. The cardboard box is wide enough.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "The puppet theatre won't fit. It's too wide for this case."
+      },
+      {
+        "speaker": "Maya",
+        "text": "Try that cardboard box. It's wide enough, and it has handles."
+      }
+    ]
+  },
+  "31": {
+    "title": "Et si le pont restait fermé ?",
+    "prompt": "Dans quelle condition le club ira-t-il à pied au moulin ? Cite le lieu de rendez-vous prévu dans l’autre cas.",
+    "model": "If the bridge opens, the club will walk to the mill. If it stays closed, they’ll meet at the station.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "If the bridge opens tomorrow, we'll walk to the mill."
+      },
+      {
+        "speaker": "Sam",
+        "text": "And if it stays closed?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "We'll meet at the station and take the train instead."
+      }
+    ]
+  },
+  "33": {
+    "title": "La fresque du tunnel",
+    "prompt": "Résume une étape habituelle et un événement terminé en gardant la fresque ou les murs comme sujet.",
+    "model": "The walls are cleaned every spring. The new mural was painted last Saturday.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "Who looks after the walls in the tunnel?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "The walls are cleaned every spring. The new mural was painted last Saturday by our art club."
+      }
+    ]
+  },
+  "36": {
+    "title": "Avant la visite",
+    "prompt": "Transmets à la guide les deux questions de Sam. Fais une phrase avec asked where et une autre avec asked if.",
+    "model": "Sam asked where the tour began. He also asked if visitors could take photos inside.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "Where does the tour begin? Can visitors take photos inside?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "I'll ask the guide both questions when she gets here."
+      }
+    ]
+  },
+  "40": {
+    "title": "Un planeur pour la fête",
+    "prompt": "Repère ce que Maya accepte de faire et ce que Sam espère faire. Emploie deux verbes suivis de to.",
+    "model": "Maya has agreed to build a glider. Sam hopes to test it before Friday.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "I've agreed to build a glider for the school fair. Can you help?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Of course. I hope to test it before Friday, while the hall is empty."
+      }
+    ]
+  },
+  "41": {
+    "title": "Le car du dimanche",
+    "prompt": "Reconstitue la cause réelle puis imagine le résultat si Sam avait vérifié l’horaire du dimanche.",
+    "model": "Sam checked the weekday timetable. If he had checked the Sunday timetable, he would have caught the coach.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "I checked the weekday timetable. The Sunday coach left twenty minutes earlier, so I missed it."
+      },
+      {
+        "speaker": "Maya",
+        "text": "You were at the station in time for the weekday coach. What a shame!"
+      }
+    ]
+  },
+  "45": {
+    "title": "Qui a ouvert la salle ?",
+    "prompt": "Quelle explication l’enregistrement écarte-t-il ? Propose aussi une déduction plausible à partir de la livraison, en indiquant ton degré de certitude.",
+    "model": "Sam can’t have opened the room because he was on the coach with Maya. The caretaker might have opened it, but a delivery alone does not establish who opened the door.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "The music room was unlocked for the first time at nine. Sam was on the coach with me then."
+      },
+      {
+        "speaker": "Sam",
+        "text": "The caretaker was expecting a delivery. Perhaps the caretaker opened the door for the driver."
+      }
+    ]
+  },
+  "46": {
+    "title": "La veste de Maya",
+    "prompt": "Qui a réalisé la retouche ? Raconte ce que Maya a fait faire, puis ce qu’elle a réparé elle-même.",
+    "model": "Maya had her jacket shortened by the tailor. She sewed the loose button back on herself.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "I had my jacket shortened yesterday. The tailor finished it in an hour."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Did the tailor fix that loose button too?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "No, I sewed it back on myself."
+      }
+    ]
+  },
+  "48": {
+    "title": "Avant d’entrer en scène",
+    "prompt": "Quels sont les deux sentiments de Maya ? Formule-les avec worried about et looking forward to, suivis du bon verbe.",
+    "model": "Maya is worried about forgetting her first line, but she is looking forward to singing with the choir.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "I'm worried about forgetting my first line at rehearsal."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Is there anything you're excited about?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "Definitely. I'm looking forward to singing with the choir."
+      }
+    ]
+  },
+  "50": {
+    "title": "Les clés à la réception",
+    "prompt": "Qu’est-ce que Sam doit récupérer et découvrir ? Quels deux verbes à particule permettent de lui transmettre le message ?",
+    "model": "Sam needs to pick up the keys and find out which entrance is open.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "Could you pick up the keys from reception on your way here?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Sure. Do we use the main entrance?"
+      },
+      {
+        "speaker": "Maya",
+        "text": "I don't know yet. Please find out which entrance is open."
+      }
+    ]
+  },
+  "52": {
+    "title": "La photo de la galerie vide",
+    "prompt": "Distingue ce que montre la photo, ce qu’affirme le gardien et ce que l’on peut raisonnablement en déduire sur la fréquentation.",
+    "model": "The photo shows an empty gallery at eight. The caretaker says it opened at nine. The picture cannot establish how many visitors came after opening time.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "My photo shows an empty gallery at eight on Saturday morning. The caption says nobody came to the exhibition."
+      },
+      {
+        "speaker": "Maya",
+        "text": "The caretaker told me the doors opened at nine that day. Have we got a picture from after the opening?"
+      }
+    ]
+  },
+  "55": {
+    "title": "Un créneau aux archives",
+    "prompt": "Tu réponds à la documentaliste. Justifie ta demande avec tact, propose le créneau dont elle dispose, puis demande confirmation.",
+    "model": "Our group has a rehearsal on Tuesday afternoon. Would it be possible to visit on Thursday before lunch instead? Please let me know whether that would suit you.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "Thank you for agreeing to show us the archive. Our group has a rehearsal on Tuesday afternoon."
+      },
+      {
+        "speaker": "Documentaliste",
+        "text": "I have a little time on Thursday before lunch. If your group can come then, I can keep the reading room open."
+      }
+    ]
+  },
+  "56": {
+    "title": "Un point de vue pour le groupe",
+    "prompt": "Trouve un compromis qui respecte la fermeture, l’heure de départ du groupe et son envie de photographier la ville. Prévois une solution de repli.",
+    "model": "Could we use the library balcony before three, provided it opens in time? If the key is delayed, we could photograph the square from the gallery window.",
+    "lines": [
+      {
+        "speaker": "Guide",
+        "text": "The rooftop is closed for an inspection. The library balcony might open at two, but the key hasn't arrived."
+      },
+      {
+        "speaker": "Maya",
+        "text": "Our group leaves at three. We'd like a city view, and the gallery window overlooks the square if the balcony stays locked."
+      }
+    ]
+  },
+  "57": {
+    "title": "L’alarme pendant la répétition",
+    "prompt": "Raconte l’incident au responsable dans son ordre réel. Distingue ce qui s’était passé avant l’alarme de ce que le technicien a fait ensuite.",
+    "model": "A cable had come loose before the alarm rang. When the technician heard the alarm, they switched off the lights and checked the cable.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "I heard the alarm during rehearsal. The technician switched off the stage lights as soon as it rang."
+      },
+      {
+        "speaker": "Sam",
+        "text": "I was beside the desk. A cable had already come loose before the alarm. The technician checked it after switching off the lights."
+      }
+    ]
+  },
+  "58": {
+    "title": "Un badge pour le festival",
+    "prompt": "Tu accueilles une famille qui arrive pour la première fois. Explique simplement où obtenir un badge et ce qu’un retardataire doit faire. Justifie une règle.",
+    "model": "Pick up your badge at the desk by the gate. Keep it on so staff can recognise you. If the desk has closed, ask at the blue tent.",
+    "lines": [
+      {
+        "speaker": "Organisation",
+        "text": "Visitors need to collect a badge at the desk by the gate and wear it throughout the festival so staff can recognise them."
+      },
+      {
+        "speaker": "Bénévole",
+        "text": "The desk closes at noon. Anyone arriving later should go straight to the blue tent, where a volunteer can issue a badge."
+      }
+    ]
+  },
+  "59": {
+    "title": "Les balades sonores",
+    "prompt": "Que croyait la créatrice des balades sonores ? Quel témoignage a changé son projet ? Pose une question ouverte qui prolonge sa réponse.",
+    "model": "She expected listeners to follow the whole route. A parent used individual recordings on the bus. I’d ask, “How do you decide what to put in each introduction for someone starting halfway round?”",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "When you made your first audio walk, how did you imagine people would listen?"
+      },
+      {
+        "speaker": "Créatrice",
+        "text": "I thought everyone would follow the route from start to finish. Then a parent told me they played one stop at a time on the bus. We gave each stop its own introduction."
+      }
+    ]
+  },
+  "60": {
+    "title": "Deux projets pour le foyer",
+    "prompt": "Recommande un projet à l’équipe du foyer. Appuie-toi sur les délais, reconnais un atout de l’autre projet et indique ce qu’il faudrait encore vérifier.",
+    "model": "I’d choose the book swap because the shelves are ready for Friday. The recording booth could reach more pupils later, but we would need to confirm delivery and volunteer support.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "The book swap could open on Friday. The shelves are ready, and two volunteers have offered to sort the donations."
+      },
+      {
+        "speaker": "Sam",
+        "text": "A recording booth would serve several clubs. The microphone won't arrive until next month, though, and nobody has volunteered to supervise it yet."
+      }
+    ]
+  },
+  "62": {
+    "title": "Les deux entrées",
+    "prompt": "Attribue les deux témoignages. Explique comment les heures et les entrées permettent de les concilier. Quelle période reste sans témoin ?",
+    "model": "The visitor found the west door shut just before nine. The usher saw people entering through the east door after nine. Neither describes what happened exactly at nine.",
+    "lines": [
+      {
+        "speaker": "Visiteuse",
+        "text": "I tried the west door just before nine. It was locked, so I told the others the building was closed."
+      },
+      {
+        "speaker": "Placier",
+        "text": "I was at the east entrance just after nine. Several people walked in. I couldn't see the west door from my desk."
+      }
+    ]
+  },
+  "63": {
+    "title": "Le colis introuvable",
+    "prompt": "Écris deux messages sur le colis, l’un à un ami, l’autre au service de livraison. Conserve la divergence entre le suivi et le constat sur place.",
+    "model": "Text: “The app says it’s at the desk, but they’ve checked and it isn’t there. I’ll ring again tomorrow.” Email: “The tracking page lists reception as the delivery point. Staff have checked the desk and found no parcel. Could you confirm where it was left?”",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "The tracking page says my parcel was left at reception. The receptionist has checked the desk twice and can't find it."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Let me know what happens. When you write to the delivery company, give them both pieces of information and ask where it was left."
+      }
+    ]
+  },
+  "64": {
+    "title": "Les travaux du pont",
+    "prompt": "Relie la décision de septembre à la conséquence présente, puis formule une conséquence hypothétique prudente. Qu’est-ce qui empêche de la garantir ?",
+    "model": "If the bridge had been repaired in September, the buses might be using it now. The route would still require an inspection.",
+    "lines": [
+      {
+        "speaker": "Sam",
+        "text": "The council postponed the bridge repairs in September. Buses are still taking the long route into town."
+      },
+      {
+        "speaker": "Maya",
+        "text": "Even if the work had gone ahead then, the route would still need an inspection. We don't know when an inspector would have been available."
+      }
+    ]
+  },
+  "67": {
+    "title": "Partager le studio",
+    "prompt": "Propose un horaire pour chaque groupe. Réserve les dix minutes de calme avant l’interview et prévois un repli si la répétition de la chorale dure plus longtemps. Justifie ta solution.",
+    "model": "Give the choir the studio from four until half past four, then reserve ten quiet minutes before the interview. If the choir overruns, move its final song to the hall.",
+    "lines": [
+      {
+        "speaker": "Organisation",
+        "text": "The choir needs thirty minutes from four. The interview starts at four forty, and the producer needs ten quiet minutes in the studio beforehand."
+      },
+      {
+        "speaker": "Sam",
+        "text": "The hall is free after half past four. It has no microphones, but the choir can finish a song there if rehearsal runs late."
+      }
+    ]
+  },
+  "69": {
+    "title": "Un titre pour les familles",
+    "prompt": "Réécris le titre « Longer opening hours improve everyone’s grades ». Dans ta brève pour les familles, conserve la population, la mesure et la limite du suivi.",
+    "model": "Among the pupils who replied, most said later opening made revision easier. The school did not collect grades, and pupils who never visited the library were not surveyed.",
+    "lines": [
+      {
+        "speaker": "Maya",
+        "text": "Our draft headline says longer library hours improved everyone's grades. We asked only the pupils who visited after four, and most said revision felt easier."
+      },
+      {
+        "speaker": "Sam",
+        "text": "We didn't collect their marks or contact the pupils who stayed away. Families need to know what we actually measured."
+      }
+    ]
+  },
+  "70": {
+    "title": "Une soirée à l’essai",
+    "prompt": "Rédige l’accord final. Indique la première date, le budget annoncé, la condition de surveillance et la décision à prendre après l’essai.",
+    "model": "We’ll run one Friday evening as a trial, within the two hundred pound budget, provided two adults confirm. The following Monday we’ll review attendance and staffing before deciding whether to repeat it.",
+    "lines": [
+      {
+        "speaker": "Organisation",
+        "text": "We can promise two hundred pounds for a trial on Friday, provided two adults confirm they can supervise. The hall is free the following Friday as well."
+      },
+      {
+        "speaker": "Maya",
+        "text": "Let's commit to one evening first. On Monday we'll review attendance and staff availability, then decide together whether to use the second date."
+      }
+    ]
+  }
+}

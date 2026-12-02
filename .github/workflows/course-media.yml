@@ -1,0 +1,67 @@
+name: Préparer les écoutes des cours
+on:
+  push:
+    branches:
+      - cours-enregistrements-20261202
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer les voix et la vérification de transcription
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng libespeak-ng1 libsndfile1
+          python -m pip install --quiet kokoro-onnx==0.5.0 faster-whisper==1.2.1 soundfile
+          mkdir -p build/course-media
+          curl --retry 3 -fsSL https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx -o build/course-media/kokoro-v1.0.onnx
+          curl --retry 3 -fsSL https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin -o build/course-media/voices-v1.0.bin
+      - name: Enregistrer les 76 répliques et vérifier les 35 MP3
+        run: python -u scripts/render-course-media.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scenes-cours
+          path: build/course-media/final/mission-*.mp3
+          retention-days: 1
+  stage:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: scenes-cours
+          path: clips
+      - name: Préparer uniquement les trente-cinq fichiers audio pour la publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import os, re, json, base64, hashlib, urllib.request
+          from pathlib import Path
+          assets = sorted(Path("clips").glob("*.mp3"))
+          wanted = {4,7,8,10,13,15,18,24,26,27,28,29,30,31,33,36,40,41,45,46,48,50,52,55,56,57,58,59,60,62,63,64,67,69,70}
+          assert {int(re.fullmatch(r"mission-(\d{2})\.mp3",p.name)[1]) for p in assets} == wanted
+          rows = []
+          url = "https://api.github.com/repos/Paradoxollie/englishquest/git/blobs"
+          for p in assets:
+              data = p.read_bytes()
+              assert data.startswith(b"ID3") and 2000 < len(data) < 400000
+              body = json.dumps({"encoding":"base64","content":base64.b64encode(data).decode("ascii")}).encode()
+              request = urllib.request.Request(url,data=body,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Content-Type":"application/json","User-Agent":"EnglishQuest-course-media"})
+              with urllib.request.urlopen(request) as response:
+                  result = json.load(response)
+              sha = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+              assert result["sha"] == sha
+              rows.append({"path":"public/audio/cours/"+p.name,"sha":sha,"md5":hashlib.md5(data).hexdigest(),"size":len(data)})
+          print("COURSE_ASSETS "+json.dumps(rows))
