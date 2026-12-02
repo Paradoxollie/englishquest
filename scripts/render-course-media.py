@@ -5,6 +5,9 @@ import importlib.util
 import json
 import re
 import subprocess
+import os
+import imageio_ffmpeg
+import espeakng_loader
 import numpy as np
 import onnxruntime as ort
 import soundfile as sf
@@ -13,6 +16,12 @@ from kokoro_onnx.tokenizer import Tokenizer
 
 root = Path.cwd()
 work = Path("build/course-media")
+tools = work / "bin"
+tools.mkdir(parents=True,exist_ok=True)
+(tools/"ffmpeg").symlink_to(imageio_ffmpeg.get_ffmpeg_exe())
+os.environ["PATH"] = str(tools.resolve())+os.pathsep+os.environ.get("PATH","")
+os.environ["PHONEMIZER_ESPEAK_LIBRARY"] = str(espeakng_loader.get_library_path())
+
 source = root / "scripts/generate-game-audio.py"
 spec = importlib.util.spec_from_file_location("game_audio", source)
 gen = importlib.util.module_from_spec(spec)
@@ -25,7 +34,17 @@ voices_by_role = {
 settings = ort.SessionOptions()
 settings.intra_op_num_threads = 3
 settings.inter_op_num_threads = 1
-engine = ort.InferenceSession(str(work / "kokoro-v1.0.onnx"), settings, providers=["CPUExecutionProvider"])
+session = ort.InferenceSession(str(work / "kokoro-v1.0.onnx"), settings, providers=["CPUExecutionProvider"])
+class VoiceSession:
+    def __init__(self, session):
+        self.session = session
+        self.token_key = next(p.name for p in session.get_inputs() if p.name in {"input_ids","tokens"})
+        self.wave_key = session.get_outputs()[0].name
+    def run(self, _outputs, inputs):
+        inputs[self.token_key] = inputs.pop("input_ids")
+        return self.session.run([self.wave_key],inputs)
+engine = VoiceSession(session)
+print("Voice model inputs", [(x.name,x.shape) for x in session.get_inputs()],flush=True)
 tokenizer = Tokenizer()
 with np.load(work / "voices-v1.0.bin") as archive:
     voices = {name: archive[name] for name in set(voices_by_role.values())}

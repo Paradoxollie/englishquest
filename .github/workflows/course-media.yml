@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -18,9 +18,7 @@ jobs:
           python-version: '3.11'
       - name: Installer les voix et la vérification de transcription
         run: |
-          sudo apt-get -qq update
-          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng libespeak-ng1 libsndfile1
-          python -m pip install --quiet kokoro-onnx==0.5.0 faster-whisper==1.2.1 soundfile
+          python -m pip install --quiet kokoro-onnx==0.5.0 faster-whisper==1.2.1 soundfile imageio-ffmpeg
           mkdir -p build/course-media
           curl --retry 3 -fsSL https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx -o build/course-media/kokoro-v1.0.onnx
           curl --retry 3 -fsSL https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin -o build/course-media/voices-v1.0.bin
@@ -33,7 +31,7 @@ jobs:
           retention-days: 1
   stage:
     needs: render
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
