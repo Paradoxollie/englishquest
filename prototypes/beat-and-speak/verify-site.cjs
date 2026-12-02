@@ -140,11 +140,9 @@ async function scenario(browser, mode, power, hero, engine, replay, economy, her
       if (mode === "guest") await choice.tap();
       else await choice.click();
       const cover = frame.locator(".eq-game-head-vignette");
-      assert.equal(await cover.locator(".bs-cover-world").evaluate(img => new URL(img.src).pathname), "/art/soundcaster/studio.webp");
-      const mascot = cover.locator(".bs-cover-mascot");
-      if (hero === "ollie" || hero === "ollie-chef") assert.equal(await mascot.count(), 0);
-      else assert.equal(await mascot.evaluate(img => new URL(img.src).pathname), "/art/personnages/ollie-silhouette.webp");
-      assert.equal(await cover.locator(".bs-cover-hero").count(), 1);
+      assert.equal(await cover.locator("img").count(), 1);
+      assert.equal(await cover.locator("img").evaluate(img => new URL(img.src).pathname), "/art/bd/heros-jeu-soundcaster-duo.webp");
+      assert.equal(await frame.locator(".bs-ready-face").evaluate(img => new URL(img.src).pathname), "/art/personnages/" + hero + "-visage.webp");
       await frame.locator("#btn-options").click();
       await frame.locator('[data-music="minimal"]').click();
       await frame.locator("#btn-close-options").click();

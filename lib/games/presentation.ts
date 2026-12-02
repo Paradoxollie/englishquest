@@ -26,8 +26,8 @@ const manualPresentations: Record<string, GamePresentation> = {
     duration: "A1 à B2+",
     primary: "#aa6336",
     secondary: "#efbd61",
-    artworkSrc: "/art/bd/heros-jeu-brewmaster-pelage.webp",
-    imageAlt: "Maya, Sam et Ollie au comptoir du café du port.",
+    artworkSrc: "/art/bd/heros-jeu-brewmaster-duo.webp",
+    imageAlt: "Maya fait sauter une crêpe pendant que Sam prépare une potion au café du port.",
   },
   "word-run": {
     mark: "WR",
@@ -159,8 +159,8 @@ const manualPresentations: Record<string, GamePresentation> = {
   "mind-the-track": {
     mark: "MT", emblem: "arrows", skill: "Aiguillage Express", duration: "A1 à B2+",
     hook: "Lis ou écoute l’annonce, puis actionne les aiguillages pour envoyer le train au bon quai. Le trafic augmente à chaque arrivée.",
-    primary: "#cc9141", secondary: "#f4d18c", artworkSrc: "/essais/mind-the-track/art/cover.webp",
-    imageAlt: "Les voies ferrées se séparent à un aiguillage de la gare.",
+    primary: "#cc9141", secondary: "#f4d18c", artworkSrc: "/art/bd/heros-jeu-mind-the-track-duo.webp",
+    imageAlt: "Sam manœuvre le levier d’aiguillage pendant que Maya indique la voie au train.",
   },
   soundcaster: {
     mark: "SC",
@@ -170,8 +170,8 @@ const manualPresentations: Record<string, GamePresentation> = {
     duration: "A1 à B2",
     primary: "#a78bfa",
     secondary: "#efbd61",
-    artworkSrc: "/art/soundcaster/soundcaster-scene.webp",
-    imageAlt: "Ollie, la petite chihuahua noire au foulard jaune, près du gramophone dans le studio de Soundcaster.",
+    artworkSrc: "/art/bd/heros-jeu-soundcaster-duo.webp",
+    imageAlt: "Maya chante au micro et Sam marque le rythme sur les pads de la console.",
   },
 };
 

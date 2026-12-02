@@ -106,7 +106,7 @@ for (const hero of COLLECTION_HEROES) {
   assert.equal(webPath("sil-" + hero.id), hero.id === "ollie" ? "/art/personnages/ollie-silhouette.webp" :
     "/essais/word-run/art/heroes/" + hero.id + "-run.webp", hero.name + " must use the official full-length illustration");
 }
-assert.equal(webPath("cover-studio"), "/art/soundcaster/studio.webp");
+assert.equal(webPath("cover-studio"), "/art/bd/heros-jeu-soundcaster-duo.webp");
 for (const [id, name, key] of rooms) {
   assert.equal(ROOMS[id].name, name);
   assert.equal(ROOMS[id].art, key);

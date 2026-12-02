@@ -145,6 +145,12 @@ const gamePerformance = {
     spellStrike(correctWords, totalRounds) {
         return totalRounds > 0 ? correctWords / totalRounds : 0;
     },
+    heroSurge(correctAnswers) {
+        return correctAnswers / 14;
+    },
+    mindTheTrack(correctTrains) {
+        return correctTrains / 10;
+    },
     soundcaster(correctAnswers) {
         // Thirty correct seals take about one minute on the musical grid.
         return correctAnswers / 30;
@@ -4201,7 +4207,9 @@ function createBeatRenderer(canvas, scenery, artMap) {
 
 const PROFILE_KEY = "eq-soundcaster-profile-v7";
 const BRIDGE_CHANNEL = "englishquest-soundcaster-v1";
-const embedded = window.parent !== window && new URLSearchParams(location.search).get("embed") === "1";
+const frameParams = new URLSearchParams(location.search);
+const embedded = window.parent !== window && frameParams.get("embed") === "1";
+const hasPageCover = embedded && frameParams.get("cover") === "page";
 function postSite(type, fields = {}) {
   if (embedded) window.parent.postMessage({ channel: BRIDGE_CHANNEL, type, ...fields }, location.origin);
 }
@@ -4652,7 +4660,6 @@ function mountApp(rootEl) {
 
   function renderLobby() {
     const hero = HEROES_BY_ID[profile.heroId];
-    const playingAsOllie = hero.id === "ollie" || hero.id === "ollie-chef";
     const track = TRACKS_BY_ID[profile.trackId];
     const best = profile.bestScoreByTrack[track.id] || 0;
     const ornament = SHOP_ORNAMENTS_BY_ID[getActiveOrnamentId()];
@@ -4660,20 +4667,17 @@ function mountApp(rootEl) {
     rootEl.innerHTML = `
       <main class="bs-shell bs-shell-lobby eq-game" data-game="soundcaster">
         ${renderHeader()}
-        <header class="eq-game-head">
+        ${hasPageCover ? "" : `<header class="eq-game-head">
           <div class="launch-cover">
             <div class="launch-cover-copy">
               <h1 class="eq-game-title">Soundcaster</h1>
               <p class="eq-game-sub"><b>Prononciation</b> <span>· Les salles de l’écho</span></p>
             </div>
-            <div class="eq-game-head-vignette${playingAsOllie ? " bs-ollie-cover" : ""}" aria-hidden="true">
+            <div class="eq-game-head-vignette" aria-hidden="true">
               <img class="bs-cover-world" src="${esc(artUrl("cover-studio"))}" alt="">
-              ${playingAsOllie ? "" : `<img class="bs-cover-mascot" src="${esc(artUrl("sil-ollie"))}" alt="">`}
-              ${ornament ? `<img class="bs-showcase-wings" src="${esc(artUrl(ornament.artKey))}" alt="">` : ""}
-              <img class="bs-cover-hero" src="${esc(artUrl(`sil-${hero.id}`))}" alt="">
             </div>
           </div>
-        </header>
+        </header>`}
         <section class="launch-panel launch-layout" aria-label="Préparer la partie de Soundcaster">
           <div class="launch-brief">
             <div class="launch-intro"><h2>But du jeu</h2>
@@ -4693,7 +4697,10 @@ function mountApp(rootEl) {
           <section class="launch-ready" aria-label="Ta partie">
             <h2>Ta partie</h2>
             <div class="bs-ready-row">
-              <img class="bs-ready-face" src="${esc(artUrl(`face-${hero.id}`))}" alt="">
+              ${ornament ? `<span class="bs-ready-hero" aria-hidden="true">
+                <img class="bs-showcase-wings" src="${esc(artUrl(ornament.artKey))}" alt="">
+                <img class="bs-ready-figure" src="${esc(artUrl(`sil-${hero.id}`))}" alt="">
+              </span>` : `<img class="bs-ready-face" src="${esc(artUrl(`face-${hero.id}`))}" alt="">`}
               <div><small>Personnage</small><strong>${esc(hero.name)}</strong></div>
               <button type="button" id="btn-crew" aria-haspopup="dialog" aria-label="Changer de personnage">Changer</button>
             </div>

@@ -129,7 +129,7 @@ export function SoundcasterGame({ userId, classroom = false, collection = null, 
       <button onClick={() => { if (frame.current) frame.current.src = frame.current.src; }}>Recharger</button></p>}
     <GameFrame playing={playing} onBack={classroom ? undefined : () => post("return-to-setup")}>
       <iframe ref={frame} title="Soundcaster" className="eq-brewmaster-frame" data-playing={playing || undefined}
-        src={"/essais/beat-and-speak/index.html?embed=1&v=3" + (initialPower ? "&track=" + initialPower : "")}
+        src={"/essais/beat-and-speak/index.html?embed=1&v=4" + (classroom ? "" : "&cover=page") + (initialPower ? "&track=" + initialPower : "")}
         allow="autoplay" onLoad={configure} style={{ height: playing ? undefined : height }} />
     </GameFrame>
   </>;

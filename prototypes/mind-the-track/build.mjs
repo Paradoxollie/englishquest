@@ -91,10 +91,15 @@ async function build() {
   const webArt={},inlineArt={},webAudio={},inlineAudio={};
   for (const [key,asset] of Object.entries(ART)) {
     const source=path.join(root,"public",asset);
+    if (key === "cover") {
+      webArt[key] = "../../" + asset;
+      inlineArt[key] = url(fs.readFileSync(source), "image/webp");
+      continue;
+    }
     const bound=key.startsWith("face-") ? 144 : key.startsWith("sil-") || key.startsWith("power-") ? 290 :
       key.startsWith("mode-") ? 550 : 1440;
     const optimized=await sharp(source).resize({width:bound,height:bound,fit:"inside",withoutEnlargement:true})
-      .webp({quality:key==="cover" ? 85 : 79}).toBuffer();
+      .webp({quality:79}).toBuffer();
     const artDir=path.join(web,"art");
     fs.mkdirSync(artDir,{recursive:true});
     fs.writeFileSync(path.join(artDir,key+".webp"),optimized);

@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const STATIC_MEDIA_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
 
+// resolveArt checks the cover on disk inside each game’s server function.
+function excludeOtherGameArt(slug: string) {
+  return ["./public/!(art)/**", "./public/art/!(bd)/**", `./public/art/bd/!(heros-jeu-${slug}-duo.webp)`];
+}
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
@@ -14,15 +19,17 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2678400,
   },
   outputFileTracingIncludes: {
-    "/play/mind-the-track": ["./public/essais/mind-the-track/art/cover.webp"],
+    "/play/brewmaster": ["./public/art/bd/heros-jeu-brewmaster-duo.webp"],
+    "/play/mind-the-track": ["./public/art/bd/heros-jeu-mind-the-track-duo.webp"],
+    "/play/soundcaster": ["./public/art/bd/heros-jeu-soundcaster-duo.webp"],
     "/play/hero-surge": ["./public/art/bd/hero-surge.webp"],
   },
   outputFileTracingExcludes: {
     "/*": ["./public/audio/**/*.mp3", "./media/voice-packs/**", "./media/soundcaster-voices/**", "./media/mind-the-track-voices/**", "./media/hero-surge-voices/**", "./public/essais/word-survivor/audio/**", "./prototypes/mind-the-track/audio/**", "./public/essais/mind-the-track/audio/**", "./prototypes/beat-and-speak/audio/**", "./public/essais/beat-and-speak/audio/**"],
     "/play/hero-surge": ["./public/!(art)/**", "./public/art/!(bd)/**", "./public/art/bd/!(hero-surge.webp)"],
-    "/play/mind-the-track": ["./public/!(essais)/**", "./public/essais/!(mind-the-track)/**", "./public/essais/mind-the-track/art/!(cover.webp)"],
-    "/play/soundcaster": ["./prototypes/beat-and-speak/art/**", "./prototypes/beat-and-speak/studio-sfx/**", "./public/**"],
-    "/play/brewmaster": ["./prototypes/brewmaster/art/**", "./public/**"],
+    "/play/mind-the-track": excludeOtherGameArt("mind-the-track"),
+    "/play/soundcaster": ["./prototypes/beat-and-speak/art/**", "./prototypes/beat-and-speak/studio-sfx/**", ...excludeOtherGameArt("soundcaster")],
+    "/play/brewmaster": ["./prototypes/brewmaster/art/**", ...excludeOtherGameArt("brewmaster")],
     "/play/word-run": ["./prototypes/word-run/art/**", "./public/**"],
   },
   async redirects() {

@@ -181,7 +181,7 @@ async function resolveArt() {
   const webMap = {};
   const inlineMap = {};
   const versionedKeys = new Set([
-    "cover", "hero-ollie", "face-ollie", "motion-ollie",
+    "hero-ollie", "face-ollie", "motion-ollie",
     "hero-leo", "hero-nora", "hero-milo", "hero-sora", "hero-vega",
     "hero-toby", "hero-ollie-chef", "hero-griff", "hero-yuki",
     "motion-leo", "motion-nora", "motion-milo", "motion-sora", "motion-vega",
@@ -202,6 +202,11 @@ async function resolveArt() {
   ensureDir(webArtDir);
   const existingArtFiles = fs.readdirSync(webArtDir);
   for (const { key, source, file } of files) {
+    if (key === "cover") {
+      webMap[key] = path.relative(webOutDir, source).split(path.sep).join("/");
+      inlineMap[key] = toDataUrl(source);
+      continue;
+    }
     const ext = path.extname(file);
     const outputFile = versionedKeys.has(key)
       ? `${key}-${createHash("sha256").update(fs.readFileSync(source)).digest("hex").slice(0, 12)}${ext}`

@@ -3,6 +3,14 @@
 **Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 15 jeux dont Soundcaster, Mind the Track! et Hero Surge. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
 
+## Affiches de Soundcaster, Mind the Track! et Brewmaster du 2 décembre 2026
+
+Les trois affiches reprennent l’encrage, les trames de couleur et les costumes de Lexicon Blaster, Grammar Rush et Flashback. Maya et Sam partagent le premier plan. Ollie apparaît en retrait avec son foulard jaune. Maya chante au micro pendant que Sam marque le rythme dans [Soundcaster](https://englishquest-omega.vercel.app/play/soundcaster). Dans [Brewmaster](https://englishquest-omega.vercel.app/play/brewmaster), elle fait sauter une crêpe pendant qu’il verse une potion. Dans [Mind the Track!](https://englishquest-omega.vercel.app/play/mind-the-track), Sam actionne un levier en laiton et Maya indique la voie au train.
+
+Sur l’affiche ferroviaire, les deux mains de Sam ont été revues en gros plan. La fenêtre cadre une seule voie en courbe et les deux rails rejoignent les roues du train. Le catalogue, les pages de lancement et les salles d’accueil autonomes utilisent les mêmes trois WebP de 1 280 × 801 pixels. Le choix du personnage et de son ornement reste accessible dans les réglages de partie.
+
+Dans le navigateur, les trois cartes et les trois bandeaux ont été contrôlés à 1 280 × 800 et à 390 × 844. Les bandeaux réservent la largeur nécessaire au dessin complet. Les essais de Soundcaster ont couvert l’invité, le compte et la classe. Les contrôles de Brewmaster et de Mind the Track! ont vérifié leurs deux versions ainsi que les 292 prises de voix du jeu ferroviaire. Le confort de lecture sur un téléphone physique reste à apprécier en classe.
+
 ## Hero Surge · 2 décembre 2026
 
 La rubrique Vocabulaire ouvre Hero Surge. Ses cinq niveaux (A1, A2, A2+, B1 et B2) alternent traduction, familles de mots et intrus. Les 22 personnages sont jouables dans les trois arènes. Le premier lancement sur un compte reprend le héros équipé, puis le jeu mémorise le choix du joueur. Les 658 enregistrements propres au jeu complètent les 893 prononciations de la banque commune. [Jouer à Hero Surge](https://englishquest-omega.vercel.app/play/hero-surge)

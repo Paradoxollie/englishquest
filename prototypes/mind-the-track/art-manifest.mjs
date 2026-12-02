@@ -1,7 +1,7 @@
 import { CAST, ORNAMENTS } from "./characters.mjs";
 
 export const ART = {
-  cover:"art/passage/rail-fork.webp",
+  cover:"art/bd/heros-jeu-mind-the-track-duo.webp",
   london:"art/collection/decor-quais.webp",
   "mode-grammar":"art/passage/rail-insert.webp",
   "mode-vocab":"art/passage/refuge-cargo.webp",

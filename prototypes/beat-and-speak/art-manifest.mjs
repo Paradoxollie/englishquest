@@ -6,7 +6,7 @@ import { HEROES } from "./characters.mjs";
 import { ROOMS } from "./rooms.mjs";
 
 export const BEAT_SHARED_ART = {
-  "cover-studio": "public/art/soundcaster/studio.webp",
+  "cover-studio": "public/art/bd/heros-jeu-soundcaster-duo.webp",
   ...Object.fromEntries(Object.values(ROOMS).flatMap(({ art }) => [
     [art, `public/art/soundcaster/${art}.webp`],
     [`thumb-${art}`, `public/art/soundcaster/vignettes/${art}.webp`],

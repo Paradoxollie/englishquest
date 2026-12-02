@@ -4,6 +4,7 @@ import { KITCHEN_ITEMS, PREP_VERBS, TASTE_CONCEPTS } from "./content-cafe.mjs";
 const prepKinds = new Set(Object.values(PREP_VERBS).map(({ kind }) => kind));
 
 export const BREWMASTER_SHARED_ART = {
+  cover: "public/art/bd/heros-jeu-brewmaster-duo.webp",
   ...Object.fromEntries(HEROES.filter((hero) => !hero.noCycle).flatMap(({ id }) => [
     [`hero-${id}`, `public/essais/word-run/art/heroes/${id}-run.webp`],
     [`face-${id}`, `public/art/personnages/${id}-visage.webp`],
@@ -12,7 +13,6 @@ export const BREWMASTER_SHARED_ART = {
 };
 
 export const BREWMASTER_ART_KEYS = [
-  "cover",
   "bg-quays", "bg-lab", "floor-cafe", "floor-lab",
   "counter-cafe-top", "counter-cafe-front", "counter-lab-top", "counter-lab-front",
   ...Object.keys(BREWMASTER_SHARED_ART),

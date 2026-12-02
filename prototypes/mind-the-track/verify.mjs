@@ -328,7 +328,8 @@ for(const file of [...fs.readdirSync(here).filter(n=>/\.(?:mjs|cjs|css)$/.test(n
 }
 for(const [key,asset] of Object.entries(ART)){
   assert.ok((await sharp(path.join(root,"public",asset)).metadata()).width>0);
-  assert.ok((await sharp(path.join(web,"art",key+".webp")).stats()).channels.length>=3);
+  const webAsset = key === "cover" ? path.join(root, "public", asset) : path.join(web, "art", key + ".webp");
+  assert.ok((await sharp(webAsset).stats()).channels.length>=3);
 }
 const inline=fs.readFileSync(standalone,"utf8");assert.ok(inline.includes("data:font/woff2;base64,"));
 assert.ok(!/<script[^>]+src=|<link[^>]+rel="stylesheet"/i.test(inline));

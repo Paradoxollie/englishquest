@@ -589,7 +589,7 @@ function wardrobe(config) {
 
 
 const ART = {
-  cover:"art/passage/rail-fork.webp",
+  cover:"art/bd/heros-jeu-mind-the-track-duo.webp",
   london:"art/collection/decor-quais.webp",
   "mode-grammar":"art/passage/rail-insert.webp",
   "mode-vocab":"art/passage/refuge-cargo.webp",
@@ -1876,7 +1876,7 @@ function lobby() {
   root.innerHTML=`<div class="wrap eq-game" data-game="mind-the-track">${embedded?"":toolbar()}
     <header class="eq-game-head"><div class="launch-cover">
       <div class="launch-cover-copy"><h1 class="eq-game-title">Mind the Track!</h1><p class="eq-game-sub"><b>Aiguillage Express</b><span>Lis ou écoute. Envoie le train au bon quai.</span></p></div>
-      <div class="eq-game-head-vignette"><img class="cover-world" src="${art.cover}" alt=""><div class="cover-crew">${chosen?portrait(chosen.id,true):""}</div></div>
+      <div class="eq-game-head-vignette"><img class="cover-world" src="${art.cover}" alt=""></div>
     </div></header>
     <section class="setup launch-panel launch-layout" aria-label="Préparer la partie"><div class="launch-brief service">
       ${embedded?'<div class="launch-intro"><h2>But du jeu</h2><p>Lis ou écoute. Repère le quai de ta réponse et actionne l’aiguillage avant le passage du train.</p></div>':""}
