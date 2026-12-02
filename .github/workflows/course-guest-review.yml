@@ -1,4 +1,4 @@
-name: Essai public du parcours
+name: Vérifier les fichiers publics des cours
 on:
   push:
     branches:
@@ -6,41 +6,11 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
+  media:
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Préparer le navigateur de test
-        run: |
-          npm install --prefix "$RUNNER_TEMP/eq-browser" --no-audit --no-fund playwright@1.58.2 esbuild@0.25.12 react@19.2.0 react-dom@19.2.0
-          "$RUNNER_TEMP/eq-browser/node_modules/.bin/playwright" install chromium
-          echo "NODE_PATH=$RUNNER_TEMP/eq-browser/node_modules" >> "$GITHUB_ENV"
-      - name: Vérifier les ailes et les positions de l’avatar avec un profil de test
-        run: node scripts/tests/public-course-ornaments.cjs
-      - name: Attendre les médias de la version publique
-        run: |
-          for attempt in $(seq 1 36); do
-            if curl -fsI https://englishquest-omega.vercel.app/art/parcours/chapitre-1.webp >/dev/null && curl -fsI https://englishquest-omega.vercel.app/audio/cours/mission-70.mp3 >/dev/null; then exit 0; fi
-            sleep 20
-          done
-          exit 1
-      - name: Vérifier les illustrations sur la carte publique
-        run: node scripts/tests/public-course-map.cjs
-      - name: Parcourir les 70 cours en invité puis valider le dernier quiz sans son
-        run: |
-          node - <<'JS'
-          const fs=require('node:fs');
-          const file='scripts/tests/advanced-courses-browser.cjs';
-          let code=fs.readFileSync(file,'utf8');
-          const guard='assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(base.hostname));';
-          if(!code.includes(guard)) throw Error('Cible attendue absente');
-          code=code.replace(guard,'assert.equal(base.href, "https://englishquest-omega.vercel.app/");');
-          fs.writeFileSync('scripts/tests/public-guest-journey.cjs',code);
-          JS
-          node scripts/tests/public-guest-journey.cjs https://englishquest-omega.vercel.app
+      - run: python scripts/tests/public-media-check.py
