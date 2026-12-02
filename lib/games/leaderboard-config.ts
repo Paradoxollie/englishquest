@@ -1,4 +1,5 @@
 import type { Difficulty } from "@/lib/profile/leveling";
+import { TRACK_MODES, type TrackMode } from "./mind-the-track-score";
 import type { BrewmasterMode } from "./brewmaster-score";
 import { SOUNDCASTER_POWERS, type SoundcasterPower } from "./soundcaster-score";
 
@@ -13,6 +14,7 @@ export type GameLeaderboardBucketConfig = {
   wordRunMode?: WordRunMode;
   brewmasterMode?: BrewmasterMode;
   soundcasterPower?: SoundcasterPower;
+  trackMode?: TrackMode;
 };
 
 export type GameLeaderboardMeta = {
@@ -61,6 +63,11 @@ export const BREWMASTER_LEVEL_BUCKETS = [
 export const BREWMASTER_MODES: Record<BrewmasterMode, string> = { cafe: "Cuisine", lab: "Alambic" };
 
 export function getModeLeaderboard(slug: string, levelKey?: string, mode?: string) {
+  if (slug === "mind-the-track") {
+    const level = WORD_RUN_LEVEL_BUCKETS.find(item => item.key === levelKey) ?? WORD_RUN_LEVEL_BUCKETS[0];
+    const trackMode = mode && Object.hasOwn(TRACK_MODES, mode) ? mode as TrackMode : "grammar";
+    return { bucket: { ...level, trackMode }, mode: trackMode, modes: TRACK_MODES, label: "Compétence" };
+  }
   if (slug === "soundcaster") {
     const power = mode && Object.hasOwn(SOUNDCASTER_POWERS, mode) ? mode as SoundcasterPower : "ed-beatbox";
     const bucket: GameLeaderboardBucketConfig = { ...SINGLE_BUCKET[0], soundcasterPower: power };
@@ -79,6 +86,10 @@ export function getModeLeaderboard(slug: string, levelKey?: string, mode?: strin
 }
 
 const GAME_LEADERBOARD_META: Record<string, GameLeaderboardMeta> = {
+  "mind-the-track": {
+    slug: "mind-the-track", hasDifficultyTabs: true, scoreOrder: "desc", format: "points",
+    boardTitle: "Classement", buckets: WORD_RUN_LEVEL_BUCKETS,
+  },
   soundcaster: {
     slug: "soundcaster", hasDifficultyTabs: false, scoreOrder: "desc", format: "points",
     boardTitle: "Classement", buckets: SINGLE_BUCKET,

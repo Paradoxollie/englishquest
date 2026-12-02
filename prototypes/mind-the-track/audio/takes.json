@@ -1,0 +1,2037 @@
+{
+  "bag-1a": {
+    "duration": 1.71,
+    "sha256": "36471be643eba94b457e3e5e0b5dc75d4c2a5ad1129e6b974630c9c6163973a0",
+    "source": "kokoro-v1.0",
+    "text": "Please bring your book.",
+    "voice": "bm_george"
+  },
+  "bag-1b": {
+    "duration": 1.762,
+    "sha256": "22b8fabfb8c6a1a76567a94ce5bc78d2eaa24a809c6438474ccd4ad0ed23dc56",
+    "source": "kokoro-v1.0",
+    "text": "I need my English book.",
+    "voice": "am_michael"
+  },
+  "bag-2a": {
+    "duration": 1.796,
+    "sha256": "3cbf2e9229f76ece91dba482e64b678966b5d90d325921e35040fa745e37f503",
+    "source": "kokoro-v1.0",
+    "text": "Can I have my pen, please?",
+    "voice": "am_michael"
+  },
+  "bag-2b": {
+    "duration": 1.763,
+    "sha256": "bc71edc7365371477ef644e9e7900f7f2c81884b60c5d8be29d6d49eb27cbf20",
+    "source": "kokoro-v1.0",
+    "text": "Bring a pen to class.",
+    "voice": "bm_george"
+  },
+  "bag-3a": {
+    "duration": 2.05,
+    "sha256": "d5e4890502912a3faca9f0a008540956294b7d2a66f0bb8d893831354ef939ff",
+    "source": "kokoro-v1.0",
+    "text": "I need a ruler, please.",
+    "voice": "bm_george"
+  },
+  "bag-3b": {
+    "duration": 1.727,
+    "sha256": "c4862559b492359b6cdfe0828b4ca0e7d691482099a448350b38257068c2bd4b",
+    "source": "kokoro-v1.0",
+    "text": "Put your ruler in your bag.",
+    "voice": "am_michael"
+  },
+  "bag-4a": {
+    "duration": 1.77,
+    "sha256": "abc870ba7ef3df62e6626002eed0f04f1943a82a29ba1c2b4bbc9648bd11f4ea",
+    "source": "kokoro-v1.0",
+    "text": "Please bring me an eraser.",
+    "voice": "am_michael"
+  },
+  "bag-4b": {
+    "duration": 2.464,
+    "sha256": "b1e3278c14fc5cd52ff4e9edddfb0fc971c2954dbfac717996dd46f29c91717e",
+    "source": "kokoro-v1.0",
+    "text": "Put the eraser on my desk.",
+    "voice": "bm_george"
+  },
+  "bulletin-01": {
+    "duration": 4.121,
+    "sha256": "96b9ed822e09a2e7ec9cff5638e6261d3fe3e84472b136bc269210897fe157af",
+    "source": "kokoro-v1.0",
+    "text": "The revised timetable has been approved. It takes effect on Monday.",
+    "voice": "bf_emma"
+  },
+  "bulletin-02": {
+    "duration": 5.886,
+    "sha256": "f6790fbabbea5b537bc659be042fbf6c2aea7d7a120f58e3bbf86c9fa7eb5c7a",
+    "source": "kokoro-v1.0",
+    "text": "A later departure is under consideration. A decision is due this evening.",
+    "voice": "bm_george"
+  },
+  "bulletin-03": {
+    "duration": 2.78,
+    "sha256": "cc84880b6c4df4e09939651a4b4b2bb75f857144579bca0382a0fd3580d703a8",
+    "source": "kokoro-v1.0",
+    "text": "The operator has ruled out closing the platform.",
+    "voice": "bf_emma"
+  },
+  "bulletin-04": {
+    "duration": 4.198,
+    "sha256": "eba19ee78271b437dfa9ea52fc1bb8511163120a2a13985e2239cdb7b32f9e37",
+    "source": "kokoro-v1.0",
+    "text": "The report of a signalling fault has yet to be verified.",
+    "voice": "bm_george"
+  },
+  "bulletin-05": {
+    "duration": 4.035,
+    "sha256": "fcc4e9bb98c3f34f5a7471fc13c16e76d1671d7f1ef39aaa8d6b8d84f0d69c80",
+    "source": "kokoro-v1.0",
+    "text": "Both operators have signed the agreement. The extra service will run.",
+    "voice": "bf_emma"
+  },
+  "bulletin-06": {
+    "duration": 4.787,
+    "sha256": "3a82105d7a7ab45919ff775c78dc3a63d4776290eba59217f27ce54677b1b89c",
+    "source": "kokoro-v1.0",
+    "text": "One proposal would move the stop to York. The board will vote tomorrow.",
+    "voice": "bm_george"
+  },
+  "bulletin-07": {
+    "duration": 3.612,
+    "sha256": "21faeb01bf35693bb0842a43f83b47b8886faa2c7177ab55e5aa1fd5b501d006",
+    "source": "kokoro-v1.0",
+    "text": "A night service was suggested, but the board has rejected it.",
+    "voice": "bf_emma"
+  },
+  "bulletin-08": {
+    "duration": 4.725,
+    "sha256": "09158f271eea3c09aca76bc0ad1aab152538fd4d2f47cda1b7b3c72f64158aad",
+    "source": "kokoro-v1.0",
+    "text": "A passenger reports a loose cable. Staff are checking the report.",
+    "voice": "bm_george"
+  },
+  "cafe-1a": {
+    "duration": 1.086,
+    "sha256": "cede1c556883b25690bdbb1043fde931eba3a1f84f772097a78830171045fc2d",
+    "source": "kokoro-v1.0",
+    "text": "Water, please.",
+    "voice": "af_heart"
+  },
+  "cafe-1b": {
+    "duration": 1.613,
+    "sha256": "b5f7f79d836137eee634ef49a7b1b945a78ed76ae15b69a99606d9f5b017eacb",
+    "source": "kokoro-v1.0",
+    "text": "Can I have some water?",
+    "voice": "bf_emma"
+  },
+  "cafe-2a": {
+    "duration": 1.555,
+    "sha256": "db07ad9a11962a1ad4153cffb889ab7dfe6d14f12f6e03c651af2186c78f0dbb",
+    "source": "kokoro-v1.0",
+    "text": "A glass of milk, please.",
+    "voice": "af_heart"
+  },
+  "cafe-2b": {
+    "duration": 1.773,
+    "sha256": "2979571fa20e5f97d2a49dcf0f7524f012f4719bed9ba945c29e38338fe6bb00",
+    "source": "kokoro-v1.0",
+    "text": "I'd like some cold milk.",
+    "voice": "bf_emma"
+  },
+  "cafe-3a": {
+    "duration": 1.762,
+    "sha256": "1367d92f1106ca3229f53218835f12bee5123b705f8f48fe4dfdd0f94e9ffb23",
+    "source": "kokoro-v1.0",
+    "text": "Apple juice for me, please.",
+    "voice": "bf_emma"
+  },
+  "cafe-3b": {
+    "duration": 1.682,
+    "sha256": "add4469fac34d742b4b023e9c7055131e229fbf087baef8a41a9ec44af92618a",
+    "source": "kokoro-v1.0",
+    "text": "Can I have some apple juice?",
+    "voice": "af_heart"
+  },
+  "cafe-4a": {
+    "duration": 1.517,
+    "sha256": "578083f6f1e68e0fcf15bf3faf04fbf7ff8181a7e4c0dab200db693145921874",
+    "source": "kokoro-v1.0",
+    "text": "I'd like a hot chocolate.",
+    "voice": "af_heart"
+  },
+  "cafe-4b": {
+    "duration": 1.747,
+    "sha256": "8b626e420303d965422f95c48e32742761a431f141634ada5dcbee24bf4c5ff7",
+    "source": "kokoro-v1.0",
+    "text": "One hot chocolate, please.",
+    "voice": "bf_emma"
+  },
+  "can-01": {
+    "duration": 1.096,
+    "sha256": "61d99a3358ccf1d4cebcedfa739c5a9d1322abdb5259e3e4290cd104ef727106",
+    "source": "kokoro-v1.0",
+    "text": "Yes, I can.",
+    "voice": "af_heart"
+  },
+  "can-02": {
+    "duration": 2.196,
+    "sha256": "ebc01fd62a68a34cd789a5615cbe50344bf40611e62a8915d38b200d21dcee64",
+    "source": "kokoro-v1.0",
+    "text": "We can get there. It is possible.",
+    "voice": "am_michael"
+  },
+  "can-03": {
+    "duration": 1.023,
+    "sha256": "96b39d26e5d6cc93234b3d847b846e6af92119dc16adbf20b04922714a47cd2a",
+    "source": "kokoro-v1.0",
+    "text": "No, I can't.",
+    "voice": "af_heart"
+  },
+  "can-04": {
+    "duration": 2.611,
+    "sha256": "f919b8ad416c1a2a1d53232222ef71f1f0dc8452cc4a2be7435175955d24196f",
+    "source": "kokoro-v1.0",
+    "text": "We can't get there. The line is closed.",
+    "voice": "am_michael"
+  },
+  "change-1a": {
+    "duration": 3.353,
+    "sha256": "0bfc78e89561b194962c2e8cc55e2b58db5ec890eb14f868e8214d43501983ae",
+    "source": "kokoro-v1.0",
+    "text": "We've moved the picnic indoors because of the storm.",
+    "voice": "am_michael"
+  },
+  "change-1b": {
+    "duration": 3.55,
+    "sha256": "0fd489ab1799be0120e0f710ec9e3226f575a6b397c0631eadd59d9ea1f15fb7",
+    "source": "kokoro-v1.0",
+    "text": "The outdoor match is off. The wind is too strong.",
+    "voice": "bm_george"
+  },
+  "change-2a": {
+    "duration": 2.917,
+    "sha256": "c919efc53be070cd9145dc5c7f3131492cfc57816263a88d0332eb2c04e8a893",
+    "source": "kokoro-v1.0",
+    "text": "Our coach broke down, so we'll leave later.",
+    "voice": "bm_george"
+  },
+  "change-2b": {
+    "duration": 3.557,
+    "sha256": "7a290dc692de2d085496e96674f4ca38f62466b040fbf3db7e8e99eade7c081d",
+    "source": "kokoro-v1.0",
+    "text": "The projector stopped working. The film will have to wait.",
+    "voice": "am_michael"
+  },
+  "change-3a": {
+    "duration": 2.868,
+    "sha256": "9691b6ff00e5c1a9045f8640fc804f3143d632c569e182081551b7144318bca2",
+    "source": "kokoro-v1.0",
+    "text": "The guide is ill, so the tour is tomorrow.",
+    "voice": "am_michael"
+  },
+  "change-3b": {
+    "duration": 3.578,
+    "sha256": "1afbf050a46047378c55b3fcf2683ad76ab7dce7941a777ac584433d31e6fdf2",
+    "source": "kokoro-v1.0",
+    "text": "Our coach can't come today. Training is cancelled.",
+    "voice": "bm_george"
+  },
+  "change-4a": {
+    "duration": 3.262,
+    "sha256": "29afd7c4d8cba87f24e015a1587ec24abb3eae08ccd467afc60634c30e665123",
+    "source": "kokoro-v1.0",
+    "text": "The hall is fully booked, so we're meeting elsewhere.",
+    "voice": "bm_george"
+  },
+  "change-4b": {
+    "duration": 3.386,
+    "sha256": "a02bf2948058d2d5488c4d832f835800fcbe5ee6d98b29f6be9496d242c32fbd",
+    "source": "kokoro-v1.0",
+    "text": "Every seat was taken. We had to choose another show.",
+    "voice": "am_michael"
+  },
+  "choice-1a": {
+    "duration": 4.002,
+    "sha256": "5cd4862c7c4bd4f9ebb0be2aeb1b4d107ffc92c4b955120d6f14664fea9406ab",
+    "source": "kokoro-v1.0",
+    "text": "The coach takes longer, but the fare is half the price. I'll book it.",
+    "voice": "bf_emma"
+  },
+  "choice-1b": {
+    "duration": 3.598,
+    "sha256": "a03e24aea0b3d11dd85918adb9547d95dee6edc8db1d944860de7efe28deb1d6",
+    "source": "kokoro-v1.0",
+    "text": "I'll put up with the extra stop if it saves me that much money.",
+    "voice": "af_heart"
+  },
+  "choice-2a": {
+    "duration": 3.554,
+    "sha256": "d33db0f3d1538ea02f5c23ea442a90960e7fde7c3d7dadcc640be92b37803995",
+    "source": "kokoro-v1.0",
+    "text": "I'll take the later train. Those seats are much more comfortable.",
+    "voice": "af_heart"
+  },
+  "choice-2b": {
+    "duration": 3.626,
+    "sha256": "298972eec6881931bed6d287a44a786c24423ffb9e7c73bd2b9702d9101e8e10",
+    "source": "kokoro-v1.0",
+    "text": "The fare is higher, but I want the extra legroom on a long trip.",
+    "voice": "bf_emma"
+  },
+  "choice-3a": {
+    "duration": 3.723,
+    "sha256": "4718b314325901678882b28ce1f365e6861bf6310b01319babd87280923d06f9",
+    "source": "kokoro-v1.0",
+    "text": "I'll catch the early train so I can be there before the meeting starts.",
+    "voice": "bf_emma"
+  },
+  "choice-3b": {
+    "duration": 3.252,
+    "sha256": "096298a3e93ab41496a4c50f2631dfc39277bf50b414cef7f783f7ebfe4ee430",
+    "source": "kokoro-v1.0",
+    "text": "The bus is cheaper, but it gets in after my appointment.",
+    "voice": "af_heart"
+  },
+  "choice-4a": {
+    "duration": 3.746,
+    "sha256": "f28a7ae8fe1a47c722e8c4e6b880c2776b4a90d8f0cd32dda86b044dac4cd2eb",
+    "source": "kokoro-v1.0",
+    "text": "Let's use the other station. It has a lift to every platform.",
+    "voice": "af_heart"
+  },
+  "choice-4b": {
+    "duration": 3.568,
+    "sha256": "3345b8bc85e37e4b123e72c79ecfbab0d7edb082331c41c973f7d68d86f83493",
+    "source": "kokoro-v1.0",
+    "text": "I've got a heavy suitcase. I'll take the route with no stairs.",
+    "voice": "bf_emma"
+  },
+  "classroom-1a": {
+    "duration": 1.658,
+    "sha256": "d635abc6bf0432e4121175290275dc8fd5a6f12493b23d680c632f8c311f54fb",
+    "source": "kokoro-v1.0",
+    "text": "Sit down, please.",
+    "voice": "bm_george"
+  },
+  "classroom-1b": {
+    "duration": 1.377,
+    "sha256": "413658ddcd0c0e8448cbaa2eaafe1b6446960562c48c0ac5cd33d6aaec432dcd",
+    "source": "kokoro-v1.0",
+    "text": "Please take a seat.",
+    "voice": "am_michael"
+  },
+  "classroom-2a": {
+    "duration": 1.461,
+    "sha256": "1fe192b511ce81535ddd315c54b1a12af84751d6441905ca88a97a0b9c9c8603",
+    "source": "kokoro-v1.0",
+    "text": "Stand up, everyone.",
+    "voice": "am_michael"
+  },
+  "classroom-2b": {
+    "duration": 1.682,
+    "sha256": "330aecd5fda0656bed509c2397d04b50e566dccae33c1f47f8cb5f997d207a49",
+    "source": "kokoro-v1.0",
+    "text": "Please stand up now.",
+    "voice": "bm_george"
+  },
+  "classroom-3a": {
+    "duration": 1.978,
+    "sha256": "0eb899675f5d317c88c28ee83935eea00e6ddd4f7d4d6889758d39eddae550aa",
+    "source": "kokoro-v1.0",
+    "text": "Open your books, please.",
+    "voice": "bm_george"
+  },
+  "classroom-3b": {
+    "duration": 2.09,
+    "sha256": "80bd4f47caf9b577ddf77d7d4e0eb590eef82af20cf521ceeff01f51a4ddbd47",
+    "source": "kokoro-v1.0",
+    "text": "Please open your English book.",
+    "voice": "am_michael"
+  },
+  "classroom-4a": {
+    "duration": 1.582,
+    "sha256": "9e6f37c857a0408398405a352b22ad92c13d72e27986e919fa98a69a84a8a2e1",
+    "source": "kokoro-v1.0",
+    "text": "Close the door, please.",
+    "voice": "am_michael"
+  },
+  "classroom-4b": {
+    "duration": 1.688,
+    "sha256": "1d6bf052a33c5de4e734499daa5926f93aa2f691906c362e6ea96510a98502d1",
+    "source": "kokoro-v1.0",
+    "text": "Please shut the door.",
+    "voice": "bm_george"
+  },
+  "clock-01": {
+    "duration": 1.48,
+    "sha256": "9bea7f82ed694eab7374b0ce0abb80501dd349fdb96194aa3b4eeb60671ccd85",
+    "source": "kokoro-v1.0",
+    "text": "Quarter past eight.",
+    "voice": "bf_emma"
+  },
+  "clock-02": {
+    "duration": 1.541,
+    "sha256": "449cb36755e7e1079efa496fedc1c3d486b2cce1b371517cc6d3de6fe8aad636",
+    "source": "kokoro-v1.0",
+    "text": "Quarter to nine.",
+    "voice": "bm_george"
+  },
+  "clock-03": {
+    "duration": 1.421,
+    "sha256": "71719ab2c68d2c67994d1868e7c1dfdb4b533f37d3b59a9c931198608ba13d66",
+    "source": "kokoro-v1.0",
+    "text": "Half past eight.",
+    "voice": "bf_emma"
+  },
+  "clock-04": {
+    "duration": 1.787,
+    "sha256": "d47996e385d0eb423cc9e1716696bb6a9e0568945ac53036a37e4ebee1ad5914",
+    "source": "kokoro-v1.0",
+    "text": "Quarter past nine.",
+    "voice": "bm_george"
+  },
+  "compromise-1a": {
+    "duration": 5.333,
+    "sha256": "f36c3e7b57cb021c2ce9cfe13215163e7099177394c4061a08bf711590ca197d",
+    "source": "kokoro-v1.0",
+    "text": "Neither side wanted a permanent change, so they settled on a six-week trial.",
+    "voice": "bm_george"
+  },
+  "compromise-1b": {
+    "duration": 5.05,
+    "sha256": "af17e06ee5370adcadbe7c54a68122e73484a747c91219cd87a71da21f6c1df4",
+    "source": "kokoro-v1.0",
+    "text": "They agreed to try it until Easter, then decide whether it should continue.",
+    "voice": "am_michael"
+  },
+  "compromise-2a": {
+    "duration": 6.352,
+    "sha256": "d67a686c45687e9d952f4d972f98e9b881bf35e3cdc3d320068db5e6d0709db7",
+    "source": "kokoro-v1.0",
+    "text": "The council wanted a contribution. In the end, both organisations agreed to pay half.",
+    "voice": "am_michael"
+  },
+  "compromise-2b": {
+    "duration": 4.051,
+    "sha256": "c0f94356d2960d037fe91e01066f432f6dc657399fbb59aba74518921f0a2378",
+    "source": "kokoro-v1.0",
+    "text": "The club will cover travel and the school will pay for the rooms.",
+    "voice": "bm_george"
+  },
+  "compromise-3a": {
+    "duration": 5.979,
+    "sha256": "4a413f1254d3cc12fda222479c6e91eae040387ceaabf73f46349dd691a52b33",
+    "source": "kokoro-v1.0",
+    "text": "Residents objected to the early start, so both sides agreed to open an hour later.",
+    "voice": "bm_george"
+  },
+  "compromise-3b": {
+    "duration": 4.712,
+    "sha256": "1610d669fdbb1f8cd2d20db52ad05e5e173d055531e8529198987c1bc27394b2",
+    "source": "kokoro-v1.0",
+    "text": "They kept the venue and the price, but moved opening day back a fortnight.",
+    "voice": "am_michael"
+  },
+  "compromise-4a": {
+    "duration": 5.37,
+    "sha256": "08ae9a4ab6c4b385c1c96fbedd9f2a64642dc05127404cb4780923921316a3f7",
+    "source": "kokoro-v1.0",
+    "text": "They kept the same number of places but agreed that local children would book first.",
+    "voice": "bm_george"
+  },
+  "compromise-4b": {
+    "duration": 5.841,
+    "sha256": "6ce5cf755b1a18fd31f1d24dbd9a8312715d68c66af35d599453b993d28a7b88",
+    "source": "kokoro-v1.0",
+    "text": "Both sides accepted a booking window for residents before tickets go on general sale.",
+    "voice": "am_michael"
+  },
+  "condition-1a": {
+    "duration": 3.431,
+    "sha256": "a12774719120d416c450d5d27ca923f904c0df216588100fc3a91fe15e9018c1",
+    "source": "kokoro-v1.0",
+    "text": "Take a taxi only if the last bus has already left.",
+    "voice": "af_heart"
+  },
+  "condition-1b": {
+    "duration": 2.816,
+    "sha256": "a2f1948b5399ae92af58d85a280386ae53a75b676f8c52ab231b62fa7f785ff7",
+    "source": "kokoro-v1.0",
+    "text": "We'll walk back unless there's still a bus we can catch.",
+    "voice": "bf_emma"
+  },
+  "condition-2a": {
+    "duration": 3.17,
+    "sha256": "1eb6d507fc8586df6ba5393b1134c6647dcf7a7e4772170e4ea50336781d28cd",
+    "source": "kokoro-v1.0",
+    "text": "Use the gym instead if the sports hall closes early.",
+    "voice": "bf_emma"
+  },
+  "condition-2b": {
+    "duration": 3.98,
+    "sha256": "6d91bf5e62f729a8e7e85ca59734a5bd5b5aa17766258499d4fe3a1d3b7d481c",
+    "source": "kokoro-v1.0",
+    "text": "Stay here unless they close the building. In that case, go next door.",
+    "voice": "af_heart"
+  },
+  "condition-3a": {
+    "duration": 2.774,
+    "sha256": "7b78d32e50bfb238871000ec51c0e7a46ec8ce8920068f9d9f729d8d3b3d9e9e",
+    "source": "kokoro-v1.0",
+    "text": "Keep playing outside unless it starts to rain.",
+    "voice": "af_heart"
+  },
+  "condition-3b": {
+    "duration": 3.054,
+    "sha256": "9af23e8133cf11ee67f47fc1072b1c9116cf720f1b8cb3cf697df9402610a4f9",
+    "source": "kokoro-v1.0",
+    "text": "If it starts raining, move the picnic under the bridge.",
+    "voice": "bf_emma"
+  },
+  "condition-4a": {
+    "duration": 2.909,
+    "sha256": "dcaf4a5405ac7fd5bbf86bf9cfa125768812a9e8ea45f27b021f321f533b88fd",
+    "source": "kokoro-v1.0",
+    "text": "Choose the afternoon tour if the morning group is full.",
+    "voice": "bf_emma"
+  },
+  "condition-4b": {
+    "duration": 3.785,
+    "sha256": "3da4089d0e71e2c5c4980cdb3dd7ae281ea3455bb5eef53b33edde578fa959aa",
+    "source": "kokoro-v1.0",
+    "text": "Try the other class only if there are no places left in this one.",
+    "voice": "af_heart"
+  },
+  "days-1a": {
+    "duration": 2.506,
+    "sha256": "89da24d61a0910cd04fb61e0a37079f1b2ff8372c00ca94b74174e54a22fa35a",
+    "source": "kokoro-v1.0",
+    "text": "Sunday is no good. Let's go on Monday.",
+    "voice": "af_heart"
+  },
+  "days-1b": {
+    "duration": 2.043,
+    "sha256": "a1dd96690dcab9b2cb5cccde3c5e996fdbff4839d093d1b2943a9e099af4f670",
+    "source": "kokoro-v1.0",
+    "text": "We'll meet on Monday, after school.",
+    "voice": "bf_emma"
+  },
+  "days-2a": {
+    "duration": 2.332,
+    "sha256": "ee9e27959c9e0ae9a74a56b3ff0895a2e9ebeaa26d7fdcd75ff0115ca5fad672",
+    "source": "kokoro-v1.0",
+    "text": "Tuesday is full. Wednesday is fine.",
+    "voice": "bf_emma"
+  },
+  "days-2b": {
+    "duration": 2.493,
+    "sha256": "e80410026beb00cd946250bf195fa8a6badf325fe26c352c13ff59d328e9a235",
+    "source": "kokoro-v1.0",
+    "text": "Let's make it Wednesday instead of Thursday.",
+    "voice": "af_heart"
+  },
+  "days-3a": {
+    "duration": 3.176,
+    "sha256": "96c4b523dd38a413ca26630abcdd10cf230ba68cc6ffce58a301d63e4237077c",
+    "source": "kokoro-v1.0",
+    "text": "Can we change Saturday to Friday? Friday is better.",
+    "voice": "af_heart"
+  },
+  "days-3b": {
+    "duration": 1.915,
+    "sha256": "bb4b920879808870f02de7824475b9e42394b34281bce306fdb444649e61f211",
+    "source": "kokoro-v1.0",
+    "text": "We've moved the match to Friday.",
+    "voice": "bf_emma"
+  },
+  "days-4a": {
+    "duration": 2.661,
+    "sha256": "0f760d7d56d931a37834a5e7d0355a537f1bb2055e71d08295f03dd29e6e29ff",
+    "source": "kokoro-v1.0",
+    "text": "I work on Saturday. Let's go on Sunday.",
+    "voice": "bf_emma"
+  },
+  "days-4b": {
+    "duration": 2.482,
+    "sha256": "bbe33e9c65e51f63af21c04fd6988544417db2488524e4f9ced077a8b391ca8c",
+    "source": "kokoro-v1.0",
+    "text": "Sunday is the only day we can all come.",
+    "voice": "af_heart"
+  },
+  "directions-1a": {
+    "duration": 2.157,
+    "sha256": "5072604409dbc83dc8b5958d0154f2a90a20947f1526281b2879fa1fa8492399",
+    "source": "kokoro-v1.0",
+    "text": "Turn left here, then look for the bank.",
+    "voice": "bf_emma"
+  },
+  "directions-1b": {
+    "duration": 1.862,
+    "sha256": "c718a572aabf65040bac89817dd50ed3d3cc7cdda4c8a7634181c8b0d7dfda9a",
+    "source": "kokoro-v1.0",
+    "text": "First take the road on your left.",
+    "voice": "af_heart"
+  },
+  "directions-2a": {
+    "duration": 1.826,
+    "sha256": "bbc028ca090533718d0b248cc92f316a0dc2c79392440871ba9184cc738c10f6",
+    "source": "kokoro-v1.0",
+    "text": "Take the first street on your right.",
+    "voice": "af_heart"
+  },
+  "directions-2b": {
+    "duration": 3.175,
+    "sha256": "d4b5515d226f77238efef8a8467c991c0446672a30841f8912cc9abdb172139c",
+    "source": "kokoro-v1.0",
+    "text": "Turn right now. The park is on the left after that.",
+    "voice": "bf_emma"
+  },
+  "directions-3a": {
+    "duration": 1.966,
+    "sha256": "64b5bdb63ffcc7eb6d7275f99182c024739afe9c9ebf97651515954449fea55c",
+    "source": "kokoro-v1.0",
+    "text": "Cross the road, then turn left.",
+    "voice": "bf_emma"
+  },
+  "directions-3b": {
+    "duration": 1.882,
+    "sha256": "afbfe53966bb44d82331da735cc8b3e29f88db24e75b8c5c566222d55e93139f",
+    "source": "kokoro-v1.0",
+    "text": "First cross the street in front of you.",
+    "voice": "af_heart"
+  },
+  "directions-4a": {
+    "duration": 2.455,
+    "sha256": "8c9b149b3385030b881b7837cb568eccb40bfe6fe32e71041f4df4c52f858309",
+    "source": "kokoro-v1.0",
+    "text": "Go straight ahead until you reach the bridge.",
+    "voice": "af_heart"
+  },
+  "directions-4b": {
+    "duration": 3.131,
+    "sha256": "7856b5bebd42dabd917af2eac70a5987f8a4f4b55b694646b566cc602e28f082",
+    "source": "kokoro-v1.0",
+    "text": "Walk straight on. Turn right only after the café.",
+    "voice": "bf_emma"
+  },
+  "errands-1a": {
+    "duration": 3.216,
+    "sha256": "8a2b15815952192d016bd74323a75015656f4f5272058c35983c0c2f50e283e1",
+    "source": "kokoro-v1.0",
+    "text": "We need fresh bread for lunch. Can you get some?",
+    "voice": "bm_george"
+  },
+  "errands-1b": {
+    "duration": 3.057,
+    "sha256": "1521ecbc5865b873259159a6f1b06c05350c7d8667d76c4cbfbd10cd695aa70d",
+    "source": "kokoro-v1.0",
+    "text": "Please pick up six bread rolls on your way home.",
+    "voice": "am_michael"
+  },
+  "errands-2a": {
+    "duration": 2.714,
+    "sha256": "3d7e6d89b0161803b985f877c3b9518eb264c8d914aab3cb3b66339730fca4da",
+    "source": "kokoro-v1.0",
+    "text": "Please collect my medicine from the pharmacy.",
+    "voice": "am_michael"
+  },
+  "errands-2b": {
+    "duration": 2.814,
+    "sha256": "b41f7856848bb921061a73bc79dcd207d63fe77e076af3b445ea86ef367876d5",
+    "source": "kokoro-v1.0",
+    "text": "The doctor said to get some cough syrup.",
+    "voice": "bm_george"
+  },
+  "errands-3a": {
+    "duration": 2.445,
+    "sha256": "a4db415b3d554f3d85e6623c0a1b38ce53391bd6968c9f4cce5f840a7a751eb4",
+    "source": "kokoro-v1.0",
+    "text": "I want to buy a book for my brother.",
+    "voice": "bm_george"
+  },
+  "errands-3b": {
+    "duration": 2.572,
+    "sha256": "b0c31e508004e75006b64191b59eba1b9775c174b1114b90ed9a7bfcb320c51a",
+    "source": "kokoro-v1.0",
+    "text": "Let's go to the bookshop for that new story.",
+    "voice": "am_michael"
+  },
+  "errands-4a": {
+    "duration": 2.101,
+    "sha256": "33852d8beaa6ff6c51c65c379fd801518a8ad904b323b9ea0a609c3ab4ecdc53",
+    "source": "kokoro-v1.0",
+    "text": "Could you buy some flowers for Mum?",
+    "voice": "am_michael"
+  },
+  "errands-4b": {
+    "duration": 3.04,
+    "sha256": "c5b21f896053ef3293b47d5f6d556a0dd9ccf069bb97d1939f68865e575fc103",
+    "source": "kokoro-v1.0",
+    "text": "Please bring me a bunch of yellow roses.",
+    "voice": "bm_george"
+  },
+  "evidence-1a": {
+    "duration": 5.242,
+    "sha256": "0f7ee65177647f7543045eef5ebacd78a803f71cb3a30f679090b8fa6b9d25f4",
+    "source": "kokoro-v1.0",
+    "text": "The description comes from a passenger who was standing beside the door when it opened.",
+    "voice": "bm_george"
+  },
+  "evidence-1b": {
+    "duration": 5.22,
+    "sha256": "a6fc30c784bdd0082f58ad4afcc97957fb6b7bd2e2e21c1285ed2a85008cac0d",
+    "source": "kokoro-v1.0",
+    "text": "Our source watched the whole event from her window and described it to us afterwards.",
+    "voice": "am_michael"
+  },
+  "evidence-2a": {
+    "duration": 5.062,
+    "sha256": "a83b986a713e5880ee4a2cc64e3546120f224213ad05e737f8e7a7aa64aef10f",
+    "source": "kokoro-v1.0",
+    "text": "The conclusion comes from readings taken by a sensor on the bridge every hour.",
+    "voice": "am_michael"
+  },
+  "evidence-2b": {
+    "duration": 4.692,
+    "sha256": "b8718ef071fdaec319c3289e79fadaa5816a6112bc71f51070b747d1795661ca",
+    "source": "kokoro-v1.0",
+    "text": "We checked the claim against temperatures recorded at the station itself.",
+    "voice": "bm_george"
+  },
+  "evidence-3a": {
+    "duration": 5.524,
+    "sha256": "db4bd83bb74e52ae7d8b4aa234e6a92b57b46e48b13ca7b1177be4616a8a0c28",
+    "source": "kokoro-v1.0",
+    "text": "Nobody counted the crowd. The figure is our best guess from the size of the square.",
+    "voice": "bm_george"
+  },
+  "evidence-3b": {
+    "duration": 5.801,
+    "sha256": "8928a65b953eda7ca5b7381dc88f00b318172e51d7b8c87ea177b7438743ab3a",
+    "source": "kokoro-v1.0",
+    "text": "The final total isn't available. We've worked out a rough figure from the first returns.",
+    "voice": "am_michael"
+  },
+  "evidence-4a": {
+    "duration": 4.61,
+    "sha256": "81a548396fe680a728bb6dab55ef51f66ab6262c997e15977d0246ba9be0faa1",
+    "source": "kokoro-v1.0",
+    "text": "Someone told a friend of mine, but nobody can say who actually saw it.",
+    "voice": "am_michael"
+  },
+  "evidence-4b": {
+    "duration": 5.232,
+    "sha256": "97254aee64310e864806f6961721737245c3332a7b2f9bb31b883e64449dd4de",
+    "source": "kokoro-v1.0",
+    "text": "The story is being passed around, and so far nobody has traced it to a source.",
+    "voice": "bm_george"
+  },
+  "family-1a": {
+    "duration": 1.573,
+    "sha256": "52ffd45ffd286e1df6209c0de31f836855a6308d11d1bdcff9f37f4c56c28aab",
+    "source": "kokoro-v1.0",
+    "text": "My mum is coming for me.",
+    "voice": "af_heart"
+  },
+  "family-1b": {
+    "duration": 1.808,
+    "sha256": "685ee7200dfcb2222832e50b6506e2b56ec28d9474dbabda929eded128cf2898",
+    "source": "kokoro-v1.0",
+    "text": "My mother is here to get me.",
+    "voice": "bf_emma"
+  },
+  "family-2a": {
+    "duration": 1.655,
+    "sha256": "48e37fcfed138e395eb120a066924e5fb6140932d3b5d7a8e5637d3d558a4d42",
+    "source": "kokoro-v1.0",
+    "text": "My dad is here for me.",
+    "voice": "bf_emma"
+  },
+  "family-2b": {
+    "duration": 1.848,
+    "sha256": "25f3095721d668bdbb800ea2d71820511417c431eac60b3e982f26ac26938356",
+    "source": "kokoro-v1.0",
+    "text": "My father is coming to get me.",
+    "voice": "af_heart"
+  },
+  "family-3a": {
+    "duration": 1.71,
+    "sha256": "444b137ca0075be50ce2a6eb4715b43840fd6463f6ad9224fcd7e9014bfa71b8",
+    "source": "kokoro-v1.0",
+    "text": "My sister is coming for me.",
+    "voice": "af_heart"
+  },
+  "family-3b": {
+    "duration": 2.105,
+    "sha256": "2123614cb76f102758edeef7d50d9922df6450c02b73fdd060c3f9e02d6c9080",
+    "source": "kokoro-v1.0",
+    "text": "My big sister is here to get me.",
+    "voice": "bf_emma"
+  },
+  "family-4a": {
+    "duration": 1.874,
+    "sha256": "839d4a6a077df0a6c9eb9cc8c4bd964b74e18df30cb473fc924729fdea532b09",
+    "source": "kokoro-v1.0",
+    "text": "My grandpa is here for me.",
+    "voice": "bf_emma"
+  },
+  "family-4b": {
+    "duration": 2.125,
+    "sha256": "d9ea9c9a3e3224d364f92fc782890c27b28e1c46105716df14d6470414574097",
+    "source": "kokoro-v1.0",
+    "text": "My grandfather is coming to get me.",
+    "voice": "af_heart"
+  },
+  "hear-01": {
+    "duration": 1.213,
+    "sha256": "437dc818284b4e75b2ca2f84859751b07732eedd1248f13d8b09a8bdaf6daf40",
+    "source": "kokoro-v1.0",
+    "text": "Can you hear the bell?",
+    "voice": "af_heart"
+  },
+  "hear-02": {
+    "duration": 1.93,
+    "sha256": "77420fc2ab6a5abb8b512c18d25da19d0cd48db7f5221bb2bb741c018c003777",
+    "source": "kokoro-v1.0",
+    "text": "Please wait here by the door.",
+    "voice": "am_michael"
+  },
+  "hes-01": {
+    "duration": 1.759,
+    "sha256": "b6158c037a6349c94d46f47b07f16cc51b8a4d36e8165e1f01696fceda6371bf",
+    "source": "kokoro-v1.0",
+    "text": "He's waiting on the platform.",
+    "voice": "af_heart"
+  },
+  "hes-02": {
+    "duration": 1.514,
+    "sha256": "04ca95b7cd9f73d100e1fca685a676d8587ea56c9b36e03626eb1ab8bc0c32bf",
+    "source": "kokoro-v1.0",
+    "text": "He's ready to board.",
+    "voice": "am_michael"
+  },
+  "hes-03": {
+    "duration": 1.648,
+    "sha256": "955c77f61569af306b637392fb246edde274f249fe855a292551f2fc45b3f45e",
+    "source": "kokoro-v1.0",
+    "text": "He's already found the tickets.",
+    "voice": "af_heart"
+  },
+  "hes-04": {
+    "duration": 1.726,
+    "sha256": "fec2730bd8a29e99549263e86088c33050b3788d6e5946dcfd92f18ff75edc94",
+    "source": "kokoro-v1.0",
+    "text": "He's been here all day.",
+    "voice": "am_michael"
+  },
+  "implication-1a": {
+    "duration": 5.322,
+    "sha256": "126678367df111c668702b444858a9416a1de491c23170b113b9e2f711dad315",
+    "source": "kokoro-v1.0",
+    "text": "The ticket looks cheap. It's a pity the compulsory booking fee isn't in that figure.",
+    "voice": "am_michael"
+  },
+  "implication-1b": {
+    "duration": 5.629,
+    "sha256": "25a3cc4e989b423e6ddda56ced659c75f6881e8b46b766a7a38e59f49509d2de",
+    "source": "kokoro-v1.0",
+    "text": "Those savings sound impressive until you include the cost of training everyone.",
+    "voice": "bm_george"
+  },
+  "implication-2a": {
+    "duration": 5.606,
+    "sha256": "05a3d3b7e788834cd0006a6101c9fd5cd92818092911f8634e87b8d5f711af76",
+    "source": "kokoro-v1.0",
+    "text": "Friday sounds ambitious, given that nobody has even ordered the materials yet.",
+    "voice": "bm_george"
+  },
+  "implication-2b": {
+    "duration": 5.672,
+    "sha256": "0ab7399415710eeb97b155cd7016b16fc24497b126d201f3883dc14a900b5ec5",
+    "source": "kokoro-v1.0",
+    "text": "If we start tomorrow, a Monday opening would leave remarkably little room for testing.",
+    "voice": "am_michael"
+  },
+  "implication-3a": {
+    "duration": 6.44,
+    "sha256": "08d9750e69c720ce72fc10c402bfc2907f2fbf08964f3661ccf23d2b6af8790c",
+    "source": "kokoro-v1.0",
+    "text": "Of course the reviews were enthusiastic. The only people asked were members of the fan club.",
+    "voice": "am_michael"
+  },
+  "implication-3b": {
+    "duration": 6.021,
+    "sha256": "f28932c4c1754ab4bf0b180101f9f9ba85f15faa040d66b13728584974bce2bc",
+    "source": "kokoro-v1.0",
+    "text": "A survey at the cycle club is hardly likely to represent everyone who uses the road.",
+    "voice": "bm_george"
+  },
+  "implication-4a": {
+    "duration": 4.811,
+    "sha256": "e6e7bdeba6c8ba1d0957f41853dd0bc446180885af136f28ae33618f19a0a8f4",
+    "source": "kokoro-v1.0",
+    "text": "They've announced the new service, though the funding agreement still hasn't been signed.",
+    "voice": "bm_george"
+  },
+  "implication-4b": {
+    "duration": 5.789,
+    "sha256": "a1e764e1542317f8228ea6e787775f5d344db50cecda0aa904c7a34195328f67",
+    "source": "kokoro-v1.0",
+    "text": "The leaflet promises daily visits, assuming volunteers turn up every single morning.",
+    "voice": "am_michael"
+  },
+  "inference-1a": {
+    "duration": 6.914,
+    "sha256": "9fbd9f7a17f1a8dc471a7421553757d3465373bdac6d67c2f3a09481f4d703d1",
+    "source": "kokoro-v1.0",
+    "text": "Complaints dipped during the pilot. With follow-up still pending, we can only describe the initial effect.",
+    "voice": "bm_george"
+  },
+  "inference-1b": {
+    "duration": 5.615,
+    "sha256": "c00729b6e33f165f44523aae40df1c5c64e221afce17147923a9129f6886dafd",
+    "source": "kokoro-v1.0",
+    "text": "The first week was quieter. Whether that improvement lasted beyond the launch is an open question.",
+    "voice": "bf_emma"
+  },
+  "inference-2a": {
+    "duration": 6.281,
+    "sha256": "6c6e09e1b13f16f905ff2b034b016d61cb55668beeeae412787a5ad07235e339",
+    "source": "kokoro-v1.0",
+    "text": "Both districts gained passengers as fares fell, though the study couldn't isolate the influence of price.",
+    "voice": "af_heart"
+  },
+  "inference-2b": {
+    "duration": 7.336,
+    "sha256": "71c47e7710b96abf2947f1efaa2277e92253e809c671fb5e2ff8dc216bafd201",
+    "source": "kokoro-v1.0",
+    "text": "Satisfaction rose alongside attendance. The figures don't establish which, if either, drove the other.",
+    "voice": "bm_george"
+  },
+  "inference-3a": {
+    "duration": 7.151,
+    "sha256": "42f6607ea1c952be2737479e2cb827170b7843faf9f2df5e8bd8a089bdf7bb8c",
+    "source": "kokoro-v1.0",
+    "text": "The overall figure barely shifted, masking gains for commuters and losses for occasional travellers.",
+    "voice": "bm_george"
+  },
+  "inference-3b": {
+    "duration": 6.327,
+    "sha256": "01131c46099eeac2359b092f2a65bee41806b6d9fdf3ff1c1ba935e6d5e5cf6d",
+    "source": "kokoro-v1.0",
+    "text": "Morning passengers benefited while evening users faced longer waits, leaving the average much as before.",
+    "voice": "bf_emma"
+  },
+  "inference-4a": {
+    "duration": 5.08,
+    "sha256": "0c4d9231f821a465aea967697fdb61673a3a2b80cc5949f6daa0ab9d75544700",
+    "source": "kokoro-v1.0",
+    "text": "With half the returns missing, we can't yet tell whether participation rose or fell.",
+    "voice": "af_heart"
+  },
+  "inference-4b": {
+    "duration": 5.748,
+    "sha256": "38ed88962c178bbfa2c8b8e1bb8954867f46410facc754fda13987e3b5f69220",
+    "source": "kokoro-v1.0",
+    "text": "Too few comparable records survived to tell us which way the trend was heading.",
+    "voice": "bm_george"
+  },
+  "intention-1a": {
+    "duration": 3.033,
+    "sha256": "e33973929754a21470ef2ca0330f55bbf2bc3d0656216f5a2bc7f5a0fece64c7",
+    "source": "kokoro-v1.0",
+    "text": "Before we commit for a year, why don't we give it a fortnight?",
+    "voice": "bf_emma"
+  },
+  "intention-1b": {
+    "duration": 3.269,
+    "sha256": "66de2463269187864ed8d6b8952c89264566ca22512806910187a8978139dc6b",
+    "source": "kokoro-v1.0",
+    "text": "Could we run it for one weekend and see how people get on?",
+    "voice": "af_heart"
+  },
+  "intention-2a": {
+    "duration": 4.308,
+    "sha256": "e4a6680be4c41b16f98dac8a8075a1c05245f9c6c3a1210e823c6badaadd1a9b",
+    "source": "kokoro-v1.0",
+    "text": "When you say local residents, does that include students living here for the term?",
+    "voice": "af_heart"
+  },
+  "intention-2b": {
+    "duration": 2.937,
+    "sha256": "de1567bf68d10880cdca896d60ec64d280387ba7596c87270242625bb6726770",
+    "source": "kokoro-v1.0",
+    "text": "Could you spell out what you mean by a reasonable delay?",
+    "voice": "bf_emma"
+  },
+  "intention-3a": {
+    "duration": 3.82,
+    "sha256": "d3c6aee6928330d0e9521bb1a4471c94126c5f2b681b8aa82842e1af25b7cdd8",
+    "source": "kokoro-v1.0",
+    "text": "If finding a room is holding things up, I'd be happy to make the calls.",
+    "voice": "bf_emma"
+  },
+  "intention-3b": {
+    "duration": 3.369,
+    "sha256": "ef444144af14200bd2616387db70e3e9016e848497ba710bde324d699d4f9c29",
+    "source": "kokoro-v1.0",
+    "text": "I have some time on Friday. Shall I take care of the bookings?",
+    "voice": "af_heart"
+  },
+  "intention-4a": {
+    "duration": 3.482,
+    "sha256": "d98e7eb3d44cbf8f4cb2d28b9cfce4ee5c337c59998b28341aa99407388ef9ee",
+    "source": "kokoro-v1.0",
+    "text": "Could we sleep on this and come back to it after the figures arrive?",
+    "voice": "af_heart"
+  },
+  "intention-4b": {
+    "duration": 3.789,
+    "sha256": "10f0f272ab3eec8e77a68baf285c95cf78d8247b2c2a3c01062fe0db3dee725c",
+    "source": "kokoro-v1.0",
+    "text": "I'd prefer to hold off on a decision until the others have had their say.",
+    "voice": "bf_emma"
+  },
+  "its-01": {
+    "duration": 2.177,
+    "sha256": "fe32655727ab5509bac2ec425ef15fa82bceaba910d1a81ae3622030c981db18",
+    "source": "kokoro-v1.0",
+    "text": "The train has lost its number plate.",
+    "voice": "af_heart"
+  },
+  "its-02": {
+    "duration": 1.882,
+    "sha256": "b827ef987f6de33c4dd7c09d6b8af3d2680f95f7e27ede1ee92b416015e5467b",
+    "source": "kokoro-v1.0",
+    "text": "It's time to change trains.",
+    "voice": "am_michael"
+  },
+  "live-leave-01": {
+    "duration": 0.578,
+    "sha256": "bd18a4cfe5e6acc579f4bfc60a798964a2b6852cd4feb030d516bf0aeb70e2f9",
+    "source": "public/essais/beat-and-speak/audio/live.mp3",
+    "text": "live"
+  },
+  "live-leave-02": {
+    "duration": 0.604,
+    "sha256": "4463930f223a1c5c7408d89879340bcabbd24f418303e5bbf34624c603c223b9",
+    "source": "public/essais/beat-and-speak/audio/leave.mp3",
+    "text": "leave"
+  },
+  "lost-1a": {
+    "duration": 3.44,
+    "sha256": "5689b9a3cf2850d1e1e3df2372af0ef96b35c01cef1db1394ba802a757c6df3a",
+    "source": "kokoro-v1.0",
+    "text": "Mine looks just like that, but it has my initials inside.",
+    "voice": "af_heart"
+  },
+  "lost-1b": {
+    "duration": 2.743,
+    "sha256": "4be844094f40f7542a0527f4095a8b3c5f2ed73dfcb38dbbebf14af83e87ec47",
+    "source": "kokoro-v1.0",
+    "text": "You'll find the first letters of my name on the label.",
+    "voice": "bf_emma"
+  },
+  "lost-2a": {
+    "duration": 2.427,
+    "sha256": "5f8b80f41e33533a5f5d0fc03731867e597c6e2eefd5a2d9acde5066ef1540e6",
+    "source": "kokoro-v1.0",
+    "text": "Mine has a long scratch across the front.",
+    "voice": "bf_emma"
+  },
+  "lost-2b": {
+    "duration": 3.523,
+    "sha256": "247d36edc57166696a9f452bb76873f23ef147d3d1e181707ae0f6efc7db2dfc",
+    "source": "kokoro-v1.0",
+    "text": "Look for a scratch near the handle. That's how I know it's mine.",
+    "voice": "af_heart"
+  },
+  "lost-3a": {
+    "duration": 2.403,
+    "sha256": "862841d9622a6e3909be81073477ea67a1d00f00e97c5543411332cf84f5b06b",
+    "source": "kokoro-v1.0",
+    "text": "There's a little star sticker on the back of mine.",
+    "voice": "af_heart"
+  },
+  "lost-3b": {
+    "duration": 2.528,
+    "sha256": "825c435a1d5a13a41ac637970643b630e9bc62863fda9fa5e7be1e105bf52d5b",
+    "source": "kokoro-v1.0",
+    "text": "Look for the football sticker beside the handle.",
+    "voice": "bf_emma"
+  },
+  "lost-4a": {
+    "duration": 2.249,
+    "sha256": "368c8f6896eb5fc7dfe26c2287858993f13eb41e026b952745c1231da0d3e7a5",
+    "source": "kokoro-v1.0",
+    "text": "I tied a green ribbon around the handle.",
+    "voice": "bf_emma"
+  },
+  "lost-4b": {
+    "duration": 3.307,
+    "sha256": "6c0b9e5ba9f71774af9b0d14c19bb7581541d2621254b0cda7a7702a18edd687",
+    "source": "kokoro-v1.0",
+    "text": "Mine has a small ribbon on the side. The others don't.",
+    "voice": "af_heart"
+  },
+  "meet-1a": {
+    "duration": 3.15,
+    "sha256": "81d50018262362c62d59647c99cd3dfed42206686e114af0bb4f4bd6925be9b7",
+    "source": "kokoro-v1.0",
+    "text": "The park is too far. Let's meet at the station.",
+    "voice": "am_michael"
+  },
+  "meet-1b": {
+    "duration": 3.111,
+    "sha256": "a92c75e55f937bd83dd487f7c878027c0f510b18d83852901f134a46e21620e3",
+    "source": "kokoro-v1.0",
+    "text": "Meet me at the station, near the ticket office.",
+    "voice": "bm_george"
+  },
+  "meet-2a": {
+    "duration": 3.412,
+    "sha256": "8fc9c1d58bb50edef92a7a85a1a2032e7832673b18ace743f1f16e19f57aa0d5",
+    "source": "kokoro-v1.0",
+    "text": "The café is full. Meet me outside the cinema.",
+    "voice": "bm_george"
+  },
+  "meet-2b": {
+    "duration": 2.262,
+    "sha256": "09f94886ee66bdfe186d404847a65bddc1f7750a2d17f2f22b37fdc504f183c6",
+    "source": "kokoro-v1.0",
+    "text": "I'll wait for you in front of the cinema.",
+    "voice": "am_michael"
+  },
+  "meet-3a": {
+    "duration": 2.35,
+    "sha256": "7a8e140de73d5d9817346184f0e9b89afe791abafc07bb99942c510e55446889",
+    "source": "kokoro-v1.0",
+    "text": "Meet me at the bus stop by the park.",
+    "voice": "am_michael"
+  },
+  "meet-3b": {
+    "duration": 3.119,
+    "sha256": "da0ef3a1c7e47e74778d0e39fed972029f0e8ecbffcf7a468ab0d5047b4c610c",
+    "source": "kokoro-v1.0",
+    "text": "Let's meet at the bus stop, then walk to school.",
+    "voice": "bm_george"
+  },
+  "meet-4a": {
+    "duration": 3.052,
+    "sha256": "fb7b287b916f13aca6883ec9d8c44e80f8906c4fdd809615e56a4a076b3bb34b",
+    "source": "kokoro-v1.0",
+    "text": "It's raining. Let's meet inside the café.",
+    "voice": "bm_george"
+  },
+  "meet-4b": {
+    "duration": 2.735,
+    "sha256": "adbc3513dab0b521312aecb7face793a3b9682c1b571c1b171c0dd80e2ac038a",
+    "source": "kokoro-v1.0",
+    "text": "I'll wait at the café across from the station.",
+    "voice": "am_michael"
+  },
+  "number-13-01": {
+    "duration": 0.834,
+    "sha256": "201a6444c45a966d7a3788d6e2d700d74e24485b47694a106effb141ec20ce23",
+    "source": "kokoro-v1.0",
+    "text": "thirteen",
+    "voice": "af_heart"
+  },
+  "number-13-02": {
+    "duration": 0.576,
+    "sha256": "3f4a85e2870932495951975fde5d34ba05c6bdc4edee3a87f32b9d97cf5bbf37",
+    "source": "public/audio/mots/thirty.mp3",
+    "text": "thirty"
+  },
+  "number-14-01": {
+    "duration": 0.833,
+    "sha256": "0699f5d497bb5b4c6b58812709c834b1d8ff9b48f717df98234f5dd1d97cc031",
+    "source": "kokoro-v1.0",
+    "text": "fourteen",
+    "voice": "af_heart"
+  },
+  "number-14-02": {
+    "duration": 0.754,
+    "sha256": "5306b42b735562bf8891c2d3b5c57d8e2958f8f0bf548bdcdc36ca15a2a94b68",
+    "source": "kokoro-v1.0",
+    "text": "forty",
+    "voice": "af_heart"
+  },
+  "number-15-01": {
+    "duration": 0.837,
+    "sha256": "26a9723f5b00c3891bbb9c4e45d6c10c3fa7b9aeebfe3f45e15fe9997995939d",
+    "source": "kokoro-v1.0",
+    "text": "fifteen",
+    "voice": "af_heart"
+  },
+  "number-15-02": {
+    "duration": 0.83,
+    "sha256": "e9e821b7988f1422f69d43eb5bccef5ce644d3e0bbfe77c2dbd064549b4ee4d8",
+    "source": "kokoro-v1.0",
+    "text": "fifty",
+    "voice": "af_heart"
+  },
+  "number-16-01": {
+    "duration": 0.897,
+    "sha256": "e71dc63a67163602bbef2c0361f43b130d65bd3af5b33b951fe464fbc1322834",
+    "source": "kokoro-v1.0",
+    "text": "sixteen",
+    "voice": "af_heart"
+  },
+  "number-16-02": {
+    "duration": 0.866,
+    "sha256": "5c1b86bcb047d3875932478a61a365fdec89fe6103ce2b4661c019b8a80e1649",
+    "source": "kokoro-v1.0",
+    "text": "sixty",
+    "voice": "af_heart"
+  },
+  "number-17-01": {
+    "duration": 0.952,
+    "sha256": "7a118687aca09b56b340a6d3f87889a757d7044d0b9e0a14e51e8e8145dd58f5",
+    "source": "kokoro-v1.0",
+    "text": "seventeen",
+    "voice": "af_heart"
+  },
+  "number-17-02": {
+    "duration": 0.884,
+    "sha256": "0fe0500d39d09557a4c179091fc827f25468f75368730b417e96c23e6240466f",
+    "source": "kokoro-v1.0",
+    "text": "seventy",
+    "voice": "af_heart"
+  },
+  "number-18-01": {
+    "duration": 0.792,
+    "sha256": "c35513bbaa82a647f56019112cfc2c26e22b57dbda9f4999392d36351dc5ea7b",
+    "source": "kokoro-v1.0",
+    "text": "eighteen",
+    "voice": "af_heart"
+  },
+  "number-18-02": {
+    "duration": 0.716,
+    "sha256": "bbe61079642a4814f5b7df29033a4f6ea024379a5a40a0d7a895079f8a57742d",
+    "source": "kokoro-v1.0",
+    "text": "eighty",
+    "voice": "af_heart"
+  },
+  "number-19-01": {
+    "duration": 0.9,
+    "sha256": "d8b5a9c99a824e9e589838aa9cc586fa30cfe2c39a71403f3104e0357de8088f",
+    "source": "kokoro-v1.0",
+    "text": "nineteen",
+    "voice": "af_heart"
+  },
+  "number-19-02": {
+    "duration": 0.832,
+    "sha256": "03d0dc181901b23d1904e1e8022ee5455fae18cef14ced8fcc5d041cc9e14bb3",
+    "source": "kokoro-v1.0",
+    "text": "ninety",
+    "voice": "af_heart"
+  },
+  "outing-1a": {
+    "duration": 1.593,
+    "sha256": "d528be0a30fe4cfea2b9a1f2e05356bba55d5c4c9141c84407cd6ef9fda19787",
+    "source": "kokoro-v1.0",
+    "text": "I'm going to the park.",
+    "voice": "bf_emma"
+  },
+  "outing-1b": {
+    "duration": 1.39,
+    "sha256": "cc68fe08eb73f33f4c0a796125e61a2d58cf3e9a967b7e0010eb1dd9e77fbec3",
+    "source": "kokoro-v1.0",
+    "text": "Let's go to the park.",
+    "voice": "af_heart"
+  },
+  "outing-2a": {
+    "duration": 1.663,
+    "sha256": "e40df2c6eecc154a62f2710d2f2b61a7e910c6d77f56c229ee3b15678955dd81",
+    "source": "kokoro-v1.0",
+    "text": "I'm going to the swimming pool.",
+    "voice": "af_heart"
+  },
+  "outing-2b": {
+    "duration": 1.49,
+    "sha256": "7943b4c10685ad776e5c6c22beb084f293e5a7521124ff05d3e7a1ac4a1ceb38",
+    "source": "kokoro-v1.0",
+    "text": "Let's go to the pool.",
+    "voice": "bf_emma"
+  },
+  "outing-3a": {
+    "duration": 1.644,
+    "sha256": "5bb00db24be0c942b7db48dbf7071d8ce0fc343d4f956f06ff87795f87a9becb",
+    "source": "kokoro-v1.0",
+    "text": "Let's go to the library.",
+    "voice": "bf_emma"
+  },
+  "outing-3b": {
+    "duration": 1.749,
+    "sha256": "ad189331d02bfdee1e88ab25069c13ea2f1bed9fb4019d9a0f0e85f82c0aab84",
+    "source": "kokoro-v1.0",
+    "text": "I'm going to the library now.",
+    "voice": "af_heart"
+  },
+  "outing-4a": {
+    "duration": 1.283,
+    "sha256": "6b4e4b930a234500d1009af8d9994011f17ae44c46097e675c7871163bae14bb",
+    "source": "kokoro-v1.0",
+    "text": "I'm going to school.",
+    "voice": "af_heart"
+  },
+  "outing-4b": {
+    "duration": 1.49,
+    "sha256": "57a1ea89afa39054f879ff351bfe28aef2039d0102813a1792c28958699118ce",
+    "source": "kokoro-v1.0",
+    "text": "Let's walk to school.",
+    "voice": "bf_emma"
+  },
+  "packing-1a": {
+    "duration": 3.212,
+    "sha256": "8bb3a083741ee1fd7d8c5334e9c31d2a134111edaa47c82f5b57e6ca2d7eacee",
+    "source": "kokoro-v1.0",
+    "text": "Take an umbrella. It might rain this afternoon.",
+    "voice": "bm_george"
+  },
+  "packing-1b": {
+    "duration": 2.457,
+    "sha256": "d512d1d43ab0d16db34fa8364d6861ad063e7897395e63bb85e784c0f4901b01",
+    "source": "kokoro-v1.0",
+    "text": "Don't forget your umbrella when you go out.",
+    "voice": "am_michael"
+  },
+  "packing-2a": {
+    "duration": 2.87,
+    "sha256": "2180c898beb43444ae77636f5fb43ed1d484054d5afa898c9cbbb6943a450970",
+    "source": "kokoro-v1.0",
+    "text": "We're going swimming. Put a towel in your bag.",
+    "voice": "am_michael"
+  },
+  "packing-2b": {
+    "duration": 2.676,
+    "sha256": "093a74b83398b3eb910d7b8d32e9960838d05619b1bb0b8ec4a2426af4d71c88",
+    "source": "kokoro-v1.0",
+    "text": "Take a towel so you can get dry.",
+    "voice": "bm_george"
+  },
+  "packing-3a": {
+    "duration": 3.204,
+    "sha256": "6a4b2a6c3ee8f4448f3f228cac4137cd915eecdcbad5f6a0b2d376982ce0b589",
+    "source": "kokoro-v1.0",
+    "text": "Bring a water bottle. The walk is quite long.",
+    "voice": "bm_george"
+  },
+  "packing-3b": {
+    "duration": 2.798,
+    "sha256": "a58fe682c0200a70e6eea0c67d127b74f6771987a22527d9d30032aedd47a5e6",
+    "source": "kokoro-v1.0",
+    "text": "Fill your water bottle and put it in your bag.",
+    "voice": "am_michael"
+  },
+  "packing-4a": {
+    "duration": 2.438,
+    "sha256": "73a64fc3296e40ef3223a735798bd96111beac7ab0f76ca953ecfc3697fd402d",
+    "source": "kokoro-v1.0",
+    "text": "Take a torch. The path is dark.",
+    "voice": "am_michael"
+  },
+  "packing-4b": {
+    "duration": 2.822,
+    "sha256": "5b3863fc981f6f5cdf40c402f74027a7b6d1849202829bf0cdd096c6eea36319",
+    "source": "kokoro-v1.0",
+    "text": "Put a flashlight in your bag for tonight.",
+    "voice": "bm_george"
+  },
+  "pets-1a": {
+    "duration": 1.581,
+    "sha256": "d80c8be76468774e793056d9629dc955b848ecc583fe249b74d439265ba3ac18",
+    "source": "kokoro-v1.0",
+    "text": "My cat is on the bed.",
+    "voice": "am_michael"
+  },
+  "pets-1b": {
+    "duration": 1.706,
+    "sha256": "911c535849dc6d6a4261b8f80611c9be7048376dccdc682059cac390bdfd41e6",
+    "source": "kokoro-v1.0",
+    "text": "I've got a little kitten.",
+    "voice": "bm_george"
+  },
+  "pets-2a": {
+    "duration": 2.273,
+    "sha256": "9013681c4e8189d011e0d19300669b01a0f63a167a9d0f83f7028ef1475a22a0",
+    "source": "kokoro-v1.0",
+    "text": "I walk my dog every day.",
+    "voice": "bm_george"
+  },
+  "pets-2b": {
+    "duration": 1.629,
+    "sha256": "8808da0882febf6f708c5b3c186dbc96c8fdf6222469d0b86aeb6eb37fc3c4e8",
+    "source": "kokoro-v1.0",
+    "text": "My puppy is very small.",
+    "voice": "am_michael"
+  },
+  "pets-3a": {
+    "duration": 1.47,
+    "sha256": "3bf6ff9e0c535242386b7024244d2bafa1ef893d5b27c6431ba9da96571e28d8",
+    "source": "kokoro-v1.0",
+    "text": "I've got a goldfish.",
+    "voice": "am_michael"
+  },
+  "pets-3b": {
+    "duration": 1.922,
+    "sha256": "9e3086517da58de241190d8477dbb5e6cfb972b2183b947ae757f7ff6c12fbd8",
+    "source": "kokoro-v1.0",
+    "text": "My fish is orange.",
+    "voice": "bm_george"
+  },
+  "pets-4a": {
+    "duration": 2.358,
+    "sha256": "92291888d6b2bf82a47ef28ab199bee9983b19656a7466e1a2f4a941bd39e0c0",
+    "source": "kokoro-v1.0",
+    "text": "My rabbit has long ears.",
+    "voice": "bm_george"
+  },
+  "pets-4b": {
+    "duration": 1.487,
+    "sha256": "f3f9aa4cd475af693b797bc87ef06412b8546edabff59fa9d50f0881e11c2f45",
+    "source": "kokoro-v1.0",
+    "text": "I have a white rabbit.",
+    "voice": "am_michael"
+  },
+  "policy-1a": {
+    "duration": 5.272,
+    "sha256": "bb77950301c937648c4bed0e981e5c4a5ce88992e25e88f4a8433a4a7496344c",
+    "source": "kokoro-v1.0",
+    "text": "The board has endorsed the idea in principle, subject to a ballot of the full membership.",
+    "voice": "af_heart"
+  },
+  "policy-1b": {
+    "duration": 5.714,
+    "sha256": "75beec5572e13d2686a4b8940bc02289807811ef8f9869a78f22ae25ffb62352",
+    "source": "kokoro-v1.0",
+    "text": "The agreement takes effect only once a majority of members have voted in favour.",
+    "voice": "bm_george"
+  },
+  "policy-2a": {
+    "duration": 5.499,
+    "sha256": "f00b269993763c0c5147f25baae7329cae9d02173fbdb3914878bb367f22d108",
+    "source": "kokoro-v1.0",
+    "text": "The organisers have pencilled in a date, on the understanding that the grant comes through.",
+    "voice": "am_michael"
+  },
+  "policy-2b": {
+    "duration": 4.787,
+    "sha256": "c6248d62122124d79b52e21b5fcc194a4d8de9d11d902e8a189812b5fa742487",
+    "source": "kokoro-v1.0",
+    "text": "They can guarantee the service only if the sponsor releases the second instalment.",
+    "voice": "af_heart"
+  },
+  "policy-3a": {
+    "duration": 6.579,
+    "sha256": "13d7e832d88952ab56eec5a3a4d150fae9dcc1180bc9729543db431b23d4254f",
+    "source": "kokoro-v1.0",
+    "text": "The supplier has been provisionally accepted, pending an inspection by a team with no ties to the company.",
+    "voice": "af_heart"
+  },
+  "policy-3b": {
+    "duration": 5.079,
+    "sha256": "298029307d62057873a8ea37ce78fb7c2375de3457cf2d4d65119fb97983ab1d",
+    "source": "kokoro-v1.0",
+    "text": "The offer stands, provided an outside auditor can verify the figures.",
+    "voice": "bm_george"
+  },
+  "policy-4a": {
+    "duration": 6.426,
+    "sha256": "ec7c66355ec4c3c68692b40fb857035ae4da5031704209981db930ee4f9ca841",
+    "source": "kokoro-v1.0",
+    "text": "Verbal assurances won't do. The venue needs written permission before it can release the tickets.",
+    "voice": "am_michael"
+  },
+  "policy-4b": {
+    "duration": 4.975,
+    "sha256": "93b37fca2f485b32a3b17b6227c09daa6bdc4d4cc6e3f1717dbd25f6b1e6e19d",
+    "source": "kokoro-v1.0",
+    "text": "They may reproduce the archive, on condition that the owner gives consent in writing.",
+    "voice": "af_heart"
+  },
+  "quay-1a": {
+    "duration": 1.904,
+    "sha256": "31592e3898c0f99171640178cf1c964ec8334f594c0adde9ec10c37b0a671983",
+    "source": "kokoro-v1.0",
+    "text": "Your train is on platform four.",
+    "voice": "af_heart"
+  },
+  "quay-1b": {
+    "duration": 1.877,
+    "sha256": "811f0478af80ce39020184292276f5381e71e51ebfca056715f912a13cc03e74",
+    "source": "kokoro-v1.0",
+    "text": "Please go to platform four.",
+    "voice": "bf_emma"
+  },
+  "quay-2a": {
+    "duration": 2.0,
+    "sha256": "d23adf1f40950fbc211c6811929af634e25e8ffa1e3a80490ec23efa43ee985f",
+    "source": "kokoro-v1.0",
+    "text": "Platform seven for the next train.",
+    "voice": "bf_emma"
+  },
+  "quay-2b": {
+    "duration": 2.039,
+    "sha256": "e9ec973d0d27ebca470657d2b87ccecb6af790dd9f0f2ba7c3410ce2c756f80a",
+    "source": "kokoro-v1.0",
+    "text": "The train leaves from platform seven.",
+    "voice": "af_heart"
+  },
+  "quay-3a": {
+    "duration": 1.877,
+    "sha256": "7c3c14b10a48dfbdb8534d98693833728d21d8be7ceacb6fed2a39b621a22b18",
+    "source": "kokoro-v1.0",
+    "text": "Go to platform twelve, please.",
+    "voice": "af_heart"
+  },
+  "quay-3b": {
+    "duration": 1.923,
+    "sha256": "70fbdd1521ab51a04167303ac9456864b107571d9b74dd8cc3dcb8efe1c2e1b8",
+    "source": "kokoro-v1.0",
+    "text": "Platform twelve for your train.",
+    "voice": "bf_emma"
+  },
+  "quay-4a": {
+    "duration": 2.334,
+    "sha256": "130b2e2c8363053665bb1f516b1571cf59e29c4504e11cddf94af466bc214e65",
+    "source": "kokoro-v1.0",
+    "text": "Your train leaves from platform twenty.",
+    "voice": "bf_emma"
+  },
+  "quay-4b": {
+    "duration": 1.893,
+    "sha256": "b189e6d3f801d9d62cc59f19a7889739a1dba5d836fbb37db2efd3a66769077c",
+    "source": "kokoro-v1.0",
+    "text": "Please wait on platform twenty.",
+    "voice": "af_heart"
+  },
+  "revision-1a": {
+    "duration": 5.447,
+    "sha256": "a19f9ac5a569b0453fbce8472878a771a6b9dfa09a6d2e76703cb390bb6a673e",
+    "source": "kokoro-v1.0",
+    "text": "We blamed the weather earlier. Engineers now confirm the delay was caused by a faulty signal.",
+    "voice": "bf_emma"
+  },
+  "revision-1b": {
+    "duration": 5.49,
+    "sha256": "8f34b7bdbcff376ad00babfdaedd01bea3127f3ed2fa132ced4c2ac9ac1bd661",
+    "source": "kokoro-v1.0",
+    "text": "Our report linked the closure to flooding. In fact, a damaged cable was responsible.",
+    "voice": "af_heart"
+  },
+  "revision-2a": {
+    "duration": 5.609,
+    "sha256": "5a87aebb9258d5686b362a4cb2d8df179888ea9e420420e20703973f8ce552a7",
+    "source": "kokoro-v1.0",
+    "text": "We reported that twelve trains were affected. The operator has since revised that figure to eight.",
+    "voice": "af_heart"
+  },
+  "revision-2b": {
+    "duration": 5.054,
+    "sha256": "a01f81297f864ab8560202b1df2b1ac720aca1ed375cfb9e0112bb08c0f1ad54",
+    "source": "kokoro-v1.0",
+    "text": "The route was correct in our report, but we overstated the number of passengers on board.",
+    "voice": "bf_emma"
+  },
+  "revision-3a": {
+    "duration": 5.117,
+    "sha256": "c3e4fc79324ccfea516911da4635fb528e9602e7f41bfd5a1f75ea04d269f8fd",
+    "source": "kokoro-v1.0",
+    "text": "We attributed the decision to the council. It was actually taken by the station manager.",
+    "voice": "bf_emma"
+  },
+  "revision-3b": {
+    "duration": 4.939,
+    "sha256": "b3d912b70ae1620209366990b38218961802e9cb05d5ccff758840c836028914",
+    "source": "kokoro-v1.0",
+    "text": "The policy stands, but our earlier report wrongly credited the school with adopting it.",
+    "voice": "af_heart"
+  },
+  "revision-4a": {
+    "duration": 5.347,
+    "sha256": "a65524a0b9631f195920a3c4250450c060b51a949c02d760b526dfab6380dd73",
+    "source": "kokoro-v1.0",
+    "text": "Our bulletin implied the rule applied nationwide. It covers the coastal route alone.",
+    "voice": "af_heart"
+  },
+  "revision-4b": {
+    "duration": 5.555,
+    "sha256": "f9386e887c0d9c351e9eec108461796e49e281a851515f6f51f637822d34a8a6",
+    "source": "kokoro-v1.0",
+    "text": "We said all tickets were affected. The restriction actually applies only to discounted returns.",
+    "voice": "bf_emma"
+  },
+  "scope-1a": {
+    "duration": 5.386,
+    "sha256": "c449c89827f0bc2d197ceefff9728d3ddd27cd7ed877139cb92d3cb5c1981859",
+    "source": "kokoro-v1.0",
+    "text": "Everyone surveyed held a season ticket, so occasional visitors might see things differently.",
+    "voice": "af_heart"
+  },
+  "scope-1b": {
+    "duration": 4.661,
+    "sha256": "58169c2a9b61fb95cbb9a4f8646a4afac5380136acb9e7768f5661b7d4c264d3",
+    "source": "kokoro-v1.0",
+    "text": "We interviewed adults throughout the town. Children's views weren't part of the survey.",
+    "voice": "bf_emma"
+  },
+  "scope-2a": {
+    "duration": 4.586,
+    "sha256": "6c3a682795fd191ab780b99c6f70f8ba189d2ffb23cba9f1dc4be8761c749923",
+    "source": "kokoro-v1.0",
+    "text": "Those figures cover the summer holidays, when travel patterns are hardly typical.",
+    "voice": "bf_emma"
+  },
+  "scope-2b": {
+    "duration": 5.031,
+    "sha256": "d99ebe868c0e528226a49917d304ea753628d623eeed1f596ef4b4bb248d8339",
+    "source": "kokoro-v1.0",
+    "text": "We only collected data on weekdays. Weekend use could follow quite a different pattern.",
+    "voice": "af_heart"
+  },
+  "scope-3a": {
+    "duration": 4.834,
+    "sha256": "65b5c60f76020527d4ae4d4b3afc508a43f3f93b8a1f7d795228b2ba8803645f",
+    "source": "kokoro-v1.0",
+    "text": "Our figures all come from city stations. Rural stops may tell a different story.",
+    "voice": "af_heart"
+  },
+  "scope-3b": {
+    "duration": 4.564,
+    "sha256": "5a12de6103bccf0d31bc4f05d0ab68e336c204b00192719b9aa595a3d1bfd939",
+    "source": "kokoro-v1.0",
+    "text": "The trial took place in one neighbourhood. Results elsewhere could be quite different.",
+    "voice": "bf_emma"
+  },
+  "scope-4a": {
+    "duration": 5.616,
+    "sha256": "d1a38288343d75817826db1f60f4c1900fa978f5bf2a8a99ffcfda6d83f255e1",
+    "source": "kokoro-v1.0",
+    "text": "Visits rose after the timetable changed, but that alone doesn't tell us what caused the increase.",
+    "voice": "bf_emma"
+  },
+  "scope-4b": {
+    "duration": 4.913,
+    "sha256": "0e405b6ce5ce93b7c759247c97126bfc464ba95a01150b5136462fdce0929e1e",
+    "source": "kokoro-v1.0",
+    "text": "Both figures fell together. That doesn't establish that one drop brought about the other.",
+    "voice": "af_heart"
+  },
+  "sequence-1a": {
+    "duration": 3.95,
+    "sha256": "f20cbba7b39dc4030d7521e055d59105f109455a1b37341be05a56ffb2bc255a",
+    "source": "kokoro-v1.0",
+    "text": "By the time I called my friend, I'd already bought my ticket.",
+    "voice": "am_michael"
+  },
+  "sequence-1b": {
+    "duration": 4.444,
+    "sha256": "dc163c3f4b1a30745ef4cc077dc8514282ffb5d608fc6b6bd6c171ecca011e06",
+    "source": "kokoro-v1.0",
+    "text": "I bought my ticket and only then noticed the long queue for coffee.",
+    "voice": "bm_george"
+  },
+  "sequence-2a": {
+    "duration": 3.727,
+    "sha256": "15f9488f767548462edeeb3009aa8a90fb2c2987718100f1716144d7e20dfcc9",
+    "source": "kokoro-v1.0",
+    "text": "Before I bought a ticket, I rang my friend for advice.",
+    "voice": "bm_george"
+  },
+  "sequence-2b": {
+    "duration": 3.888,
+    "sha256": "7d6cbc2aebdbc78f3f480dece255fd5c7296940efd42ac5a2d7dcd6d8445ef1f",
+    "source": "kokoro-v1.0",
+    "text": "I'd already called my friend when the doors finally opened.",
+    "voice": "am_michael"
+  },
+  "sequence-3a": {
+    "duration": 2.811,
+    "sha256": "3315eccab7ad67e7b73177a8a734239b1a928381c54e56f117eef4193289b80b",
+    "source": "kokoro-v1.0",
+    "text": "I'd found a seat before the announcement started.",
+    "voice": "am_michael"
+  },
+  "sequence-3b": {
+    "duration": 3.844,
+    "sha256": "7792336006293d9da5ff0c8874df903483e21d03907de09815c46db7b4aa915e",
+    "source": "kokoro-v1.0",
+    "text": "Only after finding a seat did I take my coat off.",
+    "voice": "bm_george"
+  },
+  "sequence-4a": {
+    "duration": 3.82,
+    "sha256": "e7908c4aaf666cd8ed8a19fcc443779bdb3591a7b8dc27378f1ea7d61e964668",
+    "source": "kokoro-v1.0",
+    "text": "I read the notice before asking anyone at the desk.",
+    "voice": "bm_george"
+  },
+  "sequence-4b": {
+    "duration": 3.441,
+    "sha256": "7e92c18fcf475d9acde373152111c5105c0f561564e215d10440908b8cbcf8b4",
+    "source": "kokoro-v1.0",
+    "text": "After reading the sign, I went back to get my bag.",
+    "voice": "am_michael"
+  },
+  "service-01": {
+    "duration": 2.786,
+    "sha256": "326e26d32839a546d48db7d7c6c4b0fe5cd7d5e80630c141e0201d3a3c1a21d1",
+    "source": "kokoro-v1.0",
+    "text": "The service is running twelve minutes behind schedule.",
+    "voice": "bf_emma"
+  },
+  "service-02": {
+    "duration": 2.797,
+    "sha256": "36609b6a482bd5d1ac40f07aed47ae9800a94700d857ea9c0c9eafa2a22c1413",
+    "source": "kokoro-v1.0",
+    "text": "Today's last service will not run.",
+    "voice": "bm_george"
+  },
+  "service-03": {
+    "duration": 2.906,
+    "sha256": "a6b2caa586093476bbcbeece813c05656888c305ad7f167d0ee27423ddb95044",
+    "source": "kokoro-v1.0",
+    "text": "The express will travel via York instead of Leeds.",
+    "voice": "bf_emma"
+  },
+  "service-04": {
+    "duration": 3.035,
+    "sha256": "26d9f029f6ced1f3c1e675fd9d4b6d2e885fd56cbf20fe5001538502378196c0",
+    "source": "kokoro-v1.0",
+    "text": "This train ends its journey at the next stop.",
+    "voice": "bm_george"
+  },
+  "ship-sheep-01": {
+    "duration": 0.584,
+    "sha256": "5aaaa87ddc672d191e20835d8380be14612fb53795928ad00e36cb8607780ad0",
+    "source": "public/essais/beat-and-speak/audio/ship.mp3",
+    "text": "ship"
+  },
+  "ship-sheep-02": {
+    "duration": 0.703,
+    "sha256": "49868b8f9f8c3bd664203d2d8d48bd9682cd07b6ab3840095617f76077e09502",
+    "source": "public/essais/beat-and-speak/audio/sheep.mp3",
+    "text": "sheep"
+  },
+  "stance-1a": {
+    "duration": 5.825,
+    "sha256": "278f9b9edb4a355ac05592b4577149b675b96082144f46baea6d4f8ba43fded8",
+    "source": "kokoro-v1.0",
+    "text": "I could back the proposal, provided we guarantee places for the people who live nearby.",
+    "voice": "am_michael"
+  },
+  "stance-1b": {
+    "duration": 4.544,
+    "sha256": "6c13fae99f60f56c020a4cd5a494a98970f6dfbf0c06e793b9862df9df6b312a",
+    "source": "kokoro-v1.0",
+    "text": "Count me in, as long as the extra cost doesn't fall on families.",
+    "voice": "bm_george"
+  },
+  "stance-2a": {
+    "duration": 5.162,
+    "sha256": "ced3817a9a9afad72366ab122f0c809e94fb38fac87b25aa839b5eb3cecee987",
+    "source": "kokoro-v1.0",
+    "text": "I see the appeal, though I'm afraid I can't go along with the proposal as it stands.",
+    "voice": "bm_george"
+  },
+  "stance-2b": {
+    "duration": 5.787,
+    "sha256": "6ba1e09225caee72552b19b93d153625e743e4b2f43afe6a4da204089830cc9e",
+    "source": "kokoro-v1.0",
+    "text": "It's an interesting suggestion. I'm afraid it still leaves the main problem untouched.",
+    "voice": "am_michael"
+  },
+  "stance-3a": {
+    "duration": 4.638,
+    "sha256": "312f83795e04540ab9b05aea507b046a16c5528b9d99595dc88b993785d65c49",
+    "source": "kokoro-v1.0",
+    "text": "I've read the whole proposal and I'm happy to support every part of it.",
+    "voice": "am_michael"
+  },
+  "stance-3b": {
+    "duration": 4.582,
+    "sha256": "e3d54c07c01c21d7c161ee4201fa1b6eaede5eef5d5fce550146f7267b04a763",
+    "source": "kokoro-v1.0",
+    "text": "You've addressed all my concerns. The plan has my full support.",
+    "voice": "bm_george"
+  },
+  "stance-4a": {
+    "duration": 4.555,
+    "sha256": "30318cbee237da18d39819cf966cb826f81b4df47be527f3e93b7443605e93c9",
+    "source": "kokoro-v1.0",
+    "text": "I haven't made up my mind. I'd like to hear from the passengers first.",
+    "voice": "bm_george"
+  },
+  "stance-4b": {
+    "duration": 5.114,
+    "sha256": "0eefd0517493926ba407930126fbb770eac7b15741d6e018b1c2077aa570c0ae",
+    "source": "kokoro-v1.0",
+    "text": "I'd rather reserve judgement until we know what the trial actually involved.",
+    "voice": "am_michael"
+  },
+  "there-01": {
+    "duration": 1.378,
+    "sha256": "0e8bd1e5ccf62e51007693fdd4278bd2d0f18808cb8dde02016869223fcda92f",
+    "source": "kokoro-v1.0",
+    "text": "Put your bag over there.",
+    "voice": "af_heart"
+  },
+  "there-02": {
+    "duration": 1.617,
+    "sha256": "6a15ff4498d2aa557fa03ce4ef8676a422270c1c173830e0d32fd065e9cfd5ee",
+    "source": "kokoro-v1.0",
+    "text": "There are two seats left.",
+    "voice": "am_michael"
+  },
+  "there-03": {
+    "duration": 1.682,
+    "sha256": "ba0e9d72fa32a631147fd759015598370d6d86f0731e57c7f580b3a7af949c47",
+    "source": "kokoro-v1.0",
+    "text": "Their tickets are on the table.",
+    "voice": "af_heart"
+  },
+  "there-04": {
+    "duration": 1.355,
+    "sha256": "88556f2a77b43bf6d36d47a395c833df57e89cf7e994ea224ee36e69711addb5",
+    "source": "kokoro-v1.0",
+    "text": "We have their bags.",
+    "voice": "am_michael"
+  },
+  "there-05": {
+    "duration": 1.682,
+    "sha256": "33270ba435b969c2e9964c9508442b5fa13107ae21739d12177157d5b3c75b60",
+    "source": "kokoro-v1.0",
+    "text": "They're waiting for the express.",
+    "voice": "af_heart"
+  },
+  "there-06": {
+    "duration": 1.706,
+    "sha256": "d50adb092187bd5794f41c15682774ed676ad30ff528e73506f885b67bd16673",
+    "source": "kokoro-v1.0",
+    "text": "They're both on the train.",
+    "voice": "am_michael"
+  },
+  "three-tree-01": {
+    "duration": 0.534,
+    "sha256": "86c2ed38eb38e8defeefe18c392b0758a38117f6668c13086b7961618d3bc6ec",
+    "source": "public/essais/beat-and-speak/audio/three.mp3",
+    "text": "three"
+  },
+  "three-tree-02": {
+    "duration": 0.534,
+    "sha256": "6143139e224233807dd36c83a3f84b25c03d12a348ebf182e905cc80909477dc",
+    "source": "public/essais/beat-and-speak/audio/tree.mp3",
+    "text": "tree"
+  },
+  "travel-1a": {
+    "duration": 2.501,
+    "sha256": "a9e8ced1b20a9b673ae1e4c60213430d648324cddefafeed1d3371cddf2ea7ec",
+    "source": "kokoro-v1.0",
+    "text": "My bike is broken. I'll walk to school.",
+    "voice": "bf_emma"
+  },
+  "travel-1b": {
+    "duration": 2.292,
+    "sha256": "49a6fa28fa2d577dc3d5fdacf137643b3e7e4af5e72e3cefe01a332e00e485a8",
+    "source": "kokoro-v1.0",
+    "text": "It's a short trip, so I'm walking today.",
+    "voice": "af_heart"
+  },
+  "travel-2a": {
+    "duration": 2.659,
+    "sha256": "8ba805f603721fae987022cdad11863fe2842f0f5c7b381f31e354425afaa78c",
+    "source": "kokoro-v1.0",
+    "text": "The bus is late. I'll ride my bike instead.",
+    "voice": "af_heart"
+  },
+  "travel-2b": {
+    "duration": 2.43,
+    "sha256": "5a1c79e3cf68bb106f1f2b1bc8124d73b0beed6e247b72a35f8e1a96bc6d7254",
+    "source": "kokoro-v1.0",
+    "text": "It's sunny, so I'm cycling to the station.",
+    "voice": "bf_emma"
+  },
+  "travel-3a": {
+    "duration": 2.699,
+    "sha256": "d15cc271dc02364c097d0f94b83a8f0009a6aef136b0f099343723499ed90662",
+    "source": "kokoro-v1.0",
+    "text": "I usually walk, but today I'm taking the bus.",
+    "voice": "bf_emma"
+  },
+  "travel-3b": {
+    "duration": 2.429,
+    "sha256": "c95a9701746101bd95c7f80b2ab6495d990c87bf688dc2111f29fa59229a7a6e",
+    "source": "kokoro-v1.0",
+    "text": "My bike is at home. I'll catch the bus.",
+    "voice": "af_heart"
+  },
+  "travel-4a": {
+    "duration": 2.571,
+    "sha256": "5d3e89d81c84819a10458f0ea50de58dcb22e25cf4be97741f8c68d396e268aa",
+    "source": "kokoro-v1.0",
+    "text": "The bus takes too long. I'll take the train.",
+    "voice": "af_heart"
+  },
+  "travel-4b": {
+    "duration": 2.015,
+    "sha256": "55ac6cb484905e3cf6c354785f481c60e33fd48ac990d3b0763fa02995ec2a19",
+    "source": "kokoro-v1.0",
+    "text": "I'm catching the train this morning.",
+    "voice": "bf_emma"
+  },
+  "voicemail-1a": {
+    "duration": 4.036,
+    "sha256": "edeaac093c1b488d714c92507913c0acc1ba97506038e81b851b140d8371a4dd",
+    "source": "kokoro-v1.0",
+    "text": "I'm booking the table tonight. Could you let me know if you're coming?",
+    "voice": "bm_george"
+  },
+  "voicemail-1b": {
+    "duration": 4.035,
+    "sha256": "fab9e7054fe334a8c68c1a2236a53273d9d84aa152b7a8e77ebe88de734f1647",
+    "source": "kokoro-v1.0",
+    "text": "Before I buy the tickets, please tell me whether you can join us.",
+    "voice": "am_michael"
+  },
+  "voicemail-2a": {
+    "duration": 3.259,
+    "sha256": "999a7dcd1800098eb4c3b94faf501a844aeacc771e70eecf3b6c49724216a300",
+    "source": "kokoro-v1.0",
+    "text": "Could you bring my camera back before the trip tomorrow?",
+    "voice": "am_michael"
+  },
+  "voicemail-2b": {
+    "duration": 3.177,
+    "sha256": "7e79da2d296f6fe7275a46028cd2c51dc6b17db15bcff097888438fb8f06e955",
+    "source": "kokoro-v1.0",
+    "text": "I need the book I lent you. Could you drop it off?",
+    "voice": "bm_george"
+  },
+  "voicemail-3a": {
+    "duration": 3.836,
+    "sha256": "6784d0083049a8bcf9ead25aef4b3bd03cc435af93f23989bd8fbe0204fe166f",
+    "source": "kokoro-v1.0",
+    "text": "I can't reach Mia. Could you tell her the rehearsal has moved?",
+    "voice": "bm_george"
+  },
+  "voicemail-3b": {
+    "duration": 3.599,
+    "sha256": "0ba454a256dbf3d91d94283df01503175f3250db864d185ea6d80b2801e76fc2",
+    "source": "kokoro-v1.0",
+    "text": "Please pass the new meeting time on to the rest of the team.",
+    "voice": "am_michael"
+  },
+  "voicemail-4a": {
+    "duration": 3.692,
+    "sha256": "a20a531323c7d0a0b038de551db8eb4237a1a72be1a99cf58f44bb4e4cec990c",
+    "source": "kokoro-v1.0",
+    "text": "I missed the board in class. Could you send me a picture of it?",
+    "voice": "am_michael"
+  },
+  "voicemail-4b": {
+    "duration": 3.994,
+    "sha256": "4fe42eb0d4fcb35391da083df1bbd415677598839903f64369b83a72d93ee907",
+    "source": "kokoro-v1.0",
+    "text": "Take a photo of the timetable and send it to me, please.",
+    "voice": "bm_george"
+  },
+  "walk-work-01": {
+    "duration": 0.684,
+    "sha256": "6ba87f4e3ac0f3b167a5a5daccd011a00fec2154e38cd5c3b51604cd1390d972",
+    "source": "public/essais/beat-and-speak/audio/walk.mp3",
+    "text": "walk"
+  },
+  "walk-work-02": {
+    "duration": 0.587,
+    "sha256": "7c6515ecdc2dd6235873e3a4e23e1d83c248b7ce8a2f76b1444fa9cbcf4ebf42",
+    "source": "public/essais/beat-and-speak/audio/work.mp3",
+    "text": "work"
+  },
+  "wear-01": {
+    "duration": 1.535,
+    "sha256": "37acda47a173bce78b81ef9ac1b8a770c4fb8f7d5d52c900edd09c1d69b45d3d",
+    "source": "kokoro-v1.0",
+    "text": "Wear a warm coat today.",
+    "voice": "af_heart"
+  },
+  "wear-02": {
+    "duration": 1.577,
+    "sha256": "d87b9d79b2c2457cd0626f0c7256bee9eb0142c3d8613e9691dd936ec25d6a2e",
+    "source": "kokoro-v1.0",
+    "text": "Where does this line end?",
+    "voice": "am_michael"
+  },
+  "weather-1a": {
+    "duration": 1.19,
+    "sha256": "175770c71b87a8be11d0892b0c19b36b3ab00ef2a8069b8924c53633edc12ef0",
+    "source": "kokoro-v1.0",
+    "text": "It's raining here.",
+    "voice": "am_michael"
+  },
+  "weather-1b": {
+    "duration": 1.741,
+    "sha256": "93358b37b6134b096189f7754fb15ceeeadbe4ca428ee61c8e40e1f000fc2195",
+    "source": "kokoro-v1.0",
+    "text": "Look at all that rain!",
+    "voice": "bm_george"
+  },
+  "weather-2a": {
+    "duration": 1.799,
+    "sha256": "195e798159fac466e4c46d401a9358a8ae71aa13e697b0e4716d09077b6e77b3",
+    "source": "kokoro-v1.0",
+    "text": "It's snowing outside.",
+    "voice": "bm_george"
+  },
+  "weather-2b": {
+    "duration": 1.567,
+    "sha256": "e923214dc04a7fd0d1d1383f6c5ac3e544dcf26df5f86107e0186959f4b16b83",
+    "source": "kokoro-v1.0",
+    "text": "Look! Snow in the garden!",
+    "voice": "am_michael"
+  },
+  "weather-3a": {
+    "duration": 1.286,
+    "sha256": "d12c94d175422d56f44c4fd58a50fd1a99bcaec68fc5e51569f844f96f85d9cb",
+    "source": "kokoro-v1.0",
+    "text": "It's sunny today.",
+    "voice": "am_michael"
+  },
+  "weather-3b": {
+    "duration": 1.696,
+    "sha256": "d9ec000f3e87229f7b9697581a9ad50ab33264b9b9d070e445feeb12e20b1e91",
+    "source": "kokoro-v1.0",
+    "text": "Look! The sun is out.",
+    "voice": "bm_george"
+  },
+  "weather-4a": {
+    "duration": 2.327,
+    "sha256": "4b99ec5328dda3566a9eb069dd40c08230e9633547aa8c5735516fd5348079ed",
+    "source": "kokoro-v1.0",
+    "text": "It's very windy outside.",
+    "voice": "bm_george"
+  },
+  "weather-4b": {
+    "duration": 1.376,
+    "sha256": "558792055e99d4f39808c7e466487c95af7ab14ddd52d28b074cb846d4467e7e",
+    "source": "kokoro-v1.0",
+    "text": "Listen to the wind!",
+    "voice": "am_michael"
+  },
+  "your-01": {
+    "duration": 1.54,
+    "sha256": "82d4554f3e50f1f2be0d720414aaba4d12a808e3c1e28b7b0e1e7785fdb7864c",
+    "source": "kokoro-v1.0",
+    "text": "Show your ticket at the gate.",
+    "voice": "af_heart"
+  },
+  "your-02": {
+    "duration": 1.521,
+    "sha256": "fd39bb382ebd26081fb5ddb6d23169179e16a08689cf0cb37cfe48559b309c7f",
+    "source": "kokoro-v1.0",
+    "text": "You're in the right carriage.",
+    "voice": "am_michael"
+  }
+}

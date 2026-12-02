@@ -5,6 +5,7 @@ import type { RushQuestion } from "@/lib/games/grammar-rush";
 import type { GameSessionSlug } from "@/lib/games/game-session-rules";
 
 const load = {
+  "mind-the-track": () => import("@/app/play/mind-the-track/mind-the-track-game").then(m => m.MindTheTrackGame),
   soundcaster: () => import("@/app/play/soundcaster/soundcaster-game").then(m => m.SoundcasterGame),
   brewmaster: () => import("@/app/play/brewmaster/brewmaster-game").then(m => m.BrewmasterGame),
   "word-run": () => import("@/app/play/word-run/word-run-game").then(m => m.WordRunGame),
@@ -35,6 +36,7 @@ const Arena = dynamic(load["inkbound-arena"]);
 const WordRun = dynamic(load["word-run"]);
 const Brewmaster = dynamic(load.brewmaster);
 const Soundcaster = dynamic(load.soundcaster);
+const MindTheTrack = dynamic(load["mind-the-track"]);
 
 // Class progress is recorded by the surrounding session. Ordinary game scores and rewards are separate.
 const options = { isLoggedIn: false, missionTarget: null, suggestedLevel: 1 } as const;
@@ -43,6 +45,7 @@ export function LiveGameActivity({ slug, questions, audioMap, lineStarts }: {
   slug: GameSessionSlug; questions?: RushQuestion[]; audioMap?: Record<string, string>; lineStarts?: Record<string, number[]>;
 }) {
   switch (slug) {
+    case "mind-the-track": return <MindTheTrack userId={null} classroom />;
     case "brewmaster": return <Brewmaster userId={null} classroom />;
     case "soundcaster": return <Soundcaster userId={null} classroom />;
     case "word-run": return <WordRun userId={null} classroom />;

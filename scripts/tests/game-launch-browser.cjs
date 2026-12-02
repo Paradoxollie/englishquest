@@ -21,12 +21,13 @@ const games = {
   "word-run": "Word Run",
   brewmaster: "Brewmaster",
   soundcaster: "Soundcaster",
+  "mind-the-track": "Mind the Track!",
 };
-const frames = { "word-run": "Word Run", "inkbound-arena": "Inkbound Arena", brewmaster: "Brewmaster", soundcaster: "Soundcaster" };
+const frames = { "word-run": "Word Run", "inkbound-arena": "Inkbound Arena", brewmaster: "Brewmaster", soundcaster: "Soundcaster", "mind-the-track": "Mind the Track!" };
 const catalogueScopes = [
-  ["Vocabulaire", "vocabulaire", ["brewmaster", "word-run", "space-lex", "wordfall", "flash-translation", "flashback"]],
-  ["Grammaire et conjugaison", "grammaire", ["word-run", "speed-verb-challenge", "grammar-rush"]],
-  ["Compréhension orale", "comprehension-orale", ["echo-signal", "spell-strike", "soundcaster"]],
+  ["Vocabulaire", "vocabulaire", ["brewmaster", "word-run", "space-lex", "wordfall", "flash-translation", "flashback", "mind-the-track"]],
+  ["Grammaire et conjugaison", "grammaire", ["word-run", "speed-verb-challenge", "grammar-rush", "mind-the-track"]],
+  ["Compréhension orale", "comprehension-orale", ["echo-signal", "spell-strike", "soundcaster", "mind-the-track"]],
   ["Compréhension écrite", "comprehension-ecrite", ["brewmaster", "word-run"]],
   ["Orthographe et jeux de lettres", "orthographe", ["word-run", "enigma-scroll", "inkbound-arena", "spell-strike", "wordfall", "soundcaster"]],
 ];
@@ -560,6 +561,20 @@ async function launch(page, slug, device) {
   assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1, "One visible page title");
   const game = surface(page, slug);
   const panel = game.locator(".launch-panel:visible");
+  if (slug === "mind-the-track") {
+    await panel.locator("[data-dialog=heroes]").click();
+    assert.equal(await game.locator("[data-hero]").count(),22);
+    await game.locator("[data-hero=griff]").click();
+    await panel.locator("[data-action=start]").click();
+    await game.locator(".stage").waitFor();
+    assert.ok(await page.locator("body.eq-game-focus .eq-game-frame-shell[data-playing]").count());
+    assert.equal(await game.locator("#lives .full").count(),3);
+    await game.locator("[data-action=pause]").click();
+    await game.locator("[data-action=finish]").click();
+    await game.locator(".result").waitFor();
+    assert.ok((await game.getByRole("link",{name:"Classement"}).getAttribute("href")).includes("game=mind-the-track"));
+    return;
+  }
   const blaster = slug === "space-lex";
   const button = blaster ? panel.getByTestId("game-start") : panel.getByRole("button", { name: "Jouer", exact: true });
   await button.waitFor();

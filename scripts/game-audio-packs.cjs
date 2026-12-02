@@ -10,7 +10,7 @@ const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
 // Partition by path so changing a recording affects just one archive. Keep
 // each archive small enough to transport independently of the rest of the set.
-function inventory(audio, soundcaster) {
+function inventory(audio, clipShards) {
   const shards = new Map();
   function add(folder, ids, count) {
     for (const id of ids) {
@@ -22,9 +22,9 @@ function inventory(audio, soundcaster) {
       shards.get(name).push(file);
     }
   }
-  if (soundcaster) {
+  if (clipShards) {
     const { clips } = readJson(path.join(audio, "audio-manifest.json"));
-    add("audio", clips.map(clip => clip.id), 8);
+    add("audio", clips.map(clip => clip.id), clipShards);
   } else {
     const games = readJson(path.join(audio, "recordings.json"));
     const words = readJson(path.join(audio, "mots", "index.json"));
@@ -130,22 +130,24 @@ function restore(shards, audio, packs) {
 }
 
 const options = process.argv.slice(2);
-if (options.some(arg => arg !== "--pack" && arg !== "--soundcaster")) {
-  throw Error("Usage: node scripts/game-audio-packs.cjs [--pack] [--soundcaster]");
+if (options.some(arg => !["--pack", "--soundcaster", "--mind-the-track"].includes(arg))) {
+  throw Error("Usage: node scripts/game-audio-packs.cjs [--pack] [--soundcaster | --mind-the-track]");
 }
 const soundcasterSource = path.join(root, "prototypes", "beat-and-speak");
 const soundcasterWeb = path.join(root, "public", "essais", "beat-and-speak");
 const publicAudio = path.join(root, "public", "audio");
 const sets = [
   { archives: "voice-packs", source: publicAudio, destinations: [publicAudio] },
-  { archives: "soundcaster-voices", source: soundcasterSource, destinations: [soundcasterSource, soundcasterWeb] },
+  { archives: "soundcaster-voices", option: "--soundcaster", clipShards: 8, source: soundcasterSource, destinations: [soundcasterSource, soundcasterWeb] },
+  { archives: "mind-the-track-voices", option: "--mind-the-track", clipShards: 24, source: path.join(root, "prototypes/mind-the-track"),
+    destinations: [path.join(root, "prototypes/mind-the-track"), path.join(root, "public/essais/mind-the-track")] },
 ];
 let total = 0;
 for (const set of sets) {
-  const soundcaster = set.source === soundcasterSource;
-  if (!soundcaster && options.includes("--soundcaster")) continue;
+  const selected = options.find(arg => arg !== "--pack");
+  if (selected && selected !== set.option) continue;
   const packs = path.join(root, "media", set.archives);
-  const shards = inventory(set.source, soundcaster);
+  const shards = inventory(set.source, set.clipShards);
   if (options.includes("--pack")) pack(shards, set.source, packs);
   else for (const dest of set.destinations) restore(shards, dest, packs);
   total += shards.reduce((sum, shard) => sum + shard.files.length, 0);

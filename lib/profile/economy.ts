@@ -186,6 +186,9 @@ export const gamePerformance = {
   spellStrike(correctWords: number, totalRounds: number) {
     return totalRounds > 0 ? correctWords / totalRounds : 0;
   },
+  mindTheTrack(correctTrains: number) {
+    return correctTrains / 10;
+  },
   soundcaster(correctAnswers: number) {
     // Thirty correct seals take about one minute on the musical grid.
     return correctAnswers / 30;

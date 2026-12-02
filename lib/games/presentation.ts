@@ -150,6 +150,12 @@ const manualPresentations: Record<string, GamePresentation> = {
     artworkSrc: "/art/bd/heros-jeu-echo-signal-v3.jpg",
     imageAlt: "Sur un toit de Londres, Maya règle une radio ancienne pendant que Sam écoute au casque.",
   },
+  "mind-the-track": {
+    mark: "MT", emblem: "arrows", skill: "Aiguillage Express", duration: "A1 à B2+",
+    hook: "Lis ou écoute l’annonce, puis actionne les aiguillages pour envoyer le train au bon quai. Le trafic augmente à chaque arrivée.",
+    primary: "#cc9141", secondary: "#f4d18c", artworkSrc: "/essais/mind-the-track/art/cover.webp",
+    imageAlt: "Les voies ferrées se séparent à un aiguillage de la gare.",
+  },
   soundcaster: {
     mark: "SC",
     emblem: "bolt",

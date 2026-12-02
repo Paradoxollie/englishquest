@@ -13,8 +13,12 @@ const nextConfig: NextConfig = {
     // Garde les miniatures optimisées 31 jours sur le CDN Vercel (limite gratuite : 5 000 transformations/mois).
     minimumCacheTTL: 2678400,
   },
+  outputFileTracingIncludes: {
+    "/play/mind-the-track": ["./public/essais/mind-the-track/art/cover.webp"],
+  },
   outputFileTracingExcludes: {
-    "/*": ["./public/audio/**/*.mp3", "./media/voice-packs/**", "./media/soundcaster-voices/**", "./prototypes/beat-and-speak/audio/**", "./public/essais/beat-and-speak/audio/**"],
+    "/*": ["./public/audio/**/*.mp3", "./media/voice-packs/**", "./media/soundcaster-voices/**", "./media/mind-the-track-voices/**", "./prototypes/mind-the-track/audio/**", "./public/essais/mind-the-track/audio/**", "./prototypes/beat-and-speak/audio/**", "./public/essais/beat-and-speak/audio/**"],
+    "/play/mind-the-track": ["./public/!(essais)/**", "./public/essais/!(mind-the-track)/**", "./public/essais/mind-the-track/art/!(cover.webp)"],
     "/play/soundcaster": ["./prototypes/beat-and-speak/art/**", "./prototypes/beat-and-speak/studio-sfx/**", "./public/**"],
     "/play/brewmaster": ["./prototypes/brewmaster/art/**", "./public/**"],
     "/play/word-run": ["./prototypes/word-run/art/**", "./public/**"],
@@ -26,6 +30,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/audio/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
+      { source: "/essais/mind-the-track/audio/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/game-ui/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/inkbound-arena/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/essais/:game/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },

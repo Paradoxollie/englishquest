@@ -122,6 +122,10 @@ async function setup() {
   await db.exec(soundcasterMigration);
   await db.exec(soundcasterMigration);
   assert.equal((await first("select public_game_slug('soundcaster') as visible")).visible, true);
+  const trackMigration = read("supabase/migrations/20261202180000_mind_the_track.sql");
+  await db.exec(trackMigration);
+  await db.exec(trackMigration);
+  assert.equal((await first("select public_game_slug('mind-the-track') as visible")).visible, true);
   await db.exec(read("supabase/migrations/20261119185629_retain_verified_placement.sql"));
   await db.exec("grant select,insert,update,delete on all tables in schema public to service_role");
   for (const row of await query("select oid from pg_proc where proname in ('finish_game_score','public_game_slug','import_guest_quiz_results','admin_dashboard_summary','apply_verified_placement')")) {
@@ -340,6 +344,30 @@ async function brewmasterBoardTests() {
   const firstRank = await saveGameScore({ ...attempt, score: 201, sessionId: await start("brewmaster", otherId) });
   assert.ok(firstRank.ok && firstRank.receipt.isNewGlobalBest);
   assert.equal(firstRank.receipt.previousBest, null);
+}
+
+async function trackBoardTests() {
+  const { saveGameScore } = load("lib/games/score-settlement.ts");
+  const { getModeLeaderboard, WORD_RUN_LEVEL_BUCKETS } = load("lib/games/leaderboard-config.ts");
+  const { gamePerformance, computeGameRewards } = load("lib/profile/economy.ts");
+  let plays = 0;
+  for (const mode of ["grammar","vocab","audio"]) for (const level of WORD_RUN_LEVEL_BUCKETS) {
+    const { bucket } = getModeLeaderboard("mind-the-track", level.key, mode);
+    const difficulty = level.cefrLevel <= 2 ? "easy" : level.cefrLevel <= 5 ? "medium" : "hard";
+    const run = { slug:"mind-the-track", userId, sessionId:await start("mind-the-track"), trackLevel:bucket.cefrLevel,
+      trackMode:bucket.trackMode, score:200, maxScore:null, difficulty, durationMs:16000,
+      recordEligible:true, performance:gamePerformance.mindTheTrack(10) };
+    const [saved,retried] = await Promise.all([saveGameScore(run),saveGameScore(run)]);
+    assert.ok(saved.ok && retried.ok);
+    assert.notEqual(saved.receipt.replayed,retried.receipt.replayed);
+    assert.equal(saved.receipt.previousBest,null);
+    assert.equal(saved.receipt.playsToday,plays);
+    assert.deepEqual(saved.receipt.rewards,computeGameRewards({difficulty,performance:1,playsToday:plays,
+      isNewPersonalBest:false,isNewGlobalBest:false}));
+    plays++;
+  }
+  const scores=await query("select distinct cefr_level,track_mode from game_scores join games on games.id=game_id where slug='mind-the-track'");
+  assert.equal(scores.length,21);
 }
 
 async function soundcasterBoardTests() {
@@ -757,6 +785,7 @@ async function retryControlsTest() {
     await brewmasterBoardTests();
     console.log("PASS Brewmaster eight independent records, session replay, shared daily rewards and rejected categories");
     await soundcasterBoardTests();
+    await trackBoardTests();
     console.log("PASS Soundcaster four power leaderboards, shared daily rewards, one credit per run and invalid categories");
     await brewmasterRosterTests();
     console.log("PASS Brewmaster restricts roster, session starts and score submissions to the player's collection");

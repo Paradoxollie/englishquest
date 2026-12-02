@@ -5,6 +5,7 @@ import type { Difficulty } from "@/lib/profile/leveling";
 import type { WordRunMode } from "./leaderboard-config";
 import type { BrewmasterMode } from "./brewmaster-score";
 import type { SoundcasterPower } from "./soundcaster-score";
+import type { TrackMode } from "./mind-the-track-score";
 import { isSessionId, sessionRejectionMessage, type GameSessionSlug, type SessionRejection } from "./game-session-rules";
 
 type GameResult = {
@@ -23,6 +24,8 @@ type GameResult = {
   brewmasterLevel?: number;
   brewmasterMode?: BrewmasterMode;
   soundcasterPower?: SoundcasterPower;
+  trackMode?: TrackMode;
+  trackLevel?: number;
   focus?: { course: number | null; correct: number };
 };
 
@@ -61,7 +64,7 @@ export async function saveGameScore(game: GameResult): Promise<
     const base = { playsToday, difficulty: game.difficulty, performance: game.performance };
     const standard = computeGameRewards({ ...base, isNewPersonalBest: false, isNewGlobalBest: false });
     // Players can earn a record in each category; rewards depend on the run itself.
-    if (game.slug === "inkbound-arena" || game.slug === "word-run" || game.slug === "brewmaster" || game.slug === "soundcaster") return { standard, personal: standard, global: standard };
+    if (game.slug === "inkbound-arena" || game.slug === "word-run" || game.slug === "brewmaster" || game.slug === "soundcaster" || game.slug === "mind-the-track") return { standard, personal: standard, global: standard };
     return {
       standard,
       personal: computeGameRewards({ ...base, isNewPersonalBest: true, isNewGlobalBest: false }),
@@ -78,6 +81,7 @@ export async function saveGameScore(game: GameResult): Promise<
       p_full_plays: FULL_REWARD_PLAYS_PER_DAY, p_xp_level: XP_PER_LEVEL,
       p_context: { performance: game.performance, focus: game.focus ?? null,
         ...(game.slug === "soundcaster" ? { soundcasterPower: game.soundcasterPower } : {}),
+        ...(game.slug === "mind-the-track" ? { trackLevel: game.trackLevel, trackMode: game.trackMode } : {}),
         ...(game.slug === "word-run" ? { wordRunLevel: game.wordRunLevel, wordRunMode: game.wordRunMode } : {}),
         ...(game.slug === "brewmaster" ? { brewmasterLevel: game.brewmasterLevel, brewmasterMode: game.brewmasterMode } : {}),
         ...(game.arenaActs === undefined ? {} : { arenaActs: game.arenaActs }) },

@@ -189,6 +189,7 @@ export function GameLeaderboard({
           ) : null}
 
           {selectedSlug === "word-run" && <p className="eq-muted text-sm">Attrape une bonne lettre ou choisis une réponse juste pour entrer au classement.</p>}
+          {selectedSlug === "mind-the-track" && <p className="eq-muted text-sm">Aiguille au moins un train vers le bon quai pour entrer au classement de ta compétence et de ton niveau.</p>}
           {selectedSlug === "brewmaster" && <p className="eq-muted text-sm">Sers au moins une commande pour entrer au classement de ton atelier et de ton niveau de départ.</p>}
           {selectedSlug === "soundcaster" && <p className="eq-muted text-sm">Brise au moins un sceau pour inscrire ton score au classement de cette salle.</p>}
 

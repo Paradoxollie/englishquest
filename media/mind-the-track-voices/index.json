@@ -1,0 +1,98 @@
+{
+  "audio-00.tar.gz": {
+    "sha256": "cd4080dac1e735fee3a049cf8273afbf795179d3223c9d0517d2237d1e2b6e1c",
+    "contents": "d73ab7297725a9a10b396d0ba78f9b8be970d6aa4e509259b78afb6b1e90a681"
+  },
+  "audio-01.tar.gz": {
+    "sha256": "b9e208ddeaf8d40dbbae21a01f01068fe45bf6785cc85d9568440c86d94aa163",
+    "contents": "4067800eecaa80ad3abe61bf963135339c10c1849347c1f02584e318e99dd4f9"
+  },
+  "audio-02.tar.gz": {
+    "sha256": "63fd751c5f0a231d6f4c1f1624c078e6c8ccf85667ba262ccc34fb2a902a6178",
+    "contents": "6c910b47c2675f809874fc23a811a9e900296771a9a610ec34de9483b7cec5eb"
+  },
+  "audio-03.tar.gz": {
+    "sha256": "4803498e8dbdc237ed180415cd5d63ef6a180433608928bae2ecbd8bbbf77fdb",
+    "contents": "b2c0cb1f50e39abab66cfcc6aa068322b27b94d709d85e076e1d7427fac938b6"
+  },
+  "audio-04.tar.gz": {
+    "sha256": "dc066a00db10373e0a5196e62197928a3af9da31476f4bf78be85139d8659f88",
+    "contents": "94c63a4c4e451668c443d255bfe25a4bcdda0940e0d9fc929926444810174952"
+  },
+  "audio-05.tar.gz": {
+    "sha256": "fc91f457ad9eb5ca38d44b553b339d3d68431b787d2e7a0c143fb9d3c722d1e0",
+    "contents": "3d7027ede36a00ac11b18ef01b0fc070f981a3a5ee77f95c56fbb66b3fead805"
+  },
+  "audio-06.tar.gz": {
+    "sha256": "a5f273c5bb1b2440ba8d12b6d766ee8099f3032c1e2a91e0ec92ca95e6566c8a",
+    "contents": "c0c2a939de517a26305b09719ff5f871eed0e126f87c1e5c4f84b9f2e5443b57"
+  },
+  "audio-07.tar.gz": {
+    "sha256": "c7af9d7eedb831031f04e9a4b4cfff0b6eae31db33b266b3301f8fc9e53f56f0",
+    "contents": "d494bdb0ecde7adc110ad34cc7a8594844d243e5f31360e03741cbe9f3ecb324"
+  },
+  "audio-08.tar.gz": {
+    "sha256": "eb040d51a7728eab18d71b499f9be041d74c589e1f3d8305b0834e2ceaa73119",
+    "contents": "97b48d05867aab2e1e3fc34e1d9252c60c39e3c7256dab5fd8cfb7aef47a0389"
+  },
+  "audio-09.tar.gz": {
+    "sha256": "5474c2afad03628e37a324fa6a6fa819d4e6a191e45e55de3b59903326a25b9b",
+    "contents": "777e63ae40a9d48b1f13ff55788ac2bd33e8879a9d7fd2f3bfb935adf1e67efd"
+  },
+  "audio-10.tar.gz": {
+    "sha256": "4993f980a5f0af14cacc52e6e799f14d0d1e2ad3b76402663ab20a41be25b320",
+    "contents": "7f78421670d169aa5ac60eb0fb64ca2c118a29f9755290425f2ddd7cfd28eef0"
+  },
+  "audio-11.tar.gz": {
+    "sha256": "a0ee9b22fc619849d831e5b95f332c12e51dff87e272432ad09903bdb8b98cab",
+    "contents": "78daebf8c2909fd8359b18dd2cf24b4ab61101884d57e33873530ae3fcc6be11"
+  },
+  "audio-12.tar.gz": {
+    "sha256": "755bb551ead7827cd84ba673191443967b018411dbc156bfb9f09a56183cc66a",
+    "contents": "610c5a0b68698c34480fd36f2260535fd60e4fb96adf6f0947285913cd26e820"
+  },
+  "audio-13.tar.gz": {
+    "sha256": "332e7c1ab359f6ab30413d40912d653abc821f401d4cd9e6390ff4b821977859",
+    "contents": "6c6742ff3732bbcc07b321245c407c9a1798805c67d26fb4f0fd73c08e02ab24"
+  },
+  "audio-14.tar.gz": {
+    "sha256": "376f7eeba61c936b3eff152d25db11c189bd26a378fc389b186a169fe397dbe5",
+    "contents": "5685a4fee6ced21e87d58d5b8d8144dc9d4a10abe761131e5b1ddddd52449a51"
+  },
+  "audio-15.tar.gz": {
+    "sha256": "ea50787147ff03ac09beb5f13928082b7a8fa7cbb276982bf6b259ecf47e541d",
+    "contents": "8405345f7f6d0af4b02d35d57cc59c32245bcebf2ecc748db1bae9c9e99b5c4a"
+  },
+  "audio-16.tar.gz": {
+    "sha256": "8eae1fc093eadc1bc60135d4abbfb0c17895bbf30794505cbb7e67824488c97e",
+    "contents": "a2e105b1f5f819b34d7afb5c3fc30e99ac8b887a76e81745768d25aa283054bb"
+  },
+  "audio-17.tar.gz": {
+    "sha256": "5caeafcb2db341c7ed925edbb059bec2d4750334bb0c98540ac359041229adf6",
+    "contents": "516188de8b634d92291025defd849a16488f87dad0230e9cc8aa9ef5f077a4ac"
+  },
+  "audio-18.tar.gz": {
+    "sha256": "df2f4e58a99d134f979b4d635c40fc80b19e8442b1b24e36ad8685b604479da7",
+    "contents": "8bd814fc8056754c8d3f2ded5380fc797ff9c1717e7f1274310ac934b8490045"
+  },
+  "audio-19.tar.gz": {
+    "sha256": "753b25f94a3540499c8e6fbed42fc654a9b2001f6bbd5fcea0b49e41d4506289",
+    "contents": "929f735b89fd9f5634a51ed6775f3d9797f5b741f4164bc5d6f3fb42aa8344c8"
+  },
+  "audio-20.tar.gz": {
+    "sha256": "97158ce5c52923f326c00c8469ea154aa29e49a2dc2856f54e9567f336cbea53",
+    "contents": "8123048f0031c90e0229818757a12f21e4cd299449c5a7339bcfbf841166124a"
+  },
+  "audio-21.tar.gz": {
+    "sha256": "043eb1f790abd2db3341affe168be6da64471a7f691e4f6e966f0c8997225519",
+    "contents": "573eb36e51fd12b01c9a6db64d41aa091bd84b1d3bae6cad39dbd5ed3fe3337c"
+  },
+  "audio-22.tar.gz": {
+    "sha256": "a998178600e6f2546229f0c8c0ae0ed3cdf8739a68651d1878ee7d02d6d49490",
+    "contents": "72894e6b7c9999fa64afbe22a2226bae2d4a285ab5d6e986e3579645ea2a9345"
+  },
+  "audio-23.tar.gz": {
+    "sha256": "c009f541e986efb18aba30a3d11ec23cd6d6f6aac8b10401368c8aa083b8be15",
+    "contents": "e68cb48f0206b9e4bf9cb7652e0b2c7ed77878002f119acae8dff68d776cd904"
+  }
+}

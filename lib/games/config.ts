@@ -225,6 +225,19 @@ export const games: GameConfig[] = [
     iconColor: "text-cyan-400",
   },
   {
+    slug: "mind-the-track",
+    skills: [
+      { skill: "grammaire", focus: "Compléter une phrase", instruction: "Lis la phrase du train et aiguille-le vers le quai qui porte la bonne forme." },
+      { skill: "vocabulaire", focus: "Reconnaître le sens d’un mot", instruction: "Lis le mot en anglais et cherche le quai correspondant à son sens." },
+      { skill: "comprehension-orale", focus: "Comprendre une annonce", instruction: "Écoute le message du train et dirige-le vers le quai qui répond à la question." },
+    ],
+    name: "Mind the Track!",
+    description: "Prends les commandes de la gare. Chaque train transporte une question d’anglais. À toi de l’envoyer au bon quai.",
+    difficulty: "medium", tags: ["Grammaire", "Vocabulaire", "Écoute"], icon: "MT",
+    gradient: "linear-gradient(135deg, rgba(37, 77, 133, .2), rgba(237, 189, 82, .24))",
+    iconBg: "bg-gradient-to-br from-blue-700 to-amber-500", iconColor: "text-amber-400",
+  },
+  {
     slug: "soundcaster",
     skills: [
       { skill: "comprehension-orale", focus: "Distinguer deux sons", instruction: "Dans la Galerie des échos, écoute le mot anglais. Deux mots se ressemblent, comme ship et sheep. Touche celui que tu entends." },
