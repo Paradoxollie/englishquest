@@ -1,3 +1,4 @@
+import { CourseIllustration } from "./course-illustration";
 import { ReactNode } from "react";
 import { SpeakSelection } from "@/components/courses/speak-selection";
 
@@ -134,10 +135,13 @@ export function LessonLayout({
             {levelLabel ? ` · ${levelLabel}` : ""}
             {typeLabel ? ` · ${typeLabel}` : ""}
           </p>
-          <h1 className="eq-lesson-title">
-            {main}
-            {sub ? <span className="eq-lesson-subtitle"> {sub}</span> : null}
-          </h1>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <CourseIllustration course={courseNumber} className="[--course-art-size:56px] sm:[--course-art-size:78px]" />
+            <h1 className="eq-lesson-title min-w-0">
+              {main}
+              {sub ? <span className="eq-lesson-subtitle"> {sub}</span> : null}
+            </h1>
+          </div>
           {objective ? <p className="eq-lesson-objective">{objective}</p> : null}
           <nav className="eq-course-parts" aria-label="Les trois parties du cours">
             <a href="#lecon"><small>Partie 1</small>Le cours</a>

@@ -8,6 +8,7 @@ import { CharacterFace } from "@/components/rewards/character-face";
 import { OrnamentArt } from "@/components/rewards/ornament-art";
 import type { EquippedOrnamentBadge } from "@/lib/shop/equipped-portrait";
 import styles from "./guided-map.module.css";
+import { CourseIllustration } from "@/components/courses/course-illustration";
 import type { MissionSummary } from "@/lib/courses/mission-summary";
 import type { CourseStatus } from "@/lib/courses/progress";
 import { describeMissionStars, PRACTICE_STAR_TARGET, type MissionStars } from "@/lib/courses/stars";
@@ -57,8 +58,8 @@ type AdventureMapProps = {
 };
 
 const ROW_HEIGHT = 96;
-const TOP_PADDING = 50;
-const BOTTOM_PADDING = 40;
+const TOP_PADDING = 96;
+const BOTTOM_PADDING = 70;
 const X_POSITIONS = [22, 50, 78, 50]; // pourcentages, route en lacets
 
 function nodePosition(index: number) {
@@ -188,18 +189,21 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
               </div>
               {chapter.artSrc ? (
                 <div className="eq-map-vignette">
-                  <Image src={chapter.artSrc} alt="" fill sizes="(max-width: 640px) 40vw, 220px" className="object-cover" />
+                  <Image src={chapter.artSrc} alt="" fill unoptimized sizes="(max-width: 640px) 40vw, 220px" className="object-cover" />
                 </div>
               ) : null}
             </header>
 
-            <div className="eq-map-track" style={{ height: trackHeight }}>
+            <div className={`eq-map-track ${styles.track}`} style={{ height: trackHeight }}>
+              {chapter.artSrc && <Image src={chapter.artSrc} alt="" fill unoptimized sizes="(max-width: 760px) 100vw, 760px" className={styles.landscape} />}
+              <div aria-hidden="true" className={styles.paper} />
               <svg
                 className="eq-map-path"
                 viewBox={`0 0 100 ${trackHeight}`}
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
+                <path className={styles.routePaper} d={basePath} />
                 <path className="eq-map-path-base" d={basePath} />
                 {donePath ? <path className="eq-map-path-done" d={donePath} /> : null}
               </svg>
@@ -235,14 +239,15 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
                           <span className={styles.portrait}><CharacterFace src={playerFaceUrl} size={40} /></span>
                         </span>
                       ) : null}
-                      <span className="eq-node-face">{node.status === "completed" ? "✓" : node.courseId}</span>
+                      <span className={styles.stampFace}><CourseIllustration course={node.courseId} /></span>
+                      <span className={styles.number} aria-hidden="true">{node.status === "completed" ? "✓ " : ""}{node.courseId}</span>
                       {showStars && node.stars ? (
                         <span className="eq-node-stars" aria-hidden="true">
                           <MissionStarsRow stars={node.stars} />
                         </span>
                       ) : null}
                     </button>
-                    <span className="eq-node-label">{node.shortName}</span>
+                    <span className={`eq-node-label ${styles.label}`}>{node.shortName}</span>
                   </div>
                 );
               })}
