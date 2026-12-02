@@ -76,8 +76,87 @@ function computeOpaqueBounds(img) {
   }
 }
 
+// The score simulation advances at fixed intervals. These views only feed the canvas.
+export function createMotionView() {
+  const history = new WeakMap();
+  const groups = ["enemies", "projectiles", "enemyShots", "gems", "particles", "floatTexts", "superEffects"];
+  let view, cameraX, cameraY, elapsed, viewW, viewH;
+
+  function remember(entity) {
+    if (!entity) return;
+    let last = history.get(entity);
+    if (!last) {
+      last = { view: Object.create(entity) };
+      history.set(entity, last);
+    }
+    last.x = entity.x;
+    last.y = entity.y;
+    last.walkCycle = entity.walkCycle;
+    last.wobblePhase = entity.wobblePhase;
+    last.age = entity.age;
+    last.radius = entity.radius;
+  }
+
+  function capture(state) {
+    if (!view) {
+      view = Object.create(state);
+      for (const key of groups) view[key] = [];
+    }
+    cameraX = state.cameraX;
+    cameraY = state.cameraY;
+    viewW = state.viewW;
+    viewH = state.viewH;
+    elapsed = state.elapsedSec;
+    remember(state.player);
+    remember(state.boss);
+    remember(state.holoClone);
+    for (const key of groups) for (const entity of state[key]) remember(entity);
+  }
+
+  const mix = (from, to, alpha) => from + (to - from) * alpha;
+
+  function position(entity, alpha) {
+    const last = entity && history.get(entity);
+    if (!last) return entity;
+    const out = last.view;
+    out.x = mix(last.x, entity.x, alpha);
+    out.y = mix(last.y, entity.y, alpha);
+    if (last.walkCycle !== undefined) out.walkCycle = mix(last.walkCycle, entity.walkCycle, alpha);
+    if (last.wobblePhase !== undefined) out.wobblePhase = mix(last.wobblePhase, entity.wobblePhase, alpha);
+    if (last.age !== undefined) out.age = mix(last.age, entity.age, alpha);
+    if (last.radius !== undefined) out.radius = mix(last.radius, entity.radius, alpha);
+    return out;
+  }
+
+  function sample(state, alpha) {
+    if (!view || alpha >= 1 || state.viewW !== viewW || state.viewH !== viewH) return state;
+    view.cameraX = mix(cameraX, state.cameraX, alpha);
+    view.cameraY = mix(cameraY, state.cameraY, alpha);
+    view.elapsedSec = mix(elapsed, state.elapsedSec, alpha);
+    view.player = position(state.player, alpha);
+    view.boss = position(state.boss, alpha);
+    view.holoClone = position(state.holoClone, alpha);
+    for (const key of groups) {
+      const current = state[key], out = view[key];
+      out.length = current.length;
+      for (let i = 0; i < current.length; i++) out[i] = position(current[i], alpha);
+    }
+    return view;
+  }
+  return { capture, sample };
+}
+
 export function createSurvivorRenderer(canvas, artMap, ornament = null) {
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const motion = createMotionView();
+  const backdrop = document.createElement("canvas");
+  backdrop.width = WORLD_W;
+  backdrop.height = WORLD_H;
+  const backgroundContext = backdrop.getContext("2d", { alpha: false });
+  let backdropKey = "";
+  const wordCards = new Map();
+  let labelStyle = "";
+  let displayedState = null;
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   let lastFacingSign = 1;
 
@@ -121,7 +200,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     return Promise.all(keys.map((k) => getImg(k)?.loaded));
   }
 
-  function drawWorldFloorMotif(arenaId, cx, cy, floorW, floorH, pal, dark) {
+  function drawWorldFloorMotif(ctx, arenaId, cx, cy, floorW, floorH, pal, dark) {
     ctx.save();
     if (arenaId === "studio") {
       // Studio Minuit: Rich acoustic velvet stage rug with double gold trim in center
@@ -201,7 +280,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     ctx.restore();
   }
 
-  function drawParapetPillarsAndLights(arenaId, pal, dark) {
+  function drawParapetPillarsAndLights(ctx, arenaId, pal, dark) {
     const lampXs = [230, 505, 775, 1050];
     for (const lx of lampXs) {
       // Warm atmospheric light cone cast onto upper arena floor
@@ -235,7 +314,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     }
   }
 
-  function drawArena(state, theme) {
+  function drawArena(ctx, state, theme) {
     const arena = ARENAS_BY_ID[state.arenaId] || ARENAS_BY_ID[DEFAULT_ARENA_ID];
     const pal = theme === "dark" ? arena.dark : arena.light;
     const dark = theme === "dark";
@@ -324,7 +403,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     }
 
     // Centerpiece world floor inlay (Compass Rose / Studio Velvet Rug / Brass Astrolabe)
-    drawWorldFloorMotif(state.arenaId, cx, cy, floorW, floorH, pal, dark);
+    drawWorldFloorMotif(ctx, state.arenaId, cx, cy, floorW, floorH, pal, dark);
 
     // Inner stone border curbing
     ctx.strokeStyle = dark ? "rgba(255,255,255,0.09)" : "rgba(20, 29, 47, 0.12)";
@@ -360,7 +439,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     roundRect(ctx, ARENA_MIN_X - 10, ARENA_MIN_Y - 19, floorW + 20, 22, 5);
     ctx.stroke();
 
-    drawParapetPillarsAndLights(state.arenaId, pal, dark);
+    drawParapetPillarsAndLights(ctx, state.arenaId, pal, dark);
 
     // Outer stage frame ink outline
     ctx.strokeStyle = INK;
@@ -368,10 +447,10 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     roundRect(ctx, ARENA_MIN_X, ARENA_MIN_Y, floorW, floorH, 14);
     ctx.stroke();
 
-    drawArenaCovers(state.arenaId, dark);
+    drawArenaCovers(ctx, state.arenaId, dark);
   }
 
-  function drawArenaCovers(arenaId, dark) {
+  function drawArenaCovers(ctx, arenaId, dark) {
     for (const cov of getArenaCovers(arenaId)) {
       const w = cov.rx * 2;
       const h = cov.ry * 2;
@@ -1020,16 +1099,14 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     drawVisor(ctx, ex, ey, 7.5, 4.8, lensCol);
   }
 
-  function drawEnemies(state, theme) {
-    const dark = theme === "dark";
-    const vw = state.viewW || VIEW_W;
-    const isCompact = Boolean(state.isCompact);
+  function drawEnemies(state) {
     const isCryo = state.cryoTimer > 0;
 
     for (const e of state.enemies) {
       const bob = reduceMotion ? 0 : Math.sin(e.wobblePhase) * 3;
       const ex = e.x;
       const ey = e.y + bob;
+      if (ex < state.cameraX - 55 || ex > state.cameraX + state.viewW + 55 || ey < state.cameraY - 55 || ey > state.cameraY + state.viewH + 55) continue;
 
       ctx.save();
       ctx.fillStyle = "rgba(15, 23, 42, 0.28)";
@@ -1087,55 +1164,50 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     }
   }
 
+  function wordCard(word, isCompact, dark, font) {
+    if (wordCards.has(word)) return wordCards.get(word);
+    ctx.font = font;
+    const w = Math.ceil(Math.max(isCompact ? 68 : 62, ctx.measureText(word).width + (isCompact ? 24 : 22)));
+    const h = isCompact ? 32 : 28;
+    const image = document.createElement("canvas");
+    image.width = (w + 4) * 2;
+    image.height = (h + 7) * 2;
+    const label = image.getContext("2d");
+    label.scale(2, 2);
+    label.fillStyle = INK;
+    roundRect(label, 2, 4.5, w, h, 9);
+    label.fill();
+    label.fillStyle = dark ? "#141f35" : "#fffdf8";
+    roundRect(label, 2, 2, w, h, 9);
+    label.fill();
+    label.strokeStyle = dark ? "#94a3b8" : INK;
+    label.lineWidth = 2.2;
+    label.stroke();
+    label.font = font;
+    label.fillStyle = dark ? "#f8fafc" : INK;
+    label.textAlign = "center";
+    label.textBaseline = "middle";
+    label.fillText(word, 2 + w / 2, 2.5 + h / 2);
+    const card = { image, w, h };
+    if (wordCards.size >= 96) wordCards.delete(wordCards.keys().next().value);
+    wordCards.set(word, card);
+    return card;
+  }
+
   function drawEnemyWordCards(state, theme) {
-    const dark = theme === "dark";
-    const vw = state.viewW || VIEW_W;
-    const isCompact = Boolean(state.isCompact);
-
-    // Clean 3D Comic-Sticker Word Cards drawn on top of particles/shots so words are NEVER obscured!
+    const dark = theme === "dark", compact = state.isCompact;
+    const font = compact ? "800 18px QuestDisplay, system-ui, sans-serif" : "800 16px QuestDisplay, system-ui, sans-serif";
+    const style = theme + font + document.fonts.status;
+    if (style !== labelStyle) { wordCards.clear(); labelStyle = style; }
     for (const e of state.enemies) {
-      const bob = reduceMotion ? 0 : Math.sin(e.wobblePhase) * 3;
-      const ex = e.x;
-      const ey = e.y + bob;
-      ctx.save();
-      ctx.font = isCompact
-        ? "800 18px QuestDisplay, system-ui, sans-serif"
-        : "800 16px QuestDisplay, system-ui, sans-serif";
-      const textW = ctx.measureText(e.word).width;
-      const pw = Math.max(isCompact ? 68 : 62, textW + (isCompact ? 24 : 22));
-      const ph = isCompact ? 32 : 28;
-      const px = Math.max(ARENA_MIN_X + 4, Math.min(ARENA_MAX_X - pw - 4, ex - pw / 2));
-      let py = ey - e.radius - ph - 7;
-      const sy = py - state.cameraY;
-      if (sy < 6) {
-        py = ey + e.radius + 8;
-      } else if (state.boss) {
-        const sx = px + pw / 2 - state.cameraX;
-        if (sy < 48 && sx > vw / 2 - 175 && sx < vw / 2 + 175) {
-          py = ey + e.radius + 8;
-        }
-      }
-
-      // Solid comic drop-edge
-      ctx.fillStyle = INK;
-      roundRect(ctx, px, py + 2.5, pw, ph, 9);
-      ctx.fill();
-
-      // Clean ivory / midnight card face
-      ctx.fillStyle = dark ? "#141f35" : "#fffdf8";
-      roundRect(ctx, px, py, pw, ph, 9);
-      ctx.fill();
-
-      ctx.strokeStyle = dark ? "#94a3b8" : INK;
-      ctx.lineWidth = 2.2;
-      roundRect(ctx, px, py, pw, ph, 9);
-      ctx.stroke();
-
-      ctx.fillStyle = dark ? "#f8fafc" : INK;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(e.word, px + pw / 2, py + ph / 2 + 0.5);
-      ctx.restore();
+      const card = wordCard(e.word, compact, dark, font);
+      const ey = e.y + (reduceMotion ? 0 : Math.sin(e.wobblePhase) * 3);
+      const x = Math.max(ARENA_MIN_X + 4, Math.min(ARENA_MAX_X - card.w - 4, e.x - card.w / 2));
+      let y = ey - e.radius - card.h - 7;
+      const sy = y - state.cameraY;
+      if (sy < 6 || (state.boss && sy < 48 && Math.abs(x + card.w / 2 - state.cameraX - state.viewW / 2) < 175)) y = ey + e.radius + 8;
+      if (x + card.w < state.cameraX - 4 || x > state.cameraX + state.viewW + 4 || y + card.h < state.cameraY - 6 || y > state.cameraY + state.viewH + 6) continue;
+      ctx.drawImage(card.image, x - 2, y - 2, card.w + 4, card.h + 7);
     }
   }
 
@@ -1381,7 +1453,11 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
 
   return {
     preload,
-    draw(state, theme = "light", aimState = null) {
+    capture: motion.capture,
+    getDisplayedState: () => displayedState,
+    draw(simulation, theme = "light", aimState = null, alpha = 1) {
+      const state = motion.sample(simulation, alpha);
+      displayedState = state;
       const vw = state.viewW || VIEW_W;
       const vh = state.viewH || VIEW_H;
       if (canvas.width !== vw || canvas.height !== vh) {
@@ -1397,12 +1473,18 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
       const sy = shakeAmp ? (Math.random() - 0.5) * shakeAmp : 0;
 
       ctx.translate(-state.cameraX + sx, -state.cameraY + sy);
-      drawArena(state, theme);
+      // The camera pans over the same painted floor and props throughout the round.
+      const key = state.arenaId + theme + (state.cryoTimer > 0) + Boolean(getImg("world-" + state.arenaId)?.ready);
+      if (key !== backdropKey) {
+        drawArena(backgroundContext, state, theme);
+        backdropKey = key;
+      }
+      ctx.drawImage(backdrop, 0, 0);
       drawGems(state);
       drawHoloClone(state);
       drawBoss(state);
       drawHero(state, aimState);
-      drawEnemies(state, theme);
+      drawEnemies(state);
       drawProjectilesAndEffects(state);
       drawEnemyWordCards(state, theme);
       ctx.restore();

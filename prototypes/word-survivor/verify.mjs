@@ -17,6 +17,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { SURVIVOR_ART_KEYS, SURVIVOR_SHARED_ART } from "./art-manifest.mjs";
 import { BOSS_QUESTIONS } from "./boss-questions.mjs";
+import { createMotionView } from "./renderer.mjs";
 import { HEROES, HEROES_BY_ID } from "./characters.mjs";
 import { VOCAB_FAMILIES, VOCAB_TOPICS } from "./content-bank.mjs";
 import { pickUpgradeChoices, UPGRADES, UPGRADES_BY_ID } from "./upgrades.mjs";
@@ -440,6 +441,26 @@ console.log("5. Stress-testing 700 squads across heroes & Mobile Tap-on-Word..."
   endEndlessRun(mob);
   assert.equal(mob.phase, "ended");
   assert.equal(getRunGrade(mob), "S");
+}
+
+// Two display frames between identical fixed ticks must move independently of the score state.
+{
+  const game = createGameState({ cefr: "A1", heroId: "maya", arenaId: "quays", seed: 12 });
+  const motion = createMotionView();
+  motion.capture(game);
+  const x = game.player.x, y = game.enemies[0].y;
+  stepGame(game, 1 / 30, { moveX: 1 });
+  const endX = game.player.x, endY = game.enemies[0].y;
+  assert.notEqual(x, endX);
+  assert.notEqual(y, endY);
+  for (const fraction of [0.25, 0.75]) {
+    const frame = motion.sample(game, fraction);
+    assert.equal(frame.player.x, x + (endX - x) * fraction);
+    assert.equal(frame.enemies[0].y, y + (endY - y) * fraction);
+    assert.equal(game.player.x, endX);
+    assert.equal(game.enemies[0].y, endY);
+  }
+  assert.equal(motion.sample(game, 1), game);
 }
 
 console.log("ALL HERO SURGE CHECKS PASSED!");

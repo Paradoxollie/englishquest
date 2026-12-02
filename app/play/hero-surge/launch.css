@@ -1,0 +1,32 @@
+/* Keep the roster and launch controls within reach beneath the shared site navigation. */
+.eq-game[data-game="hero-surge"] .launch-cover .eq-game-head-vignette {
+  height: auto; min-height: clamp(95px, 11vw, 135px);
+}
+.eq-game[data-game="hero-surge"] .launch-cover-copy { padding: clamp(10px, 1.8vw, 22px); }
+.eq-game[data-game="hero-surge"] .eq-game-head-body { padding-block: 4px 0; }
+.eq-game[data-game="hero-surge"] .eq-game-grid { padding-top: 10px; }
+@media (max-width: 640px) {
+  .eq-game[data-game="hero-surge"] .launch-cover .eq-game-head-vignette { height: 77px; min-height: 0; }
+  .eq-game[data-game="hero-surge"] .launch-cover-copy { padding: 6px 10px; }
+  .eq-game[data-game="hero-surge"] .launch-cover .eq-game-sub { margin-top: 3px; line-height: 1.25; }
+  .eq-game[data-game="hero-surge"] .eq-game-head-body { gap: 3px; }
+  .eq-game[data-game="hero-surge"] .eq-game-grid { padding-top: 5px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .eq-game[data-game="hero-surge"] .eq-game-head-body { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+  .eq-game[data-game="hero-surge"] .launch-cover { flex: 1; grid-template-columns: minmax(0,1fr) 22%; }
+  .eq-game[data-game="hero-surge"] .launch-cover-copy { display: flex; align-items: center; gap: 12px; padding: 3px 9px; }
+  .eq-game[data-game="hero-surge"] .launch-cover .eq-game-title { font-size: 1.25rem !important; }
+  .eq-game[data-game="hero-surge"] .launch-cover .eq-game-sub { margin: 0; font-size: .8rem; }
+  .eq-game[data-game="hero-surge"] .launch-cover .eq-game-head-vignette { height: 40px; min-height: 0; }
+  .eq-game[data-game="hero-surge"] .eq-game-grid { padding-top: 4px; }
+}
+
+@media (max-width: 640px) and (max-height: 620px) and (orientation: portrait) {
+  .eq-game[data-game="hero-surge"] .eq-game-head-body { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 7px; }
+  .eq-game[data-game="hero-surge"] .launch-cover { grid-template-columns: minmax(0,1fr) 28%; }
+  .eq-game[data-game="hero-surge"] .launch-cover-copy { padding: 4px 6px; }
+  .eq-game[data-game="hero-surge"] .launch-cover .eq-game-title { font-size: 1.1rem !important; }
+  .eq-game[data-game="hero-surge"] .launch-cover .eq-game-sub { display: none !important; }
+  .eq-game[data-game="hero-surge"] .launch-cover .eq-game-head-vignette { height: 42px; min-height: 0; }
+}

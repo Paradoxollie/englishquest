@@ -96,6 +96,36 @@ async function snap(page, name) {
   await page.screenshot({ path: path.join(shotDir, `${name}.png`), fullPage: false });
 }
 
+async function chooseCastMember(page, id) {
+  const reachable = await page.locator("#btn-start").boundingBox();
+  assert.ok(reachable && reachable.y + reachable.height <= page.viewportSize().height, "Play button must be visible without scrolling");
+  await page.click("#btn-open-heroes");
+  const names = new Set();
+  let selectedPage;
+  for (let i = 0; i < 10; i++) {
+    await checkAllImagesLoaded(page, "Cast page " + i);
+    const tiles = await page.locator("[data-hero]").evaluateAll(nodes => nodes.map(node => {
+      const label = node.querySelector("strong");
+      const bounds = node.getBoundingClientRect(), text = label.getBoundingClientRect();
+      const dlg = node.closest("dialog");
+      return { id: node.dataset.hero, visible: text.width > 0 && text.left >= bounds.left && text.right <= bounds.right + 1 &&
+        dlg.scrollHeight <= dlg.clientHeight + 1 };
+    }));
+    assert.ok(tiles.every(t => t.visible), "Every name and control must fit on each gallery page");
+    for (const tile of tiles) names.add(tile.id);
+    if (tiles.some(t => t.id === id)) selectedPage = i;
+    const next = page.locator('[data-cast-page="1"]');
+    if (await next.isDisabled()) break;
+    await next.click();
+  }
+  assert.equal(names.size, 22, "All 22 distinct heroes are reachable");
+  assert.notEqual(selectedPage, undefined);
+  while (await page.locator(`[data-hero="${id}"]`).count() === 0) await page.click('[data-cast-page="-1"]');
+  const label = await page.locator(`[data-hero="${id}"] strong`).innerText();
+  await page.click(`[data-hero="${id}"]`);
+  assert.equal(await page.locator("#ws-hero-name").innerText(), label);
+}
+
 async function waitForArena(page) {
   await page.waitForSelector("#game-canvas");
   await page.waitForSelector("#ws-art-loading", { state: "hidden" });
@@ -121,18 +151,18 @@ async function run() {
       assert.equal(await page.locator("h1").innerText(), "Hero Surge");
       assert.equal(await page.locator("[data-mode]").count(), 0, "4-mode selector must be gone for simplicity!");
       assert.equal(await page.locator("[data-cefr]").count(), 5, "Only 5 clean CEFR levels");
-      assert.equal(await page.locator("[data-hero]").count(), 22, "All 22 heroes must appear");
-      assert.match(await page.locator("#ws-level-rule-note").innerText(), /Repère 6e/);
+      assert.equal(await page.locator("#ws-cast-dialog[open]").count(), 0);
+      assert.match(await page.locator("#ws-level-rule-note").textContent(), /Repère 6e/);
 
       // Toggle B2 -> verify school repère & English immersion note update dynamically -> switch back to A1!
       await page.click('[data-cefr="B2"]');
-      assert.match(await page.locator("#ws-level-rule-note").innerText(), /Repère 1re–Term/);
+      assert.match(await page.locator("#ws-level-rule-note").textContent(), /Repère 1re–Term/);
       await page.click('[data-cefr="A1"]');
-      assert.match(await page.locator("#ws-level-rule-note").innerText(), /Repère 6e/);
+      assert.match(await page.locator("#ws-level-rule-note").textContent(), /Repère 6e/);
 
       // Select Sora (previously missing legs!) & Studio Minuit -> verify full-legged preview on Lobby!
-      await page.click('[data-hero="sora"]');
-      await page.click('[data-arena-step="1"]');
+      await chooseCastMember(page, "sora");
+      await page.selectOption("#ws-arena", "studio");
       await page.evaluate(() => window.scrollTo(0, 0));
       await snap(page, "ws-desktop-lobby-light");
 
@@ -266,7 +296,7 @@ async function run() {
       await page.goto(url, { waitUntil: "networkidle" });
       await checkNoOverflow(page, `Mobile ${vp.tag} Lobby`);
       await checkAllImagesLoaded(page, `Mobile ${vp.tag} Lobby`);
-      await page.click('[data-hero="vega"]');
+      await chooseCastMember(page, "vega");
       await snap(page, `ws-mobile-lobby-${vp.tag}`);
       await page.click("#btn-start");
       await page.waitForSelector("#ws-touch-pad");

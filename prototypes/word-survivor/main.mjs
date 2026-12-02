@@ -44,6 +44,15 @@ function artUrl(key) {
   return (window.__WORD_SURVIVOR_ART__ || {})[key] || "";
 }
 
+function castFigure(key, className) {
+  const [width, height, x, y, w, h] = window.__WORD_SURVIVOR_FRAMES__?.[key] || [1, 1, 0, 0, 1, 1];
+  const pct = n => (n * 100).toFixed(3) + "%";
+  return `<span class="ws-figure ${className}" aria-hidden="true"><span class="ws-figure-window"
+    style="aspect-ratio:${w}/${h};width:min(100cqw,${(100*w/h).toFixed(3)}cqh)">
+    <img alt="" draggable="false" src="${esc(artUrl(key))}" style="width:${pct(width/w)};height:${pct(height/h)};left:${pct(-x/w)};top:${pct(-y/h)}" />
+    </span></span>`;
+}
+
 let storageKey = PROFILE_KEY;
 
 function loadProfile() {
@@ -219,6 +228,11 @@ function mountApp(rootEl) {
     if (embedded) window.parent.postMessage({ channel, type, runId, ...fields }, location.origin);
   };
   if (embedded) document.documentElement.classList.add("eq-embedded");
+  const shortScreen = (embedded ? window.parent : window).matchMedia("(max-height: 540px) and (orientation: landscape)");
+  const narrowMenu = window.matchMedia("(max-width: 550px)");
+  const applyMenuSize = () => document.documentElement.classList.toggle("ws-short-screen", shortScreen.matches);
+  applyMenuSize();
+  shortScreen.addEventListener("change", applyMenuSize);
   function reportLayout() {
     if (embedded) post("layout", { screen, height: Math.ceil(rootEl.getBoundingClientRect().height) });
   }
@@ -249,7 +263,8 @@ function mountApp(rootEl) {
   let lastMissionSig = "";
   let lastLevelUpSig = "";
   let lastBossSig = "";
-  let lastHudSig = "";
+  let syncedPhase = "";
+  let lastHudSig = "", lastHearts = "", lastDash = "", lastSuper = "";
 
   const keysDown = new Set();
   const joyVec = { x: 0, y: 0, pointerId: null };
@@ -351,28 +366,13 @@ function mountApp(rootEl) {
     const hero = HEROES_BY_ID[profile.heroId] || HEROES_BY_ID[DEFAULT_HERO_ID];
     const arena = ARENAS_BY_ID[profile.arenaId] || ARENAS[0];
     const selectedVocab = profile.vocabId ? VOCAB_TOPICS[profile.vocabId - 1] : null;
-    const hasSpecificFocus = Boolean(selectedVocab);
     const activeBest = site?.mode === "account" ? 0 : (profile.bestScoreByMode[profile.cefr] || profile.bestScoreByMode.vocab || 0);
-    const dark = profile.theme === "dark";
-    const mute = isMuted();
-
-    let focusSummaryHtml = "";
-    let focusActionLabel = "Choisir un thème précis";
-    if (selectedVocab) {
-      focusSummaryHtml = `Thème choisi : <strong>${esc(selectedVocab.titleFr)}</strong> (${esc(selectedVocab.gradeFr)}).`;
-      focusActionLabel = "Changer de thème";
-    } else {
-      focusSummaryHtml = `16 thèmes du niveau ${esc(activeCefr.shortLabel)} mélangés automatiquement.`;
-    }
-
-    const goalText = "Vise le drone qui porte la bonne traduction. À la vague suivante, retrouve les mots d’une même famille, puis débusque l’intrus. Quand un boss arrive, l’arène se fige pour te laisser lire sa question.";
+    const dark = profile.theme === "dark", mute = isMuted();
+    const heroIndex = HEROES.indexOf(hero);
+    const goalText = "Vise la bonne traduction, retrouve les mots d’une même famille et débusque l’intrus.";
 
     const headHtml = embedded
-      ? `<div class="ws-embed-tools">
-           <button type="button" class="launch-action ws-embed-mute" id="btn-mute" aria-label="${mute ? "Activer le son" : "Couper le son"}">
-             ${svgIcon(mute ? "sound-off" : "sound-on")}
-           </button>
-         </div>`
+      ? ""
       : `<header class="ws-launch-head">
            <div class="launch-page-tools">
              ${
@@ -383,9 +383,6 @@ function mountApp(rootEl) {
              <nav class="ws-nav" aria-label="Outils">
                <button type="button" class="ws-chip-btn" id="btn-theme" title="Changer de thème">
                  ${svgIcon(dark ? "sun" : "moon")}<span class="ws-hide-xs">${dark ? "Clair" : "Sombre"}</span>
-               </button>
-               <button type="button" class="ws-chip-btn" id="btn-mute" title="Activer ou couper le son">
-                 ${svgIcon(mute ? "sound-off" : "sound-on")}<span class="ws-hide-xs">${mute ? "Muet" : "Son"}</span>
                </button>
              </nav>
            </div>
@@ -407,87 +404,69 @@ function mountApp(rootEl) {
       <main class="ws-shell ws-shell-lobby ${embedded ? "is-embedded" : ""}">
         ${headHtml}
 
-        <section class="launch-panel" aria-label="Préparer la partie de Hero Surge">
-          <div class="launch-intro">
-            <h2>But du jeu</h2>
-            <p id="ws-goal-desc">${esc(goalText)}</p>
-          </div>
-
-          <div class="launch-settings" role="group" aria-label="Réglages de la partie">
-            <div class="eq-level-picker">
-              <div class="eq-level-picker-label">
-                <span id="ws-level-heading">Niveau d’anglais</span>
-                <span class="launch-current-level">${esc(activeCefr.label)}</span>
-              </div>
-              <div class="eq-level-picker-row" role="radiogroup" aria-labelledby="ws-level-heading">
-                ${CEFR_OPTIONS.map(
-                  (opt) => `
-                  <button type="button" role="radio" class="eq-level-chip" data-cefr="${opt.id}" aria-checked="${activeCefr.id === opt.id}" title="${esc(opt.label)}">
-                    <b>${esc(opt.id)}</b>
-                    <span>${esc(opt.gradeFr)}</span>
-                  </button>`
-                ).join("")}
-              </div>
-              <p class="eq-level-picker-note ws-level-rule-note" id="ws-level-rule-note">${esc(activeCefr.ruleSummaryFr)}</p>
-              <div class="ws-focus-bar">
-                <p class="eq-level-picker-note" id="ws-focus-note">${focusSummaryHtml}</p>
-                <div class="ws-focus-actions">
-                  <button type="button" class="launch-text-action" id="btn-open-topics" aria-haspopup="dialog" aria-controls="ws-topics-dialog">${esc(focusActionLabel)}</button>
-                  ${hasSpecificFocus ? `<button type="button" class="launch-text-action" id="btn-clear-focus">Tout mélanger</button>` : ""}
-                </div>
-              </div>
+        <section class="launch-panel ws-prep" aria-label="Préparer la partie de Hero Surge">
+          <div class="ws-hero-card">
+            <div class="ws-scene">
+              <img class="ws-scenery" src="${esc(artUrl(arena.artKey))}" alt="" />
+              ${ornament ? `<img class="ws-stage-ornament" alt="" src="/art/ornements/${ornament}.webp" />` : ""}
+              ${castFigure("sil-" + hero.id, "ws-stage-hero")}
+              <button type="button" class="ws-step" data-hero-step="-1" aria-label="Héros précédent">‹</button>
+              <button type="button" class="ws-step" data-hero-step="1" aria-label="Héros suivant">›</button>
             </div>
-
-            <div class="crew-drawer ws-crew-drawer">
-              <section class="ws-stage-card" aria-label="Aperçu du personnage et du décor">
-                <div class="ws-stage-frame">
-                  <img class="ws-stage-bg" src="${esc(artUrl(arena.artKey))}" alt="" />
-                  <div class="ws-stage-scrim" aria-hidden="true"></div>
-                  ${ornament ? `<img class="ws-stage-ornament" alt="" src="/art/ornements/${ornament}.webp" />` : ""}
-                  <img class="ws-stage-hero" src="${esc(artUrl(`sil-${hero.id}`))}" alt="${esc(hero.name)}" />
-                  <div class="ws-place-picker" role="group" aria-label="Décor de l’arène">
-                    <button type="button" class="ws-place-arrow" data-arena-step="-1" aria-label="Décor précédent">‹</button>
-                    <span class="ws-place-label" id="ws-arena-name">${esc(arena.nameFr)}</span>
-                    <button type="button" class="ws-place-arrow" data-arena-step="1" aria-label="Décor suivant">›</button>
-                  </div>
-                </div>
-                <div class="ws-stage-caption">
-                  <strong>${esc(hero.name)} · ${esc(hero.passiveName)}</strong>
-                  <p class="ws-passive-line">${esc(hero.passiveDescFr)}</p>
-                  <p class="ws-super-line">Super : ${esc(hero.superName)} — ${esc(hero.superDescFr)}</p>
-                </div>
-              </section>
-
-              <div class="ws-crew-col">
-                <div class="crew-heading">
-                  <h2 id="ws-crew-title">Personnage</h2>
-                </div>
-                <div class="ws-hero-grid" role="radiogroup" aria-labelledby="ws-crew-title">
-                  ${HEROES.map(
-                    (h) => `
-                    <button type="button" role="radio" class="char-btn ws-hero-tile" data-hero="${h.id}" aria-checked="${h.id === hero.id}">
-                      <img src="${esc(artUrl(`face-${h.id}`))}" alt="" width="40" height="40" />
-                      <strong>${esc(h.name)}</strong>
-                    </button>`
-                  ).join("")}
-                </div>
-              </div>
+            <div class="ws-identity">
+              <div aria-live="polite"><strong class="ws-hero-name" id="ws-hero-name">${esc(hero.name)}</strong>
+                <span class="ws-hero-role">${esc(hero.roleFr)}</span></div>
+              <button type="button" id="btn-open-heroes" class="ws-collection-btn" aria-haspopup="dialog" aria-controls="ws-cast-dialog">Tous les héros</button>
             </div>
           </div>
 
-          <div class="launch-actions">
-            <button type="button" class="launch-play" ${embedded && (!site || pending) ? "disabled" : ""} id="btn-start" aria-describedby="ws-goal-desc">Jouer</button>
-            <button type="button" class="launch-action" id="btn-open-rules" aria-haspopup="dialog" aria-controls="ws-rules-dialog">Règles du jeu</button>
+          <div class="ws-preferences">
+            <p class="ws-objective" id="ws-goal-desc">${esc(goalText)}</p>
+            <fieldset class="ws-field ws-level-field">
+              <legend>Niveau d’anglais</legend>
+              <div class="ws-levels" role="group" aria-label="Niveau d’anglais">
+                ${CEFR_OPTIONS.map(opt => `<button type="button" class="ws-level-choice" data-cefr="${opt.id}" aria-pressed="${activeCefr.id === opt.id}" title="${esc(opt.label)}">${esc(opt.id)}</button>`).join("")}
+              </div>
+            </fieldset>
+            <div class="ws-options">
+              <label class="ws-field" for="ws-arena"><span id="ws-arena-heading">Arène</span>
+                <span class="ws-select-wrap">
+                  <span class="ws-select-value" aria-hidden="true">${esc(arena.nameFr)}</span>
+                  <select id="ws-arena" aria-labelledby="ws-arena-heading">${ARENAS.map(a => `<option value="${a.id}" ${a.id === arena.id ? "selected" : ""}>${esc(a.nameFr)}</option>`).join("")}</select>
+                </span>
+              </label>
+              <div class="ws-field"><span id="ws-focus-label">Vocabulaire</span>
+                <button type="button" class="ws-select-button" id="btn-open-topics" aria-labelledby="ws-focus-label ws-focus-note" aria-haspopup="dialog" aria-controls="ws-topics-dialog"><span id="ws-focus-note">${esc(selectedVocab?.titleFr || "Thèmes mélangés")}</span></button>
+              </div>
+            </div>
+            <div class="ws-launch-actions">
+              <button type="button" class="launch-play" ${embedded && (!site || pending) ? "disabled" : ""} id="btn-start" aria-describedby="ws-goal-desc">Jouer</button>
+              <button type="button" class="launch-action" id="btn-open-rules" aria-haspopup="dialog" aria-controls="ws-rules-dialog">Règles</button>
+              <button type="button" class="launch-action ws-sound" id="btn-mute" aria-label="${mute ? "Activer le son" : "Couper le son"}" aria-pressed="${!mute}">${svgIcon(mute ? "sound-off" : "sound-on")}</button>
+            </div>
+            ${startError ? `<p role="alert" class="launch-note">${esc(startError)}</p>` : ""}
           </div>
-          ${startError ? `<p role="alert" class="launch-note">${esc(startError)}</p>` : ""}
-          ${activeBest > 0 ? `<p class="launch-note ws-best-line">Meilleur score (${esc(activeCefr.id)}) : <strong>${activeBest} points</strong></p>` : ""}
 
+          <dialog id="ws-cast-dialog" class="launch-dialog ws-cast-dialog" aria-labelledby="ws-cast-title">
+            <header class="launch-dialog-head"><h2 id="ws-cast-title">Choisir un héros</h2>
+              <form method="dialog"><button class="launch-action" aria-label="Fermer la galerie">Fermer</button></form></header>
+            <div class="ws-cast-grid" id="ws-cast-grid" role="group" aria-label="Héros"></div>
+            <nav class="ws-cast-pages" aria-label="Pages de héros">
+              <button type="button" class="ws-page-btn" data-cast-page="-1" aria-label="Page précédente">‹</button>
+              <span id="ws-page-status" aria-live="polite"></span>
+              <button type="button" class="ws-page-btn" data-cast-page="1" aria-label="Page suivante">›</button>
+            </nav>
+          </dialog>
           <dialog id="ws-rules-dialog" class="launch-dialog" aria-labelledby="ws-rules-title">
             <header class="launch-dialog-head">
               <h2 id="ws-rules-title">Règles du jeu</h2>
               <form method="dialog"><button type="submit" class="launch-action" autofocus>Fermer</button></form>
             </header>
             <div class="launch-dialog-body">
+              <p id="ws-level-rule-note">${esc(activeCefr.ruleSummaryFr)}</p>
+              <p><strong>${esc(hero.name)} · ${esc(hero.passiveName)}</strong><br>${esc(hero.passiveDescFr)}</p>
+              <p><strong>${esc(hero.superName)}</strong><br>${esc(hero.superDescFr)}</p>
+              ${activeBest > 0 ? `<p>Ton record en ${esc(activeCefr.id)} est de <strong>${activeBest} points</strong>.</p>` : ""}
               <ul>
                 <li><strong>Survie infinie en 3 phases :</strong> Les phases s’enchaînent en boucle (<strong>Traduction</strong>, <strong>Thèmes</strong>, puis <strong>L’Intrus</strong>) avec des ennemis de plus en plus nombreux et rapides.</li>
                 <li><strong>Duels de Boss en anglais :</strong> Chaque Boss arrête le combat et te pose une question d’anglais vivant : <strong>bonne réponse = 1 Bonus au choix</strong>, mauvaise réponse = aucun bonus !</li>
@@ -516,7 +495,55 @@ function mountApp(rootEl) {
     const rulesDialog = rootEl.querySelector("#ws-rules-dialog");
     const topicsDialog = rootEl.querySelector("#ws-topics-dialog");
 
-    for (const dlg of [rulesDialog, topicsDialog]) {
+    const castDialog = rootEl.querySelector("#ws-cast-dialog");
+    const castGrid = rootEl.querySelector("#ws-cast-grid");
+    const pageSize = () => shortScreen.matches || narrowMenu.matches ? 4 : 6;
+    let castPage = Math.floor(heroIndex / pageSize());
+
+    function showCastPage() {
+      const size = pageSize();
+      const last = Math.ceil(HEROES.length / size) - 1;
+      castPage = Math.max(0, Math.min(last, castPage));
+      const first = castPage * size;
+      castGrid.innerHTML = HEROES.slice(first, first + size).map(h =>
+        `<button type="button" class="ws-cast-tile" data-hero="${h.id}" aria-pressed="${h.id === hero.id}">
+          ${castFigure("face-" + h.id, "ws-portrait")}<strong>${esc(h.name)}</strong>
+        </button>`).join("");
+      rootEl.querySelector("#ws-page-status").textContent = `Page ${castPage + 1} sur ${last + 1}`;
+      castDialog.querySelector('[data-cast-page="-1"]').disabled = castPage === 0;
+      castDialog.querySelector('[data-cast-page="1"]').disabled = castPage === last;
+    }
+
+    function chooseHero(id, focusSelector) {
+      profile.heroId = id;
+      saveProfile(profile);
+      if (castDialog.open) castDialog.close();
+      renderLobby();
+      rootEl.querySelector(focusSelector)?.focus({ preventScroll: true });
+    }
+
+    rootEl.querySelector("#btn-open-heroes").addEventListener("click", () => {
+      castPage = Math.floor(heroIndex / pageSize());
+      showCastPage();
+      castDialog.showModal();
+      narrowMenu.addEventListener("change", resizeCast);
+      shortScreen.addEventListener("change", resizeCast);
+      castGrid.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    });
+    castGrid.addEventListener("click", event => {
+      const id = event.target.closest("[data-hero]")?.dataset.hero;
+      if (Object.hasOwn(HEROES_BY_ID, id)) chooseHero(id, "#btn-open-heroes");
+    });
+    castDialog.addEventListener("click", event => {
+      const step = event.target.closest("[data-cast-page]")?.dataset.castPage;
+      if (step) { castPage += Number(step); showCastPage(); }
+    });
+    const resizeCast = () => { if (castDialog.open) showCastPage(); };
+    castDialog.addEventListener("close", () => {
+      narrowMenu.removeEventListener("change", resizeCast);
+      shortScreen.removeEventListener("change", resizeCast);
+    });
+    for (const dlg of [rulesDialog, topicsDialog, castDialog]) {
       dlg?.addEventListener("click", (e) => {
         if (e.target === dlg) dlg.close();
       });
@@ -530,13 +557,6 @@ function mountApp(rootEl) {
       playSfx("click");
       topicsDialog?.showModal();
     });
-    rootEl.querySelector("#btn-clear-focus")?.addEventListener("click", () => {
-      playSfx("click");
-      profile.vocabId = null;
-      saveProfile(profile);
-      renderLobby();
-    });
-
     rootEl.querySelector("#btn-start")?.addEventListener("click", () => {
       playSfx("click");
       startGame();
@@ -554,29 +574,17 @@ function mountApp(rootEl) {
       });
     });
 
-    rootEl.querySelectorAll("[data-arena-step]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        playSfx("click");
-        const step = Number(btn.dataset.arenaStep) || 1;
-        const idx = Math.max(0, ARENAS.findIndex((a) => a.id === arena.id));
-        const nextArena = ARENAS[(idx + step + ARENAS.length) % ARENAS.length];
-        profile.arenaId = nextArena.id;
-        saveProfile(profile);
-        renderLobby();
-        rootEl.querySelector(`[data-arena-step="${step}"]`)?.focus({ preventScroll: true });
-      });
+    rootEl.querySelector("#ws-arena").addEventListener("change", event => {
+      playSfx("click");
+      profile.arenaId = event.target.value;
+      saveProfile(profile);
+      renderLobby();
+      rootEl.querySelector("#ws-arena")?.focus({ preventScroll: true });
     });
-
-    rootEl.querySelectorAll("[data-hero]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        playSfx("click");
-        const nextHero = btn.dataset.hero;
-        profile.heroId = nextHero;
-        saveProfile(profile);
-        renderLobby();
-        rootEl.querySelector(`[data-hero="${nextHero}"]`)?.focus({ preventScroll: true });
-      });
-    });
+    rootEl.querySelectorAll("[data-hero-step]").forEach(btn => btn.addEventListener("click", () => {
+      const step = Number(btn.dataset.heroStep);
+      chooseHero(HEROES[(heroIndex + step + HEROES.length) % HEROES.length].id, `[data-hero-step="${step}"]`);
+    }));
 
     function bindTopicsDialogEvents() {
       topicsDialog?.querySelectorAll("[data-dialog-cefr]").forEach((btn) => {
@@ -602,6 +610,7 @@ function mountApp(rootEl) {
           saveProfile(profile);
           topicsDialog.close();
           renderLobby();
+          rootEl.querySelector('#btn-open-topics')?.focus({ preventScroll: true });
         });
       });
     }
@@ -716,13 +725,17 @@ function mountApp(rootEl) {
 
   function syncPlayDom() {
     if (!state) return;
+    syncedPhase = state.phase;
     const hero = HEROES_BY_ID[state.heroId] || HEROES_BY_ID[DEFAULT_HERO_ID];
     const elapsedFloor = Math.floor(state.elapsedSec);
     const hudSig = `${state.lives}/${state.maxLives}/${state.player.shieldReady}/${state.level}/${state.xp}/${state.xpNext}/${Math.floor(state.player.superCharge)}/${state.score}/${state.combo}/${elapsedFloor}/${state.currentPhase}/${state.currentCycle}/${state.player.dashCooldown.toFixed(1)}`;
     if (hudSig !== lastHudSig) {
       lastHudSig = hudSig;
-      const livesEl = rootEl.querySelector("#hud-lives");
-      if (livesEl) livesEl.innerHTML = renderHeartsInline(state.lives, state.maxLives, state.player.shieldReady);
+      const hearts = [state.lives, state.maxLives, state.player.shieldReady].join("/");
+      if (hearts !== lastHearts) {
+        lastHearts = hearts;
+        rootEl.querySelector("#hud-lives").innerHTML = renderHeartsInline(state.lives, state.maxLives, state.player.shieldReady);
+      }
 
       const bonusCount = Object.values(state.upgrades || {}).reduce((s, v) => s + v, 0);
       const lvlEl = rootEl.querySelector("#hud-lvl");
@@ -759,14 +772,17 @@ function mountApp(rootEl) {
       }
 
       const touchDash = rootEl.querySelector("#ws-btn-dash");
-      if (touchDash) {
+      const dash = state.player.dashCooldown.toFixed(1);
+      if (touchDash && dash !== lastDash) {
+        lastDash = dash;
         const ready = state.player.dashCooldown <= 0;
         touchDash.disabled = false;
         touchDash.classList.toggle("is-cooling", !ready);
         touchDash.innerHTML = ready ? "<strong>DASH</strong><small>Shift</small>" : `<strong>${state.player.dashCooldown.toFixed(1)}s</strong><small>Wait</small>`;
       }
       const touchSuper = rootEl.querySelector("#ws-btn-super");
-      if (touchSuper) {
+      if (touchSuper && superPct !== lastSuper) {
+        lastSuper = superPct;
         const ready = superPct >= 100;
         touchSuper.classList.toggle("is-ready", ready);
         touchSuper.innerHTML = ready
@@ -776,36 +792,24 @@ function mountApp(rootEl) {
     }
 
     // Mission strip (fixed height -> 0 px layout shift, color-coded by phase & family!)
-    let missionSig = "";
-    let missionHtml = "";
-    let stripCls = "ws-mission-strip";
-    let stripAccent = "";
-    if (state.activeVocab) {
-      const av = state.activeVocab;
-      missionSig = `v:${av.squadId}:${av.killsInSquad}:${av.resolved}:${state.currentPhase}`;
-      stripAccent = av.accentColor || "#d97706";
-      const ruleCls =
-        av.rule === "intruder"
-          ? "is-intruder"
-          : av.rule === "translate"
-            ? "is-translate"
-            : "is-theme";
-      stripCls = `ws-mission-strip ${ruleCls}`;
-      missionHtml = `
-        <span class="ws-mission-badge ${ruleCls}">${esc(av.badge)}</span>
-        ${av.actionVerb ? `<span class="ws-mission-verb">${esc(av.actionVerb)}</span>` : ""}
-        <strong class="ws-mission-main is-vocab-main">${esc(av.headline)}</strong>
-        ${av.subline ? `<span class="ws-mission-tag">${esc(av.subline)}</span>` : ""}
-        ${av.resolved ? "" : `<span class="ws-mission-prog">${av.killsInSquad}/${av.goalInSquad}</span>`}
-      `;
-    }
+    const av = state.activeVocab;
+    const missionSig = av ? `v:${av.squadId}:${av.killsInSquad}:${av.resolved}:${state.currentPhase}` : "";
     if (missionSig !== lastMissionSig) {
       lastMissionSig = missionSig;
       const strip = rootEl.querySelector("#ws-mission-strip");
-      if (strip) {
-        strip.className = stripCls;
-        strip.style.setProperty("--mission-accent", stripAccent);
-        strip.innerHTML = missionHtml;
+      if (av) {
+        const ruleCls = av.rule === "intruder" ? "is-intruder" : av.rule === "translate" ? "is-translate" : "is-theme";
+        strip.className = "ws-mission-strip " + ruleCls;
+        strip.style.setProperty("--mission-accent", av.accentColor || "#d97706");
+        strip.innerHTML = `
+          <span class="ws-mission-badge ${ruleCls}">${esc(av.badge)}</span>
+          ${av.actionVerb ? `<span class="ws-mission-verb">${esc(av.actionVerb)}</span>` : ""}
+          <strong class="ws-mission-main is-vocab-main">${esc(av.headline)}</strong>
+          ${av.subline ? `<span class="ws-mission-tag">${esc(av.subline)}</span>` : ""}
+          ${av.resolved ? "" : `<span class="ws-mission-prog">${av.killsInSquad}/${av.goalInSquad}</span>`}`;
+      } else {
+        strip.className = "ws-mission-strip";
+        strip.replaceChildren();
       }
     }
 
@@ -924,9 +928,8 @@ function mountApp(rootEl) {
     }
 
     const pauseOverlay = rootEl.querySelector("#ws-pause-overlay");
-    if (pauseOverlay) {
-      pauseOverlay.hidden = state.phase !== "paused";
-    }
+    const hidePause = state.phase !== "paused";
+    if (pauseOverlay && pauseOverlay.hidden !== hidePause) pauseOverlay.hidden = hidePause;
 
     if (state.phase === "ended") {
       stopLoop();
@@ -1061,7 +1064,7 @@ function mountApp(rootEl) {
     recorder = surgeRecorder(state, site?.mode === "account");
     remainder = 0;
     screen = "play";
-    lastHudSig = "";
+    lastHudSig = lastHearts = lastDash = lastSuper = "";
     lastMissionSig = "";
     lastLevelUpSig = "";
     lastBossSig = "";
@@ -1152,7 +1155,9 @@ function mountApp(rootEl) {
     artworkLoading = true;
     syncPlayDom();
 
+    const openingState = state;
     renderer.preload(state).then(() => {
+      if (state !== openingState || screen !== "play") return;
       artworkLoading = false;
       const loadingEl = rootEl.querySelector("#ws-art-loading");
       if (loadingEl) loadingEl.hidden = true;
@@ -1164,6 +1169,8 @@ function mountApp(rootEl) {
   function togglePause(force) {
     if (!state || state.phase === "ended" || state.phase === "levelup" || state.phase === "boss-quiz") return;
     const nextPaused = force !== undefined ? Boolean(force) : state.phase === "playing";
+    remainder = 0;
+    lastTs = performance.now();
     state.phase = nextPaused ? "paused" : "playing";
     syncPlayDom();
   }
@@ -1191,8 +1198,11 @@ function mountApp(rootEl) {
       const next = setMuted(!isMuted());
       if (!next) playSfx("click");
       const btn = rootEl.querySelector("#btn-mute");
-      if (btn)
-        btn.innerHTML = `${svgIcon(next ? "sound-off" : "sound-on")}<span class="ws-hide-xs">${next ? "Muet" : "Son"}</span>`;
+      if (btn) {
+        btn.setAttribute("aria-label", next ? "Activer le son" : "Couper le son");
+        btn.setAttribute("aria-pressed", String(!next));
+        btn.innerHTML = svgIcon(next ? "sound-off" : "sound-on") + (screen === "lobby" ? "" : `<span class="ws-hide-xs">${next ? "Muet" : "Son"}</span>`);
+      }
     });
     rootEl.querySelector("#btn-pause")?.addEventListener("click", () => {
       playSfx("click");
@@ -1234,7 +1244,8 @@ function mountApp(rootEl) {
         const vh = state?.viewH || VIEW_H;
         const vx = ((ev.clientX - rect.left) / rect.width) * vw;
         const vy = ((ev.clientY - rect.top) / rect.height) * vh;
-        return { wx: vx + (state?.cameraX || 0), wy: vy + (state?.cameraY || 0) };
+        const displayed = renderer?.getDisplayedState() || state;
+        return { wx: vx + (displayed?.cameraX || 0), wy: vy + (displayed?.cameraY || 0) };
       };
       const updateMouseWorld = (ev) => {
         if (!state) return;
@@ -1257,7 +1268,9 @@ function mountApp(rootEl) {
         }
         const { wx, wy } = pointerToWorld(ev);
         // If user taps/clicks directly on a word pill or drone, lock & fire straight at its center!
-        const tappedEnemy = findEnemyAtWorldPoint(state, wx, wy);
+        const displayed = renderer?.getDisplayedState() || state;
+        const picked = findEnemyAtWorldPoint(displayed, wx, wy);
+        const tappedEnemy = picked && state.enemies.find(enemy => enemy.id === picked.id);
         const aimAngle = tappedEnemy
           ? Math.atan2(tappedEnemy.y - state.player.y, tappedEnemy.x - state.player.x)
           : Math.atan2(wy - state.player.y, wx - state.player.x);
@@ -1414,20 +1427,25 @@ function mountApp(rootEl) {
       lastTs = now;
       if (screen === "play" && state) {
         try {
-          if (state.phase === "playing" && !artworkLoading) {
+          let advanced = false;
+          const wasPlaying = state.phase === "playing";
+          if (wasPlaying && !artworkLoading) {
             remainder += Math.min(0.1, dt);
             const controls = readInput();
             while (remainder >= 1 / SURGE_HZ && state.phase === "playing") {
+              renderer.capture(state);
               recorder.step(controls);
+              advanced = true;
               remainder -= 1 / SURGE_HZ;
             }
             if (state.phase !== "playing") remainder = 0;
             flushEvents();
           }
           if (screen === "play" && state) {
-            syncPlayDom();
-            if (screen === "play") {
-              renderer?.draw(state, profile.theme, getAimState());
+            if (advanced || state.phase !== syncedPhase) syncPlayDom();
+            if (screen === "play" && wasPlaying) {
+              const alpha = state.phase === "playing" ? remainder * SURGE_HZ : 1;
+              renderer.draw(state, profile.theme, getAimState(), alpha);
             }
           }
         } catch (err) {
@@ -1527,7 +1545,10 @@ function mountApp(rootEl) {
 
   window.addEventListener("resize", () => {
     if (state && screen === "play") {
-      if (state.isCompact !== isCompactViewport()) recorder.action(SURGE_OP.resize, Number(isCompactViewport()));
+      if (state.isCompact !== isCompactViewport()) {
+        recorder.action(SURGE_OP.resize, Number(isCompactViewport()));
+        renderer?.draw(state, profile.theme, getAimState());
+      }
     }
   });
 

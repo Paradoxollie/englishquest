@@ -3,6 +3,8 @@
  * builder also exports a portable HTML copy with embedded character art. */
 
 import fs from "node:fs";
+import { createHash } from "node:crypto";
+import sharp from "sharp";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { HEROES as COLLECTION_HEROES } from "../brewmaster/characters.mjs";
@@ -177,12 +179,37 @@ function copyFontsAndInlineCss(cssRaw) {
   return inlineCss;
 }
 
-function build() {
+// Ignore the transparent margins drawn around each original illustration. The browser
+// can centre the actual artwork without downloading or decoding an extra sprite.
+async function measureCastArt() {
+  const frames = {};
+  for (const [key, file] of Object.entries(SURVIVOR_SHARED_ART)) {
+    if (!key.startsWith("face-") && !key.startsWith("sil-")) continue;
+    const { data, info } = await sharp(path.join(root, file)).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+    const { width, height } = info;
+    let left = width, top = height, right = -1, bottom = -1;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (data[y * width + x] < 16) continue;
+        left = Math.min(left, x); right = Math.max(right, x);
+        top = Math.min(top, y); bottom = Math.max(bottom, y);
+      }
+    }
+    if (right < left) throw new Error("Illustration vide : " + file);
+    left = Math.max(0, left - 2); top = Math.max(0, top - 2);
+    right = Math.min(width - 1, right + 2); bottom = Math.min(height - 1, bottom + 2);
+    frames[key] = [width, height, left, top, right - left + 1, bottom - top + 1];
+  }
+  return frames;
+}
+
+async function build() {
   ensureDir(webOutDir);
   ensureDir(standaloneDir);
 
   const stats = generateContentBank();
-  const jsBundle = bundleJs();
+  const frames = await measureCastArt();
+  const jsBundle = "window.__WORD_SURVIVOR_FRAMES__ = " + JSON.stringify(frames) + ";\n" + bundleJs();
   const cssRaw = fs.readFileSync(path.join(here, "style.css"), "utf8");
   const launchCssPath = path.join(root, "public", "game-ui", "launch.css");
   const launchCssRaw = fs.existsSync(launchCssPath) ? fs.readFileSync(launchCssPath, "utf8") : "";
@@ -193,6 +220,7 @@ function build() {
   fs.writeFileSync(path.join(webOutDir, "style.css"), cssRaw, "utf8");
   fs.writeFileSync(path.join(webOutDir, "word-survivor.js"), jsBundle, "utf8");
 
+  const version = createHash("sha256").update(jsBundle).update(cssRaw).digest("hex").slice(0, 10);
   const webHtml = `<!doctype html>
 <html lang="fr">
 <head>
@@ -200,13 +228,13 @@ function build() {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Hero Surge · English Quest</title>
   <link rel="stylesheet" href="../../game-ui/launch.css?v=4">
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=${version}">
 </head>
 <body>
   <div id="word-survivor-root"></div>
   <script>window.__WORD_SURVIVOR_ART__ = ${JSON.stringify(webMap)};</script>
   <script>window.__WORD_SURVIVOR_AUDIO__ = ${JSON.stringify(webAudioMap)};</script>
-  <script src="./word-survivor.js?v=4"></script>
+  <script src="./word-survivor.js?v=${version}"></script>
 </body>
 </html>
 `;
@@ -244,4 +272,4 @@ function build() {
   console.log(`  * Artwork      : ${Object.keys(webMap).length} illustrated assets`);
 }
 
-build();
+await build();

@@ -31,7 +31,7 @@ export function HeroSurgeGame({ userId, classroom = false, collection = null }: 
   const router = useRouter();
   const { begin, finish, finishGuest, cancel, retryScore } = useGameSession("hero-surge", account);
   const [playing, setPlaying] = useState(false);
-  const [height, setHeight] = useState(700);
+  const [height, setHeight] = useState(330);
   const [loadFailed, setLoadFailed] = useState(false);
   useGameFrameUi(frame);
   const post = useCallback((type: string, fields: Record<string, unknown> = {}) => {
@@ -50,7 +50,7 @@ export function HeroSurgeGame({ userId, classroom = false, collection = null }: 
       if (m.type === "configured") { configured.current = true; setLoadFailed(false); return; }
       if (m.type === "layout") {
         setPlaying(m.screen === "play");
-        if (m.screen !== "play" && Number.isSafeInteger(m.height)) setHeight(Math.min(14000, Math.max(240, m.height)));
+        if (m.screen !== "play" && Number.isSafeInteger(m.height)) setHeight(Math.min(14000, Math.max(100, m.height)));
         return;
       }
       if (typeof m.runId !== "string" || m.runId.length > 80) return;
@@ -127,7 +127,7 @@ export function HeroSurgeGame({ userId, classroom = false, collection = null }: 
       <button onClick={() => { if (frame.current) frame.current.src = frame.current.src; }}>Recharger</button></p>}
     <GameFrame playing={playing} onBack={classroom ? undefined : () => post("return-to-setup")}>
       <iframe ref={frame} title="Hero Surge" className="eq-surge-frame" data-playing={playing || undefined}
-        src="/essais/word-survivor/index.html?embed=1"
+        src="/essais/word-survivor/index.html?embed=1&v=2"
         allow="autoplay; fullscreen" allowFullScreen onLoad={configure} style={{ height: playing ? undefined : height }} />
     </GameFrame>
   </>;

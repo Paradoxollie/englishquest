@@ -6,6 +6,8 @@ import { gameMetadata } from "@/lib/site/metadata";
 import { getServerUser } from "@/lib/supabase/auth-cache";
 import { HeroSurgeGame } from "./hero-surge-game";
 
+import "./launch.css";
+
 const slug = "hero-surge";
 export const dynamic = "force-dynamic";
 export const metadata = gameMetadata(slug, "Hero Surge",
