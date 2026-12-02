@@ -190,7 +190,7 @@ export function GameLeaderboard({
 
           {selectedSlug === "word-run" && <p className="eq-muted text-sm">Attrape une bonne lettre ou choisis une réponse juste pour entrer au classement.</p>}
           {selectedSlug === "brewmaster" && <p className="eq-muted text-sm">Sers au moins une commande pour entrer au classement de ton atelier et de ton niveau de départ.</p>}
-          {selectedSlug === "soundcaster" && <p className="eq-muted text-sm">Brise au moins un sceau pour inscrire ton score au classement du pouvoir choisi.</p>}
+          {selectedSlug === "soundcaster" && <p className="eq-muted text-sm">Brise au moins un sceau pour inscrire ton score au classement de cette salle.</p>}
 
           {!loading && currentUserId && personalBest != null ? (
             <p className="eq-game-board-me">

@@ -95,7 +95,7 @@ async function catalogue(page, device) {
   assert.equal(await cover(brewmaster.locator("img")), "/art/bd/heros-jeu-brewmaster-pelage.webp");
   const soundcaster = cards.filter({ has: page.getByRole("heading", { name: "Soundcaster", exact: true }) });
   await soundcaster.scrollIntoViewIfNeeded();
-  assert.equal(await cover(soundcaster.locator("img")), "/art/collection/decor-studio.webp");
+  assert.equal(await cover(soundcaster.locator("img")), "/art/soundcaster/soundcaster-scene.webp");
   if (shots) await arena.screenshot({ path: path.join(shots, device.name + "-carte-inkbound.png") });
   await arena.click();
   await page.getByRole("heading", { level: 1, name: "Inkbound Arena" }).waitFor();
@@ -343,6 +343,14 @@ async function pickAlternative(game, settings, slug, device) {
     const track = settings.locator('[data-track="stress-tap"]');
     await track.press("Enter");
     assert.equal(await track.getAttribute("aria-pressed"), "true");
+    assert.equal(await track.locator("strong").innerText(), "Salle des accents");
+    assert.equal(await track.locator("img").evaluate(img => new URL(img.src).pathname), "/art/soundcaster/vignettes/salle-accents.webp");
+    await settings.locator("#btn-crew").click();
+    const roster = game.getByRole("dialog", { name: "Choisis ton personnage" });
+    const { HEROES } = await import("../../prototypes/brewmaster/characters.mjs");
+    assert.deepEqual((await roster.locator("[data-hero]").evaluateAll(items => items.map(button => button.dataset.hero))).sort(), HEROES.map(hero => hero.id).sort());
+    await roster.getByRole("button", { name: "Ollie Maître-Chef", exact: true }).click();
+    assert.equal(await settings.locator(".bs-ready-face").evaluate(img => new URL(img.src).pathname), "/art/personnages/ollie-chef-visage.webp");
     return;
   }
   if (slug === "brewmaster") {

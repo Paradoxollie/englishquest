@@ -227,8 +227,8 @@ export const games: GameConfig[] = [
   {
     slug: "soundcaster",
     skills: [
-      { skill: "comprehension-orale", focus: "Distinguer deux sons", instruction: "Dans « Duel des Sosies », écoute le mot anglais. Deux mots se ressemblent, comme ship et sheep. Touche celui que tu entends." },
-      { skill: "orthographe", focus: "Repérer les lettres muettes", instruction: "Dans « Lettres Fantômes », lis et écoute le mot anglais, puis touche la lettre qui ne se prononce pas." },
+      { skill: "comprehension-orale", focus: "Distinguer deux sons", instruction: "Dans la Galerie des échos, écoute le mot anglais. Deux mots se ressemblent, comme ship et sheep. Touche celui que tu entends." },
+      { skill: "orthographe", focus: "Repérer les lettres muettes", instruction: "Dans la Cabine du silence, lis et écoute le mot anglais, puis touche la lettre qui ne se prononce pas." },
     ],
     name: "Soundcaster",
     description:

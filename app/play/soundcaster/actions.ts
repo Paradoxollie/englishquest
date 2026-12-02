@@ -4,7 +4,6 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { gameAuthFailure, interruptedGameSave, saveGameScore } from "@/lib/games/score-settlement";
 import { isSessionId } from "@/lib/games/game-session-rules";
 import type { SoundcasterSubmission } from "@/lib/games/soundcaster-score";
-import { canPlayBrewmasterHero } from "@/lib/games/brewmaster-roster";
 import { replaySoundcaster } from "@/prototypes/beat-and-speak/replay.mjs";
 import { gamePerformance } from "@/lib/profile/economy";
 import { checkAndGrantDailyBonus } from "@/lib/profile/daily-challenge";
@@ -17,7 +16,6 @@ export async function submitSoundcasterScore(input: SoundcasterSubmission) {
     const db = await createSupabaseServerClient();
     const { data: { user }, error } = await db.auth.getUser();
     if (error || !user) return gameAuthFailure(error);
-    if (!await canPlayBrewmasterHero(user.id, input.heroId)) return invalid;
     const run = replaySoundcaster(input);
     if (!run) return invalid;
     const saved = await saveGameScore({

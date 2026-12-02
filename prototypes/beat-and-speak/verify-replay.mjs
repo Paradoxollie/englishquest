@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { HEROES as COLLECTION_HEROES } from "../brewmaster/characters.mjs";
 import { SONG_META } from "./audio.mjs";
 import {
   createGameState, endRunVoluntarily, getActiveWave, getWavesEncountered, getWordsCleared,
@@ -16,6 +17,7 @@ function recordRun(trackId, heroId, songId, seals = 22) {
     seed: seedFromSession(sessionId), trackId, heroId,
     songBpm: songId === null ? 0 : SONG_META[songId].bpm, audioOffsetMs: initialOffset,
   });
+  assert.equal(state.heroId, heroId, "The selected character must also be used by the engine");
   let ms = 0, frames = 0, pausedMs = 0;
   const events = [];
   function drawUntil(target) {
@@ -80,10 +82,11 @@ function recordRun(trackId, heroId, songId, seals = 22) {
   return input;
 }
 
-for (const [track, hero, song] of [
-  ["ed-beatbox", "maya", "song-rock"], ["stress-tap", "yuki", "song-electro"],
-  ["silent-snipe", "griff", "song-funk"], ["minimal-pairs", "sam", null],
-]) recordRun(track, hero, song);
+const settings = [["ed-beatbox", "song-rock"], ["stress-tap", "song-electro"], ["silent-snipe", "song-funk"], ["minimal-pairs", null]];
+for (const [i, hero] of COLLECTION_HEROES.entries()) {
+  const [track, song] = settings[i % settings.length];
+  recordRun(track, hero.id, song);
+}
 const long = recordRun("minimal-pairs", "vega", "song-rap", 100);
 assert.ok(long.playedMs > 100_000);
 assert.deepEqual(replaySoundcaster(long), replaySoundcaster(structuredClone(long)));
@@ -110,7 +113,7 @@ const abandoned = { ...loss, ms: 0, playedMs: 0, endReason: "cashout" };
 assert.deepEqual(replaySoundcaster(abandoned), { score: 0, correct: 0, encountered: 0, recordEligible: false });
 for (const patch of [
   { sessionId: "not-a-session" }, { sessionId: "91a45571-dabc-4345-bc99-030b80e96b40" },
-  { trackId: "__proto__" }, { heroId: "constructor" }, { songId: "song-unknown" },
+  { trackId: "__proto__" }, { heroId: "constructor" }, { heroId: "unknown-character" }, { songId: "song-unknown" },
   { offsetMs: -121 }, { ms: -1 }, { ms: 7_200_001 }, { ms: 0 }, { playedMs: Infinity },
   { playedMs: long.events.at(-1)[0] - 1 }, { endReason: "hearts" }, { score: long.score + 1 },
   { events: [...long.events].reverse() }, { events: [[0, "tap", 0], ...long.events] },
@@ -120,4 +123,4 @@ for (const patch of [
   { events: [[0, "tap", 0, "extra"]] }, { events: new Array(MAX_SOUNDCASTER_EVENTS + 1) },
 ]) assert.equal(replaySoundcaster({ ...long, ...patch }), null);
 
-console.log("Soundcaster replays match the live score on four powers, five audio choices, calibration, pauses, misses and cash-out.");
+console.log("Soundcaster replays match the live score with all 22 characters, all four rooms, five audio choices, calibration, pauses, misses and cash-out.");

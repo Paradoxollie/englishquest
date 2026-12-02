@@ -30,12 +30,12 @@ export const GOOD_WINDOW_SEC = 0.230;    // +/- 230 ms
 export const MISS_PAST_SEC = 0.270;      // Past Invocation Circle -> missed
 
 export const SPEED_STAGES = [
-  { id: 1, name: "ARCHIVES ROYALES", worldKey: "world-archives", powerKey: "power-plume", primary: "#38bdf8", secondary: "#f59e0b", bgTint: "#131c36" },
-  { id: 2, name: "STUDIO MINUIT", worldKey: "world-studio", powerKey: "power-copper", primary: "#c084fc", secondary: "#38bdf8", bgTint: "#1e1538" },
-  { id: 3, name: "TOITS SOUS L'ORAGE", worldKey: "world-rooftops", powerKey: "power-electric", primary: "#f59e0b", secondary: "#ec4899", bgTint: "#1c1836" },
-  { id: 4, name: "OBSERVATOIRE BORÉAL", worldKey: "world-observatory", powerKey: "power-aurora", primary: "#10b981", secondary: "#38bdf8", bgTint: "#0e2634" },
-  { id: 5, name: "CITADELLE · TEMPÊTE", worldKey: "world-citadel", powerKey: "power-phoenix", primary: "#fb923c", secondary: "#facc15", bgTint: "#2b1624" },
-  { id: 6, name: "SURCHARGE ASTRALE !", worldKey: "world-citadel", powerKey: "power-astral", primary: "#f43f5e", secondary: "#fde047", bgTint: "#2d1024" },
+  { id: 1, name: "OUVERTURE", primary: "#38bdf8", secondary: "#f59e0b", bgTint: "#131c36" },
+  { id: 2, name: "EN CADENCE", primary: "#c084fc", secondary: "#38bdf8", bgTint: "#1e1538" },
+  { id: 3, name: "CRESCENDO", primary: "#f59e0b", secondary: "#ec4899", bgTint: "#1c1836" },
+  { id: 4, name: "VIVACE", primary: "#10b981", secondary: "#38bdf8", bgTint: "#0e2634" },
+  { id: 5, name: "FORTISSIMO", primary: "#fb923c", secondary: "#facc15", bgTint: "#2b1624" },
+  { id: 6, name: "GRAND FINAL", primary: "#f43f5e", secondary: "#fde047", bgTint: "#2d1024" },
 ];
 
 export function createSeededRng(seed = Date.now()) {

@@ -1,9 +1,7 @@
-export const SOUNDCASTER_POWERS = {
-  "ed-beatbox": "La terminaison -ed",
-  "stress-tap": "La syllabe accentuée",
-  "silent-snipe": "La lettre muette",
-  "minimal-pairs": "Les sons proches",
-} as const;
+import { ROOMS } from "../../prototypes/beat-and-speak/rooms.mjs";
 
-export type SoundcasterPower = keyof typeof SOUNDCASTER_POWERS;
+export type SoundcasterPower = keyof typeof ROOMS;
+export const SOUNDCASTER_POWERS = Object.fromEntries(
+  Object.entries(ROOMS).map(([id, room]) => [id, room.name]),
+) as Record<SoundcasterPower, string>;
 export type { SoundcasterSubmission } from "@/prototypes/beat-and-speak/replay.mjs";

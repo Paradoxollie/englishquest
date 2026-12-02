@@ -2,17 +2,17 @@
 
 ## Accueil et collection
 
-La version web charge la feuille `public/game-ui/launch.css` utilisée par les autres jeux. Le fichier autonome l’embarque avec les polices et les images. Les choix de pouvoir et les règles occupent le premier panneau. Le personnage, le morceau prévu et le bouton Jouer occupent le second.
+La version web charge la feuille `public/game-ui/launch.css` utilisée par les autres jeux. Le fichier autonome l’embarque avec les polices et les images. Le premier panneau permet de choisir une salle et de lire les règles. Le second présente le personnage, le morceau et le bouton Jouer.
 
 | Ressource | Utilisation |
 | --- | --- |
-| Décor du studio | Couverture avec le personnage sélectionné |
-| Quatre vignettes de 280 pixels | Choix des pouvoirs dans le menu |
-| Cinq panoramas de 1 672 × 941 pixels | Décor du palier en cours |
-| Douze personnages | Vingt-quatre portraits et silhouettes issus des illustrations du site |
+| Scène de Soundcaster | Studio de concert londonien. La carte et l’accueil reprennent le dessin en pied officiel d’Ollie, au foulard jaune. |
+| Quatre vignettes de 360 pixels | Choix de la salle dans le menu |
+| Quatre panoramas HD | La salle choisie accompagne la partie, avec une lumière différente à chaque palier |
+| Vingt-deux personnages | Portraits de la collection, silhouettes en pied de Word Run et dessin en pied de la collection pour Ollie. Les 22 sont jouables en invité et avec un compte. |
 | Six ornements | Le sélecteur dépend de la collection du joueur. Le jeu affiche l’ornement équipé si le joueur le possède. |
 
-Les panoramas des Archives, du Studio et de l’Observatoire proviennent des originaux de Word Run. Les Toits et la Citadelle utilisent les originaux de la collection. Les WebP prêts à servir se trouvent dans `prototypes/beat-and-speak/art/`.
+Les cinq décors originaux, la couverture du catalogue et les quatre vignettes se trouvent dans `public/art/soundcaster/`. Le menu superpose les personnages au studio vide. Quand le joueur choisit Ollie ou sa tenue Maître-Chef, elle apparaît une seule fois. Le Studio des finales travaille les trois prononciations de la terminaison -ed, la Salle des accents la syllabe accentuée, la Cabine du silence les lettres muettes et la Galerie des échos les sons proches.
 
 La scène conserve les coordonnées qui placent les cibles et les zones tactiles. Le jeu dessine les mots, les personnages et les effets à la résolution physique de la surface affichée, avec une limite de 16 mégapixels. Le décor dispose de son propre canevas. Il se redessine quand l’image arrive ou que le palier, le thème ou les dimensions changent.
 
@@ -25,7 +25,7 @@ La scène conserve les coordonnées qui placent les cibles et les zones tactiles
 | `song-rap.mp3` | Basic Implosion | Kevin MacLeod | 95 BPM | 40 |
 | `song-funk.mp3` | Funky Chunk | Kevin MacLeod | 115 BPM | 44 |
 
-En mode Aléatoire, les quatre titres sont disponibles quel que soit le pouvoir. Le menu annonce le morceau de la prochaine partie et exclut le dernier morceau commencé du prochain tirage. Changer de personnage ou de pouvoir conserve le tirage affiché. Le joueur peut aussi choisir un genre ou garder seulement les voix et les effets.
+En mode Aléatoire, les quatre titres sont disponibles dans chaque salle. Le menu annonce le morceau de la prochaine partie et exclut le dernier morceau commencé du prochain tirage. Changer de personnage ou de salle conserve le tirage affiché. Le joueur peut aussi choisir un genre ou garder seulement les voix et les effets.
 
 Les cibles et les animations suivent le temps du MP3. Chaque tour de boucle compte le nombre de mesures indiqué dans le tableau. La pause suspend ensemble la lecture et les cibles. Le volume musical se règle de 0 à 100 % et commence à 52 %. Les réglages audio comprennent aussi un décalage de frappe pour le casque. La fenêtre des règles donne les liens vers les auteurs, la licence CC BY 4.0 et les adaptations effectuées sur les enregistrements.
 

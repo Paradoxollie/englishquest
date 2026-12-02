@@ -1,20 +1,16 @@
 /**
- * Artwork manifest for Soundcaster (Les Pouvoirs de l'Écho · English Quest).
- * Reuses real English Quest comic hero silhouettes, portraits, 5 Atlas Worlds,
- * and 6 Season 2 Magical Ornaments (Wings & Auras).
+ * Original Soundcaster artwork and the official English Quest cast.
  */
 
 import { HEROES } from "./characters.mjs";
+import { ROOMS } from "./rooms.mjs";
 
 export const BEAT_SHARED_ART = {
-  "cover-studio": "public/art/collection/decor-studio.webp",
-
-  // Full-width Atlas panoramas for the stage and small illustrations for the four menu choices.
-  ...Object.fromEntries(
-    ["world-archives", "world-studio", "world-rooftops", "world-observatory", "world-citadel",
-     "thumb-archives", "thumb-studio", "thumb-rooftops", "thumb-observatory"]
-      .map(key => [key, `prototypes/beat-and-speak/art/${key}.webp`])
-  ),
+  "cover-studio": "public/art/soundcaster/studio.webp",
+  ...Object.fromEntries(Object.values(ROOMS).flatMap(({ art }) => [
+    [art, `public/art/soundcaster/${art}.webp`],
+    [`thumb-${art}`, `public/art/soundcaster/vignettes/${art}.webp`],
+  ])),
 
   // 6 Official Season 2 Magical Powers (Wings & Auras)
   "power-plume": "public/art/ornements/ailes-plume-encre.webp",
@@ -27,7 +23,7 @@ export const BEAT_SHARED_ART = {
   ...Object.fromEntries(
     HEROES.flatMap(({ id }) => [
       [`face-${id}`, `public/art/personnages/${id}-visage.webp`],
-      [`sil-${id}`, `public/art/personnages/${id}-silhouette.webp`],
+      [`sil-${id}`, id === "ollie" ? "public/art/personnages/ollie-silhouette.webp" : `public/essais/word-run/art/heroes/${id}-run.webp`],
     ])
   ),
 };

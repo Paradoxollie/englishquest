@@ -7,12 +7,14 @@ import { GameFrame } from "@/components/play/game-frame";
 import { useGameFrameUi } from "@/components/play/use-game-frame-ui";
 import { useGameSession } from "@/components/play/use-game-session";
 import { SOUNDCASTER_POWERS, type SoundcasterPower, type SoundcasterSubmission } from "@/lib/games/soundcaster-score";
+import { HEROES_BY_ID } from "@/prototypes/beat-and-speak/characters.mjs";
 import { buildGameRewardDetail, dispatchReward } from "@/lib/profile/reward-events";
 import { submitSoundcasterScore } from "./actions";
 
 const channel = "englishquest-soundcaster-v1";
-const guestCollection = { heroIds: ["maya", "sam"], equippedHero: null, ownedOrnaments: [], equippedOrnament: null };
-type Collection = { heroIds: string[]; equippedHero: string | null; ownedOrnaments: string[]; equippedOrnament: string | null };
+const heroIds = Object.keys(HEROES_BY_ID);
+const guestCollection = { equippedHero: null, ownedOrnaments: [], equippedOrnament: null };
+type Collection = { equippedHero: string | null; ownedOrnaments: string[]; equippedOrnament: string | null };
 type Run = Pick<SoundcasterSubmission, "heroId" | "songId" | "offsetMs" | "trackId"> & {
   id: string; phase: "opening" | "playing" | "finished"; sessionId: string | null;
 };
@@ -21,7 +23,7 @@ export function SoundcasterGame({ userId, classroom = false, collection = null, 
   userId: string | null; classroom?: boolean; collection?: Collection | null; initialPower?: SoundcasterPower;
 }) {
   const account = Boolean(userId) && !classroom;
-  const roster = account ? collection : guestCollection;
+  const roster = account && collection ? collection : guestCollection;
   const frame = useRef<HTMLIFrameElement>(null);
   const run = useRef<Run | null>(null);
   const configured = useRef(false);
@@ -35,7 +37,7 @@ export function SoundcasterGame({ userId, classroom = false, collection = null, 
     frame.current?.contentWindow?.postMessage({ channel, type, ...fields }, location.origin);
   }, []);
   const configure = useCallback(() => post("configure", {
-    ...roster, mode: classroom ? "classroom" : account ? "account" : "guest",
+    ...roster, heroIds, mode: classroom ? "classroom" : account ? "account" : "guest",
     storageScope: classroom ? "classroom" : userId || "guest",
   }), [post, roster, classroom, account, userId]);
 
@@ -53,8 +55,8 @@ export function SoundcasterGame({ userId, classroom = false, collection = null, 
       if (typeof m.runId !== "string" || m.runId.length > 80) return;
       if (m.type === "begin") {
         if (run.current?.id === m.runId || !Object.hasOwn(SOUNDCASTER_POWERS, m.trackId)) return;
-        if (!roster?.heroIds.includes(m.heroId)) {
-          post("start-failed", { runId: m.runId, error: "Ce personnage est indisponible. Retrouve ta collection en actualisant la page." });
+        if (typeof m.heroId !== "string" || !Object.hasOwn(HEROES_BY_ID, m.heroId)) {
+          post("start-failed", { runId: m.runId, error: "Choisis un personnage de Soundcaster pour jouer." });
           return;
         }
         const current: Run = { id: m.runId, phase: "opening", sessionId: null, trackId: m.trackId,
@@ -122,12 +124,12 @@ export function SoundcasterGame({ userId, classroom = false, collection = null, 
 
   return <>
     {account && !collection && <p role="status">Ta collection est temporairement indisponible.{" "}
-      <button onClick={() => router.refresh()}>Réessayer</button></p>}
+      <button onClick={() => router.refresh()}>Recharger mes ornements</button></p>}
     {loadFailed && <p role="status">Le jeu tarde à charger.{" "}
       <button onClick={() => { if (frame.current) frame.current.src = frame.current.src; }}>Recharger</button></p>}
     <GameFrame playing={playing} onBack={classroom ? undefined : () => post("return-to-setup")}>
       <iframe ref={frame} title="Soundcaster" className="eq-brewmaster-frame" data-playing={playing || undefined}
-        src={"/essais/beat-and-speak/index.html?embed=1&v=1" + (initialPower ? "&track=" + initialPower : "")}
+        src={"/essais/beat-and-speak/index.html?embed=1&v=3" + (initialPower ? "&track=" + initialPower : "")}
         allow="autoplay" onLoad={configure} style={{ height: playing ? undefined : height }} />
     </GameFrame>
   </>;

@@ -6,7 +6,7 @@
  * 2. Packages all 700 Breeze HD English voice MP3s (`prototypes/beat-and-speak/audio/*.mp3`)
  *    and the four music loops and nine effects (`prototypes/beat-and-speak/studio-sfx/*.mp3`)
  *    into `public/essais/beat-and-speak/` AND embeds them inline for 100% offline standalone play!
- * 3. Packages the shared launch stylesheet, studio cover, 12 heroes, 5 Atlas worlds and 6 ornaments.
+ * 3. Packages the shared launch stylesheet, the cast, the illustrated rooms and the ornaments.
  * 4. Writes both `output/beat-and-speak/Soundcaster.html` and `output/beat-and-speak/Beat-And-Speak.html`.
  */
 
@@ -15,6 +15,7 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { HEROES as collectionHeroes } from "../brewmaster/characters.mjs";
 import { BEAT_ART_KEYS, BEAT_SHARED_ART } from "./art-manifest.mjs";
 import { buildKokoroAudioManifest } from "./phonology-bank.mjs";
 
@@ -64,6 +65,8 @@ function stripModuleSyntax(src, filename) {
 function bundleJs() {
   const orderedFiles = [
     "../../lib/profile/economy.ts",
+    "../../lib/shop/ornament-anchors.ts",
+    "rooms.mjs",
     "characters.mjs",
     "phonology-bank.mjs",
     "audio.mjs",
@@ -81,7 +84,8 @@ function bundleJs() {
     }
     return stripModuleSyntax(src, file);
   });
-  return `"use strict";\n(() => {\n${parts.join("\n")}\n})();\n`;
+  const cast = collectionHeroes.map(({ id, name, roleFr, accent, ring }) => ({ id, name, roleFr, accent, ring }));
+  return `"use strict";\n(() => {\nconst COLLECTION_HEROES = ${JSON.stringify(cast)};\n${parts.join("\n")}\n})();\n`;
 }
 
 function resolveArt() {
@@ -95,12 +99,8 @@ function resolveArt() {
     if (!fs.existsSync(source)) {
       throw new Error(`Missing shared English Quest artwork: ${sharedRel}`);
     }
-    const ext = path.extname(source);
-    const outName = `${key}${ext}`;
-    const target = path.join(webArtDir, outName);
-    fs.copyFileSync(source, target);
-    webMap[key] = `./art/${outName}`;
-    inlineMap[key] = toDataUrl(target);
+    webMap[key] = path.relative(webOutDir, source).split(path.sep).join("/");
+    inlineMap[key] = toDataUrl(source);
   }
   return { webMap, inlineMap };
 }
@@ -191,7 +191,7 @@ function build() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Soundcaster · Les Pouvoirs de l'Écho · English Quest</title>
+  <title>Soundcaster · Les salles de l’écho · English Quest</title>
   <link rel="stylesheet" href="../../game-ui/launch.css">
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -210,7 +210,7 @@ function build() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Soundcaster · Les Pouvoirs de l'Écho · English Quest</title>
+  <title>Soundcaster · Les salles de l’écho · English Quest</title>
   <style>${inlineCss}</style>
 </head>
 <body>

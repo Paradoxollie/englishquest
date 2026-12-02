@@ -76,7 +76,10 @@ async function checkNoOverflow(page, label) {
 
 async function checkAllImagesLoaded(page, label) {
   const broken = await page.evaluate(async () => {
-    const imgs = [...document.querySelectorAll("img")];
+    const imgs = [...document.querySelectorAll("img")].filter(img => {
+      const box = img.getBoundingClientRect();
+      return box.width && box.height && (img.loading !== "lazy" || (box.top < innerHeight && box.bottom > 0));
+    });
     await Promise.all(imgs.map((img) => (img.complete ? null : img.decode().catch(() => null))));
     return imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src);
   });
@@ -100,16 +103,164 @@ async function waitForStage(page) {
   });
 }
 
+// Observe the drawing after the real renderer has composited the selected character.
+function watchCharacterDrawing() {
+  const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+  const probe = window.characterDrawing = {};
+  function getOpaqueBounds(img) {
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    drawImage.call(ctx, img, 0, 0);
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let left = canvas.width, top = canvas.height, right = 0, bottom = 0;
+    for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
+      if (pixels[4 * (y * canvas.width + x) + 3] < 48) continue;
+      left = Math.min(left, x); top = Math.min(top, y);
+      right = Math.max(right, x + 1); bottom = Math.max(bottom, y + 1);
+    }
+    return [left, top, right, bottom];
+  }
+  CanvasRenderingContext2D.prototype.drawImage = function (img, ...args) {
+    const result = drawImage.call(this, img, ...args);
+    if (this.canvas.id !== "game-canvas" || img.src !== probe.src) return result;
+    const [sx, sy, sw, sh, dx, dy, dw, dh] = args.length === 8 ? args :
+      [0, 0, img.naturalWidth, img.naturalHeight, ...args];
+    const m = this.getTransform();
+    const transform = (x, y) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f];
+    const corners = [transform(dx, dy), transform(dx + dw, dy), transform(dx, dy + dh), transform(dx + dw, dy + dh)];
+    const xs = corners.map(p => p[0]), ys = corners.map(p => p[1]);
+    probe.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    if (!probe.source) {
+      probe.source = { crop: [sx, sy, sx + sw, sy + sh], bounds: getOpaqueBounds(img), width: img.naturalWidth, height: img.naturalHeight };
+    }
+    if (probe.compareOllie && !probe.colorMatch) {
+      const [x0, y0, x1, y1] = probe.box;
+      const x = Math.max(0, Math.floor(x0)), y = Math.max(0, Math.floor(y0));
+      const width = Math.min(this.canvas.width, Math.ceil(x1)) - x, height = Math.min(this.canvas.height, Math.ceil(y1)) - y;
+      const reference = document.createElement("canvas");
+      reference.width = width; reference.height = height;
+      const ctx = reference.getContext("2d");
+      ctx.setTransform(m.a, m.b, m.c, m.d, m.e - x, m.f - y);
+      ctx.imageSmoothingEnabled = this.imageSmoothingEnabled;
+      ctx.imageSmoothingQuality = this.imageSmoothingQuality;
+      drawImage.call(ctx, img, ...args);
+      const expected = ctx.getImageData(0, 0, width, height).data;
+      const painted = this.getImageData(x, y, width, height).data;
+      let total = 0, matching = 0;
+      const difference = [0, 0, 0];
+      for (let i = 0; i < expected.length; i += 4) {
+        // The original WebP stores most of the opaque black coat at alpha 252–253.
+        if (expected[i + 3] < 250) continue;
+        total++;
+        for (let c = 0; c < 3; c++) difference[c] += Math.abs(expected[i + c] - painted[i + c]);
+        if (Math.abs(expected[i] - painted[i]) <= 8 && Math.abs(expected[i + 1] - painted[i + 1]) <= 8 &&
+            Math.abs(expected[i + 2] - painted[i + 2]) <= 8) matching++;
+      }
+      probe.colorMatch = { total, matching, difference: difference.map(sum => sum / total), alpha: this.globalAlpha, filter: this.filter || "none" };
+    }
+    return result;
+  };
+}
+
+function captureCharacterTile() {
+  const game = document.getElementById("game-canvas"), scene = document.getElementById("bs-scenery");
+  const [left, top, right, bottom] = window.characterDrawing.box;
+  const width = right - left, height = bottom - top;
+  const padding = height * 0.1;
+  const x = Math.max(0, left - padding), y = Math.max(0, top - padding);
+  const w = Math.min(right + padding, game.width) - x, h = Math.min(bottom + padding, game.height) - y;
+  const tile = document.createElement("canvas");
+  tile.width = 204; tile.height = 160;
+  const ctx = tile.getContext("2d"), scale = Math.min(tile.width / w, tile.height / h);
+  ctx.fillStyle = "#141d30";
+  ctx.fillRect(0, 0, tile.width, tile.height);
+  const dest = [(tile.width - w * scale) / 2, (tile.height - h * scale) / 2, w * scale, h * scale];
+  ctx.drawImage(scene, x * scene.width / game.width, y * scene.height / game.height,
+    w * scene.width / game.width, h * scene.height / game.height, ...dest);
+  ctx.drawImage(game, x, y, w, h, ...dest);
+  return tile.toDataURL("image/png");
+}
+
+async function checkFullFigures(browser) {
+  const { HEROES } = await import("../brewmaster/characters.mjs");
+  for (const [width, height] of [[390, 844], [844, 390], [1280, 840]]) {
+    const mobile = width < 1000;
+    const ctx = await newContext(browser, { viewport: { width, height }, hasTouch: mobile, isMobile: mobile, deviceScaleFactor: mobile ? 3 : 1 });
+    try {
+      await ctx.addInitScript(watchCharacterDrawing);
+      const page = await ctx.newPage(), tiles = [];
+      await page.goto(url);
+      for (const hero of HEROES) {
+        await page.evaluate(id => {
+          document.getElementById("btn-home")?.click();
+          document.getElementById("btn-crew").click();
+          document.querySelector(`[data-hero="${id}"]`).click();
+          Object.assign(window.characterDrawing, { src: new URL(window.__BEAT_AND_SPEAK_ART__["sil-" + id], location.href).href,
+            source: null, box: null, compareOllie: id === "ollie", colorMatch: null });
+          document.getElementById("btn-start").click();
+        }, hero.id);
+        await page.waitForFunction(() => window.characterDrawing.box);
+        const samples = await page.evaluate(() => {
+          const dbg = window.__SOUNDCASTER_DEBUG__, state = dbg.getState(), probe = window.characterDrawing;
+          const wave = state.waves.find(w => !w.resolved);
+          const boxes = [probe.box];
+          dbg.step(0.016, wave.targetTimeSec);
+          dbg.slashLane(wave.correctLane);
+          for (let n = 1; n <= 24; n++) {
+            dbg.step(1 / 60, wave.targetTimeSec + n / 60);
+            boxes.push(probe.box);
+          }
+          const stage = document.getElementById("game-canvas");
+          return { id: state.heroId, boxes, source: probe.source, colors: probe.colorMatch, width: stage.width, height: stage.height };
+        });
+        const label = hero.name + " at " + width + "x" + height;
+        assert.equal(samples.id, hero.id, label);
+        const { bounds, crop } = samples.source;
+        const margin = Math.ceil(Math.max(samples.source.width, samples.source.height) / 128);
+        assert.ok(bounds[0] < bounds[2] && bounds[1] < bounds[3], label + " has an opaque figure");
+        assert.ok(crop[0] <= bounds[0] + margin && crop[1] <= bounds[1] + margin &&
+          crop[2] >= bounds[2] - margin && crop[3] >= bounds[3] - margin, label + " clips the source illustration");
+        for (const [x0, y0, x1, y1] of samples.boxes) {
+          assert.ok(x0 >= -1 && y0 >= -1 && x1 <= samples.width + 1 && y1 <= samples.height + 1,
+            `${label} draws outside the ${samples.width}x${samples.height} canvas: ${[x0, y0, x1, y1].join(",")}`);
+        }
+        if (hero.id === "ollie") assert.ok(samples.colors.total > 100 && samples.colors.matching / samples.colors.total > 0.98,
+          label + " must keep the original coat colours: " + JSON.stringify(samples.colors));
+        if (shotDir) tiles.push({ name: hero.name, image: await page.evaluate(captureCharacterTile) });
+      }
+      if (shotDir) {
+        const sheet = await ctx.newPage();
+        await sheet.setViewportSize({ width: 1130, height: 980 });
+        await sheet.setContent(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <style>*{box-sizing:border-box}body{margin:0;padding:24px;background:#eeeae1;color:#17233a;font:18px system-ui}
+          h1{font-size:25px;margin:0 0 16px}main{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+          figure{margin:0;background:#fff;border:1px solid #b6b1a8;border-radius:4px;overflow:hidden}
+          img{width:100%;display:block}figcaption{padding:5px 8px;font-weight:650}</style>
+          <h1>Personnages de Soundcaster · ${width} × ${height}</h1><main>${tiles.map(t =>
+            '<figure><img alt="" src="' + t.image + '"><figcaption>' + t.name + '</figcaption></figure>').join("")}</main>`);
+        await sheet.screenshot({ path: path.join(shotDir, `personnages-${width}x${height}.png`), fullPage: true, scale: "css" });
+      }
+    } finally { await ctx.close(); }
+  }
+  console.log("All 22 characters fit on the three canvas sizes while striking. Ollie's colours match the collection drawing.");
+}
+
 async function checkDisplayResolution(browser) {
-  for (const [width, height, density] of [[2560, 1440, 1], [390, 844, 3]]) {
-    const ctx = await newContext(browser, { viewport: { width, height }, deviceScaleFactor: density });
+  const { ROOMS } = await import("./rooms.mjs");
+  for (const [i, [id, room]] of Object.entries(ROOMS).entries()) {
+    const [width, height, density] = i % 2 === 0 ? [2560, 1440, 1] : [390, 844, 3];
+    const expectedFile = "/art/soundcaster/" + room.art + ".webp";
+    const ctx = await newContext(browser, { viewport: { width, height }, deviceScaleFactor: density,
+      isMobile: width === 390, hasTouch: width === 390 });
     try {
       await ctx.addInitScript(() => {
         window.paintedWorlds = [];
         const drawImage = CanvasRenderingContext2D.prototype.drawImage;
         CanvasRenderingContext2D.prototype.drawImage = function (img, ...args) {
           if (this.canvas.id === "bs-scenery") {
-            window.paintedWorlds.push([img.src.split("/").pop(), img.naturalWidth, img.naturalHeight]);
+            window.paintedWorlds.push([new URL(img.src).pathname, img.naturalWidth, img.naturalHeight]);
           }
           return drawImage.call(this, img, ...args);
         };
@@ -117,15 +268,30 @@ async function checkDisplayResolution(browser) {
       const page = await ctx.newPage();
       const artRequests = new Set();
       page.on("request", req => {
-        const file = new URL(req.url()).pathname.split("/").pop();
-        if (file.startsWith("world-")) artRequests.add(file);
+        const file = new URL(req.url()).pathname;
+        if (/^\/art\/soundcaster\/salle-[^/]+\.webp$/.test(file)) artRequests.add(file);
       });
       await page.goto(url);
-      assert.equal(artRequests.size, 0, "Opening the menu should fetch thumbnails only");
-      await page.click("#btn-start");
+      for (const [track, details] of Object.entries(ROOMS)) {
+        const button = page.locator(`[data-track="${track}"]`);
+        assert.equal(await button.locator("strong").textContent(), details.name);
+        assert.equal(await button.locator("img").evaluate(img => new URL(img.currentSrc || img.src).pathname), "/art/soundcaster/vignettes/" + details.art + ".webp");
+      }
+      await page.locator(`[data-track="${id}"]`).click();
+      assert.equal(artRequests.size, 0, "Browsing the rooms should fetch thumbnails only");
+      if (width === 390) await page.locator("#btn-start").tap();
+      else await page.locator("#btn-start").click();
       await waitForStage(page);
       await page.waitForFunction(() => window.paintedWorlds.length > 0);
-      assert.deepEqual([...artRequests], ["world-archives.webp"]);
+      assert.deepEqual([...artRequests], [expectedFile]);
+      assert.equal(await page.locator("#game-canvas").getAttribute("aria-label"), room.name);
+      if (shotDir) {
+        await page.evaluate(() => {
+          const dbg = window.__SOUNDCASTER_DEBUG__, wave = dbg.getState().waves.find(w => !w.resolved);
+          if (wave) dbg.step(0.016, wave.targetTimeSec - 0.32);
+        });
+        await snap(page, room.art + (width === 390 ? "-mobile" : "-desktop"));
+      }
       if (width === 390) {
         // Rotate the same run so the canvas and its touch hitboxes both resize.
         await page.setViewportSize({ width: 844, height: 390 });
@@ -141,23 +307,33 @@ async function checkDisplayResolution(browser) {
         return st.perfects;
       });
       assert.equal(hit, 1, "Tapping the displayed lane at the target time must count as a perfect hit");
-      if (width > 390) {
-        const worlds = ["archives", "studio", "rooftops", "observatory", "citadel"];
-        for (const [i, world] of worlds.entries()) {
-          await page.evaluate(palier => { window.__SOUNDCASTER_DEBUG__.getState().palier = palier; }, i + 1);
-          await page.waitForFunction(file => window.paintedWorlds.at(-1)?.[0] === file, "world-" + world + ".webp");
-          const painted = await page.evaluate(() => window.paintedWorlds.at(-1));
-          assert.deepEqual(painted.slice(1), [1672, 941], world + " must use the full-size source");
-        }
-        const paints = await page.evaluate(() => window.paintedWorlds.length);
-        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-        assert.equal(await page.evaluate(() => window.paintedWorlds.length), paints, "A static panorama must not repaint on every beat");
+      await page.click("#btn-pause");
+      const lighting = new Set();
+      for (const palier of [2, 3, 5, 6]) {
+        const previous = await page.evaluate(palier => {
+          window.__SOUNDCASTER_DEBUG__.getState().palier = palier;
+          return window.paintedWorlds.length;
+        }, palier);
+        await page.waitForFunction(count => window.paintedWorlds.length > count, previous);
+        const sample = await page.evaluate(() => {
+          const canvas = document.getElementById("bs-scenery"), ctx = canvas.getContext("2d");
+          return [0.30, 0.42, 0.54].flatMap(y =>
+            [...ctx.getImageData(Math.floor(canvas.width / 2), Math.floor(canvas.height * y), 1, 1).data]
+          );
+        });
+        lighting.add(sample.join(","));
       }
+      assert.ok(lighting.size > 1, room.name + " should change lighting as stages advance");
+      const paintings = await page.evaluate(() => window.paintedWorlds);
+      for (const image of paintings) assert.deepEqual(image, [expectedFile, 1672, 941], room.name + " remains on screen at every stage");
+      assert.deepEqual([...artRequests], [expectedFile], "Only the selected full-size painting is fetched");
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await page.evaluate(() => window.paintedWorlds.length), paintings.length, "A static panorama must not repaint on every beat");
     } finally {
       await ctx.close();
     }
   }
-  console.log("Native display resolution, rotation, touch mapping, five full-size panoramas and on-demand scenery verified.");
+  console.log("Four HD rooms, thumbnails on the menu, stage lighting, native display resolution, rotation and touch mapping verified.");
 }
 
 async function checkMusicPlayback(browser) {
@@ -284,6 +460,7 @@ async function run() {
 
   try {
     await checkDisplayResolution(browser);
+    await checkFullFigures(browser);
     const playsMp3 = await checkMusicPlayback(browser);
     if (playsMp3) await checkDelayedMusic(browser);
     // Test the launch flow, both themes, the stage and the collection.
@@ -300,7 +477,8 @@ async function run() {
       assert.equal(await page.locator("h1").innerText(), "Soundcaster");
       assert.equal(await page.locator("[data-track]").count(), 4, "All 4 powers must appear");
       assert.equal(await page.locator("[data-tempo]").count(), 0, "No obsolete level selector");
-      assert.equal(await page.locator("[data-hero]").count(), 12, "All 12 heroes must appear");
+      const { HEROES } = await import("../brewmaster/characters.mjs");
+      assert.deepEqual((await page.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero))).sort(), HEROES.map(hero => hero.id).sort());
       assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
       const firstSong = await page.locator("#bs-song-title").innerText();
       const rules = page.locator("#btn-rules");
@@ -471,7 +649,7 @@ async function run() {
       await ctx.close();
     }
 
-    // 2. Mobile 390x844 & 320x680: Lobby + Pouvoir Tonique + Touch Seals + Swipe
+    // Choose a character and play in the Salle des accents on a phone in either orientation.
     for (const vp of [{ width: 390, height: 844, tag: "390" }, { width: 320, height: 680, tag: "320" }, { width: 844, height: 390, tag: "landscape" }]) {
       const ctx = await newContext(browser, { viewport: { width: vp.width, height: vp.height }, hasTouch: true, isMobile: true });
       const page = await ctx.newPage();
@@ -482,6 +660,12 @@ async function run() {
       await page.goto(`${url}?track=stress-tap&hero=sora`, { waitUntil: "networkidle" });
       await checkNoOverflow(page, `Mobile ${vp.tag} Lobby`);
       await checkAllImagesLoaded(page, `Mobile ${vp.tag} Lobby`);
+      await page.locator("#btn-crew").tap();
+      const crew = page.getByRole("dialog", { name: "Choisis ton personnage" });
+      assert.equal(await crew.locator("[data-hero]").count(), 22);
+      await crew.locator('[data-hero="griff"]').scrollIntoViewIfNeeded();
+      await crew.locator('[data-hero="milo"]').tap();
+      assert.match(await page.locator(".bs-ready-face").getAttribute("src"), /milo-visage\.webp$/);
       await snap(page, `sc-lobby-${vp.tag}`);
       if (vp.width === 390) {
         const cta = await page.locator("#btn-start").boundingBox();
@@ -524,19 +708,31 @@ async function run() {
       const ctx = await newContext(browser, { viewport: { width: 1280, height: 800 } });
       const page = await ctx.newPage();
       const errors = [];
+      const external = [];
       page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
       page.on("console", (m) => { if (m.type() === "error") errors.push(`console.error: ${m.text()}`); });
 
-      await page.goto(pathToFileURL(standaloneFile).href, { waitUntil: "load" });
+      const offlineUrl = pathToFileURL(standaloneFile).href;
+      page.on("request", req => {
+        const address = req.url();
+        if (/^(https?|file):/.test(address) && address !== offlineUrl) external.push(address);
+      });
+      await page.goto(offlineUrl, { waitUntil: "load" });
       await checkAllImagesLoaded(page, "Standalone file:// Lobby");
       assert.equal(await page.locator(".bs-showcase-wings").count(), 0, "Standalone file:// must have ZERO wings by default!");
+      await page.click("#btn-crew");
+      assert.equal(await page.locator("[data-hero]").count(), 22);
+      await page.locator('[data-hero="ollie-chef"]').click();
+      const offlineFace = await page.locator(".bs-ready-face").getAttribute("src");
+      assert.ok(offlineFace.startsWith("data:image/webp;base64,"));
+      assert.ok(await page.evaluate(src => src === window.__BEAT_AND_SPEAK_ART__["face-ollie-chef"] && src !== window.__BEAT_AND_SPEAK_ART__["face-ollie"], offlineFace));
       await page.click("#btn-start");
       await waitForStage(page);
       await page.waitForFunction(playsMp3 => window.testSongs.some(el =>
         el.src.startsWith("data:audio/mpeg;base64,") &&
         (playsMp3 ? el.currentTime > 0.12 : window.__SOUNDCASTER_DEBUG__.getState().songTimeSec > 0.2)
       ), playsMp3, { timeout: 8000 });
-      assert.equal(await page.evaluate(() => Object.keys(window.__BEAT_AND_SPEAK_ART__ || {}).length), 40);
+      assert.ok(await page.evaluate(() => Object.values(window.__BEAT_AND_SPEAK_ART__).every(src => src.startsWith("data:image/webp;base64,"))));
       assert.equal(await page.evaluate(() => Object.keys(window.__BEAT_AND_SPEAK_VOICE_DATA__ || {}).length), 700);
       assert.equal(await page.evaluate(() => Object.keys(window.__BEAT_AND_SPEAK_STUDIO_SFX__ || {}).length), 13);
       await page.evaluate(() => {
@@ -550,6 +746,7 @@ async function run() {
         dbg.endRunNow();
       });
       assert.match(await page.locator("#bs-rewards").innerText(), /38 XP et 3 pièces d’or[\s\S]*10 XP et aucune pièce d’or/);
+      assert.deepEqual(external, [], "The standalone uses no external files or network");
       assert.deepEqual(errors, [], `Standalone file:// errors: ${errors.join(" | ")}`);
       await ctx.close();
     }

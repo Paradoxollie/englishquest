@@ -1,5 +1,6 @@
 "use strict";
 (() => {
+const COLLECTION_HEROES = [{"id":"maya","name":"Maya","roleFr":"Héroïne des Mots","accent":"#e11d48","ring":"#f6c332"},{"id":"sam","name":"Sam","roleFr":"Éclaireur du Savoir","accent":"#1e4ed8","ring":"#3ec6e8"},{"id":"juno","name":"Juno","roleFr":"Rebelle du Rythme","accent":"#9333ea","ring":"#f472b6"},{"id":"k7","name":"K7","roleFr":"Automate Arcade","accent":"#ea580c","ring":"#2dd4bf"},{"id":"basile","name":"Basile","roleFr":"Limier de Londres","accent":"#b45309","ring":"#facc15"},{"id":"alma","name":"Alma","roleFr":"Exploratrice d'Atlas","accent":"#0f766e","ring":"#fb7185"},{"id":"ollie","name":"Ollie","roleFr":"Mascotte du Port","accent":"#2563eb","ring":"#f6c332"},{"id":"brune","name":"Brune","roleFr":"Gardienne des Clés","accent":"#991b1b","ring":"#f59e0b"},{"id":"atlas","name":"Atlas","roleFr":"Gardien Polaire","accent":"#0284c7","ring":"#7dd3fc"},{"id":"zenith","name":"Zénith","roleFr":"Tisseuse d'Étoiles","accent":"#7e22ce","ring":"#34d399"},{"id":"rowan","name":"Rowan","roleFr":"Courrier du Ciel","accent":"#9a3412","ring":"#fbbf24"},{"id":"iona","name":"Iona","roleFr":"Coureuse des Brumes","accent":"#0d9488","ring":"#a7f3d0"},{"id":"silex","name":"Silex","roleFr":"Dragon d'Ambre","accent":"#c2410c","ring":"#fde047"},{"id":"leo","name":"Léo","roleFr":"Skateur des Quais","accent":"#1d4ed8","ring":"#facc15"},{"id":"toby","name":"Toby","roleFr":"Renard Messager","accent":"#c2410c","ring":"#fbbf24"},{"id":"ollie-chef","name":"Ollie Maître-Chef","roleFr":"Chef Étoilé","accent":"#b91c1c","ring":"#fde047"},{"id":"nora","name":"Nora","roleFr":"Apothicaire","accent":"#15803d","ring":"#86efac"},{"id":"milo","name":"Milo","roleFr":"Gardien des Lettres","accent":"#b45309","ring":"#fde047"},{"id":"yuki","name":"Yuki","roleFr":"Chouette des Archives","accent":"#475569","ring":"#fbbf24"},{"id":"sora","name":"Sora","roleFr":"Aviatrice des Toits","accent":"#dc2626","ring":"#e2e8f0"},{"id":"vega","name":"Vega","roleFr":"Capitaine Céleste","accent":"#1e3a8a","ring":"#fcd34d"},{"id":"griff","name":"Griff","roleFr":"Griffon Royal","accent":"#a16207","ring":"#fde68a"}];
 /* === ../../lib/profile/economy.ts === */
 /**
  * Économie unique d'English Quest.
@@ -154,16 +155,181 @@ const gamePerformance = {
 };
 
 
+/* === ../../lib/shop/ornament-anchors.ts === */
+const DEFAULT_ORNAMENT_ANCHOR = {
+    ratio: 0.72,
+    wingX: 50,
+    wingY: 42,
+    wingSize: 112,
+    auraX: 50,
+    auraY: 45,
+    auraSize: 108,
+    haloX: 50,
+    haloY: 2,
+    haloSize: 66,
+};
+const CHARACTER_ORNAMENT_ANCHORS = {
+    alma: {
+        ratio: 0.766,
+        wingX: 59, wingY: 41, wingSize: 108,
+        auraX: 56, auraY: 45, auraSize: 106,
+        haloX: 56, haloY: -3, haloSize: 60,
+    },
+    atlas: {
+        ratio: 0.667,
+        wingX: 50, wingY: 39, wingSize: 118,
+        auraX: 50, auraY: 44, auraSize: 110,
+        haloX: 48, haloY: -3, haloSize: 60,
+    },
+    basile: {
+        ratio: 0.789,
+        wingX: 53, wingY: 46, wingSize: 110,
+        auraX: 51, auraY: 47, auraSize: 106,
+        haloX: 50, haloY: -3, haloSize: 64,
+    },
+    brune: {
+        ratio: 0.667,
+        wingX: 52, wingY: 39, wingSize: 114,
+        auraX: 51, auraY: 45, auraSize: 108,
+        haloX: 52, haloY: -3, haloSize: 64,
+    },
+    griff: {
+        ratio: 1.168,
+        wingX: 52, wingY: 30, wingSize: 178,
+        auraX: 54, auraY: 43, auraSize: 162,
+        haloX: 60, haloY: -6, haloSize: 82,
+    },
+    iona: {
+        ratio: 0.667,
+        wingX: 49, wingY: 41, wingSize: 110,
+        auraX: 50, auraY: 46, auraSize: 106,
+        haloX: 47, haloY: 0, haloSize: 60,
+    },
+    juno: {
+        ratio: 0.667,
+        wingX: 45, wingY: 39, wingSize: 108,
+        auraX: 46, auraY: 45, auraSize: 106,
+        haloX: 45, haloY: -3, haloSize: 60,
+    },
+    k7: {
+        ratio: 0.93,
+        wingX: 49, wingY: 45, wingSize: 120,
+        auraX: 50, auraY: 47, auraSize: 114,
+        haloX: 50, haloY: -1, haloSize: 76,
+    },
+    leo: {
+        ratio: 0.732,
+        wingX: 52, wingY: 41, wingSize: 106,
+        auraX: 51, auraY: 46, auraSize: 104,
+        haloX: 51, haloY: -4, haloSize: 58,
+    },
+    maya: {
+        ratio: 0.763,
+        wingX: 48, wingY: 42, wingSize: 110,
+        auraX: 49, auraY: 47, auraSize: 106,
+        haloX: 48, haloY: -3, haloSize: 60,
+    },
+    milo: {
+        ratio: 0.912,
+        wingX: 60, wingY: 48, wingSize: 112,
+        auraX: 58, auraY: 50, auraSize: 108,
+        haloX: 61, haloY: 4, haloSize: 64,
+    },
+    nora: {
+        ratio: 0.559,
+        wingX: 49, wingY: 41, wingSize: 104,
+        auraX: 50, auraY: 46, auraSize: 102,
+        haloX: 49, haloY: -4, haloSize: 58,
+    },
+    "ollie-chef": {
+        ratio: 1.151,
+        wingX: 50, wingY: 36, wingSize: 176,
+        auraX: 55, auraY: 46, auraSize: 162,
+        haloX: 67, haloY: -7, haloSize: 78,
+    },
+    ollie: {
+        ratio: 1.196,
+        wingX: 48, wingY: 35, wingSize: 178,
+        auraX: 55, auraY: 46, auraSize: 164,
+        haloX: 73, haloY: -2, haloSize: 82,
+    },
+    rowan: {
+        ratio: 0.667,
+        wingX: 48, wingY: 42, wingSize: 112,
+        auraX: 50, auraY: 47, auraSize: 108,
+        haloX: 57, haloY: 3, haloSize: 60,
+    },
+    sam: {
+        ratio: 0.698,
+        wingX: 50, wingY: 39, wingSize: 112,
+        auraX: 50, auraY: 45, auraSize: 108,
+        haloX: 51, haloY: -2, haloSize: 60,
+    },
+    silex: {
+        ratio: 0.667,
+        wingX: 47, wingY: 41, wingSize: 120,
+        auraX: 48, auraY: 46, auraSize: 112,
+        haloX: 51, haloY: -3, haloSize: 62,
+    },
+    sora: {
+        ratio: 0.871,
+        wingX: 39, wingY: 47, wingSize: 106,
+        auraX: 40, auraY: 50, auraSize: 104,
+        haloX: 35, haloY: 3, haloSize: 62,
+    },
+    toby: {
+        ratio: 1.076,
+        wingX: 51, wingY: 37, wingSize: 172,
+        auraX: 56, auraY: 47, auraSize: 158,
+        haloX: 66, haloY: -4, haloSize: 78,
+    },
+    vega: {
+        ratio: 0.861,
+        wingX: 45, wingY: 44, wingSize: 112,
+        auraX: 45, auraY: 48, auraSize: 108,
+        haloX: 45, haloY: -3, haloSize: 64,
+    },
+    yuki: {
+        ratio: 0.754,
+        wingX: 56, wingY: 44, wingSize: 134,
+        auraX: 56, auraY: 48, auraSize: 120,
+        haloX: 58, haloY: -4, haloSize: 68,
+    },
+    zenith: {
+        ratio: 0.667,
+        wingX: 55, wingY: 43, wingSize: 120,
+        auraX: 54, auraY: 47, auraSize: 112,
+        haloX: 54, haloY: -2, haloSize: 62,
+    },
+};
+function characterSlugFromFace(face) {
+    return face?.match(/^\/art\/personnages\/([a-z0-9-]+)-visage\.webp/)?.[1] ?? null;
+}
+function getCharacterOrnamentAnchor(face) {
+    const slug = characterSlugFromFace(face);
+    return (slug && CHARACTER_ORNAMENT_ANCHORS[slug]) || DEFAULT_ORNAMENT_ANCHOR;
+}
+
+
+/* === rooms.mjs === */
+// The IDs also identify existing game records and classroom links.
+const ROOMS = {
+  "ed-beatbox": { name: "Studio des finales", art: "salle-finales", task: "La terminaison -ed", example: "worked", answer: "/t/" },
+  "stress-tap": { name: "Salle des accents", art: "salle-accents", task: "La syllabe accentuée", example: "banana", answer: "ba·NA·na" },
+  "silent-snipe": { name: "Cabine du silence", art: "salle-silence", task: "La lettre muette", example: "knight", answer: "k" },
+  "minimal-pairs": { name: "Galerie des échos", art: "salle-echos", task: "Deux sons proches", example: "ship / sheep", answer: "/ɪ/ ou /iː/" },
+};
+
+
 /* === characters.mjs === */
 /**
- * 12 Playable English Quest Heroes & Official Shop Ornament Anchors for Soundcaster.
+ * The English Quest cast plays Soundcaster with its own rhythm bonuses.
  *
  * IMPORTANT COLLECTION RULE (matching English Quest /recompenses & Brewmaster):
  * - Heroes NEVER wear wings or shop auras by default!
  * - Wings & Auras (`SHOP_ORNAMENTS`) are strictly displayed ONLY when the player owns them
  *   in their English Quest collection AND has chosen to equip one (`equippedOrnamentId`).
  */
-const STARTER_HERO_IDS = Object.freeze(["maya", "sam"]);
 const SHOP_ORNAMENTS = [
   {
     id: "ailes-plume-encre",
@@ -204,22 +370,7 @@ const SHOP_ORNAMENTS = [
 ];
 const SHOP_ORNAMENTS_BY_ID = Object.fromEntries(SHOP_ORNAMENTS.map((o) => [o.id, o]));
 
-// Exact anatomical anchors from lib/shop/ornament-anchors.ts
-const CHARACTER_ORNAMENT_ANCHORS = {
-  maya:   { ratio: 0.763, wingX: 48, wingY: 42, wingSize: 110, auraX: 49, auraY: 47, auraSize: 106 },
-  sam:    { ratio: 0.698, wingX: 50, wingY: 39, wingSize: 112, auraX: 50, auraY: 45, auraSize: 108 },
-  juno:   { ratio: 0.667, wingX: 45, wingY: 39, wingSize: 108, auraX: 46, auraY: 45, auraSize: 106 },
-  ollie:  { ratio: 1.196, wingX: 48, wingY: 35, wingSize: 178, auraX: 55, auraY: 46, auraSize: 164 },
-  k7:     { ratio: 0.930, wingX: 49, wingY: 45, wingSize: 120, auraX: 50, auraY: 47, auraSize: 114 },
-  atlas:  { ratio: 0.667, wingX: 50, wingY: 39, wingSize: 118, auraX: 50, auraY: 44, auraSize: 110 },
-  zenith: { ratio: 0.667, wingX: 55, wingY: 43, wingSize: 120, auraX: 54, auraY: 47, auraSize: 112 },
-  nora:   { ratio: 0.559, wingX: 49, wingY: 41, wingSize: 104, auraX: 50, auraY: 46, auraSize: 102 },
-  sora:   { ratio: 0.871, wingX: 39, wingY: 47, wingSize: 106, auraX: 40, auraY: 50, auraSize: 104 },
-  vega:   { ratio: 0.861, wingX: 45, wingY: 44, wingSize: 112, auraX: 45, auraY: 48, auraSize: 108 },
-  yuki:   { ratio: 0.754, wingX: 56, wingY: 44, wingSize: 134, auraX: 56, auraY: 48, auraSize: 120 },
-  griff:  { ratio: 1.168, wingX: 52, wingY: 30, wingSize: 178, auraX: 54, auraY: 43, auraSize: 162 },
-};
-const HEROES = [
+const ORIGINAL_HEROES = [
   {
     id: "maya",
     name: "Maya",
@@ -428,7 +579,19 @@ const HEROES = [
     scoreMult: 1.0,
   },
 ];
-const HEROES_BY_ID = Object.fromEntries(HEROES.map((h) => [h.id, h]));
+
+// Share the established bonuses so every character can enter the same rankings.
+const originals = Object.fromEntries(ORIGINAL_HEROES.map(hero => [hero.id, hero]));
+const sharedBonus = {
+  basile: "k7", alma: "sam", brune: "griff", rowan: "sora", iona: "yuki",
+  silex: "vega", leo: "juno", toby: "sam", "ollie-chef": "ollie", milo: "atlas",
+};
+const HEROES = COLLECTION_HEROES.map(({ id, name, roleFr, accent, ring }) => {
+  if (Object.hasOwn(originals, id)) return originals[id];
+  const bonus = originals[sharedBonus[id] ?? "k7"];
+  return { ...bonus, id, name, roleFr, saberLeft: accent, saberRight: ring, aura: accent };
+});
+const HEROES_BY_ID = Object.fromEntries(HEROES.map(hero => [hero.id, hero]));
 const DEFAULT_HERO_ID = "maya";
 
 
@@ -444,10 +607,10 @@ const DEFAULT_HERO_ID = "maya";
 const TRACKS = [
   {
     id: "ed-beatbox",
-    nameFr: "Échos du passé",
+    nameFr: ROOMS["ed-beatbox"].name,
     badgeFr: "180 verbes · 3 sceaux",
     lanes: 3,
-    subtitleFr: "Écoute le prétérit et lance ton pouvoir d'encre sur sa vraie fin sonore : /t/, /d/ ou /ɪd/ !",
+    subtitleFr: "Écoute le verbe au prétérit et touche le son que tu entends à la fin.",
     ruleSummaryFr: [
       { label: "/t/", detail: "Après un son sourd sans vibration (p, k, f, s, sh, ch, x) : worked, watched, laughed." },
       { label: "/d/", detail: "Après un son voisé qui vibre ou une voyelle (l, n, m, v, r, z, g, voyelle) : played, lived, called." },
@@ -459,7 +622,7 @@ const TRACKS = [
   },
   {
     id: "stress-tap",
-    nameFr: "Pouvoir Tonique",
+    nameFr: ROOMS["stress-tap"].name,
     badgeFr: "204 mots · 2-4 syllabes",
     lanes: 4,
     subtitleFr: "Repère à l'oreille la syllabe accentuée et brise son sceau sur le temps fort.",
@@ -474,7 +637,7 @@ const TRACKS = [
   },
   {
     id: "silent-snipe",
-    nameFr: "Lettres Fantômes",
+    nameFr: ROOMS["silent-snipe"].name,
     badgeFr: "120 mots · Lettres muettes",
     lanes: 4,
     subtitleFr: "Écoute le mot et dissipe la lettre muette cachée avant le Cercle d'Incantation.",
@@ -489,7 +652,7 @@ const TRACKS = [
   },
   {
     id: "minimal-pairs",
-    nameFr: "Duel des Sosies",
+    nameFr: ROOMS["minimal-pairs"].name,
     badgeFr: "105 paires · 2 sceaux",
     lanes: 2,
     subtitleFr: "Distingue les mots jumeaux à l'oreille (ou via le grimoire IPA sans casque).",
@@ -2019,12 +2182,12 @@ const PERFECT_WINDOW_SEC = 0.115; // +/- 115 ms
 const GOOD_WINDOW_SEC = 0.230;    // +/- 230 ms
 const MISS_PAST_SEC = 0.270;      // Past Invocation Circle -> missed
 const SPEED_STAGES = [
-  { id: 1, name: "ARCHIVES ROYALES", worldKey: "world-archives", powerKey: "power-plume", primary: "#38bdf8", secondary: "#f59e0b", bgTint: "#131c36" },
-  { id: 2, name: "STUDIO MINUIT", worldKey: "world-studio", powerKey: "power-copper", primary: "#c084fc", secondary: "#38bdf8", bgTint: "#1e1538" },
-  { id: 3, name: "TOITS SOUS L'ORAGE", worldKey: "world-rooftops", powerKey: "power-electric", primary: "#f59e0b", secondary: "#ec4899", bgTint: "#1c1836" },
-  { id: 4, name: "OBSERVATOIRE BORÉAL", worldKey: "world-observatory", powerKey: "power-aurora", primary: "#10b981", secondary: "#38bdf8", bgTint: "#0e2634" },
-  { id: 5, name: "CITADELLE · TEMPÊTE", worldKey: "world-citadel", powerKey: "power-phoenix", primary: "#fb923c", secondary: "#facc15", bgTint: "#2b1624" },
-  { id: 6, name: "SURCHARGE ASTRALE !", worldKey: "world-citadel", powerKey: "power-astral", primary: "#f43f5e", secondary: "#fde047", bgTint: "#2d1024" },
+  { id: 1, name: "OUVERTURE", primary: "#38bdf8", secondary: "#f59e0b", bgTint: "#131c36" },
+  { id: 2, name: "EN CADENCE", primary: "#c084fc", secondary: "#38bdf8", bgTint: "#1e1538" },
+  { id: 3, name: "CRESCENDO", primary: "#f59e0b", secondary: "#ec4899", bgTint: "#1c1836" },
+  { id: 4, name: "VIVACE", primary: "#10b981", secondary: "#38bdf8", bgTint: "#0e2634" },
+  { id: 5, name: "FORTISSIMO", primary: "#fb923c", secondary: "#facc15", bgTint: "#2b1624" },
+  { id: 6, name: "GRAND FINAL", primary: "#f43f5e", secondary: "#fde047", bgTint: "#2d1024" },
 ];
 function createSeededRng(seed = Date.now()) {
   let s = (Number(seed) >>> 0) || 987654321;
@@ -3036,11 +3199,13 @@ function replaySoundcaster(input) {
  * 60 FPS Canvas 2D "English Quest Comic-Ink & Arcane Powers" Renderer V4 for Soundcaster.
  *
  * Zero Beat Saber clone tropes (no lightsabers, no laser bar, no synth cubes):
- *   - Travels across 5 official English Quest comic-book Worlds (Archives, Studio, Rooftops, Observatory, Citadel)
+ *   - Paints the chosen Soundcaster room behind the rhythm lanes.
  *   - Renders official Season 2 Magical Wings & Auras behind your Hero (flapping/rotating at 60 FPS!)
  *   - Astral Ink Bridge & Runic Invocation Circle ("Le Cercle d'Incantation")
  *   - Comic-Ink Runic Medallions / Grimoire Seals shattered by Superhero Ink-Power Bolts!
  */
+
+
 
 
 
@@ -3076,10 +3241,8 @@ function drawStarCrest(ctx, cx, cy, r) {
 
 function computeOpaqueBounds(img) {
   try {
-    const maxDim = 128;
-    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
-    const w = Math.max(1, Math.round(img.naturalWidth * scale));
-    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
     const off = document.createElement("canvas");
     off.width = w;
     off.height = h;
@@ -3093,7 +3256,7 @@ function computeOpaqueBounds(img) {
     let found = false;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
-        if (data[(y * w + x) * 4 + 3] > 24) {
+        if (data[(y * w + x) * 4 + 3] > 0) {
           if (x < minX) minX = x;
           if (x > maxX) maxX = x;
           if (y < minY) minY = y;
@@ -3104,10 +3267,10 @@ function computeOpaqueBounds(img) {
     }
     if (!found) return null;
     return {
-      sx: Math.max(0, Math.floor(minX / scale)),
-      sy: Math.max(0, Math.floor(minY / scale)),
-      sw: Math.min(img.naturalWidth, Math.ceil((maxX - minX + 1) / scale)),
-      sh: Math.min(img.naturalHeight, Math.ceil((maxY - minY + 1) / scale)),
+      sx: minX,
+      sy: minY,
+      sw: maxX - minX + 1,
+      sh: maxY - minY + 1,
     };
   } catch {
     return null;
@@ -3177,10 +3340,10 @@ function createBeatRenderer(canvas, scenery, artMap) {
     return entry;
   }
 
-  function preload(heroId, equippedOrnamentId = null) {
+  function preload({ heroId, equippedOrnamentId, trackId }) {
     const orn = equippedOrnamentId ? SHOP_ORNAMENTS_BY_ID[equippedOrnamentId] : null;
     return Promise.all([
-      getImg("world-archives")?.loaded,
+      getImg(ROOMS[trackId].art)?.loaded,
       orn ? getImg(orn.artKey)?.loaded : null,
       getImg(`sil-${heroId}`)?.loaded,
     ]);
@@ -3211,8 +3374,8 @@ function createBeatRenderer(canvas, scenery, artMap) {
     return { x, y, halfW, scale, t, span };
   }
 
-  function paintScenery(m, stage, theme) {
-    const entry = getImg(stage.worldKey);
+  function paintScenery(m, stage, theme, trackId) {
+    const entry = getImg(ROOMS[trackId].art);
     const img = entry?.ready ? entry.img : null;
     if (!img && paintedImage && entry && !entry.failed) return;
     if (paintedStage === stage && paintedTheme === theme && paintedImage === img) return;
@@ -3777,9 +3940,13 @@ function createBeatRenderer(canvas, scenery, artMap) {
     smoothHeroOffset += (targetOffset - smoothHeroOffset) * Math.min(1, dt * 18);
 
     const hx = m.vx + smoothHeroOffset;
-    const heroH = m.compact ? m.h * 0.26 : m.h * 0.285;
-    const baseFootY = m.h - 3;
-    const bob = reduceMotion ? 0 : Math.sin(state.beatPhase * Math.PI) * 3.2;
+    const sil = getImg(`sil-${hero.id}`);
+    const crop = sil?.ready ? (sil.crop || { sx: 0, sy: 0, sw: sil.img.naturalWidth, sh: sil.img.naturalHeight }) : null;
+    const bodyRatio = crop ? crop.sw / crop.sh : 1;
+    const heroH = Math.min(m.h * (m.compact ? 0.26 : 0.285), m.w * 0.45 / bodyRatio);
+    const heroW = heroH * bodyRatio;
+    const baseFootY = m.h - Math.max(14, Math.min(24, m.h * 0.045));
+    const bob = reduceMotion ? 0 : -Math.abs(Math.sin(state.beatPhase * Math.PI)) * 3.2;
     const handY = baseFootY - heroH * 0.52 + bob;
 
     // Glowing Comic-Ink Power Circle beneath Hero's feet
@@ -3808,10 +3975,9 @@ function createBeatRenderer(canvas, scenery, artMap) {
       if (ornEntry?.ready) {
         const anchor = CHARACTER_ORNAMENT_ANCHORS[state.heroId] || CHARACTER_ORNAMENT_ANCHORS.maya;
         const isAura = equippedOrn.kind === "aura";
-        const silW = heroH * (anchor.ratio || 0.72);
-        const silLeft = hx - silW / 2;
+        const silLeft = hx - heroW / 2;
         const silTop = baseFootY - heroH + bob;
-        const cx = silLeft + silW * ((isAura ? anchor.auraX : anchor.wingX) / 100);
+        const cx = silLeft + heroW * ((isAura ? anchor.auraX : anchor.wingX) / 100);
         const cy = silTop + heroH * ((isAura ? anchor.auraY : anchor.wingY) / 100);
         const ornSize = heroH * ((isAura ? anchor.auraSize : anchor.wingSize) / 100);
 
@@ -3857,26 +4023,18 @@ function createBeatRenderer(canvas, scenery, artMap) {
       ctx.restore();
     }
 
-    // Illustrated Hero Silhouette in Foreground
-    const sil = getImg(`sil-${state.heroId}`);
-    if (sil?.ready) {
-      const img = sil.img;
-      const crop = sil.crop || { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
-      const drawH = heroH;
-      const drawW = (crop.sw / crop.sh) * drawH;
-      ctx.save();
+    if (crop) {
       ctx.drawImage(
-        img,
+        sil.img,
         crop.sx,
         crop.sy,
         crop.sw,
         crop.sh,
-        hx - drawW / 2,
-        baseFootY - drawH + bob,
-        drawW,
-        drawH
+        hx - heroW / 2,
+        baseFootY - heroH + bob,
+        heroW,
+        heroH
       );
-      ctx.restore();
     }
 
     return { hx, handY };
@@ -3933,7 +4091,7 @@ function createBeatRenderer(canvas, scenery, artMap) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = stage.primary;
-      ctx.fillText(stage.name, 91, 23, 148);
+      ctx.fillText(ROOMS[state.trackId].name, 91, 23, 148);
       ctx.restore();
     }
 
@@ -3970,7 +4128,7 @@ function createBeatRenderer(canvas, scenery, artMap) {
     if (screenDensity !== (window.devicePixelRatio || 1)) resize(cssWidth, cssHeight);
     const m = getMetrics(logicalW, logicalH);
     const stage = getStageForPalier(state.palier || 1);
-    paintScenery(m, stage, theme);
+    paintScenery(m, stage, theme, state.trackId);
 
     ctx.clearRect(0, 0, logicalW, logicalH);
     ctx.save();
@@ -4028,12 +4186,12 @@ function createBeatRenderer(canvas, scenery, artMap) {
 
 /* === main.mjs === */
 /**
- * UI Controller, Input Manager & 60 FPS Loop V5 for Soundcaster (Les Pouvoirs de l'Écho).
- * - 100% English Quest Lore: Superhero Ink Powers, 5 Atlas Worlds, and strict Shop Ornament ownership
+ * UI, inputs and animation loop for Soundcaster and its four listening rooms.
  * - 4 Complete Multi-Genre Studio Songs (Pop-Rock, Techno/Electro, Rap/Trap, Pop-Funk — ZERO choirs!) + 700 Breeze HD Voices
  * - Relentless Monotonic Survival (never slows down on error; builds to Palier 5+ Citadel Tempest!)
  * - Zero emojis, Light & Dark themes, responsive from 320px to 1280px+
  */
+
 
 
 
@@ -4061,12 +4219,6 @@ function artUrl(key) {
 }
 
 const MUSIC_ORDER = MUSIC_MODES.map((m) => m.id);
-const POWER_PREVIEWS = {
-  "ed-beatbox": { art: "thumb-archives", task: "La terminaison -ed", example: "worked", answer: "/t/" },
-  "stress-tap": { art: "thumb-studio", task: "La syllabe accentuée", example: "banana", answer: "ba·NA·na" },
-  "silent-snipe": { art: "thumb-observatory", task: "La lettre muette", example: "knight", answer: "k" },
-  "minimal-pairs": { art: "thumb-rooftops", task: "Deux sons proches", example: "ship / sheep", answer: "/ɪ/ ou /iː/" },
-};
 
 function songCaption() {
   const song = SONG_META[getSelectedSongId()];
@@ -4119,7 +4271,7 @@ function loadProfile(storageScope = "") {
       ...parsed,
       theme: siteTheme() || (parsed.theme === "dark" ? "dark" : "light"),
       trackId: TRACKS_BY_ID[parsed.trackId] ? parsed.trackId : fallback.trackId,
-      heroId: HEROES_BY_ID[parsed.heroId] ? parsed.heroId : fallback.heroId,
+      heroId: Object.hasOwn(HEROES_BY_ID, parsed.heroId) ? parsed.heroId : fallback.heroId,
       equippedOrnamentId:
         typeof parsed.equippedOrnamentId === "string" && SHOP_ORNAMENTS_BY_ID[parsed.equippedOrnamentId]
           ? parsed.equippedOrnamentId
@@ -4195,7 +4347,7 @@ function parseUrlParams() {
   const track = params.get("track") || params.get("piste");
   if (track && TRACKS_BY_ID[track]) out.trackId = track;
   const hero = params.get("hero");
-  if (hero && HEROES_BY_ID[hero]) out.heroId = hero;
+  if (hero && Object.hasOwn(HEROES_BY_ID, hero)) out.heroId = hero;
   if (params.get("silent") === "1") out.silentMode = true;
   return out;
 }
@@ -4231,7 +4383,6 @@ function mountApp(rootEl) {
   let collection = {
     mode: "guest",
     storageScope: "",
-    heroIds: null,
     ownedOrnaments: [],
   };
 
@@ -4288,14 +4439,6 @@ function mountApp(rootEl) {
     return id;
   }
 
-  function getAvailableHeroes() {
-    if (Array.isArray(collection.heroIds) && collection.heroIds.length > 0) {
-      const filtered = HEROES.filter((h) => collection.heroIds.includes(h.id));
-      if (filtered.length > 0) return filtered;
-    }
-    return HEROES;
-  }
-
   function applyCollectionConfig(cfg = {}) {
     if (!cfg || typeof cfg !== "object") return;
     const newScope = cfg.storageScope !== collection.storageScope;
@@ -4310,15 +4453,8 @@ function mountApp(rootEl) {
     if (typeof cfg.mode === "string") {
       collection.mode = cfg.mode;
     }
-    if (Array.isArray(cfg.heroIds)) {
-      const validHeroes = cfg.heroIds.filter((id) => Boolean(HEROES_BY_ID[id]));
-      collection.heroIds = validHeroes.length > 0 ? validHeroes : null;
-      if (collection.heroIds && !collection.heroIds.includes(profile.heroId)) {
-        profile.heroId = collection.heroIds[0];
-      }
-      if (newScope && cfg.equippedHero && collection.heroIds?.includes(cfg.equippedHero) &&
-          !profile.bestWordsByTrack?.[profile.trackId] && !profile.runsPlayed) profile.heroId = cfg.equippedHero;
-    }
+    if (newScope && Object.hasOwn(HEROES_BY_ID, cfg.equippedHero) && !urlCfg.heroId &&
+        !profile.customHero && !profile.runsPlayed) profile.heroId = cfg.equippedHero;
     if (Array.isArray(cfg.ownedOrnaments)) {
       collection.ownedOrnaments = cfg.ownedOrnaments.filter((id) => Boolean(SHOP_ORNAMENTS_BY_ID[id]));
     } else {
@@ -4337,7 +4473,7 @@ function mountApp(rootEl) {
     if (state) {
       state.equippedOrnamentId = getActiveOrnamentId();
       if (renderer && state.equippedOrnamentId) {
-        renderer.preload(state.heroId, state.equippedOrnamentId);
+        renderer.preload(state);
       }
     }
     persistProfile();
@@ -4440,7 +4576,7 @@ function mountApp(rootEl) {
 
   function renderModals() {
     const track = TRACKS_BY_ID[profile.trackId];
-    const sample = POWER_PREVIEWS[track.id];
+    const sample = ROOMS[track.id];
     const credits = Object.values(SONG_META).map((song) =>
       `<li><a href="${esc(song.url)}" target="_blank" rel="noopener noreferrer">${esc(song.title)}</a> · ${esc(song.artist)}</li>`
     ).join("");
@@ -4476,7 +4612,7 @@ function mountApp(rootEl) {
       <label class="bs-switch-row"><input type="checkbox" id="opt-voice-auto" ${profile.voiceAuto ? "checked" : ""}>
         Prononcer les mots à l’approche du cercle</label>
       <label class="bs-switch-row"><input type="checkbox" id="opt-silent" ${profile.silentMode ? "checked" : ""}>
-        Afficher la prononciation et le sens dans le Duel des Sosies</label>`);
+        Afficher la prononciation et le sens dans la Galerie des échos</label>`);
     return (screen === "lobby" ? rules : "") + options;
   }
 
@@ -4484,10 +4620,10 @@ function mountApp(rootEl) {
     const ornaments = collection.ownedOrnaments.map((id) => SHOP_ORNAMENTS_BY_ID[id]).filter(Boolean);
     return dialog("crew", "Choisis ton personnage", `
       <p><strong>${esc(hero.name)} · ${esc(hero.perkName)}</strong><br>${esc(hero.perkDescFr)}</p>
-      <div class="bs-hero-grid">${getAvailableHeroes().map((h) => `
+      <div class="bs-hero-grid">${HEROES.map((h) => `
         <button type="button" class="launch-choice bs-hero-chip" data-hero="${h.id}"
           aria-pressed="${h.id === hero.id}" title="${esc(h.perkDescFr)}">
-          <img src="${esc(artUrl(`face-${h.id}`))}" alt=""><strong>${esc(h.name)}</strong>
+          <img loading="lazy" decoding="async" width="72" height="72" src="${esc(artUrl(`face-${h.id}`))}" alt=""><strong>${esc(h.name)}</strong>
         </button>`).join("")}</div>
       ${ornaments.length ? `<fieldset class="launch-field bs-ornament-block"><legend>Ornement pour Soundcaster</legend>
         <div class="bs-ornament-row">
@@ -4516,6 +4652,7 @@ function mountApp(rootEl) {
 
   function renderLobby() {
     const hero = HEROES_BY_ID[profile.heroId];
+    const playingAsOllie = hero.id === "ollie" || hero.id === "ollie-chef";
     const track = TRACKS_BY_ID[profile.trackId];
     const best = profile.bestScoreByTrack[track.id] || 0;
     const ornament = SHOP_ORNAMENTS_BY_ID[getActiveOrnamentId()];
@@ -4527,10 +4664,11 @@ function mountApp(rootEl) {
           <div class="launch-cover">
             <div class="launch-cover-copy">
               <h1 class="eq-game-title">Soundcaster</h1>
-              <p class="eq-game-sub"><b>Prononciation</b> <span>· Les Pouvoirs de l’Écho</span></p>
+              <p class="eq-game-sub"><b>Prononciation</b> <span>· Les salles de l’écho</span></p>
             </div>
-            <div class="eq-game-head-vignette" aria-hidden="true">
+            <div class="eq-game-head-vignette${playingAsOllie ? " bs-ollie-cover" : ""}" aria-hidden="true">
               <img class="bs-cover-world" src="${esc(artUrl("cover-studio"))}" alt="">
+              ${playingAsOllie ? "" : `<img class="bs-cover-mascot" src="${esc(artUrl("sil-ollie"))}" alt="">`}
               ${ornament ? `<img class="bs-showcase-wings" src="${esc(artUrl(ornament.artKey))}" alt="">` : ""}
               <img class="bs-cover-hero" src="${esc(artUrl(`sil-${hero.id}`))}" alt="">
             </div>
@@ -4541,11 +4679,11 @@ function mountApp(rootEl) {
             <div class="launch-intro"><h2>But du jeu</h2>
               <p>Écoute le mot anglais. Touche la bonne réponse quand son sceau atteint le cercle.</p>
             </div>
-            <fieldset class="launch-field"><legend>Choisis ton pouvoir</legend>
+            <fieldset class="launch-field"><legend>Choisis ta salle</legend>
               <div class="bs-track-grid">${TRACKS.map((t) => {
-                const info = POWER_PREVIEWS[t.id];
+                const info = ROOMS[t.id];
                 return `<button type="button" class="launch-choice bs-track-card" data-track="${t.id}" aria-pressed="${track.id === t.id}">
-                  <img class="launch-choice-image" src="${esc(artUrl(info.art))}" alt="">
+                  <img class="launch-choice-image" src="${esc(artUrl(`thumb-${info.art}`))}" alt="">
                   <span class="launch-choice-copy"><strong>${esc(t.nameFr)}</strong><small>${esc(info.task)}</small></span>
                 </button>`;
               }).join("")}</div>
@@ -4565,7 +4703,7 @@ function mountApp(rootEl) {
               <div><small>Musique</small><strong id="bs-song-title">${esc(song?.title || "Voix seule")}</strong><span id="bs-song-caption">${esc(songCaption())}</span></div>
               <button type="button" id="btn-options" aria-haspopup="dialog" aria-label="Changer la musique et régler le son">Changer</button>
             </div>
-            ${best ? `<p class="launch-note bs-track-rec">Record pour ce pouvoir · ${best} points</p>` : ""}
+            ${best ? `<p class="launch-note bs-track-rec">Record dans cette salle · ${best} points</p>` : ""}
             <button type="button" class="launch-play" id="btn-start">Jouer</button>
           </section>
         </section>
@@ -4573,18 +4711,19 @@ function mountApp(rootEl) {
 
     bindCommonEvents();
     rootEl.querySelectorAll("[data-track]").forEach((button) => {
-      button.addEventListener("click", () => {
+      button.addEventListener("click", (event) => {
         profile.trackId = button.dataset.track;
         playSfx("click");
         persistProfile();
         renderLobby();
-        rootEl.querySelector(`[data-track="${profile.trackId}"]`).focus({ preventScroll: true });
+        if (event.detail === 0) rootEl.querySelector(`[data-track="${profile.trackId}"]`).focus({ preventScroll: true });
       });
     });
     rootEl.querySelectorAll("[data-hero], [data-ornament]").forEach((button) => {
       button.addEventListener("click", () => {
         if (button.dataset.hero) {
           profile.heroId = button.dataset.hero;
+          profile.customHero = true;
         } else {
           const id = button.dataset.ornament;
           profile.equippedOrnamentId = collection.ownedOrnaments.includes(id) ? id : null;
@@ -4632,7 +4771,7 @@ function mountApp(rootEl) {
 
         <div class="bs-stage-wrap" id="bs-stage-wrap">
           <canvas id="bs-scenery" class="bs-scenery" aria-hidden="true"></canvas>
-          <canvas id="game-canvas" class="bs-canvas" aria-label="Pont d'Éther Soundcaster"></canvas>
+          <canvas id="game-canvas" class="bs-canvas" aria-label="${esc(track.nameFr)}"></canvas>
           <dialog class="bs-pause-overlay" id="bs-pause-overlay" aria-labelledby="bs-pause-title" hidden>
             <div class="bs-pause-card">
               <h2 id="bs-pause-title">Pause</h2>
@@ -4941,7 +5080,7 @@ function mountApp(rootEl) {
 
           ${embedded ? `<p class="bs-summary-sub" id="bs-rewards" role="status">${!receipt ?
             (collection.mode === "account" ? "Enregistrement de la partie…" : "") :
-            receipt.state === "saved" ? `<strong>${rewardLabel(receipt.rewards)} crédités</strong> · Record pour ce pouvoir : ${Number(receipt.personalBest)} points` :
+            receipt.state === "saved" ? `<strong>${rewardLabel(receipt.rewards)} crédités</strong> · Record dans cette salle · ${Number(receipt.personalBest)} points` :
             receipt.state === "error" ? `${esc(receipt.error)} ${receipt.retryable ? '<button id="bs-retry" type="button" class="bs-chip-btn">Réessayer</button>' : ""}` :
             receipt.state === "classroom" ? "Les réponses ont été transmises à la classe." :
             "Avec un compte, tes prochaines parties pourront te rapporter de l’XP et de l’or."}</p>` :
@@ -4951,7 +5090,7 @@ function mountApp(rootEl) {
           <div class="bs-summary-actions">
             <button type="button" class="bs-btn-primary" id="btn-replay">${svgIcon("play")}<span>Rejouer</span></button>
             <button type="button" class="bs-chip-btn" id="btn-back-lobby">Retour au menu</button>
-            ${embedded && collection.mode !== "classroom" ? `<a class="bs-chip-btn" id="bs-ranking" href="/leaderboard?game=soundcaster&amp;mode=${esc(state.trackId)}" target="_top">Classement de ce pouvoir</a>` : ""}
+            ${embedded && collection.mode !== "classroom" ? `<a class="bs-chip-btn" id="bs-ranking" href="/leaderboard?game=soundcaster&amp;mode=${esc(state.trackId)}" target="_top">Classement de cette salle</a>` : ""}
           </div>
         </section>
 
@@ -5177,7 +5316,7 @@ function mountApp(rootEl) {
     // Start the soundtrack during the player's click, including on mobile Safari.
     // The bridge and controls already work while the illustrations decode.
     startBeatClock();
-    renderer.preload(state.heroId, state.equippedOrnamentId);
+    renderer.preload(state);
     preloadUpcomingWords();
     lastFrameMs = performance.now();
     const tick = (nowMs) => {
@@ -5215,7 +5354,7 @@ function mountApp(rootEl) {
     if (data.type === "configure") {
       const startForClass = !readyForSite && data.mode === "classroom";
       applyCollectionConfig(data);
-      readyForSite = data.mode !== "account" || Boolean(data.heroIds?.length);
+      readyForSite = true;
       if (screen === "lobby") renderLobby();
       postSite("configured");
       if (startForClass && screen === "lobby") startRun();

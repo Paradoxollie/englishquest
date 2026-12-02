@@ -2,7 +2,7 @@
  * 60 FPS Canvas 2D "English Quest Comic-Ink & Arcane Powers" Renderer V4 for Soundcaster.
  *
  * Zero Beat Saber clone tropes (no lightsabers, no laser bar, no synth cubes):
- *   - Travels across 5 official English Quest comic-book Worlds (Archives, Studio, Rooftops, Observatory, Citadel)
+ *   - Paints the chosen Soundcaster room behind the rhythm lanes.
  *   - Renders official Season 2 Magical Wings & Auras behind your Hero (flapping/rotating at 60 FPS!)
  *   - Astral Ink Bridge & Runic Invocation Circle ("Le Cercle d'Incantation")
  *   - Comic-Ink Runic Medallions / Grimoire Seals shattered by Superhero Ink-Power Bolts!
@@ -10,13 +10,14 @@
 
 import { getEqBands, isMuted } from "./audio.mjs";
 import {
-  CHARACTER_ORNAMENT_ANCHORS,
   DEFAULT_HERO_ID,
   HEROES_BY_ID,
   SHOP_ORNAMENTS_BY_ID,
 } from "./characters.mjs";
 import { getActiveWave, getStageForPalier, PERFECT_WINDOW_SEC } from "./engine.mjs";
 import { TRACKS_BY_ID } from "./phonology-bank.mjs";
+import { ROOMS } from "./rooms.mjs";
+import { CHARACTER_ORNAMENT_ANCHORS } from "../../lib/shop/ornament-anchors.ts";
 
 const INK = "#0b1020";
 const SHARED_IMAGES = new Map();
@@ -49,10 +50,8 @@ function drawStarCrest(ctx, cx, cy, r) {
 
 function computeOpaqueBounds(img) {
   try {
-    const maxDim = 128;
-    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
-    const w = Math.max(1, Math.round(img.naturalWidth * scale));
-    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
     const off = document.createElement("canvas");
     off.width = w;
     off.height = h;
@@ -66,7 +65,7 @@ function computeOpaqueBounds(img) {
     let found = false;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
-        if (data[(y * w + x) * 4 + 3] > 24) {
+        if (data[(y * w + x) * 4 + 3] > 0) {
           if (x < minX) minX = x;
           if (x > maxX) maxX = x;
           if (y < minY) minY = y;
@@ -77,10 +76,10 @@ function computeOpaqueBounds(img) {
     }
     if (!found) return null;
     return {
-      sx: Math.max(0, Math.floor(minX / scale)),
-      sy: Math.max(0, Math.floor(minY / scale)),
-      sw: Math.min(img.naturalWidth, Math.ceil((maxX - minX + 1) / scale)),
-      sh: Math.min(img.naturalHeight, Math.ceil((maxY - minY + 1) / scale)),
+      sx: minX,
+      sy: minY,
+      sw: maxX - minX + 1,
+      sh: maxY - minY + 1,
     };
   } catch {
     return null;
@@ -151,10 +150,10 @@ export function createBeatRenderer(canvas, scenery, artMap) {
     return entry;
   }
 
-  function preload(heroId, equippedOrnamentId = null) {
+  function preload({ heroId, equippedOrnamentId, trackId }) {
     const orn = equippedOrnamentId ? SHOP_ORNAMENTS_BY_ID[equippedOrnamentId] : null;
     return Promise.all([
-      getImg("world-archives")?.loaded,
+      getImg(ROOMS[trackId].art)?.loaded,
       orn ? getImg(orn.artKey)?.loaded : null,
       getImg(`sil-${heroId}`)?.loaded,
     ]);
@@ -185,8 +184,8 @@ export function createBeatRenderer(canvas, scenery, artMap) {
     return { x, y, halfW, scale, t, span };
   }
 
-  function paintScenery(m, stage, theme) {
-    const entry = getImg(stage.worldKey);
+  function paintScenery(m, stage, theme, trackId) {
+    const entry = getImg(ROOMS[trackId].art);
     const img = entry?.ready ? entry.img : null;
     if (!img && paintedImage && entry && !entry.failed) return;
     if (paintedStage === stage && paintedTheme === theme && paintedImage === img) return;
@@ -751,9 +750,13 @@ export function createBeatRenderer(canvas, scenery, artMap) {
     smoothHeroOffset += (targetOffset - smoothHeroOffset) * Math.min(1, dt * 18);
 
     const hx = m.vx + smoothHeroOffset;
-    const heroH = m.compact ? m.h * 0.26 : m.h * 0.285;
-    const baseFootY = m.h - 3;
-    const bob = reduceMotion ? 0 : Math.sin(state.beatPhase * Math.PI) * 3.2;
+    const sil = getImg(`sil-${hero.id}`);
+    const crop = sil?.ready ? (sil.crop || { sx: 0, sy: 0, sw: sil.img.naturalWidth, sh: sil.img.naturalHeight }) : null;
+    const bodyRatio = crop ? crop.sw / crop.sh : 1;
+    const heroH = Math.min(m.h * (m.compact ? 0.26 : 0.285), m.w * 0.45 / bodyRatio);
+    const heroW = heroH * bodyRatio;
+    const baseFootY = m.h - Math.max(14, Math.min(24, m.h * 0.045));
+    const bob = reduceMotion ? 0 : -Math.abs(Math.sin(state.beatPhase * Math.PI)) * 3.2;
     const handY = baseFootY - heroH * 0.52 + bob;
 
     // Glowing Comic-Ink Power Circle beneath Hero's feet
@@ -782,10 +785,9 @@ export function createBeatRenderer(canvas, scenery, artMap) {
       if (ornEntry?.ready) {
         const anchor = CHARACTER_ORNAMENT_ANCHORS[state.heroId] || CHARACTER_ORNAMENT_ANCHORS.maya;
         const isAura = equippedOrn.kind === "aura";
-        const silW = heroH * (anchor.ratio || 0.72);
-        const silLeft = hx - silW / 2;
+        const silLeft = hx - heroW / 2;
         const silTop = baseFootY - heroH + bob;
-        const cx = silLeft + silW * ((isAura ? anchor.auraX : anchor.wingX) / 100);
+        const cx = silLeft + heroW * ((isAura ? anchor.auraX : anchor.wingX) / 100);
         const cy = silTop + heroH * ((isAura ? anchor.auraY : anchor.wingY) / 100);
         const ornSize = heroH * ((isAura ? anchor.auraSize : anchor.wingSize) / 100);
 
@@ -831,26 +833,18 @@ export function createBeatRenderer(canvas, scenery, artMap) {
       ctx.restore();
     }
 
-    // Illustrated Hero Silhouette in Foreground
-    const sil = getImg(`sil-${state.heroId}`);
-    if (sil?.ready) {
-      const img = sil.img;
-      const crop = sil.crop || { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
-      const drawH = heroH;
-      const drawW = (crop.sw / crop.sh) * drawH;
-      ctx.save();
+    if (crop) {
       ctx.drawImage(
-        img,
+        sil.img,
         crop.sx,
         crop.sy,
         crop.sw,
         crop.sh,
-        hx - drawW / 2,
-        baseFootY - drawH + bob,
-        drawW,
-        drawH
+        hx - heroW / 2,
+        baseFootY - heroH + bob,
+        heroW,
+        heroH
       );
-      ctx.restore();
     }
 
     return { hx, handY };
@@ -907,7 +901,7 @@ export function createBeatRenderer(canvas, scenery, artMap) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = stage.primary;
-      ctx.fillText(stage.name, 91, 23, 148);
+      ctx.fillText(ROOMS[state.trackId].name, 91, 23, 148);
       ctx.restore();
     }
 
@@ -944,7 +938,7 @@ export function createBeatRenderer(canvas, scenery, artMap) {
     if (screenDensity !== (window.devicePixelRatio || 1)) resize(cssWidth, cssHeight);
     const m = getMetrics(logicalW, logicalH);
     const stage = getStageForPalier(state.palier || 1);
-    paintScenery(m, stage, theme);
+    paintScenery(m, stage, theme, state.trackId);
 
     ctx.clearRect(0, 0, logicalW, logicalH);
     ctx.save();

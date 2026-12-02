@@ -158,8 +158,8 @@ const manualPresentations: Record<string, GamePresentation> = {
     duration: "A1 à B2",
     primary: "#a78bfa",
     secondary: "#efbd61",
-    artworkSrc: "/art/collection/decor-studio.webp",
-    imageAlt: "Un micro et un casque sur la console d’un studio de radio, face à la Tamise et à Big Ben.",
+    artworkSrc: "/art/soundcaster/soundcaster-scene.webp",
+    imageAlt: "Ollie, la petite chihuahua noire au foulard jaune, près du gramophone dans le studio de Soundcaster.",
   },
 };
 

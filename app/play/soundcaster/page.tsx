@@ -8,7 +8,7 @@ import { SoundcasterGame } from "./soundcaster-game";
 
 const slug = "soundcaster";
 export const dynamic = "force-dynamic";
-export const metadata = gameMetadata(slug, "Soundcaster · Les pouvoirs de l’écho",
+export const metadata = gameMetadata(slug, "Soundcaster · Les salles de l’écho",
   "Écoute les mots anglais et frappe sur le rythme pour reconnaître les terminaisons -ed, l’accent tonique, les lettres muettes et les sons proches.");
 
 export default async function SoundcasterPage({ searchParams }: { searchParams: Promise<{ competence?: string }> }) {

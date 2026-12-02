@@ -64,7 +64,7 @@ export function getModeLeaderboard(slug: string, levelKey?: string, mode?: strin
   if (slug === "soundcaster") {
     const power = mode && Object.hasOwn(SOUNDCASTER_POWERS, mode) ? mode as SoundcasterPower : "ed-beatbox";
     const bucket: GameLeaderboardBucketConfig = { ...SINGLE_BUCKET[0], soundcasterPower: power };
-    return { bucket, mode: power, modes: SOUNDCASTER_POWERS, label: "Pouvoir" };
+    return { bucket, mode: power, modes: SOUNDCASTER_POWERS, label: "Salle" };
   }
   if (slug === "word-run") {
     const bucket = getWordRunBoard(levelKey, mode);

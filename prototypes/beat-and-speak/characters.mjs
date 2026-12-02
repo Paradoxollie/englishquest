@@ -1,5 +1,5 @@
 /**
- * 12 Playable English Quest Heroes & Official Shop Ornament Anchors for Soundcaster.
+ * The English Quest cast plays Soundcaster with its own rhythm bonuses.
  *
  * IMPORTANT COLLECTION RULE (matching English Quest /recompenses & Brewmaster):
  * - Heroes NEVER wear wings or shop auras by default!
@@ -7,7 +7,7 @@
  *   in their English Quest collection AND has chosen to equip one (`equippedOrnamentId`).
  */
 
-export const STARTER_HERO_IDS = Object.freeze(["maya", "sam"]);
+import { HEROES as COLLECTION_HEROES } from "../brewmaster/characters.mjs";
 
 export const SHOP_ORNAMENTS = [
   {
@@ -50,23 +50,7 @@ export const SHOP_ORNAMENTS = [
 
 export const SHOP_ORNAMENTS_BY_ID = Object.fromEntries(SHOP_ORNAMENTS.map((o) => [o.id, o]));
 
-// Exact anatomical anchors from lib/shop/ornament-anchors.ts
-export const CHARACTER_ORNAMENT_ANCHORS = {
-  maya:   { ratio: 0.763, wingX: 48, wingY: 42, wingSize: 110, auraX: 49, auraY: 47, auraSize: 106 },
-  sam:    { ratio: 0.698, wingX: 50, wingY: 39, wingSize: 112, auraX: 50, auraY: 45, auraSize: 108 },
-  juno:   { ratio: 0.667, wingX: 45, wingY: 39, wingSize: 108, auraX: 46, auraY: 45, auraSize: 106 },
-  ollie:  { ratio: 1.196, wingX: 48, wingY: 35, wingSize: 178, auraX: 55, auraY: 46, auraSize: 164 },
-  k7:     { ratio: 0.930, wingX: 49, wingY: 45, wingSize: 120, auraX: 50, auraY: 47, auraSize: 114 },
-  atlas:  { ratio: 0.667, wingX: 50, wingY: 39, wingSize: 118, auraX: 50, auraY: 44, auraSize: 110 },
-  zenith: { ratio: 0.667, wingX: 55, wingY: 43, wingSize: 120, auraX: 54, auraY: 47, auraSize: 112 },
-  nora:   { ratio: 0.559, wingX: 49, wingY: 41, wingSize: 104, auraX: 50, auraY: 46, auraSize: 102 },
-  sora:   { ratio: 0.871, wingX: 39, wingY: 47, wingSize: 106, auraX: 40, auraY: 50, auraSize: 104 },
-  vega:   { ratio: 0.861, wingX: 45, wingY: 44, wingSize: 112, auraX: 45, auraY: 48, auraSize: 108 },
-  yuki:   { ratio: 0.754, wingX: 56, wingY: 44, wingSize: 134, auraX: 56, auraY: 48, auraSize: 120 },
-  griff:  { ratio: 1.168, wingX: 52, wingY: 30, wingSize: 178, auraX: 54, auraY: 43, auraSize: 162 },
-};
-
-export const HEROES = [
+const ORIGINAL_HEROES = [
   {
     id: "maya",
     name: "Maya",
@@ -276,5 +260,16 @@ export const HEROES = [
   },
 ];
 
-export const HEROES_BY_ID = Object.fromEntries(HEROES.map((h) => [h.id, h]));
+// Share the established bonuses so every character can enter the same rankings.
+const originals = Object.fromEntries(ORIGINAL_HEROES.map(hero => [hero.id, hero]));
+const sharedBonus = {
+  basile: "k7", alma: "sam", brune: "griff", rowan: "sora", iona: "yuki",
+  silex: "vega", leo: "juno", toby: "sam", "ollie-chef": "ollie", milo: "atlas",
+};
+export const HEROES = COLLECTION_HEROES.map(({ id, name, roleFr, accent, ring }) => {
+  if (Object.hasOwn(originals, id)) return originals[id];
+  const bonus = originals[sharedBonus[id] ?? "k7"];
+  return { ...bonus, id, name, roleFr, saberLeft: accent, saberRight: ring, aura: accent };
+});
+export const HEROES_BY_ID = Object.fromEntries(HEROES.map(hero => [hero.id, hero]));
 export const DEFAULT_HERO_ID = "maya";

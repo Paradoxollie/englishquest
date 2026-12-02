@@ -7,13 +7,15 @@
  *   4. Minimal Pairs Clash : 105 contrastive couples (210 target words)
  */
 
+import { ROOMS } from "./rooms.mjs";
+
 export const TRACKS = [
   {
     id: "ed-beatbox",
-    nameFr: "Échos du passé",
+    nameFr: ROOMS["ed-beatbox"].name,
     badgeFr: "180 verbes · 3 sceaux",
     lanes: 3,
-    subtitleFr: "Écoute le prétérit et lance ton pouvoir d'encre sur sa vraie fin sonore : /t/, /d/ ou /ɪd/ !",
+    subtitleFr: "Écoute le verbe au prétérit et touche le son que tu entends à la fin.",
     ruleSummaryFr: [
       { label: "/t/", detail: "Après un son sourd sans vibration (p, k, f, s, sh, ch, x) : worked, watched, laughed." },
       { label: "/d/", detail: "Après un son voisé qui vibre ou une voyelle (l, n, m, v, r, z, g, voyelle) : played, lived, called." },
@@ -25,7 +27,7 @@ export const TRACKS = [
   },
   {
     id: "stress-tap",
-    nameFr: "Pouvoir Tonique",
+    nameFr: ROOMS["stress-tap"].name,
     badgeFr: "204 mots · 2-4 syllabes",
     lanes: 4,
     subtitleFr: "Repère à l'oreille la syllabe accentuée et brise son sceau sur le temps fort.",
@@ -40,7 +42,7 @@ export const TRACKS = [
   },
   {
     id: "silent-snipe",
-    nameFr: "Lettres Fantômes",
+    nameFr: ROOMS["silent-snipe"].name,
     badgeFr: "120 mots · Lettres muettes",
     lanes: 4,
     subtitleFr: "Écoute le mot et dissipe la lettre muette cachée avant le Cercle d'Incantation.",
@@ -55,7 +57,7 @@ export const TRACKS = [
   },
   {
     id: "minimal-pairs",
-    nameFr: "Duel des Sosies",
+    nameFr: ROOMS["minimal-pairs"].name,
     badgeFr: "105 paires · 2 sceaux",
     lanes: 2,
     subtitleFr: "Distingue les mots jumeaux à l'oreille (ou via le grimoire IPA sans casque).",

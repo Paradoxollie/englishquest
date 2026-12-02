@@ -1,6 +1,5 @@
 /**
- * UI Controller, Input Manager & 60 FPS Loop V5 for Soundcaster (Les Pouvoirs de l'Écho).
- * - 100% English Quest Lore: Superhero Ink Powers, 5 Atlas Worlds, and strict Shop Ornament ownership
+ * UI, inputs and animation loop for Soundcaster and its four listening rooms.
  * - 4 Complete Multi-Genre Studio Songs (Pop-Rock, Techno/Electro, Rap/Trap, Pop-Funk — ZERO choirs!) + 700 Breeze HD Voices
  * - Relentless Monotonic Survival (never slows down on error; builds to Palier 5+ Citadel Tempest!)
  * - Zero emojis, Light & Dark themes, responsive from 320px to 1280px+
@@ -53,6 +52,7 @@ import {
   TRACKS_BY_ID,
 } from "./phonology-bank.mjs";
 import { createBeatRenderer } from "./renderer.mjs";
+import { ROOMS } from "./rooms.mjs";
 import { computeGameRewards, FULL_REWARD_PLAYS_PER_DAY, gamePerformance } from "../../lib/profile/economy.ts";
 
 const PROFILE_KEY = "eq-soundcaster-profile-v7";
@@ -75,12 +75,6 @@ function artUrl(key) {
 }
 
 const MUSIC_ORDER = MUSIC_MODES.map((m) => m.id);
-const POWER_PREVIEWS = {
-  "ed-beatbox": { art: "thumb-archives", task: "La terminaison -ed", example: "worked", answer: "/t/" },
-  "stress-tap": { art: "thumb-studio", task: "La syllabe accentuée", example: "banana", answer: "ba·NA·na" },
-  "silent-snipe": { art: "thumb-observatory", task: "La lettre muette", example: "knight", answer: "k" },
-  "minimal-pairs": { art: "thumb-rooftops", task: "Deux sons proches", example: "ship / sheep", answer: "/ɪ/ ou /iː/" },
-};
 
 function songCaption() {
   const song = SONG_META[getSelectedSongId()];
@@ -133,7 +127,7 @@ function loadProfile(storageScope = "") {
       ...parsed,
       theme: siteTheme() || (parsed.theme === "dark" ? "dark" : "light"),
       trackId: TRACKS_BY_ID[parsed.trackId] ? parsed.trackId : fallback.trackId,
-      heroId: HEROES_BY_ID[parsed.heroId] ? parsed.heroId : fallback.heroId,
+      heroId: Object.hasOwn(HEROES_BY_ID, parsed.heroId) ? parsed.heroId : fallback.heroId,
       equippedOrnamentId:
         typeof parsed.equippedOrnamentId === "string" && SHOP_ORNAMENTS_BY_ID[parsed.equippedOrnamentId]
           ? parsed.equippedOrnamentId
@@ -209,7 +203,7 @@ function parseUrlParams() {
   const track = params.get("track") || params.get("piste");
   if (track && TRACKS_BY_ID[track]) out.trackId = track;
   const hero = params.get("hero");
-  if (hero && HEROES_BY_ID[hero]) out.heroId = hero;
+  if (hero && Object.hasOwn(HEROES_BY_ID, hero)) out.heroId = hero;
   if (params.get("silent") === "1") out.silentMode = true;
   return out;
 }
@@ -245,7 +239,6 @@ function mountApp(rootEl) {
   let collection = {
     mode: "guest",
     storageScope: "",
-    heroIds: null,
     ownedOrnaments: [],
   };
 
@@ -302,14 +295,6 @@ function mountApp(rootEl) {
     return id;
   }
 
-  function getAvailableHeroes() {
-    if (Array.isArray(collection.heroIds) && collection.heroIds.length > 0) {
-      const filtered = HEROES.filter((h) => collection.heroIds.includes(h.id));
-      if (filtered.length > 0) return filtered;
-    }
-    return HEROES;
-  }
-
   function applyCollectionConfig(cfg = {}) {
     if (!cfg || typeof cfg !== "object") return;
     const newScope = cfg.storageScope !== collection.storageScope;
@@ -324,15 +309,8 @@ function mountApp(rootEl) {
     if (typeof cfg.mode === "string") {
       collection.mode = cfg.mode;
     }
-    if (Array.isArray(cfg.heroIds)) {
-      const validHeroes = cfg.heroIds.filter((id) => Boolean(HEROES_BY_ID[id]));
-      collection.heroIds = validHeroes.length > 0 ? validHeroes : null;
-      if (collection.heroIds && !collection.heroIds.includes(profile.heroId)) {
-        profile.heroId = collection.heroIds[0];
-      }
-      if (newScope && cfg.equippedHero && collection.heroIds?.includes(cfg.equippedHero) &&
-          !profile.bestWordsByTrack?.[profile.trackId] && !profile.runsPlayed) profile.heroId = cfg.equippedHero;
-    }
+    if (newScope && Object.hasOwn(HEROES_BY_ID, cfg.equippedHero) && !urlCfg.heroId &&
+        !profile.customHero && !profile.runsPlayed) profile.heroId = cfg.equippedHero;
     if (Array.isArray(cfg.ownedOrnaments)) {
       collection.ownedOrnaments = cfg.ownedOrnaments.filter((id) => Boolean(SHOP_ORNAMENTS_BY_ID[id]));
     } else {
@@ -351,7 +329,7 @@ function mountApp(rootEl) {
     if (state) {
       state.equippedOrnamentId = getActiveOrnamentId();
       if (renderer && state.equippedOrnamentId) {
-        renderer.preload(state.heroId, state.equippedOrnamentId);
+        renderer.preload(state);
       }
     }
     persistProfile();
@@ -454,7 +432,7 @@ function mountApp(rootEl) {
 
   function renderModals() {
     const track = TRACKS_BY_ID[profile.trackId];
-    const sample = POWER_PREVIEWS[track.id];
+    const sample = ROOMS[track.id];
     const credits = Object.values(SONG_META).map((song) =>
       `<li><a href="${esc(song.url)}" target="_blank" rel="noopener noreferrer">${esc(song.title)}</a> · ${esc(song.artist)}</li>`
     ).join("");
@@ -490,7 +468,7 @@ function mountApp(rootEl) {
       <label class="bs-switch-row"><input type="checkbox" id="opt-voice-auto" ${profile.voiceAuto ? "checked" : ""}>
         Prononcer les mots à l’approche du cercle</label>
       <label class="bs-switch-row"><input type="checkbox" id="opt-silent" ${profile.silentMode ? "checked" : ""}>
-        Afficher la prononciation et le sens dans le Duel des Sosies</label>`);
+        Afficher la prononciation et le sens dans la Galerie des échos</label>`);
     return (screen === "lobby" ? rules : "") + options;
   }
 
@@ -498,10 +476,10 @@ function mountApp(rootEl) {
     const ornaments = collection.ownedOrnaments.map((id) => SHOP_ORNAMENTS_BY_ID[id]).filter(Boolean);
     return dialog("crew", "Choisis ton personnage", `
       <p><strong>${esc(hero.name)} · ${esc(hero.perkName)}</strong><br>${esc(hero.perkDescFr)}</p>
-      <div class="bs-hero-grid">${getAvailableHeroes().map((h) => `
+      <div class="bs-hero-grid">${HEROES.map((h) => `
         <button type="button" class="launch-choice bs-hero-chip" data-hero="${h.id}"
           aria-pressed="${h.id === hero.id}" title="${esc(h.perkDescFr)}">
-          <img src="${esc(artUrl(`face-${h.id}`))}" alt=""><strong>${esc(h.name)}</strong>
+          <img loading="lazy" decoding="async" width="72" height="72" src="${esc(artUrl(`face-${h.id}`))}" alt=""><strong>${esc(h.name)}</strong>
         </button>`).join("")}</div>
       ${ornaments.length ? `<fieldset class="launch-field bs-ornament-block"><legend>Ornement pour Soundcaster</legend>
         <div class="bs-ornament-row">
@@ -530,6 +508,7 @@ function mountApp(rootEl) {
 
   function renderLobby() {
     const hero = HEROES_BY_ID[profile.heroId];
+    const playingAsOllie = hero.id === "ollie" || hero.id === "ollie-chef";
     const track = TRACKS_BY_ID[profile.trackId];
     const best = profile.bestScoreByTrack[track.id] || 0;
     const ornament = SHOP_ORNAMENTS_BY_ID[getActiveOrnamentId()];
@@ -541,10 +520,11 @@ function mountApp(rootEl) {
           <div class="launch-cover">
             <div class="launch-cover-copy">
               <h1 class="eq-game-title">Soundcaster</h1>
-              <p class="eq-game-sub"><b>Prononciation</b> <span>· Les Pouvoirs de l’Écho</span></p>
+              <p class="eq-game-sub"><b>Prononciation</b> <span>· Les salles de l’écho</span></p>
             </div>
-            <div class="eq-game-head-vignette" aria-hidden="true">
+            <div class="eq-game-head-vignette${playingAsOllie ? " bs-ollie-cover" : ""}" aria-hidden="true">
               <img class="bs-cover-world" src="${esc(artUrl("cover-studio"))}" alt="">
+              ${playingAsOllie ? "" : `<img class="bs-cover-mascot" src="${esc(artUrl("sil-ollie"))}" alt="">`}
               ${ornament ? `<img class="bs-showcase-wings" src="${esc(artUrl(ornament.artKey))}" alt="">` : ""}
               <img class="bs-cover-hero" src="${esc(artUrl(`sil-${hero.id}`))}" alt="">
             </div>
@@ -555,11 +535,11 @@ function mountApp(rootEl) {
             <div class="launch-intro"><h2>But du jeu</h2>
               <p>Écoute le mot anglais. Touche la bonne réponse quand son sceau atteint le cercle.</p>
             </div>
-            <fieldset class="launch-field"><legend>Choisis ton pouvoir</legend>
+            <fieldset class="launch-field"><legend>Choisis ta salle</legend>
               <div class="bs-track-grid">${TRACKS.map((t) => {
-                const info = POWER_PREVIEWS[t.id];
+                const info = ROOMS[t.id];
                 return `<button type="button" class="launch-choice bs-track-card" data-track="${t.id}" aria-pressed="${track.id === t.id}">
-                  <img class="launch-choice-image" src="${esc(artUrl(info.art))}" alt="">
+                  <img class="launch-choice-image" src="${esc(artUrl(`thumb-${info.art}`))}" alt="">
                   <span class="launch-choice-copy"><strong>${esc(t.nameFr)}</strong><small>${esc(info.task)}</small></span>
                 </button>`;
               }).join("")}</div>
@@ -579,7 +559,7 @@ function mountApp(rootEl) {
               <div><small>Musique</small><strong id="bs-song-title">${esc(song?.title || "Voix seule")}</strong><span id="bs-song-caption">${esc(songCaption())}</span></div>
               <button type="button" id="btn-options" aria-haspopup="dialog" aria-label="Changer la musique et régler le son">Changer</button>
             </div>
-            ${best ? `<p class="launch-note bs-track-rec">Record pour ce pouvoir · ${best} points</p>` : ""}
+            ${best ? `<p class="launch-note bs-track-rec">Record dans cette salle · ${best} points</p>` : ""}
             <button type="button" class="launch-play" id="btn-start">Jouer</button>
           </section>
         </section>
@@ -587,18 +567,19 @@ function mountApp(rootEl) {
 
     bindCommonEvents();
     rootEl.querySelectorAll("[data-track]").forEach((button) => {
-      button.addEventListener("click", () => {
+      button.addEventListener("click", (event) => {
         profile.trackId = button.dataset.track;
         playSfx("click");
         persistProfile();
         renderLobby();
-        rootEl.querySelector(`[data-track="${profile.trackId}"]`).focus({ preventScroll: true });
+        if (event.detail === 0) rootEl.querySelector(`[data-track="${profile.trackId}"]`).focus({ preventScroll: true });
       });
     });
     rootEl.querySelectorAll("[data-hero], [data-ornament]").forEach((button) => {
       button.addEventListener("click", () => {
         if (button.dataset.hero) {
           profile.heroId = button.dataset.hero;
+          profile.customHero = true;
         } else {
           const id = button.dataset.ornament;
           profile.equippedOrnamentId = collection.ownedOrnaments.includes(id) ? id : null;
@@ -646,7 +627,7 @@ function mountApp(rootEl) {
 
         <div class="bs-stage-wrap" id="bs-stage-wrap">
           <canvas id="bs-scenery" class="bs-scenery" aria-hidden="true"></canvas>
-          <canvas id="game-canvas" class="bs-canvas" aria-label="Pont d'Éther Soundcaster"></canvas>
+          <canvas id="game-canvas" class="bs-canvas" aria-label="${esc(track.nameFr)}"></canvas>
           <dialog class="bs-pause-overlay" id="bs-pause-overlay" aria-labelledby="bs-pause-title" hidden>
             <div class="bs-pause-card">
               <h2 id="bs-pause-title">Pause</h2>
@@ -955,7 +936,7 @@ function mountApp(rootEl) {
 
           ${embedded ? `<p class="bs-summary-sub" id="bs-rewards" role="status">${!receipt ?
             (collection.mode === "account" ? "Enregistrement de la partie…" : "") :
-            receipt.state === "saved" ? `<strong>${rewardLabel(receipt.rewards)} crédités</strong> · Record pour ce pouvoir : ${Number(receipt.personalBest)} points` :
+            receipt.state === "saved" ? `<strong>${rewardLabel(receipt.rewards)} crédités</strong> · Record dans cette salle · ${Number(receipt.personalBest)} points` :
             receipt.state === "error" ? `${esc(receipt.error)} ${receipt.retryable ? '<button id="bs-retry" type="button" class="bs-chip-btn">Réessayer</button>' : ""}` :
             receipt.state === "classroom" ? "Les réponses ont été transmises à la classe." :
             "Avec un compte, tes prochaines parties pourront te rapporter de l’XP et de l’or."}</p>` :
@@ -965,7 +946,7 @@ function mountApp(rootEl) {
           <div class="bs-summary-actions">
             <button type="button" class="bs-btn-primary" id="btn-replay">${svgIcon("play")}<span>Rejouer</span></button>
             <button type="button" class="bs-chip-btn" id="btn-back-lobby">Retour au menu</button>
-            ${embedded && collection.mode !== "classroom" ? `<a class="bs-chip-btn" id="bs-ranking" href="/leaderboard?game=soundcaster&amp;mode=${esc(state.trackId)}" target="_top">Classement de ce pouvoir</a>` : ""}
+            ${embedded && collection.mode !== "classroom" ? `<a class="bs-chip-btn" id="bs-ranking" href="/leaderboard?game=soundcaster&amp;mode=${esc(state.trackId)}" target="_top">Classement de cette salle</a>` : ""}
           </div>
         </section>
 
@@ -1191,7 +1172,7 @@ function mountApp(rootEl) {
     // Start the soundtrack during the player's click, including on mobile Safari.
     // The bridge and controls already work while the illustrations decode.
     startBeatClock();
-    renderer.preload(state.heroId, state.equippedOrnamentId);
+    renderer.preload(state);
     preloadUpcomingWords();
     lastFrameMs = performance.now();
     const tick = (nowMs) => {
@@ -1229,7 +1210,7 @@ function mountApp(rootEl) {
     if (data.type === "configure") {
       const startForClass = !readyForSite && data.mode === "classroom";
       applyCollectionConfig(data);
-      readyForSite = data.mode !== "account" || Boolean(data.heroIds?.length);
+      readyForSite = true;
       if (screen === "lobby") renderLobby();
       postSite("configured");
       if (startForClass && screen === "lobby") startRun();

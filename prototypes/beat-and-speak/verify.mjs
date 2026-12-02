@@ -13,8 +13,11 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+import { HEROES as COLLECTION_HEROES } from "../brewmaster/characters.mjs";
 import { BEAT_ART_KEYS, BEAT_SHARED_ART } from "./art-manifest.mjs";
 import { HEROES } from "./characters.mjs";
+import { ROOMS } from "./rooms.mjs";
 import { drawOpeningSong, SONG_META } from "./audio.mjs";
 import {
   createGameState,
@@ -86,9 +89,36 @@ function parseJsonGlobal(html, varName) {
 const webArt = parseJsonGlobal(webHtml, "__BEAT_AND_SPEAK_ART__");
 const offlineArt = parseJsonGlobal(standaloneHtml, "__BEAT_AND_SPEAK_ART__");
 const webDir = path.dirname(webHtmlPath);
-assert.equal(BEAT_ART_KEYS.length, 40, "Expected the studio cover, 12 heroes x2, 5 panoramas, 4 thumbnails and 6 ornaments");
+const rooms = [
+  ["ed-beatbox", "Studio des finales", "salle-finales"],
+  ["stress-tap", "Salle des accents", "salle-accents"],
+  ["silent-snipe", "Cabine du silence", "salle-silence"],
+  ["minimal-pairs", "Galerie des échos", "salle-echos"],
+];
+assert.deepEqual(HEROES.map(({ id, name }) => [id, name]).sort(), COLLECTION_HEROES.map(({ id, name }) => [id, name]).sort());
+assert.equal(HEROES.length, 22);
+assert.equal(BEAT_ART_KEYS.length, 1 + 2 * HEROES.length + 2 * rooms.length + 6);
 assert.deepEqual(Object.keys(webArt).sort(), [...BEAT_ART_KEYS].sort());
 assert.deepEqual(Object.keys(offlineArt).sort(), [...BEAT_ART_KEYS].sort());
+const webPath = key => new URL(webArt[key], "https://example.test/essais/beat-and-speak/index.html").pathname;
+for (const hero of COLLECTION_HEROES) {
+  assert.equal(webPath("face-" + hero.id), "/art/personnages/" + hero.id + "-visage.webp");
+  assert.equal(webPath("sil-" + hero.id), hero.id === "ollie" ? "/art/personnages/ollie-silhouette.webp" :
+    "/essais/word-run/art/heroes/" + hero.id + "-run.webp", hero.name + " must use the official full-length illustration");
+}
+assert.equal(webPath("cover-studio"), "/art/soundcaster/studio.webp");
+for (const [id, name, key] of rooms) {
+  assert.equal(ROOMS[id].name, name);
+  assert.equal(ROOMS[id].art, key);
+  assert.equal(TRACKS.find(track => track.id === id)?.nameFr, name);
+  assert.equal(webPath(key), "/art/soundcaster/" + key + ".webp");
+  assert.equal(webPath("thumb-" + key), "/art/soundcaster/vignettes/" + key + ".webp");
+  const { width, height } = await sharp(path.join(webDir, webArt[key])).metadata();
+  assert.deepEqual([width, height], [1672, 941], name);
+  const thumbnail = await sharp(path.join(webDir, webArt["thumb-" + key])).metadata();
+  assert.ok(thumbnail.width > 0 && thumbnail.width < width && thumbnail.height < height, name + " menu thumbnail");
+}
+assert.equal(new Set(rooms.map(([, , key]) => offlineArt[key])).size, 4, "Each room has a distinct painting");
 
 for (const key of BEAT_ART_KEYS) {
   const bytes = fs.readFileSync(path.join(webDir, webArt[key]));
@@ -130,7 +160,7 @@ for (const sid of Object.keys(offlineStudio)) {
   const sfxPath = path.join(root, "public", "essais", "beat-and-speak", "studio-sfx", `${sid}.mp3`);
   assert.ok(fs.existsSync(sfxPath) && fs.statSync(sfxPath).size > 200, `Missing packaged Studio MP3: ${sid}.mp3`);
 }
-console.log("   OK: 40 illustrations, 4 music loops, 9 sound effects and 700 voices.");
+console.log("   OK: 22 characters, four distinct HD rooms and thumbnails, four music loops, nine effects and 700 voices.");
 
 console.log("2. Auditing all 4 massive phonology banks (609 items, Tiers 1..6, cleanliness & phonetic rules)...");
 const BLOCKED_WORDS = new Set(["bitch", "shit", "fuck", "ass", "cunt", "dick", "cock", "pussy", "slut", "whore", "bastard"]);
@@ -200,7 +230,6 @@ console.log("3. Testing strictly monotonic BPM (ZERO slowdown on error!), strict
 {
   assert.equal(START_BPM, 92);
   assert.equal(MAX_BPM, 168);
-  assert.equal(HEROES.length, 12);
   for (const h of HEROES) {
     assert.equal("ornamentKey" in h, false, `Hero ${h.id} must NEVER carry built-in wings by default!`);
   }
