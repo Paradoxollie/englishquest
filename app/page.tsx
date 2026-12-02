@@ -178,7 +178,7 @@ export default async function PublicHomePage({
           </div>
           <ol className="eq-issues">
             {chapters.map((chapter) => {
-              const cover = resolveArt(chapter.artSrc);
+              const cover = chapter.artSrc;
               return (
                 <li key={chapter.id} className="eq-reveal">
                   <Link href={`/tous-les-cours/parcours#chapitre-${chapter.id}`} className="eq-issue">
@@ -186,6 +186,7 @@ export default async function PublicHomePage({
                       {cover ? (
                         <Image
                           src={cover}
+                          unoptimized
                           alt=""
                           fill
                           loading="eager"

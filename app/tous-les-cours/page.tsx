@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { publicPageMetadata } from "@/lib/site/metadata";
 import { getGuestProgress } from "@/lib/courses/guest-progress-server";
 import { buildGuestCourseRoadmap } from "@/lib/courses/progress";
@@ -37,7 +38,7 @@ export default async function TousLesCoursPage() {
           {!user && " Sans compte, tes quiz réussis restent sur ce navigateur. Avec un compte, tu peux les retrouver sur un autre appareil."}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-primary">Mon parcours guidé de 70 cours</Link>
+          <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-primary gap-3"><Image src="/art/parcours/baie.webp" alt="" width={42} height={34} unoptimized className="rounded" /><span>Mon parcours guidé de 70 cours</span></Link>
           {(isLoggedIn || guest?.placementChapter || roadmap.completedCount > 0) && recommendedCourse ? (
             <>
               <Link href={`/cours/${recommendedCourse.courseId}`} className="eq-text-link">

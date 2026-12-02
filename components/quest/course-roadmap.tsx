@@ -6,7 +6,6 @@ import { CourseReviews } from "@/components/courses/course-reviews";
 import Image from "next/image";
 import Link from "next/link";
 import quay from "@/public/art/passage/quai.webp";
-import { resolveArt } from "@/lib/art-server";
 import { AdventureMap, type MapChapter, type MapMission } from "@/components/quest/adventure-map";
 import { getResolvedCourseMissionPlans } from "@/lib/courses/campaign-server";
 import { chapters, getCourseShortName } from "@/lib/courses/chapters";
@@ -143,7 +142,7 @@ export async function CourseRoadmap() {
       tagline: chapter.tagline,
       accent: chapter.accent,
       gradient: chapter.gradient,
-      artSrc: resolveArt(chapter.artSrc),
+      artSrc: chapter.artSrc,
       completedCount: nodes.filter((node) => node.status === "completed").length,
       nodes,
       exam: user

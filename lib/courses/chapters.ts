@@ -3,8 +3,7 @@ import { paliers } from "@/lib/courses/data";
 /**
  * Les chapitres du parcours de cours. Un chapitre = un palier de dix cours.
  *
- * `artSrc` pointe vers l'image de fond du chapitre sur la carte. Le fichier
- * peut ne pas exister encore : la page vérifie et bascule sur un dégradé.
+ * Chaque chapitre possède un décor partagé par ses entrées et sa carte.
  */
 export type Chapter = {
   id: number;
@@ -26,7 +25,7 @@ const chapterDefinitions: Omit<Chapter, "courseIds" | "level">[] = [
     tagline: "Parler de soi, du présent et de ses habitudes.",
     accent: "#3ec6e8",
     gradient: ["#0f2a3f", "#0e1526"],
-    artSrc: "/art/bd/numero-1.jpg",
+    artSrc: "/art/parcours/chapitre-1.webp",
   },
   {
     id: 2,
@@ -34,7 +33,7 @@ const chapterDefinitions: Omit<Chapter, "courseIds" | "level">[] = [
     tagline: "Raconter le passé et se projeter dans l'avenir.",
     accent: "#5bd39a",
     gradient: ["#0f3326", "#0e1526"],
-    artSrc: "/art/bd/numero-2.jpg",
+    artSrc: "/art/parcours/chapitre-2.webp",
   },
   {
     id: 3,
@@ -42,7 +41,7 @@ const chapterDefinitions: Omit<Chapter, "courseIds" | "level">[] = [
     tagline: "Relier les idées, nuancer, comparer.",
     accent: "#8b8cf6",
     gradient: ["#1f1f4a", "#0e1526"],
-    artSrc: "/art/bd/numero-3.jpg",
+    artSrc: "/art/parcours/chapitre-3.webp",
   },
   {
     id: 4,
@@ -50,7 +49,7 @@ const chapterDefinitions: Omit<Chapter, "courseIds" | "level">[] = [
     tagline: "Les structures qui font la différence à l'écrit comme à l'oral.",
     accent: "#f2b53a",
     gradient: ["#3d2a0c", "#0e1526"],
-    artSrc: "/art/bd/tactique-plan-de-londres.webp",
+    artSrc: "/art/parcours/chapitre-4.webp",
   },
   {
     id: 5,
@@ -58,15 +57,15 @@ const chapterDefinitions: Omit<Chapter, "courseIds" | "level">[] = [
     tagline: "Les finesses de la langue, jusqu'au niveau avancé.",
     accent: "#ff6b6b",
     gradient: ["#421a1f", "#0e1526"],
-    artSrc: "/art/bd/numero-5.jpg",
+    artSrc: "/art/parcours/chapitre-5.webp",
   },
   {
     id: 6, name: "Décisions", tagline: "Expliquer, comparer et défendre un choix.",
-    accent: "#48b6b0", gradient: ["#163e40", "#0e1526"], artSrc: "/art/bd/numero-3.jpg",
+    accent: "#48b6b0", gradient: ["#163e40", "#0e1526"], artSrc: "/art/parcours/chapitre-6.webp",
   },
   {
     id: 7, name: "Perspectives", tagline: "Nuancer les sources et construire un compromis.",
-    accent: "#edbb67", gradient: ["#473a2a", "#0e1526"], artSrc: "/art/bd/tactique-plan-de-londres.webp",
+    accent: "#edbb67", gradient: ["#473a2a", "#0e1526"], artSrc: "/art/parcours/chapitre-7.webp",
   },
 ];
 

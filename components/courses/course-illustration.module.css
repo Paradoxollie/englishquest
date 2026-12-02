@@ -1,0 +1,21 @@
+.stamp {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--course-art-size, 52px);
+  height: var(--course-art-size, 52px);
+  overflow: hidden;
+  border-radius: 12%;
+  background: #f5ead1;
+  vertical-align: middle;
+}
+
+.stamp > img {
+  position: absolute;
+  display: block;
+  width: 500%;
+  height: 200%;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}

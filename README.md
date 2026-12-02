@@ -1,7 +1,7 @@
 # English Quest
 
 Site gratuit d'apprentissage de l'anglais par le jeu, créé par Pierre Marienne, professeur
-d'anglais. Parcours de 50 cours avec quiz, onze jeux, progression par XP et or,
+d'anglais. Parcours de 70 cours illustrés de A1 à B2+, quiz, jeux, progression par XP et or,
 quatre albums illustrés, douze personnages à collectionner et classements. L’Atlas des
 passages compte 25 escales en BD dans cette version du projet. L’espace professeur permet de donner des devoirs
 et de lancer une séance synchronisée sur les téléphones de sa classe. Les élèves peuvent utiliser un code
@@ -11,7 +11,7 @@ et un pseudo ou un prénom, sans inscription. Le professeur retrouve le bilan pe
 
 La [fiche de mise en ligne d’Inkbound Arena](docs/INKBOUND-ARENA-2026-11-29.md) donne le barème, le fonctionnement des classements et les résultats des essais sur le site publié.
 
-**Aventure** suit Maya et Sam jusqu’au cinquième chapitre, **Le cinéma des marées**. Le journal restitue l’histoire des escales terminées. Les carnets des chapitres 4 et 5 montrent les objectifs écrits réussis. **Cours** propose une bibliothèque par notion et l’ancienne carte guidée des 50 missions, avec ses acquis et examens. [Ouvrir l’épopée](https://englishquest-omega.vercel.app/quest/atlas) · [Ouvrir le parcours guidé](https://englishquest-omega.vercel.app/tous-les-cours/parcours) · [Progression pédagogique vers 250 escales](docs/PROGRESSION-ATLAS.md)
+**Aventure** suit Maya et Sam jusqu’au cinquième chapitre, **Le cinéma des marées**. Le journal restitue l’histoire des escales terminées. Les carnets des chapitres 4 et 5 montrent les objectifs écrits réussis. **Cours** propose une bibliothèque par notion et une carte guidée de sept chapitres. Chacune des 70 missions contient un article du journal du lycée, une activité à écouter ou à lire, deux modèles de production et un quiz. Les 68 scènes orales et les cinq extraits de prononciation sont répartis entre les cours sans doublon. Le mode « Lire sans son » conserve le choix de l’élève et les mêmes règles de validation. [Ouvrir l’épopée](https://englishquest-omega.vercel.app/quest/atlas) · [Ouvrir le parcours guidé](https://englishquest-omega.vercel.app/tous-les-cours/parcours) · [Progression pédagogique vers 250 escales](docs/PROGRESSION-ATLAS.md)
 
 ## Pile technique
 
@@ -64,7 +64,7 @@ en invité et enregistre ses captures dans `output/playwright/audit-2026-10-13/`
 | `components/` | Navigation selon le rôle, cours, quiz, BD, séances en direct, vestiaire et composants de base |
 | `lib/adventure/` | Escales, scènes, bulles, activités, quiz et reprise de l’Atlas |
 | `lib/classes/`, `lib/contact/` | Gestion de classe et séances synchronisées, suivi privé des demandes |
-| `lib/courses/` | Les 50 cours (`list/course1..50.tsx`), catalogue, métadonnées, progression, missions |
+| `lib/courses/` | Les 70 cours, lectures, scénarios d’écoute, catalogue, métadonnées, progression et missions |
 | `lib/games/` | Moteurs de jeu (logique pure, testable) et listes de mots |
 | `lib/profile/` | XP, niveaux, récompenses, défi du jour |
 | `lib/shop/` | Albums, progression du vestiaire et prochains objectifs |

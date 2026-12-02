@@ -23,6 +23,7 @@ async function main() {
     }
     await filters.getByRole("button", { name: "Tous les niveaux" }).click();
     assert.equal(await page.locator("section[aria-labelledby^='palier-'] a[href^='/cours/']").count(),70);
+    assert.equal(await page.locator("a[href^='/cours/'] [data-course-art]").count(), 70);
     await page.getByRole("button", { name: "Raconter un souvenir" }).click();
     const guide = page.getByRole("region", { name: "Choisir le cours selon mon objectif" });
     await guide.waitFor();
@@ -30,10 +31,21 @@ async function main() {
     await guide.getByRole("link", { name: /Planter le décor/ }).click();
     await page.locator("#lecon").waitFor();
     assert.match(page.url(), /\/cours\/12$/);
+    await page.locator("#ecoute").getByRole("button", { name: "Lire sans son" }).click();
+    let silent = true;
+    const silentRequests = [];
+    page.on("request", request => {
+      if (silent && /\/audio\/.*\.mp3(?:\?|$)/.test(new URL(request.url()).pathname)) silentRequests.push(request.url());
+    });
     const recordings = new Set();
     for (let n = 1; n <= 70; n++) {
       const loaded = await page.goto(target(`/cours/${n}`), { waitUntil: "domcontentloaded" });
       assert.equal(loaded.status(),200);
+      const listening = page.locator("#ecoute");
+      await listening.getByRole("button", {name: "Lire sans son", pressed: true}).waitFor();
+      assert.equal(await listening.locator("audio").count(), 0);
+      assert.ok(await listening.locator('[aria-label="Texte de l’activité"] [lang="en"]').first().isVisible());
+      assert.equal(await page.locator(`[data-course-art="${n}"]`).count(), 1);
       const lesson = page.locator(".eq-lesson-section");
       assert.ok(await lesson.count() >= 4, `lesson ${n}`);
       await page.getByRole("button", { name:"Comparer avec deux modèles" }).click();
@@ -41,10 +53,14 @@ async function main() {
       assert.ok(await page.locator("#entrainement textarea").isVisible());
       assert.equal(await page.getByTestId("quiz").count(),1);
       assert.ok(await page.locator("#ecoute details").count() > 0, `course ${n} has an accessible transcript`);
+      await listening.getByText("Comparer ma réponse", {exact: true}).click();
+      assert.ok(await listening.locator("details[open] p").isVisible());
+      silent = false;
+      await listening.getByRole("button", { name: "Écouter", exact: true }).click();
       const clips = await page.locator("#ecoute audio").evaluateAll(nodes => nodes.map(node => node.src));
       assert.ok(clips.length > 0);
       for (const clip of clips) {
-        if (recordings.has(clip)) continue;
+        assert.ok(!recordings.has(clip), `Course ${n} reused ${clip}`);
         const valid = await page.evaluate(async url => {
           const response = await fetch(url);
           const bytes = new Uint8Array(await response.arrayBuffer());
@@ -53,12 +69,13 @@ async function main() {
         assert.ok(valid, clip);
         recordings.add(clip);
       }
-      if (n > 50) {
-        const dossier = page.locator("#section-le-journal-du-lycee");
-        assert.ok((await dossier.locator("p[lang=en]").innerText()).split(/\s+/).length >= 60);
-        await dossier.locator("summary").click();
-        assert.ok(await dossier.locator("details p").isVisible());
-      }
+      await listening.getByRole("button", { name: "Lire sans son" }).click();
+      silent = true;
+      const dossier = page.locator("#section-le-journal-du-lycee");
+      assert.equal(await dossier.count(), 1);
+      assert.ok((await dossier.locator("p[lang=en]").innerText()).split(/\s+/).length >= (n > 50 ? 60 : 20));
+      await dossier.locator("summary").click();
+      assert.ok(await dossier.locator("details p").isVisible());
       const nav = page.getByRole("navigation", { name:"Cours voisins" });
       if ([40,44,43,50,60,70].includes(n)) {
         const next = new Map([[40,44],[44,41],[43,45],[50,51],[60,61]]).get(n);
@@ -67,7 +84,11 @@ async function main() {
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), `no horizontal overflow in course ${n}`);
     }
-    console.log("PASS All 70 mobile lesson pages, both models, 20 original editorial dossiers, level filters, guided neighbours and", recordings.size, "different recorded assets");
+    assert.equal(recordings.size, 73);
+    assert.deepEqual(silentRequests, []);
+    silent = false;
+    await page.locator("#ecoute").getByRole("button", {name:"Écouter",exact:true}).click();
+    console.log("PASS All 70 illustrated courses, 70 readings, both modes, zero MP3 requests in silent mode and 73 distinct recordings");
     await page.goto(target("/cours/11"));
     const audio = page.locator("#ecoute audio").first();
     try {
@@ -130,6 +151,9 @@ async function main() {
     }
     await page.getByRole("navigation",{name:"Aller à un chapitre"}).getByRole("link",{name:/B2\+ /}).click();
     assert.match(page.url(),/#chapitre-7$/);
+    assert.equal(await page.locator(".eq-map button [data-course-art]").count(), 70);
+    assert.equal(await page.locator(".eq-map-track > img").count(), 7);
+    assert.equal(new Set(await page.locator(".eq-map-track > img").evaluateAll(images => images.map(img => img.src))).size, 7);
     await page.getByRole("button", { name: /^Mission 68,/ }).click();
     const panel = page.getByRole("region", { name: "Détail de la mission 68" });
     assert.equal(await panel.getByRole("link", { name: "Lire en révision libre" }).getAttribute("href"), "/cours/68");
@@ -167,6 +191,10 @@ async function main() {
     await page.goto(target("/cours/70"));
     const solo = page.locator('[data-testid="quiz"][aria-busy="false"]');
     await solo.waitFor();
+    await page.locator("#ecoute").getByRole("button", {name:"Lire sans son"}).click();
+    await page.reload();
+    await page.locator("#ecoute").getByRole("button", {name:"Lire sans son",pressed:true}).waitFor();
+    assert.equal(await page.locator("#ecoute audio").count(),0);
     const pool = [...bank.filter(q => q.course === 70), ...require("../../lib/courses/exercises/course70.json").items];
     for (let i = 0; i < 10; i++) {
       await solo.getByText(`Question ${i + 1} sur 10`, { exact: true }).waitFor();
@@ -197,7 +225,7 @@ async function main() {
     await page.getByTestId("quiz-result").getByRole("status").filter({ hasText: "Ta réussite est gardée sur cet appareil." }).waitFor();
     assert.ok((await context.cookies()).some(cookie => cookie.name === "eq-mission-70-10"));
     assert.deepEqual(failures,[]);
-    console.log("PASS All six placement stages, B2+ entry at 61 and a signed 10/10 guest result for course 70");
+    console.log("PASS All six placement stages, B2+ entry at 61 and a signed 10/10 guest result for course 70 with sound off");
     console.log("PASS Desktop capstone, textual feedback, review links and delayed reminder");
   } finally { await context.close(); await browser.close(); }
 }

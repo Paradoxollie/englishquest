@@ -1,5 +1,7 @@
 "use client";
 
+import { CourseIllustration } from "./course-illustration";
+
 import Link from "next/link";
 import { useDeferredValue, useState } from "react";
 import type { CourseRoadmapEntry } from "@/lib/courses/progress";
@@ -154,7 +156,10 @@ export function CourseLibraryExplorer({
                       </span>
                       {badge ? <span className={`eq-chip ${badge.className}`}>{badge.text}</span> : null}
                     </div>
-                    <h3 className="eq-h3">{entry.title}</h3>
+                    <div className="flex items-center gap-3">
+                      <CourseIllustration course={entry.courseId} />
+                      <h3 className="eq-h3 min-w-0">{entry.title}</h3>
+                    </div>
                     <p className="text-sm leading-relaxed text-[var(--muted)]">{entry.summary}</p>
                     <p className="mt-auto pt-2 text-xs font-bold text-[var(--muted)]">
                       {entry.estimatedMinutes} min

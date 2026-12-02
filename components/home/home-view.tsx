@@ -85,7 +85,7 @@ export function HomeView({
 }: HomeViewProps) {
   const completionPercent = totalCourses > 0 ? Math.round((completedCount / totalCourses) * 100) : 0;
   const streakBonusPercent = Math.round((streakMultiplier - 1) * 100);
-  const chapterCover = chapter ? resolveArt(chapter.artSrc) : null;
+  const chapterCover = chapter?.artSrc;
 
   return (
     <div className="eq-container eq-section">
@@ -167,7 +167,7 @@ export function HomeView({
         <section className="eq-home-mission eq-panel eq-slam eq-slam-2" aria-labelledby="home-mission">
           {chapterCover ? (
             <div className="eq-home-mission-cover" aria-hidden="true">
-              <Image src={chapterCover} alt="" fill sizes="(max-width: 768px) 40vw, 220px" className="object-cover" />
+              <Image src={chapterCover} alt="" fill unoptimized sizes="(max-width: 768px) 40vw, 220px" className="object-cover" />
             </div>
           ) : null}
           <div className="eq-home-mission-body">
