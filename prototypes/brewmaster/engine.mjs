@@ -15,7 +15,7 @@ import {
   KITCHEN_ITEMS,
   PREP_VERBS,
 } from "./content-cafe.mjs";
-import { ALCHEMY_TABLES, evaluateLabBrew, pickLabRecipe } from "./content-lab.mjs";
+import { ALCHEMY_TABLES, evaluateLabBrew, formatLabRecipeLabel, pickLabRecipe } from "./content-lab.mjs";
 
 export const WORLD_W = 960;
 export const WORLD_H = 540;
@@ -193,9 +193,9 @@ export function buildStationsForStage(mode, stage) {
     ];
   }
 
-  // Alchemy Lab (also shifted cleanly below Customer Counter: y >= 196!)
+  // Alchemy Lab (shifted cleanly below Customer Counter and above bottom-right Trash so every station is reachable!)
   const table = ALCHEMY_TABLES[stage.tableId] || ALCHEMY_TABLES["daily-actions"];
-  const wallYs = [196, 264, 332, 400];
+  const wallYs = [190, 254, 318, 382];
   const botLeftXs = [186, 276, 366, 456];
   const botRightXs = [568, 658, 748];
 
@@ -235,13 +235,13 @@ export function buildStationsForStage(mode, stage) {
     ...leftStations,
     ...rightStations,
     { id: "cauldron", kind: "cauldron", value: "cauldron", label: "CAULDRON", sub: "Chaudron", x: CAULDRON_POS.x, y: CAULDRON_POS.y, ax: CAULDRON_POS.x, ay: CAULDRON_POS.y, color: "#10b981" },
-    { id: "trash", kind: "trash", value: "trash", label: "TRASH", sub: "Vider", x: 884, y: 472, ax: 832, ay: 436, color: "#dc2626" },
+    { id: "trash", kind: "trash", value: "trash", label: "TRASH", sub: "Vider", x: 884, y: 466, ax: 828, ay: 426, color: "#dc2626" },
   ];
 }
 
 export function formatTrayLabel(tray, mode) {
   if (mode === "lab") {
-    if (tray.potion) return `Potion : ${tray.potion.verb} ${tray.potion.particle}`;
+    if (tray.potion) return `Potion : ${formatLabRecipeLabel(tray.potion)}`;
     const parts = [];
     if (tray.verb) parts.push(tray.verb);
     if (tray.particle) parts.push(tray.particle);
@@ -465,7 +465,7 @@ export function spawnCustomer(state, slotIdx) {
     order = {
       recipe: picked.recipe,
       activePrompt: picked.prompt,
-      level: picked.recipe.level,
+      level: stage.cefr,
     };
     state.recentLabIds.push(picked.recipe.id);
     if (state.recentLabIds.length > 5) state.recentLabIds.shift();
@@ -832,10 +832,11 @@ export function pourIntoCauldron(state) {
     if (!state.discoveredPotions.includes(res.recipe.id)) {
       state.discoveredPotions.push(res.recipe.id);
     }
+    const brewedLabel = formatLabRecipeLabel(res.recipe);
     state.cauldron.brewFlash = 0.55;
     spawnBurst(state, CAULDRON_POS.x, CAULDRON_POS.y - 12, res.recipe.color, 20, 175);
-    addFloatingText(state, CAULDRON_POS.x, CAULDRON_POS.y - 44, `${verb} ${particle}!`, "#22c55e", 19);
-    setHeroBubble(state, `Ready: ${verb} ${particle}!`, "ok", 1.5);
+    addFloatingText(state, CAULDRON_POS.x, CAULDRON_POS.y - 44, `${brewedLabel}!`, "#22c55e", 19);
+    setHeroBubble(state, `Ready: ${brewedLabel}!`, "ok", 1.5);
     pushEvent(state, "sfx", { kind: "brew-ready" });
     return { action: "brew-success", recipe: res.recipe };
   }
@@ -927,7 +928,7 @@ export function serveCustomerSlot(state, slotIdx) {
   const wantedKey = `${c.order.recipe.verb}+${c.order.recipe.particle}`;
   const heldKey = `${tray.potion.verb}+${tray.potion.particle}`;
   if (wantedKey !== heldKey) {
-    c.reactText = `Not ${tray.potion.verb} ${tray.potion.particle}!`;
+    c.reactText = `Not ${formatLabRecipeLabel(tray.potion)}!`;
     c.reactTone = "bad";
     c.reactTimer = 2.3;
     setHeroBubble(state, "Wrong hero for this potion!", "warn", 1.5);
@@ -966,13 +967,18 @@ function advanceToNextStage(state) {
 
   spawnBurst(state, WORLD_W / 2, WORLD_H / 2, "#f6c332", 26, 220);
   addFloatingText(state, WORLD_W / 2, 185, `PALIER ${state.activeStage.runPalier} (${state.activeStage.cefr}) !`, "#f6c332", 23);
+  const nextDetail = state.mode === "lab"
+    ? (recoveredHeart
+      ? "+200 pts + 1 Cœur Réputation récupéré ! Nouvelle table d'alchimie en place."
+      : "+200 pts ! Nouvelle table d'alchimie et nouvelles formules débloquées.")
+    : (recoveredHeart
+      ? "+200 pts + 1 Cœur Réputation récupéré ! Nouveaux mots et verbes de cuisson en place."
+      : "+200 pts ! Nouveaux ingrédients et nouveaux verbes d'anglais débloqués.");
   setBanner(
     state,
     "fever",
     `${state.activeStage.titleFr} !`,
-    recoveredHeart
-      ? "+200 pts + 1 Cœur Réputation récupéré ! Nouveaux mots et verbes de cuisson en place."
-      : "+200 pts ! Nouveaux ingrédients et nouveaux verbes d'anglais débloqués.",
+    nextDetail,
     4.5
   );
   pushEvent(state, "sfx", { kind: "victory" });

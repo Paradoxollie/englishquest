@@ -1,14 +1,14 @@
 /**
  * Mode B: L'Alambic des Potions (True A1 -> B2+ Progression!)
- * 8 full Alchemy Tables (103 curated recipes total!) with Pedagogical Booms:
- *  1. daily-actions (A1)  : 10 everyday 6e verb+object pairs (RIDE A BIKE, PLAY FOOTBALL, WATCH TV...)
- *  2. compounds     (A1+) : 9 magic compound words (SUN+GLASSES, RAIN+BOW, TOOTH+BRUSH, SNOW+MAN...)
+ * 8 full Alchemy Tables (100 curated recipes total!) with Pedagogical Booms:
+ *  1. daily-actions (A1)  : 8 everyday 6e verb+object pairs (RIDE A BIKE, PLAY FOOTBALL, WATCH TV...)
+ *  2. compounds     (A1+) : 8 magic compound words (SUN+GLASSES, RAIN+BOW, TOOTH+BRUSH, SNOW+MAN...)
  *  3. be-have-do    (A2)  : 13 BE / HAVE / DO & THERE IS/ARE agreements (anti-French-trap!)
  *  4. questions     (A2+) : 10 WH- / HOW question pairs (HOW OLD, HOW MANY vs HOW MUCH, WHAT TIME...)
  *  5. collocations  (B1)  : 12 anti-French-trap collocations (MAKE, DO, HAVE, TAKE, GIVE, PAY)
  *  6. phrasals-1    (B1)  : 22 essential phrasal verbs (TURN, LOOK, RUN, PUT, GIVE, GET, TAKE, PICK)
  *  7. phrasals-2    (B1+) : 16 advanced phrasal verbs (BREAK, BRING, CARRY, COME, FIND, KEEP, SET, WORK)
- *  8. word-alchemy  (B2)  : 11 prefix & suffix morphology brews (UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL)
+ *  8. word-alchemy  (B2)  : 11 prefix & suffix morphology brews (UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL, MIS-)
  */
 
 export const ALCHEMY_TABLES = {
@@ -582,7 +582,10 @@ export const ALCHEMY_TABLES = {
         meaningEn: "complete school assignments", meaningFr: "faire ses devoirs (toujours DO !)",
         exampleEn: "Sam always does his homework before dinner.",
         prompts: { A2: "After school, I always [ ___ ___ ] at my desk!", B1: "Finish all your maths and English exercises before the show!", B2: "Before going out to the pier, complete every single school assignment!" },
-        contrasts: { "MAKE+HOMEWORK": "Piège francophone ! En anglais on dit « DO homework », jamais « MAKE homework » !" },
+        contrasts: {
+          "MAKE+HOMEWORK": "Piège francophone ! En anglais on dit « DO homework », jamais « MAKE homework » !",
+          "HAVE+HOMEWORK": "« HAVE homework » = avoir des devoirs à faire ; pour les faire / les terminer, c'est « DO homework » !",
+        },
       },
       {
         id: "col-make-decision", verb: "MAKE", particle: "A DECISION", level: "A2", potionName: "Choice Compass", color: "#f59e0b",
@@ -623,8 +626,11 @@ export const ALCHEMY_TABLES = {
         id: "col-have-mistake", verb: "HAVE", particle: "A PHOTO", level: "B1", potionName: "Memory Snapshot", color: "#ec4899",
         meaningEn: "own or keep a picture", meaningFr: "avoir une photo (en sa possession)",
         exampleEn: "I have a photo of Ollie on my desk.",
-        prompts: { A2: "Look in my album — I already [ ___ ___ ] of Tower Bridge!", B1: "I keep a framed picture of our whole team right on my shelf!", B2: "Do you possess a snapshot of the harbour café from last summer?" },
-        contrasts: { "TAKE+A PHOTO": "« TAKE a photo » = prendre la photo ; ici le client veut dire « posséder une photo » : « HAVE a photo » !" },
+        prompts: { A2: "Look in my album — I already [ ___ ___ ] of Tower Bridge!", B1: "I've got a framed picture of our whole team right on my shelf!", B2: "Do you possess a snapshot of the harbour café from last summer?" },
+        contrasts: {
+          "TAKE+A PHOTO": "« TAKE a photo » = prendre la photo ; ici le client veut dire « posséder une photo » : « HAVE a photo » !",
+          "KEEP+A PHOTO": "« KEEP a photo » = conserver une photo en souvenir ; ici le client dit simplement qu'il en a déjà une : « HAVE a photo » !",
+        },
       },
       {
         id: "col-take-advice", verb: "TAKE", particle: "ADVICE", level: "B1", potionName: "Wise-Ear Tonic", color: "#14b8a6",
@@ -660,7 +666,7 @@ export const ALCHEMY_TABLES = {
   "phrasals-2": {
     id: "phrasals-2",
     titleFr: "Phrasal Potions II",
-    subtitleFr: "20 phrasal verbs lycée & B1-B2+",
+    subtitleFr: "16 phrasal verbs lycée & B1-B2+",
     leftLabel: "Verbe",
     rightLabel: "Particule",
     leftItems: ["BREAK", "BRING", "CARRY", "COME", "FIND", "KEEP", "SET", "WORK"],
@@ -786,7 +792,7 @@ export const ALCHEMY_TABLES = {
   "word-alchemy": {
     id: "word-alchemy",
     titleFr: "Word Alchemy (Affixes)",
-    subtitleFr: "Préfixes & suffixes : UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL",
+    subtitleFr: "Préfixes & suffixes : UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL, MIS-",
     leftLabel: "Affixe",
     rightLabel: "Radical",
     leftItems: ["UN-", "DIS-", "IM-", "IN-", "RE-", "-LESS", "-FUL", "MIS-"],
@@ -805,7 +811,7 @@ export const ALCHEMY_TABLES = {
         id: "wa-dishonest", verb: "DIS-", particle: "HONEST", level: "B1", potionName: "DISHONEST", color: "#ef4444",
         meaningEn: "not honest / deceitful", meaningFr: "malhonnête (DIS- + HONEST)",
         exampleEn: "A dishonest guest tried to use a fake ticket.",
-        prompts: { A2: "Form the opposite of HONEST (telling lies)!", B1: "Brew the negative adjective meaning « not honest »!", B2: "Transform HONEST into its exact opposite using the right prefix!" },
+        prompts: { A2: "Form the opposite of HONEST (telling lies)!", B1: "Brew the negative adjective meaning 'not honest'!", B2: "Transform HONEST into its exact opposite using the right prefix!" },
         contrasts: { "UN-+HONEST": "Avec honest, le préfixe négatif est « DIS- » → DISHONEST (jamais unhonest) !", "IN-+HONEST": "Attention, pas IN- : on dit « DISHONEST » !" },
       },
       {
@@ -819,56 +825,56 @@ export const ALCHEMY_TABLES = {
         id: "wa-incorrect", verb: "IN-", particle: "CORRECT", level: "B1", potionName: "INCORRECT", color: "#f97316",
         meaningEn: "not correct / wrong", meaningFr: "incorrect / faux (IN- + CORRECT)",
         exampleEn: "Oops — that spelling is incorrect!",
-        prompts: { A2: "Form the opposite of CORRECT (wrong)!", B1: "Brew the exact negative adjective for CORRECT!", B2: "Select the precise prefix to mean « not accurate » from CORRECT!" },
+        prompts: { A2: "Form the opposite of CORRECT (wrong)!", B1: "Brew the exact negative adjective for CORRECT!", B2: "Select the precise prefix to mean 'not accurate' from CORRECT!" },
         contrasts: { "UN-+CORRECT": "Pour le contraire de correct, on utilise « IN- » → INCORRECT !", "IM-+CORRECT": "IM- s'utilise devant P, B ou M ; devant C c'est « IN- » → INCORRECT !" },
       },
       {
         id: "wa-rebuild", verb: "RE-", particle: "BUILD", level: "A2", potionName: "REBUILD", color: "#eab308",
         meaningEn: "build again", meaningFr: "reconstruire (RE- = à nouveau)",
         exampleEn: "After the storm, we will rebuild the wooden pier.",
-        prompts: { A2: "Form the verb meaning « BUILD again »!", B1: "The storm broke the dock — brew « construct again » from BUILD!", B2: "Combine the repetition prefix with BUILD to restore the harbour!" },
+        prompts: { A2: "Form the verb meaning 'BUILD again'!", B1: "The storm broke the dock — brew 'construct again' from BUILD!", B2: "Combine the repetition prefix with BUILD to restore the harbour!" },
         contrasts: { "UN-+BUILD": "Pour « faire à nouveau », le préfixe est toujours « RE- » → REBUILD !" },
       },
       {
         id: "wa-reuse", verb: "RE-", particle: "USE", level: "A2", potionName: "REUSE", color: "#10b981",
         meaningEn: "use again / recycle", meaningFr: "réutiliser (RE- + USE)",
         exampleEn: "Bring your mug so we can reuse it!",
-        prompts: { A2: "Form the eco-friendly verb « USE again »!", B1: "Protect the planet: brew the verb meaning « use a second time »!", B2: "Form the sustainability verb from USE meaning « utilise again »!" },
+        prompts: { A2: "Form the eco-friendly verb 'USE again'!", B1: "Protect the planet: brew the verb meaning 'use a second time'!", B2: "Form the sustainability verb from USE meaning 'utilise again'!" },
         contrasts: { "-FUL+USE": "USEFUL = utile ! Pour « réutiliser », il faut le préfixe « RE- » → REUSE !" },
       },
       {
         id: "wa-misuse", verb: "MIS-", particle: "USE", level: "B2", potionName: "MISUSE", color: "#9333ea",
         meaningEn: "use wrongly or badly", meaningFr: "mal utiliser / abuser de (MIS- = mal)",
         exampleEn: "Do not misuse the alchemy cauldron!",
-        prompts: { A2: "Form the word meaning « USE in the wrong way »!", B1: "Brew the verb meaning « use badly / wrongly » from USE!", B2: "Combine the prefix meaning « wrongly » with USE!" },
+        prompts: { A2: "Form the word meaning 'USE in the wrong way'!", B1: "Brew the verb meaning 'use badly / wrongly' from USE!", B2: "Combine the prefix meaning 'wrongly' with USE!" },
         contrasts: { "RE-+USE": "REUSE = réutiliser ! Pour « mal utiliser », le préfixe est « MIS- » → MISUSE !" },
       },
       {
         id: "wa-careless", verb: "-LESS", particle: "CARE", level: "B1", potionName: "CARELESS", color: "#f43f5e",
         meaningEn: "without care / reckless", meaningFr: "imprudent / sans soin (-LESS = sans)",
         exampleEn: "A careless chef spilled lemonade everywhere!",
-        prompts: { A2: "Form the adjective meaning « WITHOUT care » (clumsy)!", B1: "He spilled milk everywhere — brew « without any care » from CARE!", B2: "Form the antonym of attentive using the privative suffix + CARE!" },
+        prompts: { A2: "Form the adjective meaning 'WITHOUT care' (clumsy)!", B1: "He spilled milk everywhere — brew 'without any care' from CARE!", B2: "Form the antonym of attentive using the privative suffix + CARE!" },
         contrasts: { "-FUL+CARE": "CAREFUL = prudent / plein de soin ! Pour « SANS soin / imprudent », c'est « -LESS » → CARELESS !", "UN-+CARE": "On utilise le suffixe « -LESS » (sans) → CARELESS !" },
       },
       {
         id: "wa-careful", verb: "-FUL", particle: "CARE", level: "A2", potionName: "CAREFUL", color: "#22c55e",
         meaningEn: "full of care / cautious", meaningFr: "prudent / attentif (-FUL = plein de)",
         exampleEn: "Be careful around that slippery puddle!",
-        prompts: { A2: "Form the adjective meaning « FULL of care » (cautious)!", B1: "Watch out for the wet floor — brew « cautious » from CARE!", B2: "Build the adjective meaning « attentive and thorough » from CARE!" },
+        prompts: { A2: "Form the adjective meaning 'FULL of care' (cautious)!", B1: "Watch out for the wet floor — brew 'cautious' from CARE!", B2: "Build the adjective meaning 'attentive and thorough' from CARE!" },
         contrasts: { "-LESS+CARE": "CARELESS = imprudent (sans soin) ! Pour « prudent / plein de soin », c'est « -FUL » → CAREFUL !" },
       },
       {
         id: "wa-useless", verb: "-LESS", particle: "USE", level: "B1", potionName: "USELESS", color: "#64748b",
         meaningEn: "having no use / pointless", meaningFr: "inutile (USE + -LESS)",
         exampleEn: "A broken umbrella is useless in a storm!",
-        prompts: { A2: "Form the adjective meaning « WITHOUT any use »!", B1: "A phone with 0% battery is completely pointless — form it from USE!", B2: "Build the adjective meaning « of zero practical value » from USE!" },
+        prompts: { A2: "Form the adjective meaning 'WITHOUT any use'!", B1: "A phone with 0% battery is completely pointless — form it from USE!", B2: "Build the adjective meaning 'of zero practical value' from USE!" },
         contrasts: { "-FUL+USE": "USEFUL = utile ! Pour « inutile » (sans utilité), c'est « -LESS » → USELESS !", "UN-+USE": "Pour « inutile », on ajoute le suffixe « -LESS » → USELESS !" },
       },
       {
         id: "wa-useful", verb: "-FUL", particle: "USE", level: "A2", potionName: "USEFUL", color: "#06b6d4",
         meaningEn: "helpful / practical", meaningFr: "utile (USE + -FUL)",
         exampleEn: "The Grimoire is super useful in the lab!",
-        prompts: { A2: "Form the adjective meaning « FULL of use » (helpful)!", B1: "A London map is very practical — build the adjective from USE!", B2: "Form the adjective meaning « genuinely helpful » from USE!" },
+        prompts: { A2: "Form the adjective meaning 'FULL of use' (helpful)!", B1: "A London map is very practical — build the adjective from USE!", B2: "Form the adjective meaning 'genuinely helpful' from USE!" },
         contrasts: { "-LESS+USE": "USELESS = inutile ! Pour « utile », c'est le suffixe « -FUL » → USEFUL !" },
       },
     ],
@@ -907,10 +913,43 @@ export function getTableRecipeMap(tableId) {
   return new Map(table.recipes.map((r) => [`${r.verb}+${r.particle}`, r]));
 }
 
+const LAB_PROMPT_FALLBACKS = {
+  A1: ["A1", "A2", "B1", "B2"],
+  A2: ["A2", "A1", "B1", "B2"],
+  B1: ["B1", "A2", "B2", "A1"],
+  B2: ["B2", "B1", "A2", "A1"],
+};
+
+function pickPromptForCefr(prompts, levelSetting) {
+  if (!prompts) return "";
+  const order = LAB_PROMPT_FALLBACKS[levelSetting] || ["B1", "A2", "B2", "A1"];
+  for (const key of order) {
+    if (prompts[key]) return prompts[key];
+  }
+  return Object.values(prompts)[0] || "";
+}
+
+export function formatLabRecipeLabel(recipe) {
+  if (!recipe) return "";
+  const isAffix = recipe.verb.startsWith("-") || recipe.verb.endsWith("-");
+  const isCompound = recipe.potionName === `${recipe.verb}${recipe.particle}`;
+  if (isAffix || isCompound) return recipe.potionName;
+  return `${recipe.verb} ${recipe.particle}`;
+}
+
+export function formatLabFormula(recipe) {
+  if (!recipe) return "";
+  const isAffix = recipe.verb.startsWith("-") || recipe.verb.endsWith("-");
+  const isCompound = recipe.potionName === `${recipe.verb}${recipe.particle}`;
+  if (isAffix || isCompound) return `${recipe.verb} + ${recipe.particle} = ${recipe.potionName}`;
+  return `${recipe.verb} + ${recipe.particle}`;
+}
+
 export function pickLabRecipe(levelSetting, servedCount, rng, tableId = "daily-actions", existingIds = new Set(), missedIds = [], recentIds = []) {
   const table = ALCHEMY_TABLES[tableId] || ALCHEMY_TABLES["daily-actions"];
-  let pool = table.recipes.filter((r) => r.level === levelSetting);
-  if (!pool.length) pool = table.recipes;
+  // Each Lab stage already selects a CEFR-calibrated Alchemy Table and every recipe carries
+  // stage-level prompts, so always draw from the full table pool (never starve B1/B2 tables!).
+  const pool = table.recipes;
   const recentSet = new Set(recentIds || []);
   const freshAndVaried = pool.filter((r) => !existingIds.has(r.id) && !recentSet.has(r.id));
   const fresh = pool.filter((r) => !existingIds.has(r.id));
@@ -924,7 +963,7 @@ export function pickLabRecipe(levelSetting, servedCount, rng, tableId = "daily-a
   const recipe = activePool[Math.floor(rng() * activePool.length)];
   return {
     recipe,
-    prompt: recipe.prompts[levelSetting] || recipe.prompts.A1 || recipe.prompts.A2 || recipe.prompts.B1 || recipe.prompts.B2,
+    prompt: pickPromptForCefr(recipe.prompts, levelSetting),
   };
 }
 
@@ -952,8 +991,12 @@ export function evaluateLabBrew(verb, particle, customers, tableId = "phrasals-1
     };
   }
 
-  const primary = customers[0];
-  const target = primary?.order?.recipe || null;
+  // Match the active customer the player was most likely trying to serve (contrast match -> shared root/verb -> first customer)
+  const targetCustomer =
+    customers.find((c) => c.order?.recipe?.contrasts?.[key]) ||
+    customers.find((c) => c.order?.recipe && (c.order.recipe.particle === particle || c.order.recipe.verb === verb)) ||
+    customers[0];
+  const target = targetCustomer?.order?.recipe || null;
   if (target) {
     const customContrast = target.contrasts?.[key];
     if (customContrast) {
@@ -967,13 +1010,15 @@ export function evaluateLabBrew(verb, particle, customers, tableId = "phrasals-1
       };
     }
     if (brewedRecipe) {
+      const brewedLabel = formatLabRecipeLabel(brewedRecipe);
+      const hintPair = table.id === "word-alchemy" ? `? + ${target.particle}` : `${target.verb} + ?`;
       return {
         ok: false,
         isRealPhrasal: true,
         brewedRecipe,
         targetRecipe: target,
         boomTitle: `BOOM! ${verb} + ${particle}`,
-        boomExplainFr: `« ${verb} ${particle} » signifie « ${brewedRecipe.meaningFr} » ! Pour « ${target.meaningFr} », essaie une autre combinaison (${target.verb} + ?).`,
+        boomExplainFr: `« ${brewedLabel} » signifie « ${brewedRecipe.meaningFr} » ! Pour « ${target.meaningFr} », essaie une autre combinaison (${hintPair}).`,
       };
     }
     return {
@@ -993,7 +1038,7 @@ export function evaluateLabBrew(verb, particle, customers, tableId = "phrasals-1
     targetRecipe: null,
     boomTitle: `BOOM! ${verb} + ${particle}`,
     boomExplainFr: brewedRecipe
-      ? `« ${verb} ${particle} » signifie « ${brewedRecipe.meaningFr} », mais aucun client ne l'a commandé !`
+      ? `« ${formatLabRecipeLabel(brewedRecipe)} » signifie « ${brewedRecipe.meaningFr} », mais aucun client ne l'a commandé !`
       : `« ${verb} + ${particle} » ne forme pas une potion valide.`,
   };
 }

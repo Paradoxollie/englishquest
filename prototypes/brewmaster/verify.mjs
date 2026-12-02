@@ -30,7 +30,8 @@ import {
   PREP_VERBS,
   TASTE_CONCEPTS,
 } from "./content-cafe.mjs";
-import { ALCHEMY_TABLES, ALL_ALCHEMY_RECIPES } from "./content-lab.mjs";
+import { LAB_STAGES } from "./campaigns.mjs";
+import { ALCHEMY_TABLES, ALL_ALCHEMY_RECIPES, evaluateLabBrew, pickLabRecipe } from "./content-lab.mjs";
 import {
   createGameState,
   FADE_OUT_THRESHOLD,
@@ -38,6 +39,7 @@ import {
   FLOOR_MAX_Y,
   FLOOR_MIN_X,
   FLOOR_MIN_Y,
+  formatTrayLabel,
   getNearestInteractTarget,
   interactByStationId,
   isStationLabelHidden,
@@ -509,10 +511,115 @@ console.log("2. Playing ONE continuous Hero Kitchen run from Palier 1 (A1) -> Pa
   );
 }
 
-console.log("3. Playing ONE continuous Alchemy Lab run across all 8 Tables (A1 Actions -> A1+ Compounds -> A2 BE/HAVE/DO -> A2+ Questions -> B1 -> B2)...");
+console.log("3. Auditing all 8 Alchemy Tables & playing continuous A1->B2 and B2 Mastery Lab runs...");
 {
   assert.equal(Object.keys(ALCHEMY_TABLES).length, 8);
   assert.ok(ALL_ALCHEMY_RECIPES.length >= 95, `Expected >= 95 Alchemy recipes, got ${ALL_ALCHEMY_RECIPES.length}`);
+
+  // 3A. Audit EVERY Alchemy table: reachability, zero dead stations, full recipe variety per stage!
+  for (let i = 0; i < LAB_STAGES.length; i++) {
+    const stage = LAB_STAGES[i];
+    const table = ALCHEMY_TABLES[stage.tableId];
+    assert.ok(table, `Missing table ${stage.tableId}`);
+    const leftSet = new Set(table.leftItems.slice(0, 8));
+    const rightSet = new Set(table.rightItems.slice(0, 7));
+    const usedLeft = new Set();
+    const usedRight = new Set();
+    const comboKeys = new Set();
+    for (const r of table.recipes) {
+      assert.ok(leftSet.has(r.verb), `Unreachable verb ${r.verb} on ${table.id}`);
+      assert.ok(rightSet.has(r.particle), `Unreachable particle ${r.particle} on ${table.id}`);
+      usedLeft.add(r.verb);
+      usedRight.add(r.particle);
+      const combo = `${r.verb}+${r.particle}`;
+      assert.equal(comboKeys.has(combo), false, `Duplicate combo ${combo} on ${table.id}`);
+      comboKeys.add(combo);
+      for (const pTxt of Object.values(r.prompts || {})) {
+        assert.equal(pTxt.includes("«"), false, `French guillemets in English prompt on ${r.id}: ${pTxt}`);
+      }
+    }
+    assert.equal(usedLeft.size, leftSet.size, `Unused left station on ${table.id}`);
+    assert.equal(usedRight.size, rightSet.size, `Unused right station on ${table.id}`);
+
+    let seed = 7777 + i * 131;
+    const rng = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const seen = new Set();
+    const recent = [];
+    for (let d = 0; d < 180; d++) {
+      const picked = pickLabRecipe(stage.cefr, d, rng, stage.tableId, new Set(), [], recent);
+      assert.ok(picked.prompt && picked.prompt.length >= 12, `Empty prompt for ${picked.recipe.id} at ${stage.cefr}`);
+      seen.add(picked.recipe.id);
+      recent.push(picked.recipe.id);
+      if (recent.length > 5) recent.shift();
+    }
+    assert.equal(
+      seen.size,
+      table.recipes.length,
+      `Table ${table.id} (${stage.cefr}) starved: only ${seen.size}/${table.recipes.length} recipes reachable!`
+    );
+  }
+
+  // 3B. B2 Alchemy Lab dedicated checks: full variety, distinct simultaneous customers, Trash reachability,
+  //     suffix potion formatting, smart contrast targeting, and 4-table B2 Mastery progression!
+  {
+    const b2 = createGameState({ mode: "lab", cefr: "B2", heroId: "maya", seed: 2026 });
+    assert.equal(b2.activeStage.tableId, "word-alchemy");
+    assert.equal(b2.activeStage.cefr, "B2");
+    const initCusts = b2.customers.filter((c) => c && !c.leaving);
+    assert.equal(initCusts.length, 2);
+    assert.notEqual(initCusts[0].order.recipe.id, initCusts[1].order.recipe.id, "B2 initial customers must NOT ask the same question!");
+    assert.ok(initCusts.every((c) => c.order.level === "B2"), "B2 tickets must display B2 level!");
+
+    // Lab Trash must be cleanly selectable at bottom-right floor corner!
+    b2.player.x = FLOOR_MAX_X;
+    b2.player.y = FLOOR_MAX_Y;
+    assert.equal(getNearestInteractTarget(b2, 78)?.station?.id, "trash", "Lab TRASH must be reachable via nearest target!");
+
+    // Smart contrast lookup across ALL active customers (Customer 1, not just Customer 0!)
+    const waRecipes = ALCHEMY_TABLES["word-alchemy"].recipes;
+    const unhappy = waRecipes.find((r) => r.id === "wa-unhappy");
+    const impossible = waRecipes.find((r) => r.id === "wa-impossible");
+    const careless = waRecipes.find((r) => r.id === "wa-careless");
+    const boomCheck = evaluateLabBrew(
+      "IN-",
+      "POSSIBLE",
+      [{ order: { recipe: unhappy } }, { order: { recipe: impossible } }],
+      "word-alchemy"
+    );
+    assert.equal(boomCheck.ok, false);
+    assert.equal(boomCheck.targetRecipe?.id, "wa-impossible", "Must match Customer 1's contrast for IN-+POSSIBLE!");
+    assert.match(boomCheck.boomExplainFr, /IMPOSSIBLE/);
+
+    // Suffix potion formatting (CARELESS, not -LESS CARE!)
+    assert.equal(formatTrayLabel({ potion: careless }, "lab"), "Potion : CARELESS");
+
+    // Clear 4 B2 stages continuously -> must stay at B2 across all 4 upper tables (never drop to A1!)
+    const b2Tables = new Set([b2.activeStage.tableId]);
+    const b2ServedRecipes = new Set();
+    for (let loop = 0; loop < 60 && b2.paliersCleared < 4; loop++) {
+      for (let f = 0; f < 16; f++) stepGame(b2, 0.05, { moveX: 0, moveY: 0 });
+      assert.equal(b2.activeStage.cefr, "B2", `B2 run must never drop below B2, got ${b2.activeStage.cefr} on ${b2.activeStage.tableId}`);
+      b2Tables.add(b2.activeStage.tableId);
+      const active = b2.customers.filter((c) => c && !c.leaving);
+      const ids = active.map((c) => c.order.recipe.id);
+      assert.equal(new Set(ids).size, ids.length, `Simultaneous duplicate Lab orders on ${b2.activeStage.tableId}: ${ids}`);
+      const cust = active[0];
+      if (!cust) continue;
+      interactByStationId(b2, "trash");
+      interactByStationId(b2, `verb-${cust.order.recipe.verb}`);
+      interactByStationId(b2, `part-${cust.order.recipe.particle}`);
+      const brewed = pourIntoCauldron(b2);
+      assert.equal(brewed.action, "brew-success");
+      const res = serveCustomerSlot(b2, cust.slot);
+      assert.equal(res.action, "served");
+      b2ServedRecipes.add(cust.order.recipe.id);
+    }
+    assert.equal(b2.paliersCleared, 4, "Must clear all 4 B2 Alchemy Tables continuously!");
+    assert.deepEqual([...b2Tables], ["word-alchemy", "phrasals-2", "phrasals-1", "collocations"]);
+    assert.ok(b2ServedRecipes.size >= 18, `Expected >= 18 distinct B2 recipes served across 4 tables, got ${b2ServedRecipes.size}`);
+  }
+
+  // 3C. Full A1 -> B2 continuous 8-table run
   const st = createGameState({ mode: "lab", cefr: "A1", heroId: "juno", seed: 808 });
   assert.equal(st.activeStage.tableId, "daily-actions", "A1 Lab must start on gentle Daily Actions (NOT phrasal verbs!)");
   assert.ok(st.stations.length <= 14, `A1 Lab table must be lightweight (<= 14 stations), got ${st.stations.length}`);
@@ -543,7 +650,7 @@ console.log("3. Playing ONE continuous Alchemy Lab run across all 8 Tables (A1 A
   assert.equal(triggerDash(st), false);
   assert.ok(st.player.x >= FLOOR_MIN_X && st.player.x <= FLOOR_MAX_X);
   assert.ok(st.player.y >= FLOOR_MIN_Y && st.player.y <= FLOOR_MAX_Y);
-  console.log(`   OK: Cleared all 8 Alchemy Tables A1->B2 continuously (${potionsServed} potions, ${ALL_ALCHEMY_RECIPES.length} recipes, physics & Dash verified)!`);
+  console.log(`   OK: Audited all 8 Alchemy Tables (100% pool reachability), verified B2 Mastery (4 tables, 61 B2 recipes), Trash reachability & A1->B2 run (${potionsServed} potions, ${ALL_ALCHEMY_RECIPES.length} recipes)!`);
 }
 
 console.log("\nALL BREWMASTER V4 VERIFICATION CHECKS PASSED!");

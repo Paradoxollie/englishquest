@@ -126,7 +126,34 @@ export function getChefRank(masteredCount) {
   return current;
 }
 
+// After Palier 8 (Word Alchemy B2), Lab loops through all 4 advanced B2 tables (61 B2 recipes!)
+// instead of dropping a B2 player back down to A1 Daily Actions.
+const LAB_B2_MASTER_CYCLE = [
+  { baseIdx: 6, labelFr: "Phrasal Potions II" },
+  { baseIdx: 5, labelFr: "Phrasal Potions I" },
+  { baseIdx: 4, labelFr: "Collocations MAKE / DO" },
+  { baseIdx: 7, labelFr: "Word Alchemy (Affixes)" },
+];
+
 export function getStageForRun(mode, stageIdx) {
+  if (mode === "lab" && stageIdx >= LAB_STAGES.length) {
+    const extra = stageIdx - LAB_STAGES.length;
+    const entry = LAB_B2_MASTER_CYCLE[extra % LAB_B2_MASTER_CYCLE.length];
+    const base = LAB_STAGES[entry.baseIdx];
+    const loopNum = Math.floor(extra / LAB_B2_MASTER_CYCLE.length) + 1;
+    const runPalier = stageIdx + 1;
+    return {
+      ...base,
+      cefr: "B2",
+      titleFr: `Palier ${runPalier} (B2) · ${entry.labelFr}`,
+      runPalier,
+      loopNum,
+      ordersNeeded: 6 + (loopNum - 1) * 2,
+      patienceSec: Math.max(25, 35 - loopNum * 2),
+      maxCustomers: 3,
+      enableRoamer: true,
+    };
+  }
   const list = mode === "lab" ? LAB_STAGES : KITCHEN_STAGES;
   const base = list[stageIdx % list.length];
   const loopNum = Math.floor(stageIdx / list.length);

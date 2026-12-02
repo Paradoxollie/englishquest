@@ -1568,15 +1568,15 @@ function evaluateKitchenTray(tray, order) {
 /* === content-lab.mjs === */
 /**
  * Mode B: L'Alambic des Potions (True A1 -> B2+ Progression!)
- * 8 full Alchemy Tables (103 curated recipes total!) with Pedagogical Booms:
- *  1. daily-actions (A1)  : 10 everyday 6e verb+object pairs (RIDE A BIKE, PLAY FOOTBALL, WATCH TV...)
- *  2. compounds     (A1+) : 9 magic compound words (SUN+GLASSES, RAIN+BOW, TOOTH+BRUSH, SNOW+MAN...)
+ * 8 full Alchemy Tables (100 curated recipes total!) with Pedagogical Booms:
+ *  1. daily-actions (A1)  : 8 everyday 6e verb+object pairs (RIDE A BIKE, PLAY FOOTBALL, WATCH TV...)
+ *  2. compounds     (A1+) : 8 magic compound words (SUN+GLASSES, RAIN+BOW, TOOTH+BRUSH, SNOW+MAN...)
  *  3. be-have-do    (A2)  : 13 BE / HAVE / DO & THERE IS/ARE agreements (anti-French-trap!)
  *  4. questions     (A2+) : 10 WH- / HOW question pairs (HOW OLD, HOW MANY vs HOW MUCH, WHAT TIME...)
  *  5. collocations  (B1)  : 12 anti-French-trap collocations (MAKE, DO, HAVE, TAKE, GIVE, PAY)
  *  6. phrasals-1    (B1)  : 22 essential phrasal verbs (TURN, LOOK, RUN, PUT, GIVE, GET, TAKE, PICK)
  *  7. phrasals-2    (B1+) : 16 advanced phrasal verbs (BREAK, BRING, CARRY, COME, FIND, KEEP, SET, WORK)
- *  8. word-alchemy  (B2)  : 11 prefix & suffix morphology brews (UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL)
+ *  8. word-alchemy  (B2)  : 11 prefix & suffix morphology brews (UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL, MIS-)
  */
 const ALCHEMY_TABLES = {
   "daily-actions": {
@@ -2149,7 +2149,10 @@ const ALCHEMY_TABLES = {
         meaningEn: "complete school assignments", meaningFr: "faire ses devoirs (toujours DO !)",
         exampleEn: "Sam always does his homework before dinner.",
         prompts: { A2: "After school, I always [ ___ ___ ] at my desk!", B1: "Finish all your maths and English exercises before the show!", B2: "Before going out to the pier, complete every single school assignment!" },
-        contrasts: { "MAKE+HOMEWORK": "Piège francophone ! En anglais on dit « DO homework », jamais « MAKE homework » !" },
+        contrasts: {
+          "MAKE+HOMEWORK": "Piège francophone ! En anglais on dit « DO homework », jamais « MAKE homework » !",
+          "HAVE+HOMEWORK": "« HAVE homework » = avoir des devoirs à faire ; pour les faire / les terminer, c'est « DO homework » !",
+        },
       },
       {
         id: "col-make-decision", verb: "MAKE", particle: "A DECISION", level: "A2", potionName: "Choice Compass", color: "#f59e0b",
@@ -2190,8 +2193,11 @@ const ALCHEMY_TABLES = {
         id: "col-have-mistake", verb: "HAVE", particle: "A PHOTO", level: "B1", potionName: "Memory Snapshot", color: "#ec4899",
         meaningEn: "own or keep a picture", meaningFr: "avoir une photo (en sa possession)",
         exampleEn: "I have a photo of Ollie on my desk.",
-        prompts: { A2: "Look in my album — I already [ ___ ___ ] of Tower Bridge!", B1: "I keep a framed picture of our whole team right on my shelf!", B2: "Do you possess a snapshot of the harbour café from last summer?" },
-        contrasts: { "TAKE+A PHOTO": "« TAKE a photo » = prendre la photo ; ici le client veut dire « posséder une photo » : « HAVE a photo » !" },
+        prompts: { A2: "Look in my album — I already [ ___ ___ ] of Tower Bridge!", B1: "I've got a framed picture of our whole team right on my shelf!", B2: "Do you possess a snapshot of the harbour café from last summer?" },
+        contrasts: {
+          "TAKE+A PHOTO": "« TAKE a photo » = prendre la photo ; ici le client veut dire « posséder une photo » : « HAVE a photo » !",
+          "KEEP+A PHOTO": "« KEEP a photo » = conserver une photo en souvenir ; ici le client dit simplement qu'il en a déjà une : « HAVE a photo » !",
+        },
       },
       {
         id: "col-take-advice", verb: "TAKE", particle: "ADVICE", level: "B1", potionName: "Wise-Ear Tonic", color: "#14b8a6",
@@ -2227,7 +2233,7 @@ const ALCHEMY_TABLES = {
   "phrasals-2": {
     id: "phrasals-2",
     titleFr: "Phrasal Potions II",
-    subtitleFr: "20 phrasal verbs lycée & B1-B2+",
+    subtitleFr: "16 phrasal verbs lycée & B1-B2+",
     leftLabel: "Verbe",
     rightLabel: "Particule",
     leftItems: ["BREAK", "BRING", "CARRY", "COME", "FIND", "KEEP", "SET", "WORK"],
@@ -2353,7 +2359,7 @@ const ALCHEMY_TABLES = {
   "word-alchemy": {
     id: "word-alchemy",
     titleFr: "Word Alchemy (Affixes)",
-    subtitleFr: "Préfixes & suffixes : UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL",
+    subtitleFr: "Préfixes & suffixes : UN-, DIS-, IM-, IN-, RE-, -LESS, -FUL, MIS-",
     leftLabel: "Affixe",
     rightLabel: "Radical",
     leftItems: ["UN-", "DIS-", "IM-", "IN-", "RE-", "-LESS", "-FUL", "MIS-"],
@@ -2372,7 +2378,7 @@ const ALCHEMY_TABLES = {
         id: "wa-dishonest", verb: "DIS-", particle: "HONEST", level: "B1", potionName: "DISHONEST", color: "#ef4444",
         meaningEn: "not honest / deceitful", meaningFr: "malhonnête (DIS- + HONEST)",
         exampleEn: "A dishonest guest tried to use a fake ticket.",
-        prompts: { A2: "Form the opposite of HONEST (telling lies)!", B1: "Brew the negative adjective meaning « not honest »!", B2: "Transform HONEST into its exact opposite using the right prefix!" },
+        prompts: { A2: "Form the opposite of HONEST (telling lies)!", B1: "Brew the negative adjective meaning 'not honest'!", B2: "Transform HONEST into its exact opposite using the right prefix!" },
         contrasts: { "UN-+HONEST": "Avec honest, le préfixe négatif est « DIS- » → DISHONEST (jamais unhonest) !", "IN-+HONEST": "Attention, pas IN- : on dit « DISHONEST » !" },
       },
       {
@@ -2386,56 +2392,56 @@ const ALCHEMY_TABLES = {
         id: "wa-incorrect", verb: "IN-", particle: "CORRECT", level: "B1", potionName: "INCORRECT", color: "#f97316",
         meaningEn: "not correct / wrong", meaningFr: "incorrect / faux (IN- + CORRECT)",
         exampleEn: "Oops — that spelling is incorrect!",
-        prompts: { A2: "Form the opposite of CORRECT (wrong)!", B1: "Brew the exact negative adjective for CORRECT!", B2: "Select the precise prefix to mean « not accurate » from CORRECT!" },
+        prompts: { A2: "Form the opposite of CORRECT (wrong)!", B1: "Brew the exact negative adjective for CORRECT!", B2: "Select the precise prefix to mean 'not accurate' from CORRECT!" },
         contrasts: { "UN-+CORRECT": "Pour le contraire de correct, on utilise « IN- » → INCORRECT !", "IM-+CORRECT": "IM- s'utilise devant P, B ou M ; devant C c'est « IN- » → INCORRECT !" },
       },
       {
         id: "wa-rebuild", verb: "RE-", particle: "BUILD", level: "A2", potionName: "REBUILD", color: "#eab308",
         meaningEn: "build again", meaningFr: "reconstruire (RE- = à nouveau)",
         exampleEn: "After the storm, we will rebuild the wooden pier.",
-        prompts: { A2: "Form the verb meaning « BUILD again »!", B1: "The storm broke the dock — brew « construct again » from BUILD!", B2: "Combine the repetition prefix with BUILD to restore the harbour!" },
+        prompts: { A2: "Form the verb meaning 'BUILD again'!", B1: "The storm broke the dock — brew 'construct again' from BUILD!", B2: "Combine the repetition prefix with BUILD to restore the harbour!" },
         contrasts: { "UN-+BUILD": "Pour « faire à nouveau », le préfixe est toujours « RE- » → REBUILD !" },
       },
       {
         id: "wa-reuse", verb: "RE-", particle: "USE", level: "A2", potionName: "REUSE", color: "#10b981",
         meaningEn: "use again / recycle", meaningFr: "réutiliser (RE- + USE)",
         exampleEn: "Bring your mug so we can reuse it!",
-        prompts: { A2: "Form the eco-friendly verb « USE again »!", B1: "Protect the planet: brew the verb meaning « use a second time »!", B2: "Form the sustainability verb from USE meaning « utilise again »!" },
+        prompts: { A2: "Form the eco-friendly verb 'USE again'!", B1: "Protect the planet: brew the verb meaning 'use a second time'!", B2: "Form the sustainability verb from USE meaning 'utilise again'!" },
         contrasts: { "-FUL+USE": "USEFUL = utile ! Pour « réutiliser », il faut le préfixe « RE- » → REUSE !" },
       },
       {
         id: "wa-misuse", verb: "MIS-", particle: "USE", level: "B2", potionName: "MISUSE", color: "#9333ea",
         meaningEn: "use wrongly or badly", meaningFr: "mal utiliser / abuser de (MIS- = mal)",
         exampleEn: "Do not misuse the alchemy cauldron!",
-        prompts: { A2: "Form the word meaning « USE in the wrong way »!", B1: "Brew the verb meaning « use badly / wrongly » from USE!", B2: "Combine the prefix meaning « wrongly » with USE!" },
+        prompts: { A2: "Form the word meaning 'USE in the wrong way'!", B1: "Brew the verb meaning 'use badly / wrongly' from USE!", B2: "Combine the prefix meaning 'wrongly' with USE!" },
         contrasts: { "RE-+USE": "REUSE = réutiliser ! Pour « mal utiliser », le préfixe est « MIS- » → MISUSE !" },
       },
       {
         id: "wa-careless", verb: "-LESS", particle: "CARE", level: "B1", potionName: "CARELESS", color: "#f43f5e",
         meaningEn: "without care / reckless", meaningFr: "imprudent / sans soin (-LESS = sans)",
         exampleEn: "A careless chef spilled lemonade everywhere!",
-        prompts: { A2: "Form the adjective meaning « WITHOUT care » (clumsy)!", B1: "He spilled milk everywhere — brew « without any care » from CARE!", B2: "Form the antonym of attentive using the privative suffix + CARE!" },
+        prompts: { A2: "Form the adjective meaning 'WITHOUT care' (clumsy)!", B1: "He spilled milk everywhere — brew 'without any care' from CARE!", B2: "Form the antonym of attentive using the privative suffix + CARE!" },
         contrasts: { "-FUL+CARE": "CAREFUL = prudent / plein de soin ! Pour « SANS soin / imprudent », c'est « -LESS » → CARELESS !", "UN-+CARE": "On utilise le suffixe « -LESS » (sans) → CARELESS !" },
       },
       {
         id: "wa-careful", verb: "-FUL", particle: "CARE", level: "A2", potionName: "CAREFUL", color: "#22c55e",
         meaningEn: "full of care / cautious", meaningFr: "prudent / attentif (-FUL = plein de)",
         exampleEn: "Be careful around that slippery puddle!",
-        prompts: { A2: "Form the adjective meaning « FULL of care » (cautious)!", B1: "Watch out for the wet floor — brew « cautious » from CARE!", B2: "Build the adjective meaning « attentive and thorough » from CARE!" },
+        prompts: { A2: "Form the adjective meaning 'FULL of care' (cautious)!", B1: "Watch out for the wet floor — brew 'cautious' from CARE!", B2: "Build the adjective meaning 'attentive and thorough' from CARE!" },
         contrasts: { "-LESS+CARE": "CARELESS = imprudent (sans soin) ! Pour « prudent / plein de soin », c'est « -FUL » → CAREFUL !" },
       },
       {
         id: "wa-useless", verb: "-LESS", particle: "USE", level: "B1", potionName: "USELESS", color: "#64748b",
         meaningEn: "having no use / pointless", meaningFr: "inutile (USE + -LESS)",
         exampleEn: "A broken umbrella is useless in a storm!",
-        prompts: { A2: "Form the adjective meaning « WITHOUT any use »!", B1: "A phone with 0% battery is completely pointless — form it from USE!", B2: "Build the adjective meaning « of zero practical value » from USE!" },
+        prompts: { A2: "Form the adjective meaning 'WITHOUT any use'!", B1: "A phone with 0% battery is completely pointless — form it from USE!", B2: "Build the adjective meaning 'of zero practical value' from USE!" },
         contrasts: { "-FUL+USE": "USEFUL = utile ! Pour « inutile » (sans utilité), c'est « -LESS » → USELESS !", "UN-+USE": "Pour « inutile », on ajoute le suffixe « -LESS » → USELESS !" },
       },
       {
         id: "wa-useful", verb: "-FUL", particle: "USE", level: "A2", potionName: "USEFUL", color: "#06b6d4",
         meaningEn: "helpful / practical", meaningFr: "utile (USE + -FUL)",
         exampleEn: "The Grimoire is super useful in the lab!",
-        prompts: { A2: "Form the adjective meaning « FULL of use » (helpful)!", B1: "A London map is very practical — build the adjective from USE!", B2: "Form the adjective meaning « genuinely helpful » from USE!" },
+        prompts: { A2: "Form the adjective meaning 'FULL of use' (helpful)!", B1: "A London map is very practical — build the adjective from USE!", B2: "Form the adjective meaning 'genuinely helpful' from USE!" },
         contrasts: { "-LESS+USE": "USELESS = inutile ! Pour « utile », c'est le suffixe « -FUL » → USEFUL !" },
       },
     ],
@@ -2469,10 +2475,41 @@ function getTableRecipeMap(tableId) {
   const table = ALCHEMY_TABLES[tableId] || ALCHEMY_TABLES["daily-actions"];
   return new Map(table.recipes.map((r) => [`${r.verb}+${r.particle}`, r]));
 }
+
+const LAB_PROMPT_FALLBACKS = {
+  A1: ["A1", "A2", "B1", "B2"],
+  A2: ["A2", "A1", "B1", "B2"],
+  B1: ["B1", "A2", "B2", "A1"],
+  B2: ["B2", "B1", "A2", "A1"],
+};
+
+function pickPromptForCefr(prompts, levelSetting) {
+  if (!prompts) return "";
+  const order = LAB_PROMPT_FALLBACKS[levelSetting] || ["B1", "A2", "B2", "A1"];
+  for (const key of order) {
+    if (prompts[key]) return prompts[key];
+  }
+  return Object.values(prompts)[0] || "";
+}
+function formatLabRecipeLabel(recipe) {
+  if (!recipe) return "";
+  const isAffix = recipe.verb.startsWith("-") || recipe.verb.endsWith("-");
+  const isCompound = recipe.potionName === `${recipe.verb}${recipe.particle}`;
+  if (isAffix || isCompound) return recipe.potionName;
+  return `${recipe.verb} ${recipe.particle}`;
+}
+function formatLabFormula(recipe) {
+  if (!recipe) return "";
+  const isAffix = recipe.verb.startsWith("-") || recipe.verb.endsWith("-");
+  const isCompound = recipe.potionName === `${recipe.verb}${recipe.particle}`;
+  if (isAffix || isCompound) return `${recipe.verb} + ${recipe.particle} = ${recipe.potionName}`;
+  return `${recipe.verb} + ${recipe.particle}`;
+}
 function pickLabRecipe(levelSetting, servedCount, rng, tableId = "daily-actions", existingIds = new Set(), missedIds = [], recentIds = []) {
   const table = ALCHEMY_TABLES[tableId] || ALCHEMY_TABLES["daily-actions"];
-  let pool = table.recipes.filter((r) => r.level === levelSetting);
-  if (!pool.length) pool = table.recipes;
+  // Each Lab stage already selects a CEFR-calibrated Alchemy Table and every recipe carries
+  // stage-level prompts, so always draw from the full table pool (never starve B1/B2 tables!).
+  const pool = table.recipes;
   const recentSet = new Set(recentIds || []);
   const freshAndVaried = pool.filter((r) => !existingIds.has(r.id) && !recentSet.has(r.id));
   const fresh = pool.filter((r) => !existingIds.has(r.id));
@@ -2486,7 +2523,7 @@ function pickLabRecipe(levelSetting, servedCount, rng, tableId = "daily-actions"
   const recipe = activePool[Math.floor(rng() * activePool.length)];
   return {
     recipe,
-    prompt: recipe.prompts[levelSetting] || recipe.prompts.A1 || recipe.prompts.A2 || recipe.prompts.B1 || recipe.prompts.B2,
+    prompt: pickPromptForCefr(recipe.prompts, levelSetting),
   };
 }
 
@@ -2514,8 +2551,12 @@ function evaluateLabBrew(verb, particle, customers, tableId = "phrasals-1") {
     };
   }
 
-  const primary = customers[0];
-  const target = primary?.order?.recipe || null;
+  // Match the active customer the player was most likely trying to serve (contrast match -> shared root/verb -> first customer)
+  const targetCustomer =
+    customers.find((c) => c.order?.recipe?.contrasts?.[key]) ||
+    customers.find((c) => c.order?.recipe && (c.order.recipe.particle === particle || c.order.recipe.verb === verb)) ||
+    customers[0];
+  const target = targetCustomer?.order?.recipe || null;
   if (target) {
     const customContrast = target.contrasts?.[key];
     if (customContrast) {
@@ -2529,13 +2570,15 @@ function evaluateLabBrew(verb, particle, customers, tableId = "phrasals-1") {
       };
     }
     if (brewedRecipe) {
+      const brewedLabel = formatLabRecipeLabel(brewedRecipe);
+      const hintPair = table.id === "word-alchemy" ? `? + ${target.particle}` : `${target.verb} + ?`;
       return {
         ok: false,
         isRealPhrasal: true,
         brewedRecipe,
         targetRecipe: target,
         boomTitle: `BOOM! ${verb} + ${particle}`,
-        boomExplainFr: `« ${verb} ${particle} » signifie « ${brewedRecipe.meaningFr} » ! Pour « ${target.meaningFr} », essaie une autre combinaison (${target.verb} + ?).`,
+        boomExplainFr: `« ${brewedLabel} » signifie « ${brewedRecipe.meaningFr} » ! Pour « ${target.meaningFr} », essaie une autre combinaison (${hintPair}).`,
       };
     }
     return {
@@ -2555,7 +2598,7 @@ function evaluateLabBrew(verb, particle, customers, tableId = "phrasals-1") {
     targetRecipe: null,
     boomTitle: `BOOM! ${verb} + ${particle}`,
     boomExplainFr: brewedRecipe
-      ? `« ${verb} ${particle} » signifie « ${brewedRecipe.meaningFr} », mais aucun client ne l'a commandé !`
+      ? `« ${formatLabRecipeLabel(brewedRecipe)} » signifie « ${brewedRecipe.meaningFr} », mais aucun client ne l'a commandé !`
       : `« ${verb} + ${particle} » ne forme pas une potion valide.`,
   };
 }
@@ -2684,7 +2727,34 @@ function getChefRank(masteredCount) {
   }
   return current;
 }
+
+// After Palier 8 (Word Alchemy B2), Lab loops through all 4 advanced B2 tables (61 B2 recipes!)
+// instead of dropping a B2 player back down to A1 Daily Actions.
+const LAB_B2_MASTER_CYCLE = [
+  { baseIdx: 6, labelFr: "Phrasal Potions II" },
+  { baseIdx: 5, labelFr: "Phrasal Potions I" },
+  { baseIdx: 4, labelFr: "Collocations MAKE / DO" },
+  { baseIdx: 7, labelFr: "Word Alchemy (Affixes)" },
+];
 function getStageForRun(mode, stageIdx) {
+  if (mode === "lab" && stageIdx >= LAB_STAGES.length) {
+    const extra = stageIdx - LAB_STAGES.length;
+    const entry = LAB_B2_MASTER_CYCLE[extra % LAB_B2_MASTER_CYCLE.length];
+    const base = LAB_STAGES[entry.baseIdx];
+    const loopNum = Math.floor(extra / LAB_B2_MASTER_CYCLE.length) + 1;
+    const runPalier = stageIdx + 1;
+    return {
+      ...base,
+      cefr: "B2",
+      titleFr: `Palier ${runPalier} (B2) · ${entry.labelFr}`,
+      runPalier,
+      loopNum,
+      ordersNeeded: 6 + (loopNum - 1) * 2,
+      patienceSec: Math.max(25, 35 - loopNum * 2),
+      maxCustomers: 3,
+      enableRoamer: true,
+    };
+  }
   const list = mode === "lab" ? LAB_STAGES : KITCHEN_STAGES;
   const base = list[stageIdx % list.length];
   const loopNum = Math.floor(stageIdx / list.length);
@@ -3052,9 +3122,9 @@ function buildStationsForStage(mode, stage) {
     ];
   }
 
-  // Alchemy Lab (also shifted cleanly below Customer Counter: y >= 196!)
+  // Alchemy Lab (shifted cleanly below Customer Counter and above bottom-right Trash so every station is reachable!)
   const table = ALCHEMY_TABLES[stage.tableId] || ALCHEMY_TABLES["daily-actions"];
-  const wallYs = [196, 264, 332, 400];
+  const wallYs = [190, 254, 318, 382];
   const botLeftXs = [186, 276, 366, 456];
   const botRightXs = [568, 658, 748];
 
@@ -3094,12 +3164,12 @@ function buildStationsForStage(mode, stage) {
     ...leftStations,
     ...rightStations,
     { id: "cauldron", kind: "cauldron", value: "cauldron", label: "CAULDRON", sub: "Chaudron", x: CAULDRON_POS.x, y: CAULDRON_POS.y, ax: CAULDRON_POS.x, ay: CAULDRON_POS.y, color: "#10b981" },
-    { id: "trash", kind: "trash", value: "trash", label: "TRASH", sub: "Vider", x: 884, y: 472, ax: 832, ay: 436, color: "#dc2626" },
+    { id: "trash", kind: "trash", value: "trash", label: "TRASH", sub: "Vider", x: 884, y: 466, ax: 828, ay: 426, color: "#dc2626" },
   ];
 }
 function formatTrayLabel(tray, mode) {
   if (mode === "lab") {
-    if (tray.potion) return `Potion : ${tray.potion.verb} ${tray.potion.particle}`;
+    if (tray.potion) return `Potion : ${formatLabRecipeLabel(tray.potion)}`;
     const parts = [];
     if (tray.verb) parts.push(tray.verb);
     if (tray.particle) parts.push(tray.particle);
@@ -3321,7 +3391,7 @@ function spawnCustomer(state, slotIdx) {
     order = {
       recipe: picked.recipe,
       activePrompt: picked.prompt,
-      level: picked.recipe.level,
+      level: stage.cefr,
     };
     state.recentLabIds.push(picked.recipe.id);
     if (state.recentLabIds.length > 5) state.recentLabIds.shift();
@@ -3682,10 +3752,11 @@ function pourIntoCauldron(state) {
     if (!state.discoveredPotions.includes(res.recipe.id)) {
       state.discoveredPotions.push(res.recipe.id);
     }
+    const brewedLabel = formatLabRecipeLabel(res.recipe);
     state.cauldron.brewFlash = 0.55;
     spawnBurst(state, CAULDRON_POS.x, CAULDRON_POS.y - 12, res.recipe.color, 20, 175);
-    addFloatingText(state, CAULDRON_POS.x, CAULDRON_POS.y - 44, `${verb} ${particle}!`, "#22c55e", 19);
-    setHeroBubble(state, `Ready: ${verb} ${particle}!`, "ok", 1.5);
+    addFloatingText(state, CAULDRON_POS.x, CAULDRON_POS.y - 44, `${brewedLabel}!`, "#22c55e", 19);
+    setHeroBubble(state, `Ready: ${brewedLabel}!`, "ok", 1.5);
     pushEvent(state, "sfx", { kind: "brew-ready" });
     return { action: "brew-success", recipe: res.recipe };
   }
@@ -3776,7 +3847,7 @@ function serveCustomerSlot(state, slotIdx) {
   const wantedKey = `${c.order.recipe.verb}+${c.order.recipe.particle}`;
   const heldKey = `${tray.potion.verb}+${tray.potion.particle}`;
   if (wantedKey !== heldKey) {
-    c.reactText = `Not ${tray.potion.verb} ${tray.potion.particle}!`;
+    c.reactText = `Not ${formatLabRecipeLabel(tray.potion)}!`;
     c.reactTone = "bad";
     c.reactTimer = 2.3;
     setHeroBubble(state, "Wrong hero for this potion!", "warn", 1.5);
@@ -3815,13 +3886,18 @@ function advanceToNextStage(state) {
 
   spawnBurst(state, WORLD_W / 2, WORLD_H / 2, "#f6c332", 26, 220);
   addFloatingText(state, WORLD_W / 2, 185, `PALIER ${state.activeStage.runPalier} (${state.activeStage.cefr}) !`, "#f6c332", 23);
+  const nextDetail = state.mode === "lab"
+    ? (recoveredHeart
+      ? "+200 pts + 1 Cœur Réputation récupéré ! Nouvelle table d'alchimie en place."
+      : "+200 pts ! Nouvelle table d'alchimie et nouvelles formules débloquées.")
+    : (recoveredHeart
+      ? "+200 pts + 1 Cœur Réputation récupéré ! Nouveaux mots et verbes de cuisson en place."
+      : "+200 pts ! Nouveaux ingrédients et nouveaux verbes d'anglais débloqués.");
   setBanner(
     state,
     "fever",
     `${state.activeStage.titleFr} !`,
-    recoveredHeart
-      ? "+200 pts + 1 Cœur Réputation récupéré ! Nouveaux mots et verbes de cuisson en place."
-      : "+200 pts ! Nouveaux ingrédients et nouveaux verbes d'anglais débloqués.",
+    nextDetail,
     4.5
   );
   pushEvent(state, "sfx", { kind: "victory" });
@@ -5495,7 +5571,7 @@ function createBrewRenderer(canvas, artMap) {
     ctx.save();
     const vTxt = state.cauldron.verb || "?";
     const pTxt = state.cauldron.particle || "?";
-    const pillW = 148;
+    const pillW = 172;
     const py = y - 48;
     ctx.fillStyle = "rgba(19, 28, 48, 0.94)";
     roundRect(ctx, x - pillW / 2, py, pillW, 24, 8);
@@ -5508,11 +5584,11 @@ function createBrewRenderer(canvas, artMap) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = state.cauldron.verb ? "#60a5fa" : "#94a3b8";
-    ctx.fillText(vTxt, x - 40, py + 12.5, 56);
+    ctx.fillText(vTxt, x - 46, py + 12.5, 68);
     ctx.fillStyle = "#f6c332";
     ctx.fillText("+", x, py + 12.5);
     ctx.fillStyle = state.cauldron.particle ? "#f0abfc" : "#94a3b8";
-    ctx.fillText(pTxt, x + 40, py + 12.5, 56);
+    ctx.fillText(pTxt, x + 46, py + 12.5, 68);
     ctx.restore();
   }
 
@@ -7185,7 +7261,7 @@ function mountApp(rootEl) {
                   return `
                     <article class="bm-recipe-card ${unlocked ? "is-unlocked" : ""}">
                       <div class="bm-recipe-top">
-                        <span class="bm-formula" style="border-color:${esc(r.color)}">${esc(r.verb)} + ${esc(r.particle)}</span>
+                        <span class="bm-formula" style="border-color:${esc(r.color)}">${esc(formatLabFormula(r))}</span>
                         <span class="bm-cefr-tag">${esc(r.level)}${unlocked ? " · OK" : ""}</span>
                       </div>
                       <strong>${esc(r.meaningFr)}</strong>
@@ -7240,6 +7316,15 @@ function mountApp(rootEl) {
     });
   }
 
+  function selectDefaultGrimoireTab() {
+    if (screen === "play" && state?.mode === "lab" && state.activeStage?.tableId && ALCHEMY_TABLES[state.activeStage.tableId]) {
+      grimoireTab = state.activeStage.tableId;
+    } else if (screen === "lobby" && profile.mode === "lab") {
+      const startStage = LAB_STAGES[getStartStageIdxForCefr("lab", profile.cefr)];
+      if (startStage?.tableId && ALCHEMY_TABLES[startStage.tableId]) grimoireTab = startStage.tableId;
+    }
+  }
+
   function bindCommonEvents() {
     rootEl.querySelector("#btn-home")?.addEventListener("click", returnToSetup);
     rootEl.querySelector("#btn-theme")?.addEventListener("click", () => {
@@ -7262,6 +7347,7 @@ function mountApp(rootEl) {
     });
     rootEl.querySelector("#btn-grimoire")?.addEventListener("click", () => {
       playSfx("click");
+      selectDefaultGrimoireTab();
       grimoireOpen = true;
       if (state && screen === "play" && state.phase === "playing") togglePause(true);
       refreshGrimoireDom();
@@ -7352,6 +7438,7 @@ function mountApp(rootEl) {
     if (e.code === "KeyG") {
       e.preventDefault();
       grimoireOpen = !grimoireOpen;
+      if (grimoireOpen) selectDefaultGrimoireTab();
       if (grimoireOpen && state.phase === "playing") togglePause(true);
       else if (!grimoireOpen && state.phase === "paused") togglePause(false);
       refreshGrimoireDom();

@@ -271,7 +271,7 @@ async function build() {
 <body>
   <div id="brewmaster-root"></div>
   <script>window.__BREWMASTER_ART__ = ${JSON.stringify(webMap)};</script>
-  <script src="./brewmaster.js?v=4"></script>
+  <script src="./brewmaster.js?v=5"></script>
 </body>
 </html>
 `;

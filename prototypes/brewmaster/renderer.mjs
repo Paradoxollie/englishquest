@@ -1096,7 +1096,7 @@ export function createBrewRenderer(canvas, artMap) {
     ctx.save();
     const vTxt = state.cauldron.verb || "?";
     const pTxt = state.cauldron.particle || "?";
-    const pillW = 148;
+    const pillW = 172;
     const py = y - 48;
     ctx.fillStyle = "rgba(19, 28, 48, 0.94)";
     roundRect(ctx, x - pillW / 2, py, pillW, 24, 8);
@@ -1109,11 +1109,11 @@ export function createBrewRenderer(canvas, artMap) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = state.cauldron.verb ? "#60a5fa" : "#94a3b8";
-    ctx.fillText(vTxt, x - 40, py + 12.5, 56);
+    ctx.fillText(vTxt, x - 46, py + 12.5, 68);
     ctx.fillStyle = "#f6c332";
     ctx.fillText("+", x, py + 12.5);
     ctx.fillStyle = state.cauldron.particle ? "#f0abfc" : "#94a3b8";
-    ctx.fillText(pTxt, x + 40, py + 12.5, 56);
+    ctx.fillText(pTxt, x + 46, py + 12.5, 68);
     ctx.restore();
   }
 

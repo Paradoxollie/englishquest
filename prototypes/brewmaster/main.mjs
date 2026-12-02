@@ -6,10 +6,10 @@
  */
 
 import { isMuted, playSfx, setMuted } from "./audio.mjs";
-import { getChefRank, getStartStageIdxForCefr } from "./campaigns.mjs";
+import { getChefRank, getStartStageIdxForCefr, LAB_STAGES } from "./campaigns.mjs";
 import { BREWMASTER_STARTERS, HEROES, HEROES_BY_ID } from "./characters.mjs";
 import { CLICKABLE_GLOSSARY, getLexiconCount, KITCHEN_ITEMS, PREP_VERBS, TASTE_CONCEPTS } from "./content-cafe.mjs";
-import { ALCHEMY_TABLES, ALL_ALCHEMY_RECIPES } from "./content-lab.mjs";
+import { ALCHEMY_TABLES, ALL_ALCHEMY_RECIPES, formatLabFormula } from "./content-lab.mjs";
 import {
   CEFR_OPTIONS,
   createGameState,
@@ -1133,7 +1133,7 @@ function mountApp(rootEl) {
                   return `
                     <article class="bm-recipe-card ${unlocked ? "is-unlocked" : ""}">
                       <div class="bm-recipe-top">
-                        <span class="bm-formula" style="border-color:${esc(r.color)}">${esc(r.verb)} + ${esc(r.particle)}</span>
+                        <span class="bm-formula" style="border-color:${esc(r.color)}">${esc(formatLabFormula(r))}</span>
                         <span class="bm-cefr-tag">${esc(r.level)}${unlocked ? " · OK" : ""}</span>
                       </div>
                       <strong>${esc(r.meaningFr)}</strong>
@@ -1188,6 +1188,15 @@ function mountApp(rootEl) {
     });
   }
 
+  function selectDefaultGrimoireTab() {
+    if (screen === "play" && state?.mode === "lab" && state.activeStage?.tableId && ALCHEMY_TABLES[state.activeStage.tableId]) {
+      grimoireTab = state.activeStage.tableId;
+    } else if (screen === "lobby" && profile.mode === "lab") {
+      const startStage = LAB_STAGES[getStartStageIdxForCefr("lab", profile.cefr)];
+      if (startStage?.tableId && ALCHEMY_TABLES[startStage.tableId]) grimoireTab = startStage.tableId;
+    }
+  }
+
   function bindCommonEvents() {
     rootEl.querySelector("#btn-home")?.addEventListener("click", returnToSetup);
     rootEl.querySelector("#btn-theme")?.addEventListener("click", () => {
@@ -1210,6 +1219,7 @@ function mountApp(rootEl) {
     });
     rootEl.querySelector("#btn-grimoire")?.addEventListener("click", () => {
       playSfx("click");
+      selectDefaultGrimoireTab();
       grimoireOpen = true;
       if (state && screen === "play" && state.phase === "playing") togglePause(true);
       refreshGrimoireDom();
@@ -1300,6 +1310,7 @@ function mountApp(rootEl) {
     if (e.code === "KeyG") {
       e.preventDefault();
       grimoireOpen = !grimoireOpen;
+      if (grimoireOpen) selectDefaultGrimoireTab();
       if (grimoireOpen && state.phase === "playing") togglePause(true);
       else if (!grimoireOpen && state.phase === "paused") togglePause(false);
       refreshGrimoireDom();

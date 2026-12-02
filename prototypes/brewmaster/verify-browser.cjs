@@ -26,7 +26,7 @@ function resolvePlaywright() {
 
 const { chromium } = require(resolvePlaywright());
 const root = path.resolve(__dirname, "../..");
-const webRoot = path.join(root, "public", "essais", "brewmaster");
+const publicRoot = path.join(root, "public");
 const standaloneFile = path.join(root, "output", "brewmaster", "Brewmaster.html");
 const shotDir = process.env.BREWMASTER_SHOT_DIR || null;
 
@@ -35,6 +35,7 @@ const MIME = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".webp": "image/webp",
+  ".png": "image/png",
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
 };
@@ -43,9 +44,9 @@ function startStaticServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const cleanUrl = (req.url || "/").split("?")[0];
-      const rel = cleanUrl === "/" ? "index.html" : cleanUrl.replace(/^\/+/, "");
-      const filePath = path.join(webRoot, rel);
-      if (!filePath.startsWith(webRoot) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+      const rel = cleanUrl === "/" ? "essais/brewmaster/index.html" : cleanUrl.replace(/^\/+/, "");
+      const filePath = path.resolve(publicRoot, rel);
+      if (!filePath.startsWith(publicRoot) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
         res.writeHead(404);
         res.end("Not found");
         return;
@@ -56,7 +57,7 @@ function startStaticServer() {
     });
     server.listen(0, "127.0.0.1", () => {
       const addr = server.address();
-      resolve({ server, url: `http://127.0.0.1:${addr.port}/index.html` });
+      resolve({ server, url: `http://127.0.0.1:${addr.port}/essais/brewmaster/index.html` });
     });
   });
 }
@@ -201,9 +202,38 @@ async function run() {
       assert.equal(labTableA2, "be-have-do", "A2 Alchemy Lab must launch on be-have-do!");
       await snap(page, "v4-lab-a2");
 
-      // Open Lexique & Grimoire modal (check 32 Actions + 91 Foods + 15 Tastes + 8 Lab tables!)
+      // Verify Alchemy Lab B2 live: Word Alchemy table, 2 distinct simultaneous questions, B2 badges, Grimoire auto-tab!
+      await page.evaluate(() => {
+        window.__BREWMASTER_DEBUG__.startShift({ mode: "lab", cefr: "B2", heroId: "maya" });
+      });
+      await waitForArtwork(page);
+      const labB2Info = await page.evaluate(() => {
+        const st = window.__BREWMASTER_DEBUG__.getState();
+        const active = st.customers.filter((c) => c && !c.leaving);
+        return {
+          tableId: st.activeStage.tableId,
+          cefr: st.activeStage.cefr,
+          ids: active.map((c) => c.order.recipe.id),
+          levels: active.map((c) => c.order.level),
+          prompts: active.map((c) => c.order.activePrompt),
+        };
+      });
+      assert.equal(labB2Info.tableId, "word-alchemy", "B2 Alchemy Lab must launch on word-alchemy!");
+      assert.equal(labB2Info.cefr, "B2");
+      assert.equal(labB2Info.ids.length, 2);
+      assert.notEqual(labB2Info.ids[0], labB2Info.ids[1], "B2 Lab must serve distinct simultaneous orders!");
+      assert.deepEqual(labB2Info.levels, ["B2", "B2"]);
+      assert.ok(labB2Info.prompts.every((p) => p && p.length >= 15));
+      await snap(page, "v4-lab-b2");
+
+      // Open Lexique & Grimoire modal (must auto-select active Lab table word-alchemy, then check compounds!)
       await page.click("#btn-grimoire");
       await page.waitForSelector("#bm-grimoire-backdrop");
+      assert.equal(
+        await page.locator('[data-gtab="word-alchemy"].is-active').count(),
+        1,
+        "Opening Grimoire in B2 Lab must auto-select word-alchemy tab!"
+      );
       await page.click('[data-gtab="compounds"]');
       await checkNoOverflow(page, "Desktop Lexique Compounds");
       await page.click("#btn-close-grimoire");
