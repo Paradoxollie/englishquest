@@ -491,7 +491,7 @@ export function FlashTranslationGame({
                   ? `Juste, en ${seconds(round.reactionTimeMs ?? 0)}.`
                   : `Non : ${round.wordPair.english}. + 5 secondes.`}
               </span>
-              <SpeakButton text={round.wordPair.english} label="Prononcer" />
+              <SpeakButton text={round.wordPair.english} label="Prononcer" slow />
             </div>
           ) : null}
         </div>

@@ -723,7 +723,7 @@ export function EnigmaScrollGame({
                 <p>Trouvé ! + {lastPoints} points</p>
                 <WordMeaning word={state.targetWord} />
               </div>
-              <SpeakButton text={state.targetWord} label="Prononcer" />
+              <SpeakButton text={state.targetWord} label="Prononcer" slow />
             </div>
             {wordNotes(state.targetWord)}
             <div className="eq-game-actions">

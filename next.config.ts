@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2678400,
   },
   outputFileTracingExcludes: {
+    "/*": ["./public/audio/**/*.mp3", "./media/voice-packs/**"],
     "/play/brewmaster": ["./prototypes/brewmaster/art/**", "./public/**"],
     "/play/word-run": ["./prototypes/word-run/art/**", "./public/**"],
   },

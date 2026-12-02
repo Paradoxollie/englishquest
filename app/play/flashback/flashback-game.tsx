@@ -381,7 +381,7 @@ export function FlashbackGame({
             {state.phase === "meaning" ? "Quel est son sens en français ?" : "As-tu déjà vu ce mot dans cette partie ?"}
           </p>
           <div className="flex items-center gap-2">
-            <SpeakButton text={state.currentWord.english} label="Prononcer" />
+            <SpeakButton text={state.currentWord.english} label="Prononcer" slow />
             {!lastCorrection && <button type="button" className="eq-btn eq-btn-ghost eq-enigma-mini-btn" onClick={togglePause}>
               {paused ? "Reprendre" : "Pause (Échap)"}
             </button>}

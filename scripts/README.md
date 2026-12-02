@@ -19,7 +19,7 @@ Exécuter les commandes depuis la racine du dépôt. `npm test` lance les régre
 | Professeurs et podium | [Isolation des classes](tests/class-visibility-postgres.cjs), [séance synchronisée](tests/live-class-postgres.cjs), [podium](tests/live-ceremony.cjs), [activités dans le navigateur](tests/live-activities-browser.cjs) |
 | Participation temporaire et fréquentation | [Expiration à quatre heures, effacement à dix jours, conservation des comptes et des totaux quotidiens](tests/guest-retention-postgres.cjs). Le test de séance ci-dessus couvre aussi un invité, ses devoirs et le renouvellement du code. |
 | Messages, or et inventaire | [Fil privé et accusés](tests/contact-followups-postgres.cjs), [albums](tests/collection-shop-postgres.cjs), [personnages](tests/character-roster-postgres.cjs) |
-| Voix de jeu | `node scripts/audit-audio-coverage.cjs --check`, puis écoute d’un mot, d’une phrase et d’un dialogue sur les appareils visés. [Enregistrements](../public/audio/README.md) |
+| Voix de jeu | `npm run audio:restore`, puis `node scripts/audit-audio-coverage.cjs --check`. Le [test navigateur](tests/browser-recordings.cjs) lit les pistes sur Chromium et WebKit. Il accepte l’origine du serveur local ou l’adresse publique d’Omega. Le scénario de l’Atlas utilise un serveur local de test. [Enregistrements](../public/audio/README.md) |
 
 Les captures et journaux du poste sont dans `output/playwright/`, en particulier `navigation-omega`, `atlas-omega`, `atlas-coast`, `lexicon-visee` et `suivi-contact`. Les essais automatisés de classe utilisent des données fictives. L’écoute en salle, le tactile sur iPhone physique et le comportement d’un groupe réel sont des essais humains à part. [État des essais](../REPRISE.md)
 

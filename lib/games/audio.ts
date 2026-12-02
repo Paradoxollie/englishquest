@@ -504,7 +504,7 @@ function playSpeech(
 }
 
 export function speakEnglish(
-  text: string, options: PlaybackOptions & { voiceProfile?: VoiceProfile } = {}
+  text: string, options: PlaybackOptions & { mp3Url?: string | null; voiceProfile?: VoiceProfile } = {}
 ) {
   return playClipOrSpeak({ text, ...options });
 }

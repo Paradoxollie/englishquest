@@ -711,7 +711,7 @@ export function SpeedVerbGame({
               }
             }}
           >
-            <SpeakButton text={round.currentVerb.base} label="Prononcer" />
+            <SpeakButton text={round.currentVerb.base} label="Prononcer" slow />
           </div>
         </div>
 

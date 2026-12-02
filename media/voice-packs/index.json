@@ -1,0 +1,94 @@
+{
+  "echo-signal-00.tar.gz": {
+    "sha256": "63cc12272fba25bb006f03e03eceb779706d6ba3d79147e74940ebde47831f18",
+    "contents": "efcb38a5c2b6c0823cce83e0eca1c5f92dad415e9785e68daf7b002a9ea8a5cb"
+  },
+  "mots-00.tar.gz": {
+    "sha256": "6e4090eeb4930e426edb5b3fea7bf1d05b8831c072db10f81f75e736db6af4a5",
+    "contents": "88f560b0f0a9db61652f2e721a43013f56ac65ecf0bd9b391df7e43b1bc481af"
+  },
+  "mots-01.tar.gz": {
+    "sha256": "c0ef4aa382e7a776771c906d93562cd8fdc4793b4db08a161834c74409348551",
+    "contents": "5b6cb9de7b3b858ec2ed16d2871b64c45616b37c85768a1d3c3cc7a0d5f0c155"
+  },
+  "mots-02.tar.gz": {
+    "sha256": "8f8696e2c24b9b4ba79544cacd653961da30cc70a93184f2791d176cff7031d3",
+    "contents": "cb9734c264dbf3bd301211b51fcbef34aa31e7ab5c43b01607be14932196ad6c"
+  },
+  "mots-03.tar.gz": {
+    "sha256": "6f2abf78255c028921c2f5184b31f9dc1c5faca2b8f85dd322f567903871768e",
+    "contents": "98fd3ea41075508ad7cfda60930ce64d5895d96d01bb0db93ff918d072b6a468"
+  },
+  "mots-04.tar.gz": {
+    "sha256": "2a573a539ee2bb206d1eccef70649c8b0c0238ef37243651e9d530f0c15259a7",
+    "contents": "920e9edd6814e73996e1ff63fbc717fc6a8787aabba6d5fa97ccc77238c37ee8"
+  },
+  "mots-05.tar.gz": {
+    "sha256": "cd0d4eae9d47a12545b53e9fe9f68575e6a64c9b8ecd5e14e75ec76f436f4ab1",
+    "contents": "f846e57ab6f64c10b3db6e3e24269875c06ebef2c311c31178f4572e81d5f74e"
+  },
+  "mots-06.tar.gz": {
+    "sha256": "506315713777af5fc36f3434c809eea619c6db4fc5db3d71883ee488e873cba4",
+    "contents": "538f3708ee0c7b94ef4bf149763ba4b98556652341cddca56e423a7cec64e6e5"
+  },
+  "mots-07.tar.gz": {
+    "sha256": "4dbe7b8e113784122cce15183132d46943c39882cf54d97eb787e7b06add266c",
+    "contents": "a9e74ba32dbfe181e32c08e467403d552a9d6758ea246f775b44a7bda6ad88b1"
+  },
+  "mots-08.tar.gz": {
+    "sha256": "173740eb19295a834eca900e3a77f875fcf0506ae99282051bfd716366f33c1c",
+    "contents": "708ba884b70b3927dc2d5f9554314cb5e1a9b0a3f8317ed9c0d54c5edaf89005"
+  },
+  "mots-09.tar.gz": {
+    "sha256": "00c510f1ccf924fdfc493ef7645c2201c670b18fcc58f7182e9baac86df07908",
+    "contents": "961cdf34b97773c31a941a58fb0c6690c8526dc57132cd69ac8d497a0c9d81a3"
+  },
+  "mots-10.tar.gz": {
+    "sha256": "4a148aaa28d88b19051a8ce1819dada22b08ccee8265b94feed2b730c47249d1",
+    "contents": "63f914e8a9eabc3b160fd675140855272b4564b8da05be429b1d442952eed84f"
+  },
+  "mots-11.tar.gz": {
+    "sha256": "f5c8263ad81b8ca36c27b88f5270cc051a78bd959cf2c6af02f4c0d9815abee0",
+    "contents": "d19e6810cccb7f8aec06779153518207bc9b0ba398fcf994731c37f941ae49fb"
+  },
+  "mots-lent-00.tar.gz": {
+    "sha256": "da42408c63f1e8adae4e86739cd803502c46cb6a17740a73a977743c1639b521",
+    "contents": "3a787ea5069dffff5f7a8d91bd60de053ec1ed767d2681e385205999763d15fc"
+  },
+  "mots-lent-01.tar.gz": {
+    "sha256": "a16a693ba053b42fc7028cd1fe63131b42ea167acc013804d34d2670a50dc352",
+    "contents": "bb5182f3f6bb9366d97b1140356d42b7d332a76f0a005e47941d0169dd8f2dc0"
+  },
+  "mots-lent-02.tar.gz": {
+    "sha256": "fa9f9b251983fc975287da0e53ffdfb8398bedcee3d180ffb06fb12c0b1718a5",
+    "contents": "d7b04b9c7ead5ec703869c9faf6e7380b3a78b7c177ce56c195050fef6b83e7a"
+  },
+  "mots-lent-03.tar.gz": {
+    "sha256": "f9c2ec9d5b47545dddb2efc6497a1daed8bffb4d8ce2de66413876ef3810b128",
+    "contents": "2deacb1be495069c1ecb46a6667b66501e5429fcbcb471c936018567107331f0"
+  },
+  "mots-lent-04.tar.gz": {
+    "sha256": "290485cd33443adb32150c8c33b39df6f47e793523a5d9579afb96bfc848f41d",
+    "contents": "2c05a893c2fb8a5968bf0931befd8f06a6e526c7051fcd91b5c6e911a4cceea1"
+  },
+  "mots-lent-05.tar.gz": {
+    "sha256": "43d1585990a1ed9ee96aafe509c96702e30b14cb4321423f0f5f6a9b060922f7",
+    "contents": "ad3a928307195dbaa77a0533023a153caa718ad7313d5d12600db8075529fdb0"
+  },
+  "mots-lent-06.tar.gz": {
+    "sha256": "91d5156d5d7770fa3f9f7f85706f5c5961e386abf9561caadc0bad1ed7ef83a3",
+    "contents": "c2d8f36edc68bb99a7a1994444a574b9e574e36d1569884efcbd02d0d58fc4ae"
+  },
+  "mots-lent-07.tar.gz": {
+    "sha256": "15a4a0625866623e5803b5b19ff1af62cbdc8152e3745f0ade165d273aa42c5a",
+    "contents": "e3b84fe64a5c61986d8e6b53a45e493fd6524f9304da9c5344d1ddd4fa7e50d4"
+  },
+  "spell-strike-00.tar.gz": {
+    "sha256": "3a9c086e5d9346de8964f1adcbf5220d3a4da653a11f3da91248fd2944e53517",
+    "contents": "88a6913341f1ebce0e193e8c01c37ed4f50c069533240615487d0ff7531cb57a"
+  },
+  "spell-strike-01.tar.gz": {
+    "sha256": "4d5878920ee624317e00950000a4960cac9119a551b9bef39c35a1b3aa70b377",
+    "contents": "1c0761490a49e50412b708f2353a0ef56c6c477e2e4f687753de2d15637ed2ae"
+  }
+}

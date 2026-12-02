@@ -1,0 +1,204 @@
+{
+  "_note": "Voix Breeze TTS 2 des jeux. Chaque voix est créée une fois à partir de sa description, sur sa phrase de casting (WAV du même nom dans ce dossier), puis clonée pour toutes ses répliques. Supprimer un WAV fait recréer la voix et change son timbre. Les rôles se cherchent d'abord par « Nom|profil », puis par « Nom », puis par profil. Les voix retenues à l'audition du 1er décembre 2026 sont indiquées par « audition » (graine du tirage). Les voix d'âges et d'accents variés ne sont pas encore attribuées à des rôles.",
+  "voix": {
+    "dictee": {
+      "description": "A friendly American woman in her late twenties working in a shop or at a reception desk. Warm, helpful and natural, standard General American accent, relaxed conversational pace.",
+      "casting": "Of course! Your room is on the second floor, and breakfast is served from seven to ten. Is there anything else I can help you with?",
+      "audition": {
+        "graine": 11,
+        "role": "Dictée de Spell Strike et mots des boutons Écouter (voix de la commerçante, choisie le 1er décembre 2026 parmi 10 voix)"
+      }
+    },
+    "maya": {
+      "description": "A natural-sounding American girl, about fourteen years old, with a warm, bright voice and a standard General American accent. She speaks casually and naturally, like a real teenager talking to a friend, with genuine, unexaggerated intonation.",
+      "casting": "Hi! So, I finished my history project last night, and honestly, it was way more fun than I expected. Do you want to see it?",
+      "audition": {
+        "graine": 77,
+        "role": "Maya, 14 ans"
+      }
+    },
+    "sam": {
+      "description": "A natural-sounding American boy, about fourteen years old, with a friendly voice and a standard General American accent. He speaks casually and naturally, like a real teenager, with relaxed, unexaggerated intonation.",
+      "casting": "Hey, sorry I'm late. The bus was really slow this morning, but I brought the snacks for the trip, so don't worry.",
+      "audition": {
+        "graine": 42,
+        "role": "Sam, 14 ans"
+      }
+    },
+    "eleve": {
+      "description": "A thoughtful American young man, about seventeen years old, with a calm, slightly deeper voice and a standard General American accent. He tells a personal story naturally, with sincere, unexaggerated intonation.",
+      "casting": "When I arrived, I didn't know anyone at all. But after a couple of weeks, I had made some really good friends, and I didn't want to leave.",
+      "audition": {
+        "graine": 23,
+        "role": "Élève de 17 ans (récit d'échange)"
+      }
+    },
+    "annonce": {
+      "description": "A professional American woman making public-address announcements at a train station. Calm, clear and neutral, standard General American accent, measured pace, natural and not robotic.",
+      "casting": "Good afternoon. The train now arriving at platform three is the twelve forty service to Oxford. Please stand back from the edge of the platform.",
+      "audition": {
+        "graine": 11,
+        "role": "Annonces de gare et de service"
+      }
+    },
+    "presentatrice": {
+      "description": "A friendly, polished American woman in her thirties presenting a radio show or the weather. Warm, engaging and articulate, standard General American accent, natural broadcast delivery.",
+      "casting": "Good morning and welcome back! Today we're talking about summer festivals, and later we'll check the weather for the whole weekend.",
+      "audition": {
+        "graine": 77,
+        "role": "Présentatrice radio, météo"
+      }
+    },
+    "femme-service": {
+      "description": "A friendly American woman in her late twenties working in a shop or at a reception desk. Warm, helpful and natural, standard General American accent, relaxed conversational pace.",
+      "casting": "Of course! Your room is on the second floor, and breakfast is served from seven to ten. Is there anything else I can help you with?",
+      "audition": {
+        "graine": 11,
+        "role": "Vendeuse, réception, guide"
+      }
+    },
+    "femme-experte": {
+      "description": "A thoughtful, confident American woman in her forties, a researcher or journalist explaining an idea. Clear, articulate and calm, standard General American accent, natural and engaging.",
+      "casting": "Our results were surprising. Students who slept eight hours remembered almost twice as many words as those who stayed up late.",
+      "audition": {
+        "graine": 42,
+        "role": "Chercheuse, journaliste, fondatrice"
+      }
+    },
+    "homme-service": {
+      "description": "A friendly, easygoing American man in his thirties, helping someone in everyday life. Natural, warm and relaxed, standard General American accent, conversational pace.",
+      "casting": "No problem at all. Just turn left at the bakery, walk past the post office, and the park is right in front of you.",
+      "audition": {
+        "graine": 23,
+        "role": "Passant, client, livreur, pharmacien"
+      }
+    },
+    "homme-autorite": {
+      "description": "A calm, kind American man in his fifties, a teacher or guide giving clear explanations. Warm but authoritative, standard General American accent, measured pace, natural delivery.",
+      "casting": "Please read each question carefully before you answer. You have forty minutes, and you may begin when you are ready.",
+      "audition": {
+        "graine": 42,
+        "role": "Professeur, examinateur, guide de musée"
+      }
+    },
+    "homme-media": {
+      "description": "An energetic, likeable American man in his thirties, a radio host or sports coach. Upbeat and clear, standard General American accent, natural and not exaggerated.",
+      "casting": "Hello, everyone, and welcome to the show! We've got great music, special guests, and a big surprise at the end, so stay with us.",
+      "audition": {
+        "graine": 11,
+        "role": "Animateur radio, reporter, coach"
+      }
+    },
+    "enfant": {
+      "description": "A natural-sounding American child, about nine years old, with a clear, lively voice and a standard General American accent. Curious and cheerful, speaking naturally, not like a cartoon.",
+      "casting": "Mom, guess what? We saw a real dinosaur skeleton at the museum today, and it was bigger than our whole classroom!",
+      "audition": {
+        "graine": 77,
+        "role": "Enfant de 9 ans"
+      }
+    },
+    "grand-mere": {
+      "description": "A kind American woman in her seventies, a grandmother with a gentle, slightly husky voice and a standard General American accent. Warm, unhurried and natural.",
+      "casting": "When I was your age, we didn't have phones at all. We wrote letters, and we waited weeks for an answer. Imagine that!",
+      "audition": {
+        "graine": 77,
+        "role": "Grand-mère de 70 ans"
+      }
+    },
+    "britannique-femme": {
+      "description": "A clear, friendly British woman in her thirties with a natural Southern English accent, standard Received Pronunciation. Warm, articulate and natural, not exaggerated.",
+      "casting": "Right, the next bus into town leaves at half past nine, so we've got just enough time for a cup of tea before we go.",
+      "audition": {
+        "graine": 77,
+        "role": "Anglaise du sud (RP), 30 ans"
+      }
+    },
+    "britannique-homme": {
+      "description": "A friendly British man in his forties from London, with a natural, light London accent. Relaxed, warm and conversational, not exaggerated.",
+      "casting": "Mind the gap, mate! Honestly, the Tube is the quickest way to get anywhere in London, as long as you avoid rush hour.",
+      "audition": {
+        "graine": 11,
+        "role": "Londonien, 40 ans"
+      }
+    },
+    "ecossais": {
+      "description": "A friendly Scottish man in his thirties from Edinburgh, with a natural, clear Scottish accent. Warm, relaxed and easy to understand, not exaggerated.",
+      "casting": "Welcome to Edinburgh! If the weather stays dry, we'll walk up to the castle this afternoon and enjoy the view over the city.",
+      "audition": {
+        "graine": 23,
+        "role": "Écossais, 35 ans"
+      }
+    },
+    "irlandaise": {
+      "description": "A cheerful Irish woman in her thirties from Dublin, with a natural, clear Irish accent. Warm, lively and easy to understand, not exaggerated.",
+      "casting": "Ah, you'll love Galway. There's live music in nearly every pub, and the people are so friendly, you'll never want to leave.",
+      "audition": {
+        "graine": 23,
+        "role": "Irlandaise, 30 ans"
+      }
+    },
+    "australien": {
+      "description": "An easygoing Australian man in his thirties from Sydney, with a natural, clear Australian accent. Friendly, upbeat and easy to understand, not exaggerated.",
+      "casting": "G'day! The beach is just ten minutes from here, but don't forget your sunscreen, because the sun is really strong today.",
+      "audition": {
+        "graine": 23,
+        "role": "Australien, 30 ans"
+      }
+    },
+    "indienne": {
+      "description": "A friendly, articulate Indian woman in her thirties from Bangalore, speaking fluent English with a natural, clear Indian English accent. Warm, professional and easy to understand.",
+      "casting": "Good morning, everyone. Today's workshop will cover three topics, and there will be time for questions at the end of each session.",
+      "audition": {
+        "graine": 23,
+        "role": "Anglais indien, 30 ans"
+      }
+    },
+    "sud-africain": {
+      "description": "A calm, friendly South African man in his forties from Cape Town, with a natural, clear South African English accent. Warm, measured and easy to understand.",
+      "casting": "From the top of Table Mountain, you can see the whole city and the ocean. On a clear day, it's absolutely breathtaking.",
+      "audition": {
+        "graine": 11,
+        "role": "Sud-africain, 40 ans"
+      }
+    }
+  },
+  "dictee": "dictee",
+  "roles": {
+    "Maya": "maya",
+    "Sam": "sam",
+    "Élève": "eleve",
+    "Professeur|female_us": "dictee",
+    "Professeur|male_us": "homme-autorite",
+    "Annonce": "annonce",
+    "Station": "annonce",
+    "Technicien": "annonce",
+    "Météo": "presentatrice",
+    "Présentatrice": "presentatrice",
+    "Journaliste": "femme-experte",
+    "Chroniqueur": "femme-experte",
+    "Chercheuse": "femme-experte",
+    "Fondatrice": "femme-experte",
+    "Vendeuse": "femme-service",
+    "Guide|female_us": "femme-service",
+    "Secrétaire": "femme-service",
+    "Réception": "femme-service",
+    "Agente": "femme-service",
+    "Guide|male_us": "homme-autorite",
+    "Examinateur": "homme-autorite",
+    "Responsable": "homme-autorite",
+    "Port": "homme-autorite",
+    "Passant": "homme-service",
+    "Guichet": "homme-service",
+    "Client": "homme-service",
+    "Livreur": "homme-service",
+    "Voyageur": "homme-service",
+    "Mécanicien": "homme-service",
+    "Pharmacien": "homme-service",
+    "Animateur": "homme-media",
+    "Reporter": "homme-media",
+    "Coach": "homme-media",
+    "female_us": "femme-service",
+    "male_us": "homme-service"
+  },
+  "consigne_lente": "Say it clearly and naturally, with a warm, relaxed teacher's voice and a gentle falling intonation, as if modelling the pronunciation for a student. Not rushed, not robotic."
+}

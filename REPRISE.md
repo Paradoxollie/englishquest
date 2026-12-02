@@ -1,6 +1,26 @@
 # Reprendre English Quest Omega
 
-**Mise à jour du mardi 1er décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+**Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+
+## Voix des jeux — 2 décembre 2026
+
+La bibliothèque de vocabulaire utilise la révision `63b7ecf2764e`. Spell Strike, Echo Signal et les dictées reprises dans l’Atlas utilisent la révision `31276292e1cc`. Les 23 archives du dépôt restituent les 6 685 MP3 avant la compilation. Les joueurs chargent chaque piste à la demande. Les 22 reprises apportées au lot de Claude comprennent huit prises retrouvées dans le travail du 1er décembre, les trois formes de plusieurs verbes irréguliers, une phrase de dictée et trois dialogues avec leurs nouveaux repères.
+
+Les 6 685 pistes se décodent en MP3 mono à 24 kHz. Sur une installation neuve, la restauration a reproduit chaque fichier à l’octet près, puis réparé une piste absente et une piste altérée de même taille. Les 55 départs de réplique tombent dans le bon message. La compilation de production, TypeScript et les suites de régression sont passés. La prise de *assessable* utilise l’enregistrement de *assess* et la terminaison *-able*. Sa distinction avec *accessible* reste à apprécier à l’oreille. [Contrôles des enregistrements](public/audio/README.md)
+
+## Enregistrements anglais préparés le 1er décembre 2026
+
+Le lot remis par Claude dans `output/pack-breeze` contient 6 685 MP3 en anglais américain. Il comprend 3 889 mots ou expressions à vitesse naturelle, 2 456 prises lentes, 150 dictées, 150 phrases d’exemple et 40 messages d’Echo Signal. Les 29 reprises retenues le soir sont présentes. Les révisions d’origine sont `a974ddba76a0` pour la bibliothèque et `87741e5f1ea8` pour les jeux. Les références de casting, les transcriptions de contrôle et les essais restent sur le poste de préparation.
+
+« Prononcer » utilise la prise lente du mot. « Audio » et « Écouter » au bilan utilisent la prise naturelle. Spell Strike distingue le mot dicté de sa phrase d’exemple. Echo Signal suit les changements de voix du nouveau fichier. Les trois mots de l’Atlas qui réutilisent une dictée ont la même révision que celle du jeu. La lecture libre d’un passage sélectionné dans les cours utilise la voix de l’appareil.
+
+## Préparer une partie dans les douze jeux — 1er décembre 2026
+
+Chaque accueil présente le but du jeu ou les modes, les règles, puis un encadré « Ta partie » avec le bouton de départ. Sur ordinateur les deux panneaux sont côte à côte. Sur téléphone ils se suivent. Les jeux à niveaux d’anglais affichent les niveaux disponibles sous forme de boutons avec une coche. Lexicon Blaster propose sept niveaux en patrouille et cinq en arcade. Brewmaster garde les ateliers et les portraits illustrés. Word Run présente le personnage et le lieu de départ dans une galerie. Inkbound Arena affiche le nombre de boss et la longueur du premier coup final selon la difficulté choisie.
+
+Chromium et WebKit ont servi aux essais sur la compilation de production, sur ordinateur à 1 280 × 800 et sur téléphone simulé à 390 × 844. Les douze jeux ont démarré en invité, puis au signal d’une classe fictive. Les contrôles ont porté sur les règles au clavier, le choix du niveau, les contrastes, la largeur à 320 px et le retour au menu. Un compte élève de test a retrouvé sa Comète équipée et son inventaire dans Récompenses. La compilation et les suites de régression ont réussi. L’observation d’élèves qui choisissent seuls leur niveau sur leur propre téléphone reste à faire.
+
+Le contrôle sur l’alias public a retrouvé les douze accueils de la révision `c142250`. La révision `1edcf81`, vérifiée sur l’alias public le 1er décembre, ajoute le palier de départ calculé par le moteur de Brewmaster. Dans l’Alambic avec Sam, le bouton B1 a affiché « Palier 5 » et la partie a démarré en P5 (B1). Au retour, le choix A2 a affiché « Palier 3 ». Les huit combinaisons d’atelier et de niveau ont été vérifiées dans Chromium et WebKit.
 
 ## Préparation de Lexicon Blaster — 1er décembre 2026
 
@@ -9,6 +29,8 @@ L’accueil présente deux choix illustrés avec une consigne de jeu pour chacun
 Sur la compilation de production, Chromium et WebKit ont lancé les deux modes avec la Comète. Le bouton de départ était visible à l’ouverture à 1 280 × 800 et à 390 × 844. Les flèches changent le mode au clavier et le choix d’un vaisseau referme la fenêtre en rendant le focus à « Changer ». Le retour au menu conserve le niveau de chaque mode. Un compte élève de test a retrouvé son vaisseau équipé et ses objets dans Récompenses. Les douze jeux ont démarré en invité, puis au signal d’une classe fictive. L’observation d’un premier départ sans aide sur le téléphone d’un élève reste à faire.
 
 La navigation mobile laisse un peu plus de place aux libellés. Six passages successifs sur Récompenses à 320, 360 et 420 px ont confirmé que le lien actif reste entièrement visible.
+
+Le 1er décembre, l’alias public Omega sert la révision `49fb47d`. Depuis cet accueil, une partie en invité avec la Comète a démarré en Arcade A2, puis en Patrouille A1. Le retour au menu affichait le mode, le niveau et le vaisseau choisis. [Ouvrir Lexicon Blaster](https://englishquest-omega.vercel.app/play/space-lex)
 
 ## Lexicon Blaster et Récompenses — 1er décembre 2026
 

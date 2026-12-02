@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { Burst } from "@/components/comic/burst";
 import { Mascot } from "@/components/comic/mascot";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useClassActivity } from "@/components/classes/live-activity-context";
 import { GAME_MAX_GOLD, GOLD_PER_XP } from "@/lib/profile/economy";
+import { wordAudioUrl } from "@/lib/games/word-recordings";
 import {
   canSpeakEnglish,
   isSoundMuted,
@@ -209,20 +210,26 @@ export function SoundToggleButton() {
   );
 }
 
+// Playback support is fixed for the lifetime of the page.
+const subscribeToPlaybackSupport = () => () => {};
+
 export function SpeakButton({
   text,
   label = "Écouter",
   className = "",
+  slow = false,
 }: {
   text: string;
   label?: string;
   className?: string;
+  slow?: boolean;
 }) {
-  const [supported, setSupported] = useState(false);
-
-  useEffect(() => {
-    setSupported(canSpeakEnglish());
-  }, []);
+  const mp3Url = wordAudioUrl(text, slow);
+  const supported = useSyncExternalStore(
+    subscribeToPlaybackSupport,
+    () => Boolean(mp3Url && typeof Audio !== "undefined") || canSpeakEnglish(),
+    () => Boolean(mp3Url),
+  );
 
   if (!supported || !text.trim()) {
     return null;
@@ -231,7 +238,7 @@ export function SpeakButton({
   return (
     <button
       type="button"
-      onClick={() => speakEnglish(text)}
+      onClick={() => speakEnglish(text, { mp3Url })}
       className={`eq-speak-btn ${className}`.trim()}
       aria-label={`Écouter la prononciation anglaise de ${text}`}
       title="Écouter la prononciation anglaise"

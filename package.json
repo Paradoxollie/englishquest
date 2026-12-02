@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/game-audio-packs.cjs",
     "dev": "next dev",
+    "prebuild": "node scripts/game-audio-packs.cjs",
     "build": "next build",
+    "audio:restore": "node scripts/game-audio-packs.cjs",
+    "audio:pack": "node scripts/audit-audio-coverage.cjs --check && node scripts/game-audio-packs.cjs --pack",
     "start": "next start",
     "lint": "eslint",
+    "pretest": "node scripts/game-audio-packs.cjs",
     "test": "node scripts/tests/run-regressions.cjs",
     "test:browser": "node scripts/tests/browser-games-audit.cjs",
     "update-word-lists": "node scripts/update-word-lists.js"

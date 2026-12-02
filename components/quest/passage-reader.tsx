@@ -7,7 +7,8 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { checkPassage } from "@/app/quest/atlas/actions";
 import { passages, type Passage } from "@/lib/adventure/catalog";
-import { boardAnswer, recordingPath, type AccountDraft, type Activity, type ComicPhase, type GameAnswer, type QuizSubmission } from "@/lib/adventure/activities";
+import { boardAnswer, recordingPath, type AccountDraft, type Activity, type ComicPhase, type GameAnswer, type QuizSubmission, type RadioMessage } from "@/lib/adventure/activities";
+import { gameRecordingUrl } from "@/lib/games/game-recording-url";
 import { AudioOptions, ComicLesson, PassageStage } from "./passage-stage";
 import { storyPanel } from "@/lib/adventure/panels";
 import { landscapeSizes, passagePicture } from "./passage-art";
@@ -28,6 +29,11 @@ const confirmations: Record<Activity["mode"], string> = {
 
 function pauseWhenRemoved(player: HTMLAudioElement | null) {
   if (player) return () => player.pause();
+}
+
+function radioUrl(message: RadioMessage) {
+  const path = recordingPath(message);
+  return message.collection === "spell-strike" ? gameRecordingUrl(path) : path;
 }
 
 export function PassageReader({ episode, steps, saved, savedOnAccount, draftKey, cloudDraft }: {
@@ -234,16 +240,16 @@ export function PassageReader({ episode, steps, saved, savedOnAccount, draftKey,
         {step.document && !isQuiz && <div className="atlas-document"><strong>{step.document.label}</strong><p lang={step.document.lang ?? "en"}>{step.document.text}</p></div>}
         {step.radio && <div className="atlas-radio"><div className="comic-radio-head"><strong>Radio de l’équipe</strong>{soundSwitch}</div>
           {readRadio ? <p lang="en" className="comic-radio-text">{step.radio.line}</p> : <>
-            <audio ref={pauseWhenRemoved} aria-label="Écouter le message en anglais" controls preload="none" src={recordingPath(step.radio)}
+            <audio ref={pauseWhenRemoved} aria-label="Écouter le message en anglais" controls preload="none" src={radioUrl(step.radio)}
               onError={() => setFailedRadio(step.radio!.file)} onPlaying={() => setFailedRadio("")} />
-            <AudioOptions files={[{ src: recordingPath(step.radio), label: "Télécharger le MP3" }]} unavailable={failedRadio === step.radio.file} />
+            <AudioOptions files={[{ src: radioUrl(step.radio), label: "Télécharger le MP3" }]} unavailable={failedRadio === step.radio.file} />
           </>}
         </div>}
         {step.game && <div className="atlas-game eq-game-main">
           {step.game.type === "rush" ? <GrammarRush isLoggedIn={false} missionTarget={null} levelLabel="Premiers pas" queue={step.game.questions} adventure={round} />
-            : <>{soundSwitch}<EchoSignal isLoggedIn={false} missionTarget={null} suggestedLevel={1} audioMap={{ [step.game.scenario.id]: recordingPath(step.game.radio) }}
+            : <>{soundSwitch}<EchoSignal isLoggedIn={false} missionTarget={null} suggestedLevel={1} audioMap={{ [step.game.scenario.id]: radioUrl(step.game.radio) }}
               adventure={{ ...round, scenario: step.game.scenario, readRadio }} />
-              {!readRadio && <AudioOptions files={[{ src: recordingPath(step.game.radio), label: "Télécharger le message du jeu en MP3" }]} />}</>}
+              {!readRadio && <AudioOptions files={[{ src: radioUrl(step.game.radio), label: "Télécharger le message du jeu en MP3" }]} />}</>}
         </div>}
         {isQuiz && <PassageQuiz id={episode.id} draft={quiz} update={setQuiz} submit={submit} busy={busy} />}
         {step.mode !== "game" && !isQuiz && <form onSubmit={e => { e.preventDefault(); if (answerReady) void submit(currentAnswer); }}>
