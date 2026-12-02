@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course35: LessonContent = {
     courseNumber: 35,
     title: "Discours Indirect (1) : He said that...",
-    objective: "Rapporter les paroles de quelqu'un (Le 'Gossip').",
+    objective: "Rapporter à une autre personne un message en adaptant les repères de temps et de lieu.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Tell prend un destinataire. Say peut s’employer avec that sans le nommer. Le recul du temps dépend aussi du sens et de ce qui reste vrai."}
+          examples={[
+            { english: "Kim told me she would send me her address the next day.", meaning: "Max rapporte la promesse depuis un autre jour et maintient les rôles." },
+            { english: "Kim said she would send me her address on Tuesday.", meaning: "La date précise évite de changer le jour par mégarde." },
+          ]}
+        >
+          {"Lundi à York, Kim dit à Max qu’elle lui enverra son adresse le lendemain. Mercredi, Max rapporte cette promesse à un tiers."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Boîte à Outils (Vocabulaire)",
             content: (
@@ -92,76 +105,86 @@ export const course35: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "Tom était malade lundi, il est guéri. Raconte lundi. He said he ___ sick that day.",
-                            options: ["is", "was"],
-                            correctAnswer: 1,
-                            explanation: "Le moment raconté est terminé. Was correspond à la maladie de lundi.",
-                        },
-                        {
-                            id: 2,
-                            question: "Sarah habite toujours York. Quelles paroles rapportent correctement cette information ?",
-                            options: ["She said she lives in York. / She said she lived in York.", "She said she live in York. / She says she living there.", "She said me she lives in York."],
-                            correctAnswer: 0,
-                            explanation: "Le présent souligne que l’information reste vraie. Le décalage au passé est aussi possible.",
-                        },
-                        {
-                            id: 3,
-                            question: "He ___ me that he was angry.",
-                            options: ["said", "told"],
-                            correctAnswer: 1,
-                            explanation: "Il y a 'ME' (la personne cible) ➔ TOLD.",
-                        },
-                        {
-                            id: 4,
-                            question: "He ___ that he was angry.",
-                            options: ["said", "told"],
-                            correctAnswer: 0,
-                            explanation: "Pas de 'ME' (pas de cible) ➔ SAID.",
-                        },
-                        {
-                            id: 5,
-                            question: "Paul avait promis un appel hier. Le moment prévu est passé. He said he ___ call me that evening.",
-                            options: ["would", "will"],
-                            correctAnswer: 0,
-                            explanation: "Le futur vu depuis un moment passé se rapporte avec would.",
-                        },
-                        {
-                            id: 6,
-                            question: "Anna a dit « I can swim ». Rapporte ses paroles en appliquant le décalage au passé. She said she ___ swim.",
-                            options: ["can", "could"],
-                            correctAnswer: 1,
-                            explanation: "Avec le décalage demandé, can devient could. Can reste possible pour affirmer sa capacité actuelle.",
-                        },
-                        {
-                            id: 7,
-                            question: "'My feet are cold.' ➔ He said ___ feet were cold.",
-                            options: ["my", "his"],
-                            correctAnswer: 1,
-                            explanation: "On change le pronom : 'Mes pieds' deviennent 'Ses pieds' (His feet).",
-                        },
-                        {
-                            id: 8,
-                            question: "Elle voulait partir hier et elle est depuis partie. She said she ___ to go.",
-                            options: ["wants", "wanted"],
-                            correctAnswer: 1,
-                            explanation: "Wanted situe ce souhait hier.",
-                        },
-                        {
-                            id: 9,
-                            question: "He said me the truth. (Correct ou Faux ?)",
-                            options: ["Correct", "Faux"],
-                            correctAnswer: 1,
-                            explanation: "Faux ! On ne dit jamais 'Said me'. On dit 'Told me'.",
-                        },
-                        {
-                            id: 10,
-                            question: "Maya travaillait à huit heures hier. Rapporte ce qu’elle a dit à ce moment-là. She said she ___ working at eight.",
-                            options: ["was", "is"],
-                            correctAnswer: 0,
-                            explanation: "Was working situe l’activité à huit heures hier.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « Kim told me she would send me her address the next day. » ?",
+                        options: ["La date précise évite de changer le jour par mégarde.", "Max rapporte la promesse depuis un autre jour et maintient les rôles.", "Max a promis de donner sa propre adresse à Kim."],
+                        correctAnswer: 1,
+                        explanation: "Tell prend un destinataire. Say peut s’employer avec that sans le nommer. Le recul du temps dépend aussi du sens et de ce qui reste vrai.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 2,
+                        question: "Sarah habite toujours York. Quelles paroles rapportent correctement cette information ?",
+                        options: ["She said she lives in York. / She said she lived in York.", "She said she live in York. / She says she living there.", "She said me she lives in York."],
+                        correctAnswer: 0,
+                        explanation: "Le présent souligne que l’information reste vraie. Le décalage au passé est aussi possible.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 4,
+                        question: "He ___ me that he was angry.",
+                        options: ["said", "told", "asked to"],
+                        correctAnswer: 1,
+                        explanation: "Il y a 'ME' (la personne cible) ➔ TOLD.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 2,
+                        question: "He ___ that he was angry.",
+                        options: ["said", "told", "spoke"],
+                        correctAnswer: 0,
+                        explanation: "Pas de 'ME' (pas de cible) ➔ SAID.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 0,
+                        question: "Paul avait promis un appel hier. Le moment prévu est passé. He said he ___ call me that evening.",
+                        options: ["would", "will", "has"],
+                        correctAnswer: 0,
+                        explanation: "Le futur vu depuis un moment passé se rapporte avec would.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 2,
+                        question: "Anna a dit « I can swim ». Rapporte ses paroles en appliquant le décalage au passé. She said she ___ swim.",
+                        options: ["can", "could"],
+                        correctAnswer: 1,
+                        explanation: "Avec le décalage demandé, can devient could. Can reste possible pour affirmer sa capacité actuelle.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 3,
+                        question: "'My feet are cold.' ➔ He said ___ feet were cold.",
+                        options: ["my", "his", "our"],
+                        correctAnswer: 1,
+                        explanation: "On change le pronom : 'Mes pieds' deviennent 'Ses pieds' (His feet).",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 0,
+                        question: "Lundi Jo dit « I’ll phone tomorrow ». Mercredi Lee raconte la promesse. Quel jour Jo avait-il annoncé ?",
+                        options: ["Wednesday.", "Tuesday.", "Thursday."],
+                        correctAnswer: 1,
+                        explanation: "Tomorrow se calculait à partir du lundi de la promesse.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 0,
+                        question: "He said me the truth. (Correct ou Faux ?)",
+                        options: ["Correct", "Faux"],
+                        correctAnswer: 1,
+                        explanation: "Faux ! On ne dit jamais 'Said me'. On dit 'Told me'.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Lundi, Kim t’a promis de t’envoyer son adresse le lendemain. Mercredi, tu rapportes sa promesse en nommant explicitement le jour prévu. Quelle formulation conviendrait ?",
+                        options: ["Kim said she would send me her address on Tuesday.", "Kim told me she would send me her address the next day.", "Kim will ask about my address next year."],
+                        correctAnswer: 0,
+                        explanation: "On Tuesday fixe le jour prévu indépendamment du moment où tu racontes. The next day peut aussi rapporter la promesse, mais ne nomme pas le mardi.",
+                      },
                     ]}
                 />
             )

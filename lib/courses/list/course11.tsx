@@ -9,8 +9,21 @@ export const course11: LessonContent = {
   description: "L'art de raconter une histoire terminée.",
   icon: "🎬",
   difficulty: "Intermédiaire",
-  objective: "Raconter des faits passés datés et terminés.",
+  objective: "Raconter un événement terminé et entendre les trois prononciations de la terminaison -ed.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Écoute le dernier son de la base. Wanted et needed gagnent une syllabe. Le -ed écrit à lui seul ne permet pas de choisir le son."}
+          examples={[
+            { english: "I watched the match and played chess.", meaning: "Watched se termine en /t/, played en /d/. Chaque verbe garde une syllabe." },
+            { english: "I started at ten.", meaning: "Après /t/ ou /d/, la terminaison ajoute une syllabe, /ɪd/." },
+          ]}
+        >
+          {"Lis ou écoute ces mots avant de regarder leur terminaison. Tape une fois pour chaque syllabe de watched, played et started."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Situer un événement passé",
       content: (
@@ -127,13 +140,15 @@ export const course11: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "Yesterday, I ___ (watch) a movie.",
-              options: ["watchd", "watched", "watch", "watching"],
+              reviewSection: 0,
+              question: "Quelle observation explique « I watched the match and played chess. » ?",
+              options: ["Après /t/ ou /d/, la terminaison ajoute une syllabe, /ɪd/.", "Watched se termine en /t/, played en /d/. Chaque verbe garde une syllabe.", "Les trois actions sont prévues pour demain.", "Les deux terminaisons écrites -ed ajoutent chacune une syllabe au verbe."],
               correctAnswer: 1,
-              explanation: "Verbe régulier + ED. Prononciation 'Watch-T'.",
+              explanation: "Écoute le dernier son de la base. Wanted et needed gagnent une syllabe. Le -ed écrit à lui seul ne permet pas de choisir le son.",
             },
             {
               id: 2,
+              reviewSection: 1,
               question: "We ___ (go) to the beach last week.",
               options: ["goed", "gone", "went", "go"],
               correctAnswer: 2,
@@ -141,6 +156,7 @@ export const course11: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 4,
               question: "___ you ___ (see) the match last night?",
               options: ["Did / saw", "Did / see", "Do / see", "Have / seen"],
               correctAnswer: 1,
@@ -148,6 +164,7 @@ export const course11: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 4,
               question: "I ___ (not / know) the answer.",
               options: ["didn't knew", "not know", "didn't know", "don't knew"],
               correctAnswer: 2,
@@ -155,6 +172,7 @@ export const course11: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 1,
               question: "Yesterday, she ___ (want) to leave early.",
               options: ["wanted", "want", "wants", "wantted"],
               correctAnswer: 0,
@@ -162,6 +180,7 @@ export const course11: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 4,
               question: "Where ___ yesterday? (you / be)",
               options: ["did you be", "was you", "were you", "are you"],
               correctAnswer: 2,
@@ -169,6 +188,7 @@ export const course11: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 0,
               question: "He ___ (buy) a new car 2 days ago.",
               options: ["buyed", "bought", "brought", "buy"],
               correctAnswer: 1,
@@ -176,6 +196,7 @@ export const course11: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 0,
               question: "They ___ (live) in London in 2010.",
               options: ["lived", "liveed", "left", "living"],
               correctAnswer: 0,
@@ -183,17 +204,19 @@ export const course11: LessonContent = {
             },
             {
               id: 9,
-              question: "I ___ (stop) the car five minutes ago.",
-              options: ["stoped", "stopped", "stopt", "stop"],
+              reviewSection: 2,
+              question: "Prononce helped, called, needed et washed. Dans lequel la terminaison -ed ajoute-t-elle une syllabe ?",
+              options: ["called", "needed", "helped", "washed"],
               correctAnswer: 1,
-              explanation: "Double consonne après voyelle courte : STOPPED.",
+              explanation: "La base need finit par le son /d/. Needed se prononce en deux syllabes.",
             },
             {
               id: 10,
-              question: "Why ___ you ___ (do) that?",
-              options: ["did / did", "did / do", "do / did", "did / done"],
+              reviewSection: 0,
+              question: "Tu enregistres une phrase modèle pour la classe. Dans laquelle entend-on une syllabe supplémentaire à la fin du verbe régulier au prétérit ?",
+              options: ["I watched the match and played chess.", "I started at ten.", "I start every morning at ten.", "I watched them start."],
               correctAnswer: 1,
-              explanation: "Le premier DID est l'auxiliaire, le deuxième est le verbe d'action 'Faire'.",
+              explanation: "Dans I started at ten, started a deux syllabes. La base start se termine par /t/, donc -ed se prononce /ɪd/. Watched et played gardent chacun une seule syllabe.",
             },
           ]}
         />

@@ -1,11 +1,25 @@
+import { LessonExamples } from "@/components/courses/lesson-examples";
 import { LessonContent } from "@/lib/courses/types";
 import { Quiz } from "@/components/courses/quiz";
 
 export const course49: LessonContent = {
     courseNumber: 49,
     title: "Phrasal Verbs (Introduction)",
-    objective: "Comprendre ce qu'est un phrasal verb, comment il se construit, et pourquoi l'ordre des mots compte.",
+    objective: "Chercher la construction d’un phrasal verb et placer le complément quand c’est un pronom.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Dans un dictionnaire, compare turn something off et look after somebody. Relève un exemple complet avec le verbe et son complément avant de réutiliser l’expression."}
+          examples={[
+            { english: "Turn it off, please.", meaning: "Avec turn off, le pronom se place entre le verbe et la particule." },
+            { english: "Look after him, please.", meaning: "Avec look after, le complément suit after." },
+          ]}
+        >
+          {"Tu dois expliquer deux consignes au téléphone. La lumière a déjà été nommée. Le chat aussi. Remplace chacun par it ou him."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Qu'est-ce qu'un phrasal verb ?",
             content: (
@@ -123,81 +137,102 @@ export const course49: LessonContent = {
                 </div>
             )
         },
+    {
+      title: "Constituer une fiche de vocabulaire réutilisable",
+      content: (
+        <div className="eq-lesson-examples">
+          <p>Copie un verbe avec son complément, puis remplace ce complément par un pronom. Cette deuxième ligne t’aide à retrouver la place des mots quand tu parles.</p>
+          <p lang="en">Turn the radio down. Turn it down. / Look after the dog. Look after her.</p>
+          <p>Une panne t’oblige à reporter une réunion. Construis une petite fiche pour put off avec the meeting, puis avec it.</p>
+          <details><summary>Comparer ma réponse</summary><p lang="en">We put off the meeting. We put it off until Friday.</p><p>Pour ce sens de put off, le pronom se place entre put et off. Avec look after, il suit after. Enregistre une phrase entière dans ton carnet.</p></details>
+        </div>
+      ),
+    },
         {
             title: "Quiz · Comprendre un verbe à particule",
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "A phrasal verb is often made of ...",
-                            options: ["a verb + a particle", "two nouns only"],
-                            correctAnswer: 0,
-                            explanation: "C'est souvent un verbe suivi d'une particule comme up, out, on, off.",
-                        },
-                        {
-                            id: 2,
-                            question: "Which one means 'abandonner'?",
-                            options: ["sit down", "give up"],
-                            correctAnswer: 1,
-                            explanation: "Give up est un phrasal verb idiomatique très fréquent.",
-                        },
-                        {
-                            id: 3,
-                            question: "Choose the correct order with a pronoun.",
-                            options: ["turn it on", "turn on it"],
-                            correctAnswer: 0,
-                            explanation: "Avec un phrasal verb séparable et un pronom, le pronom va au milieu.",
-                        },
-                        {
-                            id: 4,
-                            question: "Which one is correct?",
-                            options: ["look them after", "look after them"],
-                            correctAnswer: 1,
-                            explanation: "Look after est inséparable.",
-                        },
-                        {
-                            id: 5,
-                            question: "Find out means ...",
-                            options: ["discover", "sit quietly"],
-                            correctAnswer: 0,
-                            explanation: "Find out = découvrir, apprendre une information.",
-                        },
-                        {
-                            id: 6,
-                            question: "À la réception, un client dit « Could you look after my bag? » Que demande-t-il ?",
-                            options: ["De garder son sac.", "De chercher un sac qu’il a perdu.", "De lui donner le prix du sac."],
-                            correctAnswer: 0,
-                            explanation: "Look after signifie s’occuper de quelqu’un ou de quelque chose.",
-                        },
-                        {
-                            id: 7,
-                            question: "Which phrasal verb is most likely separable?",
-                            options: ["turn off", "look after"],
-                            correctAnswer: 0,
-                            explanation: "Turn off peut se séparer : turn the light off.",
-                        },
-                        {
-                            id: 8,
-                            question: "Which one means 's'occuper de'?",
-                            options: ["pick up", "look after"],
-                            correctAnswer: 1,
-                            explanation: "Look after = prendre soin de / s'occuper de.",
-                        },
-                        {
-                            id: 9,
-                            question: "La musique est forte. Tu désignes la radio par it. Quelle demande convient ?",
-                            options: ["Could you turn it down?", "Could you turn down it?", "Could you turn it after?"],
-                            correctAnswer: 0,
-                            explanation: "Avec un pronom objet, place it entre turn et down.",
-                        },
-                        {
-                            id: 10,
-                            question: "Which pair is correct?",
-                            options: ["pick up it / pick the phone it up", "pick up the phone / pick the phone up"],
-                            correctAnswer: 1,
-                            explanation: "La deuxième paire illustre bien un phrasal verb séparable avec un nom.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « Turn it off, please. » ?",
+                        options: ["Avec turn off, le pronom se place entre le verbe et la particule.", "Avec look after, le complément suit after.", "La personne demande d’avancer l’heure de la réunion."],
+                        correctAnswer: 0,
+                        explanation: "Dans un dictionnaire, compare turn something off et look after somebody. Relève un exemple complet avec le verbe et son complément avant de réutiliser l’expression.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 1,
+                        question: "Which one means 'abandonner'?",
+                        options: ["sit down", "give up", "set off"],
+                        correctAnswer: 1,
+                        explanation: "Give up est un phrasal verb idiomatique très fréquent.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 3,
+                        question: "Choose the correct order with a pronoun.",
+                        options: ["turn it on", "turn on it"],
+                        correctAnswer: 0,
+                        explanation: "Avec un phrasal verb séparable et un pronom, le pronom va au milieu.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 3,
+                        question: "Which one is correct?",
+                        options: ["look them after", "look after them"],
+                        correctAnswer: 1,
+                        explanation: "Look after est inséparable.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 4,
+                        question: "Find out means ...",
+                        options: ["discover", "sit quietly", "hand back"],
+                        correctAnswer: 0,
+                        explanation: "Find out = découvrir, apprendre une information.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 3,
+                        question: "À la réception, un client dit « Could you look after my bag? » Que demande-t-il ?",
+                        options: ["De garder son sac.", "De chercher un sac qu’il a perdu.", "De lui donner le prix du sac."],
+                        correctAnswer: 0,
+                        explanation: "Look after signifie s’occuper de quelqu’un ou de quelque chose.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 3,
+                        question: "Which phrasal verb is most likely separable?",
+                        options: ["turn off", "look after", "run into"],
+                        correctAnswer: 0,
+                        explanation: "Turn off peut se séparer : turn the light off.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 3,
+                        question: "Which one means 's'occuper de'?",
+                        options: ["pick up", "look after", "set off"],
+                        correctAnswer: 1,
+                        explanation: "Look after = prendre soin de / s'occuper de.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 0,
+                        question: "Ton voisin garde ton chat, Milo. Tu viens de nommer Milo et tu demandes à ton voisin de s’occuper de lui. Que dis-tu ?",
+                        options: ["Look after him, please.", "Turn it off, please.", "I’ll look for my keys."],
+                        correctAnswer: 0,
+                        explanation: "Look after him signifie « occupe-toi de lui ». Avec look after, le pronom suit after. Turn it off donnerait une consigne pour un appareil ou une lumière.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Pour éteindre un téléphone déjà nommé, quelle paire garde la bonne place pour le nom puis le pronom ?",
+                        options: ["turn off the phone / turn off it", "turn off the phone / turn it off", "turn the phone off / turn off it"],
+                        correctAnswer: 1,
+                        explanation: "Avec le nom, turn off the phone et turn the phone off conviennent. Avec it, utilise turn it off.",
+                      },
                     ]}
                 />
             )

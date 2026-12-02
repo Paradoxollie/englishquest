@@ -4,10 +4,11 @@
     {
       "id": "x1",
       "type": "mcq",
-      "question": "Comment dire « Quand je suis arrivée à la fête, Léo était déjà parti » ?",
+      "question": "Quelle phrase emploie le past perfect pour montrer que Léo était déjà parti quand je suis arrivée à la fête ?",
       "options": ["When I arrived at the party, Léo already left.", "When I had arrived at the party, Léo left.", "When I arrived at the party, Léo had already left.", "When I arrived at the party, Léo has already left."],
       "correctAnswer": 2,
-      "explanation": "L'action la plus ancienne (le départ de Léo) prend le past perfect. Le repère passé (mon arrivée) reste au past simple."
+      "explanation": "L'action la plus ancienne (le départ de Léo) prend le past perfect. Le repère passé (mon arrivée) reste au past simple.",
+      "reviewSection": 4
     },
     {
       "id": "x2",
@@ -15,7 +16,8 @@
       "question": "Complète : It was the first time I ___ snow. I was so excited!",
       "options": ["have ever seen", "had ever seen", "was ever seeing"],
       "correctAnswer": 1,
-      "explanation": "Après it was the first time, on emploie le past perfect : on fait le bilan jusqu'à ce moment passé."
+      "explanation": "Après it was the first time, on emploie le past perfect : on fait le bilan jusqu'à ce moment passé.",
+      "reviewSection": 3
     },
     {
       "id": "x3",
@@ -23,7 +25,8 @@
       "question": "« When Emma got home, her brother had cooked dinner. » Que comprend-on ?",
       "options": ["Son frère a cuisiné après son arrivée.", "Emma et son frère ont cuisiné ensemble.", "Le dîner était déjà prêt quand Emma est rentrée.", "Son frère était en train de cuisiner quand elle est rentrée."],
       "correctAnswer": 2,
-      "explanation": "Had cooked indique une action terminée avant le repère passé : le dîner était prêt avant l'arrivée d'Emma."
+      "explanation": "Had cooked indique une action terminée avant le repère passé : le dîner était prêt avant l'arrivée d'Emma.",
+      "reviewSection": 3
     },
     {
       "id": "x4",
@@ -31,7 +34,8 @@
       "question": "Complète : I was nervous before the interview because I ___ one before.",
       "options": ["have never done", "was never doing", "never do", "had never done"],
       "correctAnswer": 3,
-      "explanation": "On fait le bilan jusqu'à un moment passé (l'entretien) : had never + participe passé."
+      "explanation": "On fait le bilan jusqu'à un moment passé (l'entretien) : had never + participe passé.",
+      "reviewSection": 3
     },
     {
       "id": "x5",
@@ -39,7 +43,8 @@
       "question": "Comment dire « Avais-tu déjà rencontré Sarah avant la fête ? »",
       "options": ["Had you already met Sarah before the party?", "Did you already met Sarah before the party?", "Have you already met Sarah before the party?", "Had you already meet Sarah before the party?"],
       "correctAnswer": 0,
-      "explanation": "Question au past perfect : Had + sujet + participe passé. Le participe passé de meet est met."
+      "explanation": "Question au past perfect : Had + sujet + participe passé. Le participe passé de meet est met.",
+      "reviewSection": 1
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Complète : Inès was exhausted because she ___ all night for her exam.",
       "options": ["has revised", "had revised", "revises", "had revise"],
       "correctAnswer": 1,
-      "explanation": "La cause est antérieure à la fatigue passée : had + participe passé (revised, avec -ed)."
+      "explanation": "La cause est antérieure à la fatigue passée : had + participe passé (revised, avec -ed).",
+      "reviewSection": 2
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "When the police arrived, the thieves ___. (already / escape)",
       "answers": ["had already escaped", "'d already escaped"],
-      "explanation": "La fuite a eu lieu avant l'arrivée de la police : had + already + participe passé."
+      "explanation": "La fuite a eu lieu avant l'arrivée de la police : had + already + participe passé.",
+      "reviewSection": 1
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "She didn't recognise him because he ___ a beard. (grow)",
       "answers": ["had grown", "'d grown"],
-      "explanation": "La barbe a poussé avant le moment où elle l'a vu : past perfect, avec le participe passé irrégulier grown."
+      "explanation": "La barbe a poussé avant le moment où elle l'a vu : past perfect, avec le participe passé irrégulier grown.",
+      "reviewSection": 1
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "We ___ each other online for two years when we finally met in person. (know)",
       "answers": ["had known", "'d known"],
-      "explanation": "Une durée qui s'arrête à un moment passé se met au past perfect. Know ne se met pas à la forme en -ing."
+      "explanation": "Une durée qui s'arrête à un moment passé se met au past perfect. Know ne se met pas à la forme en -ing.",
+      "reviewSection": 4
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "I couldn't answer the question because I ___ the chapter. (not / read)",
       "answers": ["hadn't read", "had not read", "'d not read"],
-      "explanation": "Cause antérieure au moment passé, à la forme négative : hadn't + participe passé."
+      "explanation": "Cause antérieure au moment passé, à la forme négative : hadn't + participe passé.",
+      "reviewSection": 3
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["The match had already started when I turned on the TV.", "When I turned on the TV the match had already started."],
       "translation": "Le match avait déjà commencé quand j'ai allumé la télé.",
-      "explanation": "L'action la plus ancienne prend le past perfect (had started), le repère le past simple (turned on)."
+      "explanation": "L'action la plus ancienne prend le past perfect (had started), le repère le past simple (turned on).",
+      "reviewSection": 4
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["She had never been abroad before that trip.", "Before that trip she had never been abroad."],
       "translation": "Elle n'était jamais allée à l'étranger avant ce voyage.",
-      "explanation": "Never se place entre had et le participe passé : had never been."
+      "explanation": "Never se place entre had et le participe passé : had never been.",
+      "reviewSection": 3
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["Had you finished your homework before dinner?", "Before dinner had you finished your homework?"],
       "translation": "Avais-tu fini tes devoirs avant le dîner ?",
-      "explanation": "Question au past perfect : Had + sujet + participe passé ?"
+      "explanation": "Question au past perfect : Had + sujet + participe passé ?",
+      "reviewSection": 1
     }
   ]
 }

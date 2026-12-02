@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course33: LessonContent = {
     courseNumber: 33,
     title: "La Voix Passive (1) : Is done / Was done",
-    objective: "Comprendre le 'Changement de Caméra' : Quand l'objet devient la star.",
+    objective: "Choisir le point de départ d’une légende et préciser qui a réalisé l’action si c’est utile.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Be indique le temps et s’accorde avec le sujet au passif. Le participe passé décrit l’action. By introduit l’agent quand il apporte une information utile."}
+          examples={[
+            { english: "The mural was painted by a local artist in 2024.", meaning: "La fresque occupe le début de la légende." },
+            { english: "A local artist painted the mural in 2024.", meaning: "La légende commence par l’artiste." },
+          ]}
+        >
+          {"Le musée publie deux légendes, l’une pour son catalogue des œuvres, l’autre pour le portrait de l’artiste. L’événement peint reste identique."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Boîte à Outils (Vocabulaire)",
             content: (
@@ -126,76 +139,86 @@ export const course33: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "The house ___ built in 1990.",
-                            options: ["is", "was"],
-                            correctAnswer: 1,
-                            explanation: "1990 = C'est fini (Passé). Donc WAS built.",
-                        },
-                        {
-                            id: 2,
-                            question: "Décris la situation actuelle. English ___ spoken in many countries.",
-                            options: ["is", "was"],
-                            correctAnswer: 0,
-                            explanation: "C'est une vérité générale (Présent). Donc IS spoken.",
-                        },
-                        {
-                            id: 3,
-                            question: "My car ___ stolen last night!",
-                            options: ["was", "is"],
-                            correctAnswer: 0,
-                            explanation: "Last night (Hier soir) = Passé ➔ WAS stolen.",
-                        },
-                        {
-                            id: 4,
-                            question: "These windows ___ cleaned every Friday.",
-                            options: ["are", "is"],
-                            correctAnswer: 0,
-                            explanation: "Windows est pluriel ➔ ARE cleaned.",
-                        },
-                        {
-                            id: 5,
-                            question: "This book was written ___ J.K. Rowling.",
-                            options: ["from", "by"],
-                            correctAnswer: 1,
-                            explanation: "Pour dire 'par' quelqu'un au passif ➔ BY.",
-                        },
-                        {
-                            id: 6,
-                            question: "Butter is ___ from milk.",
-                            options: ["make", "made"],
-                            correctAnswer: 1,
-                            explanation: "Passif = TO BE + Participe Passé (3e colonne). Make ➔ Made.",
-                        },
-                        {
-                            id: 7,
-                            question: "Where ___ you born?",
-                            options: ["were", "are"],
-                            correctAnswer: 0,
-                            explanation: "On naît dans le passé. Toujours 'I was born', 'Were you born'.",
-                        },
-                        {
-                            id: 8,
-                            question: "The letters ___ sent yesterday.",
-                            options: ["was", "were"],
-                            correctAnswer: 1,
-                            explanation: "Letters (Pluriel) + Yesterday (Passé) ➔ WERE.",
-                        },
-                        {
-                            id: 9,
-                            question: "Quel message de l’hôtel met la chambre au premier plan et indique une routine ?",
-                            options: ["The room is cleaned every morning.", "The room cleans every morning.", "The guests are cleaning their room now."],
-                            correctAnswer: 0,
-                            explanation: "The room reçoit l’action. Is cleaned décrit ici une routine.",
-                        },
-                        {
-                            id: 10,
-                            question: "Many accidents ___ caused by dangerous driving.",
-                            options: ["are", "have"],
-                            correctAnswer: 0,
-                            explanation: "Sont causés ➔ ARE caused (Passif).",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « The mural was painted by a local artist in 2024. » ?",
+                        options: ["La légende commence par l’artiste.", "La fresque occupe le début de la légende.", "L’artiste a acheté la fresque."],
+                        correctAnswer: 1,
+                        explanation: "Be indique le temps et s’accorde avec le sujet au passif. Le participe passé décrit l’action. By introduit l’agent quand il apporte une information utile.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 3,
+                        question: "Décris la situation actuelle. English ___ spoken in many countries.",
+                        options: ["is", "was"],
+                        correctAnswer: 0,
+                        explanation: "C'est une vérité générale (Présent). Donc IS spoken.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 4,
+                        question: "My car ___ stolen last night!",
+                        options: ["was", "is", "will be"],
+                        correctAnswer: 0,
+                        explanation: "Last night (Hier soir) = Passé ➔ WAS stolen.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 3,
+                        question: "These windows ___ cleaned every Friday.",
+                        options: ["are", "is", "has"],
+                        correctAnswer: 0,
+                        explanation: "Windows est pluriel ➔ ARE cleaned.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 1,
+                        question: "This book was written ___ J.K. Rowling.",
+                        options: ["from", "by"],
+                        correctAnswer: 1,
+                        explanation: "Pour dire 'par' quelqu'un au passif ➔ BY.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 3,
+                        question: "Butter is ___ from milk.",
+                        options: ["make", "made", "making"],
+                        correctAnswer: 1,
+                        explanation: "Passif = TO BE + Participe Passé (3e colonne). Make ➔ Made.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 3,
+                        question: "Where ___ you born?",
+                        options: ["were", "are", "did"],
+                        correctAnswer: 0,
+                        explanation: "On naît dans le passé. Toujours 'I was born', 'Were you born'.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 3,
+                        question: "The letters ___ sent yesterday.",
+                        options: ["was", "were", "will be"],
+                        correctAnswer: 1,
+                        explanation: "Letters (Pluriel) + Yesterday (Passé) ➔ WERE.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 0,
+                        question: "Pour une notice consacrée à une fresque, quelle légende met l’œuvre en tête et nomme l’artiste ?",
+                        options: ["The mural was painted by Sara in 2024.", "Sara painted the mural in 2024.", "The mural attracted visitors in 2024."],
+                        correctAnswer: 0,
+                        explanation: "The mural was painted by Sara in 2024 commence par l’œuvre et attribue le travail à Sara. Sara painted the mural commence par l’artiste.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Le musée prépare le portrait de l’artiste qui a peint la fresque en 2024. Quelle légende prend cette personne comme point de départ ?",
+                        options: ["A local artist painted the mural in 2024.", "The mural was painted by a local artist in 2024.", "The mural will be moved tomorrow."],
+                        correctAnswer: 0,
+                        explanation: "A local artist painted the mural commence par la personne qui effectue l’action. The mural was painted… conviendrait à une légende centrée sur l’œuvre.",
+                      },
                     ]}
                 />
             )

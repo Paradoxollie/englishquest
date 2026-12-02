@@ -9,7 +9,7 @@ import { PlacementTest } from "./placement-test";
 export const metadata = publicPageMetadata({
   path: "/test-de-niveau",
   title: "Test de niveau d’anglais gratuit",
-  description: "Réponds à six questions d’anglais par chapitre pour savoir par quel cours commencer. Un test de positionnement gratuit, de A1 à B1, accessible sans compte.",
+  description: "Trouve ton point de départ parmi sept chapitres, de A1 à B2+, avec des séries de six questions accessibles sans compte.",
 });
 
 export const dynamic = "force-dynamic";
@@ -28,8 +28,8 @@ export default async function PlacementPage() {
           caption="Trouver mon premier cours"
           title="Test de niveau d’anglais gratuit"
         >
-          Réponds à six questions par chapitre, de A1 à B1. Avec quatre bonnes réponses, tu passes au chapitre
-          suivant. À la fin, tu sauras par quel cours commencer. Compte deux à huit minutes, sans inscription.
+          Chaque série comprend six questions. À partir de quatre bonnes réponses, tu essaies le chapitre suivant.
+          Tu peux aller jusqu’à six séries pour trouver ton point de départ entre A1 et B2+.
         </PageHead>
 
         <div className="eq-container eq-section">
@@ -47,9 +47,8 @@ export default async function PlacementPage() {
   return (
     <div>
       <PageHead caption="Test de niveau" title="Où en es-tu en anglais ?">
-        Six questions par chapitre, tirées des cours. Quatre bonnes réponses et le chapitre est acquis : on passe au
-        suivant. Au premier chapitre qui résiste, tu t&apos;arrêtes et c&apos;est là que tu commences. Entre deux et huit
-        minutes.
+        Chaque série réunit six questions de cours différents. Quatre bonnes réponses ouvrent la série suivante.
+        Le résultat te propose une première mission et des notions à revoir.
       </PageHead>
 
       <div className="eq-container eq-section">

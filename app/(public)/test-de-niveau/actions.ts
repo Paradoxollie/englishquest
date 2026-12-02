@@ -8,6 +8,7 @@ import {
   buildPlacementStep,
   gradePlacementStep,
   type PlacementStep,
+  type PlacementCorrection,
 } from "@/lib/placement/placement";
 import { chapters } from "@/lib/courses/chapters";
 import { createPlacementStepToken, createPlacementToken, readPlacementStepToken } from "@/lib/placement/placement-token";
@@ -18,7 +19,8 @@ export type PlacementStepResult = {
   correct: number;
   total: number;
   passed: boolean;
-  corrections: { id: string; correctAnswer: number }[];
+  corrections: PlacementCorrection[];
+  strengths: { course: number; title: string; example: string }[];
   next: PlacementStep | null;
   placed: { chapterId: number; chapterName: string; level: string; firstCourseId: number } | null;
   /** Sans compte : résultat signé, à présenter à l'inscription. */

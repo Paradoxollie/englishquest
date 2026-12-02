@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course6: LessonContent = {
   courseNumber: 6,
   title: "La Négation (Don't / Doesn't / Not)",
-  objective: "Maîtriser la mécanique du NON (et le piège de Never).",
+  objective: "Corriger une information sur une personne, ses habitudes ou ses capacités.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Can’t peut annoncer une incapacité ou une interdiction. She can’t swim yet parle de son apprentissage. You can’t swim here transmet une règle du lieu."}
+          examples={[
+            { english: "Max isn’t here.", meaning: "Avec be, not suit directement is." },
+            { english: "Max doesn’t play on Mondays.", meaning: "Does porte la négation. Play garde sa base." },
+          ]}
+        >
+          {"Sur le panneau du club, deux informations diffèrent. Max est absent et il ne joue jamais le lundi."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Dire non avec le bon verbe",
       content: (
@@ -21,11 +34,11 @@ export const course6: LessonContent = {
       )
     },
     {
-      title: "Catégorie 1 : Les Verbes Autonomes (Be, Can)",
+      title: "Placer not après be ou can",
       content: (
         <div className="space-y-6">
           <p className="text-slate-200 text-lg leading-relaxed text-balance">
-            Ces verbes sont à la fois des verbes et des auxiliaires. Ils possèdent la capacité technique de porter la négation eux-mêmes.
+            Avec be et can, place not juste après le verbe conjugué.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -71,12 +84,12 @@ export const course6: LessonContent = {
       )
     },
     {
-      title: "Catégorie 2 : Les Verbes Dépendants (Lexicaux)",
+      title: "Employer don’t ou doesn’t avec un verbe d’action",
       content: (
         <div className="space-y-8">
           <p className="text-slate-200 text-lg leading-relaxed text-balance">
-            La majorité des verbes (Work, Play, Eat, Live...) sont des verbes <span className="text-white font-bold">lexicaux</span>. Ils servent uniquement à donner du sens. Ils n'ont pas de fonction grammaticale. <br />
-            On doit donc injecter l'auxiliaire <span className="text-amber-400 font-bold">DO</span> pour réaliser la négation.
+            Avec work, play, eat ou live au présent simple, choisis don’t ou doesn’t selon le sujet. <br />
+            Dans la phrase négative, on emploie <span className="text-amber-400 font-bold">DO</span> pour réaliser la négation.
           </p>
 
           <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 space-y-6">
@@ -135,7 +148,7 @@ export const course6: LessonContent = {
             {/* Option 1: Modern */}
             <div className="bg-slate-800 p-6 rounded-xl border-t-4 border-amber-500 flex flex-col items-center text-center">
               <p className="text-amber-400 font-bold text-sm uppercase tracking-wider mb-2">Option 1 : Moderne (Standard)</p>
-              <p className="text-slate-400 text-xs mb-4">On utilise l'opérateur DO (Verbe Lexical).</p>
+              <p className="text-slate-400 text-xs mb-4">Avec have seul, utilise don’t have ou doesn’t have.</p>
 
               <div className="bg-slate-900 p-4 rounded-lg w-full mb-3">
                 <p className="text-white font-mono text-lg">
@@ -148,7 +161,7 @@ export const course6: LessonContent = {
             {/* Option 2: Traditional */}
             <div className="bg-slate-800 p-6 rounded-xl border-t-4 border-purple-500 flex flex-col items-center text-center">
               <p className="text-purple-400 font-bold text-sm uppercase tracking-wider mb-2">Option 2 : Traditionnelle (Got)</p>
-              <p className="text-slate-400 text-xs mb-4">On utilise l'opérateur HAVE (Auxiliaire).</p>
+              <p className="text-slate-400 text-xs mb-4">Avec have got, place not après have ou has.</p>
 
               <div className="bg-slate-900 p-4 rounded-lg w-full mb-3">
                 <p className="text-white font-mono text-lg">
@@ -253,13 +266,15 @@ export const course6: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "I ___ like spinach.",
-              options: ["no", "don't", "doesn't", "not"],
+              reviewSection: 0,
+              question: "Quelle observation explique « Max isn’t here. » ?",
+              options: ["Does porte la négation. Play garde sa base.", "Avec be, not suit directement is.", "Max est toujours présent le lundi.", "Not porte ici sur une action que Max ne fait pas habituellement."],
               correctAnswer: 1,
-              explanation: "Avec I et un verbe comme like, utilise don’t pour former la négation au présent.",
+              explanation: "Can’t peut annoncer une incapacité ou une interdiction. She can’t swim yet parle de son apprentissage. You can’t swim here transmet une règle du lieu.",
             },
             {
               id: 2,
+              reviewSection: 2,
               question: "She ___ happy today.",
               options: ["doesn't", "don't", "isn't", "not"],
               correctAnswer: 2,
@@ -267,6 +282,7 @@ export const course6: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 0,
               question: "He ___ play tennis anymore.",
               options: ["doesn't", "don't", "isn't", "not"],
               correctAnswer: 0,
@@ -274,6 +290,7 @@ export const course6: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 3,
               question: "They ___ speak Spanish.",
               options: ["aren't", "don't", "doesn't", "no"],
               correctAnswer: 1,
@@ -281,6 +298,7 @@ export const course6: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 5,
               question: "Elle ne mange jamais de viande. She ___ eats meat.",
               options: ["doesn't", "never", "don't", "no"],
               correctAnswer: 1,
@@ -288,13 +306,15 @@ export const course6: LessonContent = {
             },
             {
               id: 6,
-              question: "You ___ smoke here. It's forbidden.",
-              options: ["don't", "cannot", "no", "not"],
+              reviewSection: 0,
+              question: "Un panneau de la piscine dit « You can’t dive here ». Quel est son message ?",
+              options: ["Le lecteur ne sait pas plonger.", "Le règlement interdit de plonger ici.", "La piscine propose des cours de plongeon.", "Le panneau indique qu’aucun visiteur ne sait plonger."],
               correctAnswer: 1,
-              explanation: "Interdiction physique/règle ➔ CANNOT / CAN'T.",
+              explanation: "Sur ce panneau, can’t transmet la règle du lieu. Dans She can’t swim yet, il décrit une capacité.",
             },
             {
               id: 7,
+              reviewSection: 2,
               question: "John and Sarah ___ coming to the party.",
               options: ["don't", "doesn't", "aren't", "isn't"],
               correctAnswer: 2,
@@ -302,6 +322,7 @@ export const course6: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 1,
               question: "It ___ matter.",
               options: ["don't", "isn't", "not", "doesn't"],
               correctAnswer: 3,
@@ -309,6 +330,7 @@ export const course6: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 4,
               question: "I ___ got any money.",
               options: ["don't", "haven't", "am not", "doesn't"],
               correctAnswer: 1,
@@ -316,10 +338,11 @@ export const course6: LessonContent = {
             },
             {
               id: 10,
-              question: "She ___ have a car.",
-              options: ["hasn't", "doesn't", "don't", "is not"],
+              reviewSection: 0,
+              question: "Un nouvel entraîneur veut inscrire Max tous les lundis. Explique-lui que Max ne joue jamais ce jour-là. Quel message envoies-tu ?",
+              options: ["Max isn’t here.", "Max doesn’t play on Mondays.", "Max trained last Monday.", "Max doesn’t play on Sundays."],
               correctAnswer: 1,
-              explanation: "Pas de 'Got' ➔ Have est verbe faible. She DOESN'T have.",
+              explanation: "Max doesn’t play on Mondays porte sur tous les lundis. Max isn’t here décrit seulement son absence au moment où l’on parle.",
             },
           ]}
         />

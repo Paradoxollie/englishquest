@@ -8,8 +8,21 @@ export const course15: LessonContent = {
   description: "Savoir faire vs Réussir à faire.",
   icon: "💪",
   difficulty: "Difficile",
-  objective: "Maîtriser les 3 facettes de la capacité (Présent, Joker, Passé Spécifique).",
+  objective: "Dire ce que tu sais faire, quand tu es disponible et si une tentative passée a réussi.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Could convient pour une capacité générale passée. Managed to exprime aussi une réussite particulière. Pour annoncer une capacité future après will, emploie be able to."}
+          examples={[
+            { english: "I can meet Kim tomorrow.", meaning: "Can a ici une référence future rendue claire par tomorrow." },
+            { english: "I was able to swim across the lake that day.", meaning: "Le récit affirme une réussite précise." },
+          ]}
+        >
+          {"Les vacances approchent. Tu peux rencontrer Kim demain. L’été dernier, tu savais nager, puis un jour tu as réussi une traversée difficile."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Comment construire can et could",
       content: (
@@ -39,7 +52,7 @@ export const course15: LessonContent = {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-center">
             <div className="bg-slate-800 p-4 rounded-lg border-t-4 border-emerald-500">
               <p className="text-emerald-400 font-bold uppercase mb-1">CAN</p>
-              <p className="text-xs text-slate-400">Le Roi du Présent.</p>
+              <p className="text-xs text-slate-400">Capacité ou disponibilité.</p>
               <p className="text-white font-mono mt-2 text-sm bg-slate-900 p-2 rounded">"I can swim."</p>
             </div>
             <div className="bg-slate-800 p-4 rounded-lg border-t-4 border-amber-500">
@@ -49,7 +62,7 @@ export const course15: LessonContent = {
             </div>
             <div className="bg-slate-800 p-4 rounded-lg border-t-4 border-purple-500">
               <p className="text-purple-400 font-bold uppercase mb-1">BE ABLE TO</p>
-              <p className="text-xs text-slate-400">Le Joker (Tous temps).</p>
+              <p className="text-xs text-slate-400">Pour construire la capacité avec will ou have.</p>
               <p className="text-white font-mono mt-2 text-sm bg-slate-900 p-2 rounded">"I will be able to..."</p>
             </div>
           </div>
@@ -71,7 +84,7 @@ export const course15: LessonContent = {
       )
     },
     {
-      title: "2. Le Joker : BE ABLE TO",
+      title: "Exprimer une capacité avec be able to",
       content: (
         <div className="space-y-6">
           <div className="bg-purple-900/20 border-l-4 border-purple-500 p-4 rounded-r">
@@ -123,13 +136,15 @@ export const course15: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "Tu parles d’une capacité générale à l’âge de dix ans. I ___ swim very fast.",
-              options: ["can", "could", "managed to", "am able to"],
+              reviewSection: 0,
+              question: "Quelle observation explique « I can meet Kim tomorrow. » ?",
+              options: ["Le récit affirme une réussite précise.", "Can a ici une référence future rendue claire par tomorrow.", "Kim annonce un voyage déjà réalisé.", "La personne annonce que la rencontre a effectivement eu lieu."],
               correctAnswer: 1,
-              explanation: "Capacité générale passée (C'était un talent permanent). ➔ COULD.",
+              explanation: "Could convient pour une capacité générale passée. Managed to exprime aussi une réussite particulière. Pour annoncer une capacité future après will, emploie be able to.",
             },
             {
               id: 2,
+              reviewSection: 3,
               question: "La porte était bloquée. Je veux dire « j’ai finalement réussi à l’ouvrir ». I finally ___ open it.",
               options: ["could", "managed to", "can", "could have"],
               correctAnswer: 1,
@@ -137,13 +152,15 @@ export const course15: LessonContent = {
             },
             {
               id: 3,
-              question: "I hope I ___ come to your party tomorrow.",
-              options: ["will can", "will be able to", "will able to", "could"],
+              reviewSection: 0,
+              question: "« I can help you tomorrow. » Quel renseignement can donne-t-il dans cette situation ?",
+              options: ["Mon aide a déjà été apportée hier.", "Mon aide est possible demain.", "Je promets d’apprendre le verbe help.", "J’affirme que je t’ai déjà aidé."],
               correctAnswer: 1,
-              explanation: "Futur. CAN n'a pas de futur. Il faut utiliser le Joker ➔ WILL BE ABLE TO.",
+              explanation: "Tomorrow donne une référence future. La forme can convient avec ce sens de disponibilité.",
             },
             {
               id: 4,
+              reviewSection: 2,
               question: "I looked everywhere, but I ___ find my keys.",
               options: ["couldn't", "can't", "not managed", "was able to"],
               correctAnswer: 0,
@@ -151,6 +168,7 @@ export const course15: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 0,
               question: "She ___ speak 3 languages.",
               options: ["cans", "can", "is able", "managed"],
               correctAnswer: 1,
@@ -158,6 +176,7 @@ export const course15: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 4,
               question: "I haven't ___ sleep recently.",
               options: ["could", "been able to", "can", "managed"],
               correctAnswer: 1,
@@ -165,13 +184,15 @@ export const course15: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 5,
               question: "He played well, but he ___ beat the champion.",
               options: ["couldn't", "was not able", "manage to", "has not"],
               correctAnswer: 0,
-              explanation: "Échec spécifique. Couldn't fonctionne toujours.",
+              explanation: "Couldn’t décrit ici l’échec de la tentative précise.",
             },
             {
               id: 8,
+              reviewSection: 3,
               question: "Did you ___ finish the work?",
               options: ["could", "manage to", "can", "able to"],
               correctAnswer: 1,
@@ -179,17 +200,19 @@ export const course15: LessonContent = {
             },
             {
               id: 9,
-              question: "One day, humans ___ live on Mars.",
-              options: ["will can", "will could", "will be able to", "are able"],
+              reviewSection: 0,
+              question: "Le lac était agité. Après plusieurs tentatives, tu as réussi à le traverser samedi dernier. Quelle phrase dit clairement que tu es arrivé de l’autre côté ce jour-là ?",
+              options: ["I can meet Kim tomorrow.", "I usually swam there as a child.", "I was able to swim across the lake that day.", "I’m able to swim across the lake now."],
               correctAnswer: 2,
-              explanation: "Futur (Will) + Capacité ➔ WILL BE ABLE TO.",
+              explanation: "I was able to swim across the lake that day indique la réussite de cette traversée précise. Une habitude de baignade ne garantit pas cette réussite.",
             },
             {
               id: 10,
-              question: "La police a effectivement réussi à arrêter le voleur hier. Quelle forme exprime cette réussite ?",
-              options: ["were able to", "can", "are able to", "will be able to"],
+              reviewSection: 0,
+              question: "La police a réussi à retrouver un vélo hier malgré une piste difficile. Quel bilan affirme cette réussite précise ?",
+              options: ["The officers managed to find the bike.", "The officers were usually good at finding bikes.", "The officers hoped to find the bike.", "The officers will try to find the bike tomorrow."],
               correctAnswer: 0,
-              explanation: "Pour une réussite précise au passé, we were able to ou we managed to convient.",
+              explanation: "Managed to décrit l’issue effective de cette recherche.",
             },
           ]}
         />

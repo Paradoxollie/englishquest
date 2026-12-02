@@ -8,8 +8,21 @@ export const course12: LessonContent = {
   description: "Le décor de votre film.",
   icon: "🎥",
   difficulty: "Intermédiaire",
-  objective: "Raconter ce qui était en cours au moment d’un autre événement.",
+  objective: "Préciser si une action avait déjà commencé lorsqu’un événement s’est produit.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"While décrit aussi une période avec un verbe simple dans While I lived in York, I walked to school. Le temps dépend du point de vue. Une arrivée peut se produire pendant le sommeil de quelqu’un sans le réveiller."}
+          examples={[
+            { english: "When Karen arrived, we were having dinner.", meaning: "Elle découvre les convives à table." },
+            { english: "When Karen arrived, we had dinner.", meaning: "Ici, le repas suit son arrivée." },
+          ]}
+        >
+          {"À vingt heures, le repas peut être en cours ou commencer à l’arrivée de Karen. Imagine ce qu’elle voit en ouvrant la porte."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Planter le décor d’une histoire",
       content: (
@@ -70,34 +83,39 @@ export const course12: LessonContent = {
           questions={[
             {
               id: 1,
+              reviewSection: 1,
               question: "À ton arrivée, j’étais déjà endormi. When you arrived, I ___ (sleep).",
               options: ["slept", "was sleeping", "am sleeping", "sleeped"],
               correctAnswer: 1,
-              explanation: "C'était le 'Décor' (action longue en cours) quand tu es arrivé : tu as interrompu mon sommeil. ➔ WAS SLEEPING.",
+              explanation: "Was sleeping situe l’arrivée pendant le sommeil. On ignore si la personne s’est réveillée.",
             },
             {
               id: 2,
+              reviewSection: 2,
               question: "Décris deux activités déjà en cours à huit heures hier. While I ___ (cook), my sister ___ (read).",
               options: ["cooked / read", "was cooking / was reading", "cooked / was reading", "was cooking / read"],
               correctAnswer: 1,
-              explanation: "Deux actions longues PARALLÈLES. Personne ne coupe personne. 'While' déclenche le Continuous. ➔ WAS COOKING / WAS READING.",
+              explanation: "Le contexte précise que les deux activités étaient déjà en cours à huit heures. Was cooking et was reading expriment ce point de vue. While peut également introduire une période au prétérit simple.",
             },
             {
               id: 3,
-              question: "Le chat attendait devant la porte. J’ai ouvert, puis il a filé dehors. When I opened the door, the cat ___ out.",
-              options: ["was running", "ran", "runned", "running"],
+              reviewSection: 0,
+              question: "Quelle observation explique « When Karen arrived, we were having dinner. » ?",
+              options: ["Ici, le repas suit son arrivée.", "Elle découvre les convives à table.", "Le repas était terminé avant qu’elle arrive.", "Karen apprend que le repas était terminé avant qu’elle arrive."],
               correctAnswer: 1,
-              explanation: "Suite d'actions rapides (Chronologie). J'ouvre ➔ Il sort. Pas de décor ici. ➔ RAN (Past Simple).",
+              explanation: "While décrit aussi une période avec un verbe simple dans While I lived in York, I walked to school. Le temps dépend du point de vue. Une arrivée peut se produire pendant le sommeil de quelqu’un sans le réveiller.",
             },
             {
               id: 4,
-              question: "When I was young, I ___ (love) candy.",
-              options: ["was loving", "loved", "loving", "love"],
+              reviewSection: 3,
+              question: "Dans ton enfance, aimer les bonbons était un goût durable. Quelle phrase décrit ce goût ?",
+              options: ["I bought sweets as a child.", "I loved sweets as a child.", "I sold sweets as a child.", "I tried a sweet at the fair."],
               correctAnswer: 1,
-              explanation: "Piège ! LOVE est un verbe d'état (Sentiment). Jamais de ING, même si ça a duré toute l'enfance. ➔ LOVED.",
+              explanation: "Loved exprime ici un goût stable. L’anglais emploie naturellement le prétérit simple dans ce récit.",
             },
             {
               id: 5,
+              reviewSection: 4,
               question: "La pluie avait déjà commencé. It ___ when I left home.",
               options: ["rained", "was raining", "raining", "is raining"],
               correctAnswer: 1,
@@ -105,20 +123,23 @@ export const course12: LessonContent = {
             },
             {
               id: 6,
-              question: "My phone rang while I ___ (take) a shower.",
-              options: ["took", "was taking", "taking", "am taking"],
+              reviewSection: 1,
+              question: "« I was getting dressed when Jo rang. » Quel renseignement la phrase laisse-t-elle ouvert ?",
+              options: ["Que Jo a téléphoné.", "Si j’ai cessé de m’habiller pour répondre.", "Que j’étais en train de m’habiller.", "Si Jo a téléphoné pendant mon habillage."],
               correctAnswer: 1,
-              explanation: "WHILE introduit l'action longue (Le Décor). L'éclair (rang) coupe la douche. ➔ WAS TAKING.",
+              explanation: "La sonnerie se produit pendant l’action. La phrase ne dit pas ce que j’ai fait ensuite.",
             },
             {
               id: 7,
-              question: "When Karen arrived, we ___ (have) dinner. (So we asked her to join us).",
+              reviewSection: 4,
+              question: "Karen entre. Nos assiettes sont déjà à moitié vides. When Karen arrived, we ___ dinner.",
               options: ["had", "were having", "have", "are having"],
               correctAnswer: 1,
-              explanation: "On était DÉJÀ en train de manger (Milieu de l'action). ➔ WERE HAVING.",
+              explanation: "Le repas a déjà commencé quand Karen entre. Were having décrit ce qu’elle découvre.",
             },
             {
               id: 8,
+              reviewSection: 4,
               question: "When Karen arrived, we ___ (have) dinner. (We waited for her to start).",
               options: ["had", "were having", "have", "are having"],
               correctAnswer: 0,
@@ -126,6 +147,7 @@ export const course12: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 1,
               question: "I ___ (walk) down the street when I ___ (fall).",
               options: ["walked / fell", "was walking / fell", "was walking / fallen", "walked / was falling"],
               correctAnswer: 1,
@@ -133,10 +155,11 @@ export const course12: LessonContent = {
             },
             {
               id: 10,
-              question: "Décris ce qu’ils étaient en train de faire à dix heures. They ___ to the teacher at that moment.",
-              options: ["didn't listen", "weren't listening", "wasn't listening", "not listening"],
+              reviewSection: 0,
+              question: "Tout le monde a attendu Karen avant de passer à table. Elle est arrivée, puis le repas a commencé. Comment le raconter ?",
+              options: ["When Karen arrived, we were having dinner.", "When Karen arrived, we had dinner.", "We’ll have dinner with Karen tomorrow.", "When Karen arrived, we had already finished dinner."],
               correctAnswer: 1,
-              explanation: "Action de 'ne pas écouter' en cours. THEY WERE NOT listening.",
+              explanation: "When Karen arrived, we had dinner présente les événements dans cet ordre. Were having dinner placerait Karen au milieu d’un repas déjà commencé.",
             },
           ]}
         />

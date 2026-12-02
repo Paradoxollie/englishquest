@@ -8,8 +8,21 @@ export const course14: LessonContent = {
   description: "L'intention et la preuve.",
   icon: "🔮",
   difficulty: "Indispensable",
-  objective: "Exprimer ce qui va arriver (Plan ou Évidence).",
+  objective: "Distinguer un projet déjà décidé, une prédiction fondée sur un indice et une offre spontanée.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Be going to sert également à annoncer une intention. I’ll close the door est une offre faite en réponse à la situation. Le contexte précise ce que la personne fait en parlant."}
+          examples={[
+            { english: "I’m meeting Eva at ten on Saturday.", meaning: "Le rendez-vous est fixé avec Eva." },
+            { english: "Look at the glass! It’s going to fall.", meaning: "L’inclinaison visible motive la prévision." },
+          ]}
+        >
+          {"Un rendez-vous est confirmé pour samedi. À la fenêtre un verre penche. À la porte ton ami propose soudain de t’aider."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Une intention et un indice",
       content: (
@@ -58,20 +71,23 @@ export const course14: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "Complète avec la forme de be going to qui convient. Look at those clouds! It ___ rain.",
-              options: ["are going to", "is going to", "going to", "am going to"],
+              reviewSection: 0,
+              question: "Quelle observation explique « I’m meeting Eva at ten on Saturday. » ?",
+              options: ["L’inclinaison visible motive la prévision.", "Le rendez-vous est fixé avec Eva.", "Eva a refusé le rendez-vous.", "La personne propose de faire connaissance avec Eva sans avoir fixé d’heure."],
               correctAnswer: 1,
-              explanation: "Le sujet it prend is. La prédiction s’appuie sur les nuages.",
+              explanation: "Be going to sert également à annoncer une intention. I’ll close the door est une offre faite en réponse à la situation. Le contexte précise ce que la personne fait en parlant.",
             },
             {
               id: 2,
+              reviewSection: 3,
               question: "Exprime ce projet avec be going to. I ___ buy a house next year.",
               options: ["will", "am going to", "am going", "go to"],
               correctAnswer: 1,
-              explanation: "Intention/Projet déjà réfléchi. 'Will' serait une décision impulsive.",
+              explanation: "Am going to buy présente l’intention annoncée. Will peut avoir d’autres emplois selon la situation.",
             },
             {
               id: 3,
+              reviewSection: 1,
               question: "Quel indice justifie le mieux « You’re going to fall » ?",
               options: ["The ladder is shaking.", "You own a ladder.", "You bought it last month."],
               correctAnswer: 0,
@@ -79,13 +95,15 @@ export const course14: LessonContent = {
             },
             {
               id: 4,
-              question: "Tu viens d’entendre que la porte est ouverte et tu proposes sur-le-champ de la fermer. Choisis l’offre avec will.",
-              options: ["am going to", "close", "will", "closing"],
+              reviewSection: 0,
+              question: "La porte est ouverte et ton amie a les mains prises. Fais une offre spontanée pour la fermer.",
+              options: ["I’m meeting Jo by the door.", "I closed it yesterday.", "I’ll close it for you.", "Shall we leave it open?"],
               correctAnswer: 2,
-              explanation: "Décision instantanée (Je réagis maintenant). Je ne l'avais pas prévu avant le moment de parler. ➔ WILL.",
+              explanation: "I’ll close it propose de prendre en charge l’action.",
             },
             {
               id: 5,
+              reviewSection: 3,
               question: "I ___ call you, but I lost your number.",
               options: ["am going to", "was going to", "will", "went to"],
               correctAnswer: 1,
@@ -93,6 +111,7 @@ export const course14: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 1,
               question: "Complète avec la forme de be going to pour we. We ___ visit Paris next summer.",
               options: ["are going to", "will", "go to", "going to"],
               correctAnswer: 0,
@@ -100,6 +119,7 @@ export const course14: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 2,
               question: "Dans un message soigné, demande le projet de ton ami avec be going to. What ___ you ___ do with that money?",
               options: ["are / going to", "is / going to", "do / going to", "are / go to"],
               correctAnswer: 0,
@@ -107,6 +127,7 @@ export const course14: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 0,
               question: "Ton ami devient soudain très pâle. Quelle phrase attire son attention sur cet indice ?",
               options: ["You look pale. Are you going to be sick?", "Were you ill last winter?", "Are you usually ill on boats?"],
               correctAnswer: 0,
@@ -114,6 +135,7 @@ export const course14: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 0,
               question: "Utilise le présent continu pour un rendez-vous déjà fixé. I ___ my doctor at six.",
               options: ["am seeing", "will see", "seeing", "see"],
               correctAnswer: 0,
@@ -121,10 +143,11 @@ export const course14: LessonContent = {
             },
             {
               id: 10,
-              question: "Why ___ you ___ sell your car?",
-              options: ["will / sell", "are / going to", "do / go to", "are / selling"],
+              reviewSection: 0,
+              question: "Tu vois un verre pencher dangereusement au bord de la table. Quel avertissement donnes-tu immédiatement ?",
+              options: ["I’m meeting Eva at ten on Saturday.", "Look at the glass! It’s going to fall.", "The glass fell last night.", "That glass fell off the table this morning."],
               correctAnswer: 1,
-              explanation: "On demande la raison d'un projet/intention.",
+              explanation: "It’s going to fall est une prévision fondée sur ce que tu vois. It fell situerait la chute dans le passé.",
             },
           ]}
         />

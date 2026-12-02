@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course42: LessonContent = {
     courseNumber: 42,
     title: "Les Souhaits et Regrets (I wish...)",
-    objective: "Choisir entre wish + past simple, wish + past perfect et wish + would sans les confondre avec hope.",
+    objective: "Distinguer un souhait pour le présent, un regret passé et le désir de voir changer une habitude.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Wish + forme passée envisage un présent différent. Wish + had + participe passé revient sur un événement antérieur. I wish the phone would stop ringing exprime ici l’agacement."}
+          examples={[
+            { english: "I wish I spoke Italian.", meaning: "Le souhait porte sur une compétence actuelle." },
+            { english: "I wish I’d saved the hotel number yesterday.", meaning: "Had saved revient sur une action passée impossible à refaire à cet instant." },
+          ]}
+        >
+          {"Sam ne parle pas italien et regrette aussi de ne pas avoir enregistré le numéro de l’hôtel hier. Les deux souhaits portent sur deux moments distincts."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Le système de I wish",
             content: (
@@ -137,76 +150,86 @@ export const course42: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "I wish I ___ the answer right now.",
-                            options: ["had known", "knew"],
-                            correctAnswer: 1,
-                            explanation: "Regret sur le présent : wish + past simple.",
-                        },
-                        {
-                            id: 2,
-                            question: "She wishes she ___ so rude yesterday.",
-                            options: ["hadn't been", "weren't"],
-                            correctAnswer: 0,
-                            explanation: "Regret sur le passé : wish + past perfect.",
-                        },
-                        {
-                            id: 3,
-                            question: "I wish you ___ making that noise.",
-                            options: ["stopped yesterday", "would stop"],
-                            correctAnswer: 1,
-                            explanation: "Wish + would exprime l'agacement et le désir de changement.",
-                        },
-                        {
-                            id: 4,
-                            question: "Choisis la phrase correcte pour demain.",
-                            options: ["I hope the train is on time tomorrow.", "I wish the train is on time tomorrow."],
-                            correctAnswer: 0,
-                            explanation: "Pour un souhait réaliste dans le futur, on utilise hope.",
-                        },
-                        {
-                            id: 5,
-                            question: "We wish we ___ closer to our family.",
-                            options: ["had lived yesterday", "lived"],
-                            correctAnswer: 1,
-                            explanation: "Situation présente irréelle : wish + past simple.",
-                        },
-                        {
-                            id: 6,
-                            question: "L’e-mail est parti. Tu regrettes de l’avoir envoyé sans le relire. I wish I ___ it before sending it.",
-                            options: ["read", "had read"],
-                            correctAnswer: 1,
-                            explanation: "Action passée regrettée : had read.",
-                        },
-                        {
-                            id: 7,
-                            question: "He wishes his neighbours ___ more considerate.",
-                            options: ["had been yesterday", "were"],
-                            correctAnswer: 1,
-                            explanation: "On parle d'une situation actuelle : were.",
-                        },
-                        {
-                            id: 8,
-                            question: "I wish it ___ raining so we could go out now.",
-                            options: ["would stop", "stops"],
-                            correctAnswer: 0,
-                            explanation: "Wish + would convient bien pour une situation irritante qui continue.",
-                        },
-                        {
-                            id: 9,
-                            question: "Le vase est déjà cassé. Quel regret exprime la personne qui l’a laissé tomber ?",
-                            options: ["If only I had been more careful!", "I hope it will arrive tomorrow.", "I wish to order another one."],
-                            correctAnswer: 0,
-                            explanation: "Had been exprime un regret à propos du passé.",
-                        },
-                        {
-                            id: 10,
-                            question: "I wish I ___ more free time these days.",
-                            options: ["had", "have had"],
-                            correctAnswer: 0,
-                            explanation: "Regret sur le présent : wish + past simple.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « I wish I spoke Italian. » ?",
+                        options: ["Had saved revient sur une action passée impossible à refaire à cet instant.", "Le souhait porte sur une compétence actuelle.", "Le locuteur regrette une inscription future déjà confirmée."],
+                        correctAnswer: 1,
+                        explanation: "Wish + forme passée envisage un présent différent. Wish + had + participe passé revient sur un événement antérieur. I wish the phone would stop ringing exprime ici l’agacement.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 3,
+                        question: "She wishes she ___ so rude yesterday.",
+                        options: ["hadn't been", "weren't", "will be"],
+                        correctAnswer: 0,
+                        explanation: "Regret sur le passé : wish + past perfect.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 0,
+                        question: "I wish you ___ making that noise.",
+                        options: ["stopped yesterday", "would stop"],
+                        correctAnswer: 1,
+                        explanation: "Wish + would exprime l'agacement et le désir de changement.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 4,
+                        question: "Choisis la phrase correcte pour demain.",
+                        options: ["I hope the train is on time tomorrow.", "I wish the train is on time tomorrow."],
+                        correctAnswer: 0,
+                        explanation: "Pour un souhait réaliste dans le futur, on utilise hope.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 0,
+                        question: "Hier Jo a oublié de réserver. Aujourd’hui tous les sièges sont pris. Quel regret porte sur hier ?",
+                        options: ["I wish I lived nearer the station.", "I wish I had booked yesterday.", "I wish they would add another coach."],
+                        correctAnswer: 1,
+                        explanation: "Had booked imagine une réservation passée différente.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 0,
+                        question: "L’e-mail est parti. Tu regrettes de l’avoir envoyé sans le relire. I wish I ___ it before sending it.",
+                        options: ["read", "had read"],
+                        correctAnswer: 1,
+                        explanation: "Action passée regrettée : had read.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 0,
+                        question: "Tu habites loin de la mer et souhaites habiter près de la plage maintenant. Quel souhait correspond ?",
+                        options: ["I wish I had visited the beach yesterday.", "I wish I lived near the beach.", "I wish the shop would open earlier."],
+                        correctAnswer: 1,
+                        explanation: "Lived exprime ici un souhait sur la situation actuelle.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 1,
+                        question: "I wish it ___ raining so we could go out now.",
+                        options: ["would stop", "stops", "has stopped"],
+                        correctAnswer: 0,
+                        explanation: "Wish + would convient bien pour une situation irritante qui continue.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 1,
+                        question: "Le vase est déjà cassé. Quel regret exprime la personne qui l’a laissé tomber ?",
+                        options: ["If only I had been more careful!", "I hope it will arrive tomorrow.", "I wish to order another one."],
+                        correctAnswer: 0,
+                        explanation: "Had been exprime un regret à propos du passé.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Hier, tu as oublié d’enregistrer le numéro de l’hôtel. Aujourd’hui, tu en as besoin. Comment exprimes-tu ton regret d’hier ?",
+                        options: ["I wish I’d saved the hotel number yesterday.", "I wish I spoke Italian.", "I hope the hotel will call tomorrow."],
+                        correctAnswer: 0,
+                        explanation: "I wish I’d saved the hotel number yesterday imagine l’inverse d’une action passée. I wish I spoke Italian porterait sur une situation actuelle.",
+                      },
                     ]}
                 />
             )

@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course3: LessonContent = {
   courseNumber: 3,
   title: "La Routine et les Faits (Present Simple)",
-  objective: "Parler de ses habitudes et des vérités générales.",
+  objective: "Décrire la routine d’une autre personne et vérifier son horaire en posant une question.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Une habitude se décrit au présent simple. L’adverbe sometimes peut ouvrir la phrase ou se placer devant le verbe principal."}
+          examples={[
+            { english: "Lee closes the club on Wednesdays.", meaning: "Le verbe porte le -s de la troisième personne." },
+            { english: "Does Lee close the club on Wednesdays?", meaning: "Dans la question, does porte cette marque." },
+          ]}
+        >
+          {"Le mercredi, Lee ferme le club. Aujourd’hui tu vérifies son horaire habituel auprès de sa sœur."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Parler de sa journée",
       content: (
@@ -81,13 +94,15 @@ export const course3: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "She ___ (play) tennis every Sunday.",
-              options: ["play", "plays", "is playing", "playing"],
+              reviewSection: 0,
+              question: "Quelle observation explique « Lee closes the club on Wednesdays. » ?",
+              options: ["Dans la question, does porte cette marque.", "Le verbe porte le -s de la troisième personne.", "Lee ferme exceptionnellement le club juste maintenant.", "Lee donne la date d’une fermeture exceptionnelle ce mercredi."],
               correctAnswer: 1,
-              explanation: "Every Sunday = Habitude ➔ Present Simple. She = 3e personne ➔ Plays (avec S).",
+              explanation: "Une habitude se décrit au présent simple. L’adverbe sometimes peut ouvrir la phrase ou se placer devant le verbe principal.",
             },
             {
               id: 2,
+              reviewSection: 0,
               question: "Water ___ at 100 degrees.",
               options: ["boil", "boils", "is boiling", "boiling"],
               correctAnswer: 1,
@@ -95,6 +110,7 @@ export const course3: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 2,
               question: "I ___ usually wake up early.",
               options: ["don't", "doesn't", "not", "am not"],
               correctAnswer: 0,
@@ -102,6 +118,7 @@ export const course3: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 3,
               question: "Que fait 'He' avec le verbe 'Watch' ?",
               options: ["He watchs", "He watchies", "He watches", "He watch"],
               correctAnswer: 2,
@@ -109,6 +126,7 @@ export const course3: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 2,
               question: "___ you speak English?",
               options: ["Are", "Do", "Does", "Is"],
               correctAnswer: 1,
@@ -116,6 +134,7 @@ export const course3: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 3,
               question: "He ___ (try) very hard.",
               options: ["trys", "tries", "tryes", "trying"],
               correctAnswer: 1,
@@ -123,6 +142,7 @@ export const course3: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 3,
               question: "Where ___ she live?",
               options: ["do", "does", "is", "are"],
               correctAnswer: 1,
@@ -130,6 +150,7 @@ export const course3: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 4,
               question: "I ___ never late.",
               options: ["am", "do", "have", "go"],
               correctAnswer: 0,
@@ -137,17 +158,19 @@ export const course3: LessonContent = {
             },
             {
               id: 9,
-              question: "Leur habitude toute l’année est de prendre le bus. They usually ___ to school by bus.",
-              options: ["go", "goes", "going", "is going"],
+              reviewSection: 0,
+              question: "Au sujet d’une habitude de Lee, tu vérifies « Lee watches birds on Sundays ». Quelle question conserve le sujet et l’activité ?",
+              options: ["Does Lee watch birds on Sundays?", "Do the birds watch Lee on Sundays?", "Does Lee watch the news on Sundays?", "What does Lee watch on Sundays?"],
               correctAnswer: 0,
-              explanation: "They prend la forme de base go. Usually indique ici une habitude.",
+              explanation: "Does porte la marque de la troisième personne. Lee reste l’observateur.",
             },
             {
               id: 10,
-              question: "The sun ___ in the west.",
-              options: ["don't rise", "doesn't rises", "doesn't rise", "isn't rising"],
+              reviewSection: 0,
+              question: "Tu sais que le club ferme le mercredi. Tu veux vérifier par oui ou non si c’est habituellement Lee qui le ferme. Que demandes-tu à sa sœur ?",
+              options: ["Lee closes the club on Wednesdays.", "Did Lee close early yesterday?", "Does Lee close the club on Wednesdays?", "What time does Lee close the club?"],
               correctAnswer: 2,
-              explanation: "Vérité générale (négative ici, le soleil ne se lève pas à l'ouest). The sun = It ➔ Doesn't + Base verbale (Rise).",
+              explanation: "Does Lee close…? vérifie une habitude de Lee. Does porte la marque de la troisième personne et close garde sa forme de base. What time…? demanderait une heure.",
             },
           ]}
         />

@@ -16,28 +16,46 @@ export function CourseTableOfContents({ sections, estimatedMinutes }: CourseTabl
   const [activeId, setActiveId] = useState<string | null>(sections[0]?.id ?? null);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") {
-      return;
-    }
     const nodes = sections
       .map((section) => document.getElementById(section.id))
       .filter((node): node is HTMLElement => Boolean(node));
     if (nodes.length === 0) {
       return;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-120px 0px -60% 0px", threshold: [0, 0.2] }
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    const lesson = nodes[0].closest<HTMLElement>(".eq-lesson");
+    const bar = lesson?.querySelector<HTMLElement>(".eq-mission-bar");
+    let frame = 0;
+    let readingLine = 0;
+    function update() {
+      frame = 0;
+      let active = nodes[0];
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top > readingLine) break;
+        active = node;
+      }
+      setActiveId(active.id);
+    }
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function measure() {
+      const height = bar && getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0;
+      lesson?.style.setProperty("--course-bar-height", `${height}px`);
+      readingLine = (parseFloat(getComputedStyle(nodes[0]).scrollMarginTop) || 80) + 28;
+      onScroll();
+    }
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    if (bar) observer?.observe(bar);
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", onScroll);
+      lesson?.style.removeProperty("--course-bar-height");
+    };
   }, [sections]);
 
   return (

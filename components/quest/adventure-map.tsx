@@ -12,6 +12,7 @@ import { describeMissionStars, PRACTICE_STAR_TARGET, type MissionStars } from "@
 export type MapNode = {
   courseId: number;
   title: string;
+  objective: string;
   shortName: string;
   status: CourseStatus;
   /** Validé par le test de niveau, pas joué. */
@@ -92,6 +93,15 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, isLoggedIn }: A
   const mapRef = useRef<HTMLDivElement>(null);
   const [selectedId, setSelectedId] = useState<number | null>(currentNode?.courseId ?? null);
   const selected = chapters.flatMap((chapter) => chapter.nodes).find((node) => node.courseId === selectedId) ?? null;
+
+  function showMission(courseId: number) {
+    setSelectedId(courseId);
+    requestAnimationFrame(() => {
+      const panel = document.getElementById(`detail-mission-${courseId}`);
+      panel?.focus({ preventScroll: true });
+      panel?.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+  }
 
   useEffect(() => {
     // The map can arrive after the browser has already looked for the chapter in the URL.
@@ -205,8 +215,10 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, isLoggedIn }: A
                     <button
                       type="button"
                       className={`eq-node is-${node.status} ${node.isCurrent ? "is-current" : ""}`}
-                      onClick={() => setSelectedId(node.courseId)}
+                      id={`bouton-mission-${node.courseId}`}
+                      onClick={() => showMission(node.courseId)}
                       aria-pressed={isSelected}
+                      aria-controls={isSelected ? `detail-mission-${node.courseId}` : undefined}
                       aria-label={`Mission ${node.courseId}, ${node.title}, ${statusLabel(node)}${
                         showStars && node.stars ? `, ${describeMissionStars(node.stars)}` : ""
                       }`}
@@ -253,11 +265,13 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, isLoggedIn }: A
 
             {hasSelectedHere && selected ? (
               <div className="px-4 pb-5 md:px-6">
-                <div className="eq-map-card mx-auto" role="region" aria-label={`Détail de la mission ${selected.courseId}`}>
+                <div className="eq-map-card mx-auto" role="region" tabIndex={-1}
+                  id={`detail-mission-${selected.courseId}`} aria-label={`Détail de la mission ${selected.courseId}`}>
                   <p className="eq-map-card-kicker">
                     Mission {selected.courseId} · {statusLabel(selected)}
                   </p>
                   <p className="eq-map-card-title">{selected.title}</p>
+                  <p className="eq-map-card-note">{selected.objective}</p>
                   {selected.stars && !selected.placed ? (
                     <MissionStarsLegend
                       stars={selected.stars}
@@ -312,7 +326,7 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, isLoggedIn }: A
                       </p>
                       <div className="eq-map-card-actions">
                         <Link href={`/cours/${selected.courseId}`} className="eq-btn eq-btn-ghost">
-                          {selected.status === "completed" ? "Relire le cours" : "Lire le cours"}
+                          {selected.status === "completed" ? "Relire le cours" : "Lire en révision libre"}
                         </Link>
                         {selected.gameSlug ? (
                           <Link href={`/play/${selected.gameSlug}?cours=${selected.courseId}`} className="eq-btn eq-btn-ghost">
@@ -322,6 +336,10 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, isLoggedIn }: A
                       </div>
                     </>
                   )}
+                  <button type="button" className="eq-text-link mt-3"
+                    onClick={() => document.getElementById(`bouton-mission-${selected.courseId}`)?.focus()}>
+                    Revenir aux missions
+                  </button>
                 </div>
               </div>
             ) : null}

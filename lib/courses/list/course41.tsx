@@ -1,11 +1,25 @@
+import { LessonExamples } from "@/components/courses/lesson-examples";
 import { LessonContent } from "@/lib/courses/types";
 import { Quiz } from "@/components/courses/quiz";
 
 export const course41: LessonContent = {
     courseNumber: 41,
     title: "Le Regret (Third Conditional)",
-    objective: "Exprimer un passé différent et le résultat qui aurait pu arriver autrement.",
+    objective: "Imaginer comment une décision différente aurait pu changer un résultat passé.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Had + participe passé construit la condition passée. Would have annonce une conséquence imaginée, could have une possibilité ou capacité et might have une issue incertaine."}
+          examples={[
+            { english: "If Nora had trained that day, she might have won.", meaning: "La victoire reste une possibilité dans ce passé imaginé." },
+            { english: "If the race had been cancelled, nobody would have won it that day.", meaning: "Le résultat découle de l’annulation envisagée." },
+          ]}
+        >
+          {"La course a eu lieu hier. Nora a manqué un entraînement et a fini deuxième. Imagine une autre préparation sans prétendre connaître le résultat."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. La formule du passé imaginé",
             content: (
@@ -156,79 +170,86 @@ export const course41: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "If I ___ earlier, I would have caught the train.",
-                            options: ["left", "had left"],
-                            correctAnswer: 1,
-                            explanation: "Dans la partie après IF, on utilise le past perfect : had left.",
-                        },
-                        {
-                            id: 2,
-                            question: "She would have passed if she ___ more.",
-                            options: ["had studied", "would have studied"],
-                            correctAnswer: 0,
-                            explanation: "Jamais de would have dans la proposition avec IF.",
-                        },
-                        {
-                            id: 3,
-                            question: "If we had known about the traffic, we ___ another road.",
-                            options: ["would have taken", "took"],
-                            correctAnswer: 0,
-                            explanation: "Le résultat imaginé se construit avec would have + past participle.",
-                        },
-                        {
-                            id: 4,
-                            question: "If you had called me, I ___ you.",
-                            options: ["could have helped", "had helped"],
-                            correctAnswer: 0,
-                            explanation: "Could have helped exprime une aide qui était possible dans cette réalité alternative.",
-                        },
-                        {
-                            id: 5,
-                            question: "Le concert est terminé. Ils sont arrivés après le début. They ___ on time if they had left earlier.",
-                            options: ["would arrive", "would have arrived"],
-                            correctAnswer: 1,
-                            explanation: "L’arrivée imaginaire se situe à un moment passé et terminé.",
-                        },
-                        {
-                            id: 6,
-                            question: "Choisis la phrase correcte.",
-                            options: [
-                                "If I would have seen her, I would have spoken to her.",
-                                "If I had seen her, I would have spoken to her.",
-                            ],
-                            correctAnswer: 1,
-                            explanation: "La condition correcte est if + past perfect.",
-                        },
-                        {
-                            id: 7,
-                            question: "If he had worn a coat, he ___ cold.",
-                            options: ["wouldn't have been", "hadn't been"],
-                            correctAnswer: 0,
-                            explanation: "Le résultat imaginé se forme avec would not have been.",
-                        },
-                        {
-                            id: 8,
-                            question: "We might have won if we ___ better.",
-                            options: ["had played", "played"],
-                            correctAnswer: 0,
-                            explanation: "Avec if, on garde le past perfect pour le passé imaginé.",
-                        },
-                        {
-                            id: 9,
-                            question: "If Emma had remembered the meeting, she ___ late.",
-                            options: ["wouldn't have been", "won't be"],
-                            correctAnswer: 0,
-                            explanation: "On parle d'un résultat passé différent.",
-                        },
-                        {
-                            id: 10,
-                            question: "« If you’d sent me the address, I could have joined you. » Quelle est la situation réelle ?",
-                            options: ["Je n’ai pas reçu l’adresse à temps.", "J’ai rejoint le groupe plus tôt.", "Je demande l’adresse pour la semaine prochaine."],
-                            correctAnswer: 0,
-                            explanation: "La condition imagine maintenant un passé différent.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « If Nora had trained that day, she might have won. » ?",
+                        options: ["Le résultat découle de l’annulation envisagée.", "La victoire reste une possibilité dans ce passé imaginé.", "La première phrase garantit que la victoire aurait eu lieu."],
+                        correctAnswer: 1,
+                        explanation: "Had + participe passé construit la condition passée. Would have annonce une conséquence imaginée, could have une possibilité ou capacité et might have une issue incertaine.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 2,
+                        question: "She would have passed if she ___ more.",
+                        options: ["had studied", "would have studied", "will be studying"],
+                        correctAnswer: 0,
+                        explanation: "Jamais de would have dans la proposition avec IF.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 1,
+                        question: "If we had known about the traffic, we ___ another road.",
+                        options: ["would have taken", "took", "will take"],
+                        correctAnswer: 0,
+                        explanation: "Le résultat imaginé se construit avec would have + past participle.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 0,
+                        question: "La course est terminée et Nora est deuxième. « She might have won with more practice » indique…",
+                        options: ["Une victoire passée envisagée comme possible.", "La preuve qu’elle a gagné.", "La certitude qu’un entraînement supplémentaire aurait suffi."],
+                        correctAnswer: 0,
+                        explanation: "Might have won garde ouverte l’issue du scénario imaginé.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 1,
+                        question: "Le concert est terminé. Ils sont arrivés après le début. They ___ on time if they had left earlier.",
+                        options: ["would arrive", "would have arrived", "will arrive"],
+                        correctAnswer: 1,
+                        explanation: "L’arrivée imaginaire se situe à un moment passé et terminé.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 1,
+                        question: "Choisis la phrase correcte.",
+                        options: ["If I would have seen her, I would have spoken to her.", "If I had seen her, I would have spoken to her."],
+                        correctAnswer: 1,
+                        explanation: "La condition correcte est if + past perfect.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 0,
+                        question: "If he had worn a coat, he ___ cold.",
+                        options: ["wouldn't have been", "hadn't been"],
+                        correctAnswer: 0,
+                        explanation: "Le résultat imaginé se forme avec would not have been.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 1,
+                        question: "We might have won if we ___ better.",
+                        options: ["had played", "played", "will play"],
+                        correctAnswer: 0,
+                        explanation: "Avec if, on garde le past perfect pour le passé imaginé.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 3,
+                        question: "If Emma had remembered the meeting, she ___ late.",
+                        options: ["wouldn't have been", "won't be"],
+                        correctAnswer: 0,
+                        explanation: "On parle d'un résultat passé différent.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "La course d’hier a bien eu lieu. Imagine maintenant qu’elle ait été annulée. Quelle conséquence de cette hypothèse peux-tu affirmer avec certitude pour cette journée ?",
+                        options: ["If the race had been cancelled, nobody would have won it that day.", "If Nora had trained that day, she might have won.", "Nora will win next year."],
+                        correctAnswer: 0,
+                        explanation: "Sans course ce jour-là, personne n’aurait pu la gagner ce jour-là. Might have won exprimerait seulement une issue possible liée à un autre entraînement.",
+                      },
                     ]}
                 />
             )

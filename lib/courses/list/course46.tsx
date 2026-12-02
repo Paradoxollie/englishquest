@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course46: LessonContent = {
     courseNumber: 46,
     title: "Faire faire quelque chose (Have something done)",
-    objective: "Utiliser have something done pour parler d'un service, d'une intervention ou d'un événement subi.",
+    objective: "Expliquer qui effectue une tâche, qui la commande et qui subit un incident.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Have + objet + participe passé ne garantit donc pas que le sujet ait demandé l’action. Cherche dans la situation s’il l’organise ou la subit."}
+          examples={[
+            { english: "I repaired my brakes. I had my wheels repaired.", meaning: "Dans le second cas, un autre a effectué le travail." },
+            { english: "I had my saddle stolen.", meaning: "Cette construction peut aussi présenter un événement subi." },
+          ]}
+        >
+          {"Le cycliste raconte trois choses. Il répare parfois lui-même ses freins, paie un mécanicien pour ses roues et découvre un jour le vol de sa selle."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "Au salon de coiffure",
             content: (
@@ -131,76 +144,86 @@ export const course46: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "I need to ___ tomorrow.",
-                            options: ["have my car serviced", "service my car by a mechanic"],
-                            correctAnswer: 0,
-                            explanation: "Have my car serviced exprime naturellement le service effectué par quelqu'un d'autre.",
-                        },
-                        {
-                            id: 2,
-                            question: "She had her phone ___ last week.",
-                            options: ["repair", "repaired"],
-                            correctAnswer: 1,
-                            explanation: "La structure demande le past participle : repaired.",
-                        },
-                        {
-                            id: 3,
-                            question: "He had his wallet ___ on the train.",
-                            options: ["stolen", "steal"],
-                            correctAnswer: 0,
-                            explanation: "Stolen est le past participle. Ici, on parle d'un événement subi.",
-                        },
-                        {
-                            id: 4,
-                            question: "Le salon a fait la coupe. Quelle phrase met explicitement l’accent sur le service reçu ?",
-                            options: ["I cut my own hair.", "I had my hair cut at the salon.", "I cut the stylist’s hair."],
-                            correctAnswer: 1,
-                            explanation: "Have my hair cut présente les cheveux comme l’objet du service.",
-                        },
-                        {
-                            id: 5,
-                            question: "We are having the kitchen ___.",
-                            options: ["painted", "paint"],
-                            correctAnswer: 0,
-                            explanation: "Have something done = object + past participle.",
-                        },
-                        {
-                            id: 6,
-                            question: "I had the mechanic ___ the brakes.",
-                            options: ["checked", "check"],
-                            correctAnswer: 1,
-                            explanation: "Have someone do something prend la base verbale après la personne.",
-                        },
-                        {
-                            id: 7,
-                            question: "They had their passports ___ before the trip.",
-                            options: ["renewed", "renew"],
-                            correctAnswer: 0,
-                            explanation: "On parle d'un service réalisé avant le voyage.",
-                        },
-                        {
-                            id: 8,
-                            question: "Une voyageuse dit « I had my passport stolen ». Que lui est-il arrivé ?",
-                            options: ["Elle a été victime d’un vol.", "Elle a commandé un nouveau passeport.", "Elle a volé le passeport de quelqu’un."],
-                            correctAnswer: 0,
-                            explanation: "La structure peut aussi décrire un événement subi.",
-                        },
-                        {
-                            id: 9,
-                            question: "She had her bag ___ while she was shopping.",
-                            options: ["taken", "take"],
-                            correctAnswer: 0,
-                            explanation: "Taken exprime un événement subi pendant qu'elle faisait ses courses.",
-                        },
-                        {
-                            id: 10,
-                            question: "Choose the best sentence for 'je vais faire tester mes yeux'.",
-                            options: ["I'm going to test my eyes.", "I'm going to have my eyes tested."],
-                            correctAnswer: 1,
-                            explanation: "La deuxième phrase exprime clairement le rendez-vous avec un professionnel.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « I repaired my brakes. I had my wheels repaired. » ?",
+                        options: ["Dans le second cas, un autre a effectué le travail.", "Cette construction peut aussi présenter un événement subi.", "La réparation des roues était un simple projet pour l’année suivante."],
+                        correctAnswer: 0,
+                        explanation: "Have + objet + participe passé ne garantit donc pas que le sujet ait demandé l’action. Cherche dans la situation s’il l’organise ou la subit.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 2,
+                        question: "She had her phone ___ last week.",
+                        options: ["repair", "repaired", "repairs"],
+                        correctAnswer: 1,
+                        explanation: "La structure demande le past participle : repaired.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 3,
+                        question: "He had his wallet ___ on the train.",
+                        options: ["stolen", "steal", "steals"],
+                        correctAnswer: 0,
+                        explanation: "Stolen est le past participle. Ici, on parle d'un événement subi.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 1,
+                        question: "Le salon a fait la coupe. Quelle phrase met explicitement l’accent sur le service reçu ?",
+                        options: ["I cut my own hair.", "I had my hair cut at the salon.", "I cut the stylist’s hair."],
+                        correctAnswer: 1,
+                        explanation: "Have my hair cut présente les cheveux comme l’objet du service.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 3,
+                        question: "We are having the kitchen ___.",
+                        options: ["painted", "paint", "paints"],
+                        correctAnswer: 0,
+                        explanation: "Have something done = object + past participle.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 3,
+                        question: "I had the mechanic ___ the brakes.",
+                        options: ["checked", "check", "checks"],
+                        correctAnswer: 1,
+                        explanation: "Have someone do something prend la base verbale après la personne.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 2,
+                        question: "They had their passports ___ before the trip.",
+                        options: ["renewed", "renew", "renews"],
+                        correctAnswer: 0,
+                        explanation: "On parle d'un service réalisé avant le voyage.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 3,
+                        question: "Une voyageuse dit « I had my passport stolen ». Que lui est-il arrivé ?",
+                        options: ["Elle a été victime d’un vol.", "Elle a commandé un nouveau passeport.", "Elle a volé le passeport de quelqu’un."],
+                        correctAnswer: 0,
+                        explanation: "La structure peut aussi décrire un événement subi.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 0,
+                        question: "Au retour d’une balade, tu découvres que quelqu’un a volé ta selle. Quelle phrase présente ce qui t’est arrivé ?",
+                        options: ["I had my saddle stolen.", "I repaired my brakes. I had my wheels repaired.", "I put a new cover on the saddle myself."],
+                        correctAnswer: 0,
+                        explanation: "I had my saddle stolen décrit un événement subi. Le contexte du vol donne ce sens à la construction have + objet + participe passé.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 1,
+                        question: "Compare « I repaired my bike » et « I had my bike repaired at the shop ». Quel message indique qu’un atelier s’en est chargé ?",
+                        options: ["I repaired my bike myself.", "I had my bike repaired at the shop.", "I bought new tools to repair my bike."],
+                        correctAnswer: 1,
+                        explanation: "Dans I had my bike repaired, l’objet précède le participe. Le contexte de l’atelier indique un service.",
+                      },
                     ]}
                 />
             )

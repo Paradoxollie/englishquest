@@ -1,0 +1,115 @@
+{
+  "course": 60,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « The workshop can take all twenty pupils for £200. » ?",
+      "options": ["L’atelier coûte 200 £ pour chaque élève.", "L’atelier coûte 200 £ pour l’ensemble des vingt élèves.", "L’atelier coûte 200 £ pour seize élèves au maximum."],
+      "correctAnswer": 1,
+      "explanation": "All twenty et for £200 donnent ensemble la capacité et le montant pour le groupe.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « The guided visit can only take sixteen pupils at a time. » ?",
+      "options": ["Seize élèves constituent le minimum de la visite.", "Seize élèves seulement peuvent visiter le lieu dans toute la journée.", "Un créneau de visite accueille au maximum seize élèves."],
+      "correctAnswer": 2,
+      "explanation": "At a time limite le nombre par créneau. Plusieurs créneaux pourraient changer la capacité totale.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « A second guided session has not been confirmed. » ?",
+      "options": ["Un second créneau reste à vérifier.", "La deuxième visite a été définitivement annulée.", "Le deuxième créneau est réservé mais reste à payer."],
+      "correctAnswer": 0,
+      "explanation": "Has not been confirmed laisse en suspens la tenue de la deuxième séance.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Le devis couvre tout le groupe.",
+      "options": ["The quote covers the whole group.", "The quote covers each group separately at this price.", "The group has already paid the quote."],
+      "correctAnswer": 0,
+      "explanation": "Covers the whole group décrit le périmètre du devis. Un devis peut précéder le paiement.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Une seconde séance reste possible.",
+      "options": ["A second session has been arranged.", "A second session remains possible.", "A second session is no longer an option."],
+      "correctAnswer": 1,
+      "explanation": "Remains possible maintient l’option ouverte sans annoncer une réservation.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Qui confirmera la remise ?",
+      "options": ["Who qualifies for the discount?", "Who has already been paid the discount?", "Who will confirm the discount?"],
+      "correctAnswer": 2,
+      "explanation": "Who will confirm…? cherche la personne chargée de la confirmation future.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "The fare is ___ our £20 budget. It costs £15. Choisis entre within, beyond et exactly at.",
+      "answers": ["within"],
+      "explanation": "Within signifie que le plafond est respecté.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "We can book on condition ___ all twenty come. (that / which)",
+      "answers": ["that"],
+      "explanation": "Provided that et on condition that introduisent une condition.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "The discount depends ___ the group size. (on / of)",
+      "answers": ["on"],
+      "explanation": "Depend on relie le choix à sa condition.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "The fee is £5 ___ person. Donne le prix unitaire avec une préposition.",
+      "answers": ["per"],
+      "explanation": "Per donne l’unité de calcul.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Le devis couvre tout le groupe.",
+      "answers": ["The quote covers the whole group."],
+      "explanation": "The whole group désigne la totalité des participants auxquels s’applique le devis.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Une seconde séance reste possible.",
+      "answers": ["A second session remains possible."],
+      "explanation": "Remains possible exprime une possibilité encore ouverte. Une séance certaine se dirait confirmed.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Qui confirmera la remise ?",
+      "answers": ["Who will confirm the discount?"],
+      "explanation": "Who est le sujet de will confirm. Discount signifie la remise attendue.",
+      "reviewSection": 1
+    }
+  ]
+}

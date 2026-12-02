@@ -7,7 +7,8 @@
       "question": "Complète : Clara ___ for hours. Her eyes are tired.",
       "options": ["has been reading", "has being reading", "have been reading", "is been reading"],
       "correctAnswer": 0,
-      "explanation": "Present Perfect Continuous : has been + V-ing. Avec Clara (she), on utilise has."
+      "explanation": "Present Perfect Continuous : has been + V-ing. Avec Clara (she), on utilise has.",
+      "reviewSection": 1
     },
     {
       "id": "x2",
@@ -15,7 +16,8 @@
       "question": "Comment dire « Ça fait une heure que j'attends » ?",
       "options": ["I wait for an hour.", "I am waiting since an hour.", "I have been waiting for an hour.", "I have been waiting since an hour."],
       "correctAnswer": 2,
-      "explanation": "Action commencée dans le passé qui dure encore : have been + V-ing. Une heure est une durée : for."
+      "explanation": "Action commencée dans le passé qui dure encore : have been + V-ing. Une heure est une durée : for.",
+      "reviewSection": 1
     },
     {
       "id": "x3",
@@ -23,7 +25,8 @@
       "question": "Tu as terminé trois chapitres aujourd’hui. Quel bilan annonces-tu ? I ___ three chapters of my book today.",
       "options": ["have been reading", "have read", "has read", "have been read"],
       "correctAnswer": 1,
-      "explanation": "Have read fait le bilan des chapitres terminés. Une activité répétée peut elle aussi avoir une quantité au continu."
+      "explanation": "Have read fait le bilan des chapitres terminés. Une activité répétée peut elle aussi avoir une quantité au continu.",
+      "reviewSection": 3
     },
     {
       "id": "x4",
@@ -31,15 +34,17 @@
       "question": "Quelle phrase insiste sur l'activité, sans dire si elle est terminée ?",
       "options": ["I have been painting the kitchen.", "I have painted the kitchen.", "I painted the kitchen."],
       "correctAnswer": 0,
-      "explanation": "Have been + V-ing met l'accent sur l'activité elle-même. Have painted insiste sur le résultat : la cuisine est finie."
+      "explanation": "Have been + V-ing met l'accent sur l'activité elle-même. Have painted insiste sur le résultat : la cuisine est finie.",
+      "reviewSection": 1
     },
     {
       "id": "x5",
       "type": "mcq",
-      "question": "Complète : My brother has been ___ video games since lunch.",
+      "question": "Pour construire le present perfect continu après have been, quelle forme du verbe faut-il ajouter ?",
       "options": ["play", "played", "plays", "playing"],
       "correctAnswer": 3,
-      "explanation": "Après have been ou has been, le verbe prend toujours la forme en -ing."
+      "explanation": "Pour le temps étudié, utilise have/has + been + verbe en -ing. Have been seul peut aussi être suivi d’un adjectif ou d’un lieu.",
+      "reviewSection": 1
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Complète : Your eyes are red. ___ you been crying?",
       "options": ["Did", "Have", "Are", "Has"],
       "correctAnswer": 1,
-      "explanation": "Les yeux rouges sont la trace d'une activité récente : have been + V-ing. Dans la question, have passe devant le sujet."
+      "explanation": "Les yeux rouges sont la trace d'une activité récente : have been + V-ing. Dans la question, have passe devant le sujet.",
+      "reviewSection": 1
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "Your face is red. Have you been ___? (run)",
       "answers": ["running"],
-      "explanation": "Après have been, on met le verbe en -ing. Run double son n : running."
+      "explanation": "Après have been, on met le verbe en -ing. Run double son n : running.",
+      "reviewSection": 1
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "My sister ___ been learning Japanese since September.",
       "answers": ["has", "'s"],
-      "explanation": "My sister = she : has been + V-ing."
+      "explanation": "My sister = she : has been + V-ing.",
+      "reviewSection": 1
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "We have ___ waiting for this bus for twenty minutes!",
       "answers": ["been"],
-      "explanation": "Present Perfect Continuous : have + been + V-ing. N'oublie jamais been."
+      "explanation": "Present Perfect Continuous : have + been + V-ing. N'oublie jamais been.",
+      "reviewSection": 1
     },
     {
       "id": "x10",
       "type": "gap",
-      "prompt": "Lucas has ___ four cups of coffee today. (drink)",
+      "prompt": "Bilan des tasses effectivement terminées. Lucas has ___ four cups of coffee today. (drink, participe passé)",
       "answers": ["drunk"],
-      "explanation": "Avec une quantité précise (four cups), on utilise le Present Perfect simple. Drink est irrégulier : drink, drank, drunk."
+      "explanation": "Drunk est le participe de drink. Le locuteur annonce le total consommé.",
+      "reviewSection": 3
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["What have you been doing all day?"],
       "translation": "Qu'est-ce que tu as fait toute la journée ?",
-      "explanation": "Question sur une activité qui a duré : What + have + sujet + been + V-ing."
+      "explanation": "Question sur une activité qui a duré : What + have + sujet + been + V-ing.",
+      "reviewSection": 1
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["She has been learning the guitar since June.", "Since June she has been learning the guitar."],
       "translation": "Elle apprend la guitare depuis juin.",
-      "explanation": "Activité commencée en juin qui continue encore : has been + V-ing, avec since + point de départ."
+      "explanation": "Activité commencée en juin qui continue encore : has been + V-ing, avec since + point de départ.",
+      "reviewSection": 2
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["I have watched three episodes of this series."],
       "translation": "J'ai regardé trois épisodes de cette série.",
-      "explanation": "Avec une quantité précise (three episodes), on utilise le Present Perfect simple, pas la forme en -ing."
+      "explanation": "La phrase compte ici les épisodes terminés. Un chiffre peut aussi figurer au continu pour décrire une activité répétée.",
+      "reviewSection": 0
     }
   ]
 }

@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course31: LessonContent = {
     courseNumber: 31,
     title: "Le Futur Réel (First Conditional)",
-    objective: "Apprendre à créer des phrases avec 'SI' pour le futur.",
+    objective: "Prévoir ce qui arrivera si une condition se réalise et indiquer la marche à suivre.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Pour ces conditions sur demain, le présent est naturel après if. Dans I wonder if it will rain, if signifie « si » dans une question indirecte. La construction est différente."}
+          examples={[
+            { english: "If it rains, we’ll meet indoors.", meaning: "La pluie déclencherait le changement de lieu." },
+            { english: "If it rains, bring your coat.", meaning: "La conséquence peut être une consigne." },
+          ]}
+        >
+          {"La sortie est prévue demain. Le guide donne une condition encore ouverte et une consigne à appliquer s’il pleut."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "Une éventualité et sa suite",
             content: (
@@ -91,76 +104,86 @@ export const course31: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "If it ___ sunny, we will go outside.",
-                            options: ["is", "will be"],
-                            correctAnswer: 0,
-                            explanation: "Après IF, on utilise le PRÉSENT (is). Jamais de WILL après IF.",
-                        },
-                        {
-                            id: 2,
-                            question: "Tu parles de ta réaction demain. I ___ happy if you come to the party.",
-                            options: ["am", "will be"],
-                            correctAnswer: 1,
-                            explanation: "Ici c'est le RÉSULTAT (la conséquence). Donc on utilise le FUTUR (will be).",
-                        },
-                        {
-                            id: 3,
-                            question: "If she ___ study, she won't pass.",
-                            options: ["don't", "doesn't"],
-                            correctAnswer: 1,
-                            explanation: "She (3e personne) ➔ doesn't.",
-                        },
-                        {
-                            id: 4,
-                            question: "___ you help me if I pay you?",
-                            options: ["Will", "Do"],
-                            correctAnswer: 0,
-                            explanation: "C'est une question sur le futur (la conséquence) ➔ Will you help me?",
-                        },
-                        {
-                            id: 5,
-                            question: "If I miss the bus, I ___ walk.",
-                            options: ["will", "would"],
-                            correctAnswer: 0,
-                            explanation: "C'est une possibilité réelle ➔ WILL.",
-                        },
-                        {
-                            id: 6,
-                            question: "If you are tired, ___ to bed.",
-                            options: ["go", "will go"],
-                            correctAnswer: 0,
-                            explanation: "C'est un conseil/ordre : on utilise l'impératif (go). Will go est impossible ici, la phrase n'a pas de sujet.",
-                        },
-                        {
-                            id: 7,
-                            question: "Demain, si la pluie commence, quel conseil pourras-tu donner ?",
-                            options: ["If it rains, take a coat.", "If it rains, took a coat.", "If rains, take a coat."],
-                            correctAnswer: 0,
-                            explanation: "La consigne se formule à l’impératif dans la proposition principale.",
-                        },
-                        {
-                            id: 8,
-                            question: "Tu demandes à Sam ce qu’il fera demain dans ce cas précis. What ___ if you lose your keys?",
-                            options: ["will you do", "do you do"],
-                            correctAnswer: 0,
-                            explanation: "Question sur une conséquence future spécifique : Will you do?",
-                        },
-                        {
-                            id: 9,
-                            question: "If the train ___ late, call me.",
-                            options: ["is", "will be"],
-                            correctAnswer: 0,
-                            explanation: "La partie 'IF' est toujours au présent, même si le train arrive plus tard.",
-                        },
-                        {
-                            id: 10,
-                            question: "I won't buy it if it ___ too expensive.",
-                            options: ["is", "will be"],
-                            correctAnswer: 0,
-                            explanation: "Pas de Will après If (même si If est en deuxième partie de phrase !).",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Il pourrait pleuvoir demain. Quel message présente une consigne à appliquer dans ce cas ?",
+                        options: ["If it rains, bring a coat.", "I wonder if it will rain.", "It rained, so I took a coat."],
+                        correctAnswer: 0,
+                        explanation: "Bring est une consigne et if it rains décrit la condition.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « If it rains, we’ll meet indoors. » ?",
+                        options: ["La conséquence peut être une consigne.", "La pluie déclencherait le changement de lieu.", "La sortie a déjà eu lieu malgré la pluie."],
+                        correctAnswer: 1,
+                        explanation: "Pour ces conditions sur demain, le présent est naturel après if. Dans I wonder if it will rain, if signifie « si » dans une question indirecte. La construction est différente.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 3,
+                        question: "If she ___ study, she won't pass.",
+                        options: ["don't", "doesn't", "isn't"],
+                        correctAnswer: 1,
+                        explanation: "She (3e personne) ➔ doesn't.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 4,
+                        question: "___ you help me if I pay you?",
+                        options: ["Will", "Do", "Were"],
+                        correctAnswer: 0,
+                        explanation: "C'est une question sur le futur (la conséquence) ➔ Will you help me?",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 4,
+                        question: "If I miss the bus, I ___ walk.",
+                        options: ["will", "would", "had"],
+                        correctAnswer: 0,
+                        explanation: "C'est une possibilité réelle ➔ WILL.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 3,
+                        question: "If you are tired, ___ to bed.",
+                        options: ["go", "will go", "going"],
+                        correctAnswer: 0,
+                        explanation: "C'est un conseil/ordre : on utilise l'impératif (go). Will go est impossible ici, la phrase n'a pas de sujet.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 0,
+                        question: "Demain, si la pluie commence, quel conseil pourras-tu donner ?",
+                        options: ["If it rains, take a coat.", "If it rains, took a coat.", "If rains, take a coat."],
+                        correctAnswer: 0,
+                        explanation: "La consigne se formule à l’impératif dans la proposition principale.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 0,
+                        question: "Tu demandes à Sam ce qu’il fera demain dans ce cas précis. What ___ if you lose your keys?",
+                        options: ["will you do", "do you do", "did you do"],
+                        correctAnswer: 0,
+                        explanation: "Question sur une conséquence future spécifique : Will you do?",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 0,
+                        question: "Dans quelle phrase if signifie-t-il « si oui ou non » dans une question indirecte ?",
+                        options: ["I wonder if it will rain.", "If it rains, we’ll stay inside.", "Take an umbrella if it rains."],
+                        correctAnswer: 0,
+                        explanation: "I wonder introduit une interrogation. Will y est possible.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Le guide demande à chacun d’emporter son manteau s’il pleut demain. Quel message un élève doit-il transmettre au groupe ?",
+                        options: ["If it rains, bring your coat.", "If it rains, we’ll meet indoors.", "It’s raining at the moment."],
+                        correctAnswer: 0,
+                        explanation: "If it rains pose la condition possible et bring your coat donne la consigne adressée au groupe. We’ll meet indoors annoncerait une décision différente.",
+                      },
                     ]}
                 />
             )

@@ -3,6 +3,7 @@ import { chapters } from "@/lib/courses/chapters";
 import { getUserCourseRoadmap } from "@/lib/courses/progress";
 import { getChapterExamReward } from "@/lib/profile/economy";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import transfer from "./transfer-questions.json";
 import bank from "@/lib/placement/questions.json";
 
 /**
@@ -15,9 +16,9 @@ import bank from "@/lib/placement/questions.json";
 export const EXAM_QUESTION_COUNT = 15;
 export const EXAM_PASS_COUNT = 12;
 
-type BankQuestion = { id: string; course: number; question: string; options: string[]; correctAnswer: number };
+type BankQuestion = { id: string; course: number; question: string; options: string[]; correctAnswer: number; explanation: string };
 
-export type ExamQuestion = { id: string; question: string; options: string[] };
+export type ExamQuestion = { id: string; question: string; options: string[]; optionOrder: number[] };
 
 export type ChapterExamRecord = {
   chapter: number;
@@ -30,7 +31,7 @@ export type ChapterExamRecord = {
 export type ChapterExamStatus = "locked" | "open" | "passed";
 
 const questions = bank as BankQuestion[];
-const byId = new Map(questions.map((question) => [question.id, question]));
+const byId = new Map([...questions, ...transfer].map((question) => [question.id, question]));
 
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
@@ -44,25 +45,16 @@ function shuffle<T>(items: T[]): T[] {
 export function buildChapterExam(chapterId: number): ExamQuestion[] {
   const chapter = chapters.find((item) => item.id === chapterId);
   if (!chapter) return [];
-  const perCourse = new Map<number, BankQuestion[]>();
-  for (const courseId of chapter.courseIds) {
-    perCourse.set(courseId, shuffle(questions.filter((question) => question.course === courseId)));
-  }
-  const picked: BankQuestion[] = [];
-  // Un tour à une question par cours, puis un second tour jusqu'à quinze.
-  for (let round = 0; round < 2 && picked.length < EXAM_QUESTION_COUNT; round += 1) {
-    for (const courseId of shuffle(chapter.courseIds)) {
-      if (picked.length >= EXAM_QUESTION_COUNT) break;
-      const pool = perCourse.get(courseId) ?? [];
-      const next = pool[round];
-      if (next) picked.push(next);
-    }
-  }
-  return shuffle(picked).map((question) => ({ id: question.id, question: question.question, options: question.options }));
+  const first = transfer.filter((question) => chapter.courseIds.includes(question.course));
+  const second = shuffle(chapter.courseIds).slice(0, EXAM_QUESTION_COUNT - first.length)
+    .map((course) => shuffle(questions.filter((question) => question.course === course))[0]);
+  return shuffle<BankQuestion>([...first, ...second]).map(({ id, question, options }) => ({
+    id, question, options, optionOrder: shuffle(options.map((_, index) => index)),
+  }));
 }
 
 export function gradeChapterExam(answers: Record<string, number>, chapterId: number) {
-  const invalid = { correct: 0, total: 0, passed: false, valid: false, corrections: [] as { id: string; correctAnswer: number; question: string; answer: string }[] };
+  const invalid = { correct: 0, total: 0, passed: false, valid: false, corrections: [] as { id: string; correctAnswer: number; question: string; answer: string; course: number; explanation: string }[] };
   const chapter = chapters.find((item) => item.id === chapterId);
   if (!chapter || !answers || typeof answers !== "object" || Array.isArray(answers)
     || Object.keys(answers).length !== EXAM_QUESTION_COUNT) return invalid;
@@ -70,7 +62,7 @@ export function gradeChapterExam(answers: Record<string, number>, chapterId: num
   const perCourse = new Map<number, number>();
   let correct = 0;
   let total = 0;
-  const corrections: { id: string; correctAnswer: number; question: string; answer: string }[] = [];
+  const corrections: { id: string; correctAnswer: number; question: string; answer: string; course: number; explanation: string }[] = [];
   for (const [id, answer] of Object.entries(answers)) {
     const question = byId.get(id);
     if (!question || !allowedCourses.has(question.course) || !Number.isInteger(answer)
@@ -81,7 +73,7 @@ export function gradeChapterExam(answers: Record<string, number>, chapterId: num
     total += 1;
     const isRight = question.correctAnswer === answer;
     if (isRight) correct += 1;
-    else corrections.push({ id, correctAnswer: question.correctAnswer, question: question.question, answer: question.options[question.correctAnswer] });
+    else corrections.push({ id, correctAnswer: question.correctAnswer, question: question.question, answer: question.options[question.correctAnswer], course: question.course, explanation: question.explanation });
   }
   return { correct, total, passed: correct >= EXAM_PASS_COUNT, valid: true, corrections };
 }

@@ -6,7 +6,7 @@ import type { CourseRoadmapEntry } from "@/lib/courses/progress";
 import type { CourseMissionPlan } from "@/lib/courses/campaign";
 import { paliers } from "@/lib/courses/data";
 import { isCoursePlacementSkip } from "@/lib/courses/mission-telemetry";
-import { courseSearchTerms, findArcadeSearchMatches, matchesCourseSearch } from "@/lib/courses/library-search";
+import { courseSearchGuides, courseSearchTerms, findArcadeSearchMatches, matchesCourseSearch } from "@/lib/courses/library-search";
 import { getGamePresentation } from "@/lib/games/presentation";
 
 type CourseLibraryExplorerProps = {
@@ -18,11 +18,7 @@ type CourseLibraryExplorerProps = {
 
 const levelFilters = [
   { label: "Tous les niveaux", value: "all" },
-  { label: "A1", value: "1" },
-  { label: "A2", value: "2" },
-  { label: "A2+", value: "3" },
-  { label: "B1", value: "4" },
-  { label: "B1+", value: "5" },
+  ...paliers.map((palier) => ({ label: palier.level.split(" - ")[0], value: String(palier.id) })),
 ];
 
 function statusLabel(entry: CourseRoadmapEntry, isRecommended: boolean, isAuthenticated: boolean) {
@@ -49,6 +45,7 @@ export function CourseLibraryExplorer({
   const deferredSearch = useDeferredValue(search);
   const terms = courseSearchTerms(deferredSearch);
   const arcadeMatches = findArcadeSearchMatches(terms);
+  const searchGuide = courseSearchGuides.find(guide => courseSearchTerms(guide.query).join(" ") === terms.join(" "));
 
   const filteredEntries = entries.filter((entry) =>
     (level === "all" || String(entry.palierId) === level) &&
@@ -94,6 +91,19 @@ export function CourseLibraryExplorer({
       <p role="status" className="sr-only">
         {filteredEntries.length} cours{arcadeMatches.length ? ` et ${arcadeMatches.length} jeu${arcadeMatches.length > 1 ? "x" : ""} d’arcade` : ""}.
       </p>
+      {!search.trim() && level === "all" && <div className="flex flex-wrap gap-2" role="group" aria-label="Rechercher par objectif">
+        {courseSearchGuides.map(guide => <button key={guide.query} type="button" className="eq-btn eq-btn-ghost eq-btn-sm"
+          onClick={() => setSearch(guide.query)}>{guide.query}</button>)}
+      </div>}
+      {searchGuide && filteredEntries.length > 0 && <section aria-label="Choisir le cours selon mon objectif">
+        <h2 className="eq-h3">Par où commencer pour {searchGuide.query.toLocaleLowerCase("fr")} ?</h2>
+        <ul className="mt-2 grid gap-2">
+          {searchGuide.routes.filter(route => filteredEntries.some(entry => entry.courseId === route.course)).map(route =>
+            <li key={route.course}><Link className="eq-text-link" href={`/cours/${route.course}`}>
+              {route.use} · cours {route.course}
+            </Link></li>)}
+        </ul>
+      </section>}
       {arcadeMatches.length ? (
         <section aria-labelledby="library-arcade-heading">
           <h2 id="library-arcade-heading" className="eq-h2">S’entraîner en jouant</h2>

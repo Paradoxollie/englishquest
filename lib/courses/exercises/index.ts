@@ -51,6 +51,26 @@ import course47 from "./course47.json";
 import course48 from "./course48.json";
 import course49 from "./course49.json";
 import course50 from "./course50.json";
+import course51 from "./course51.json";
+import course52 from "./course52.json";
+import course53 from "./course53.json";
+import course54 from "./course54.json";
+import course55 from "./course55.json";
+import course56 from "./course56.json";
+import course57 from "./course57.json";
+import course58 from "./course58.json";
+import course59 from "./course59.json";
+import course60 from "./course60.json";
+import course61 from "./course61.json";
+import course62 from "./course62.json";
+import course63 from "./course63.json";
+import course64 from "./course64.json";
+import course65 from "./course65.json";
+import course66 from "./course66.json";
+import course67 from "./course67.json";
+import course68 from "./course68.json";
+import course69 from "./course69.json";
+import course70 from "./course70.json";
 
 export const courseExercises: Record<number, CourseExercises> = {
   1: course1 as CourseExercises,
@@ -103,4 +123,24 @@ export const courseExercises: Record<number, CourseExercises> = {
   48: course48 as CourseExercises,
   49: course49 as CourseExercises,
   50: course50 as CourseExercises,
+  51: course51 as CourseExercises,
+  52: course52 as CourseExercises,
+  53: course53 as CourseExercises,
+  54: course54 as CourseExercises,
+  55: course55 as CourseExercises,
+  56: course56 as CourseExercises,
+  57: course57 as CourseExercises,
+  58: course58 as CourseExercises,
+  59: course59 as CourseExercises,
+  60: course60 as CourseExercises,
+  61: course61 as CourseExercises,
+  62: course62 as CourseExercises,
+  63: course63 as CourseExercises,
+  64: course64 as CourseExercises,
+  65: course65 as CourseExercises,
+  66: course66 as CourseExercises,
+  67: course67 as CourseExercises,
+  68: course68 as CourseExercises,
+  69: course69 as CourseExercises,
+  70: course70 as CourseExercises,
 };

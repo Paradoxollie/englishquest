@@ -311,7 +311,7 @@ async function main() {
         getCourseMetadata: (id) => ({ summary: `Summary ${id}`, palierId: 1, learningGoals: [], focusTags: [], recommendedGameSlugs: [] }),
         getCourseRewardProfile: () => ({ xp: 80, gold: 6 }),
       },
-      "./data": { paliers: [{ id: 1, courses: courses.map((course) => ({ id: course.course_number, title: course.title })) }], getCourseById: (id) => ({ title: `Course ${id}` }) },
+      "./data": { ...loadTs("lib/courses/data.ts"), guidedCourseIds: courses.map(course => course.course_number), paliers: [{ id: 1, courses: courses.map((course) => ({ id: course.course_number, title: course.title })) }], getCourseById: (id) => ({ title: `Course ${id}` }) },
     });
     return { db, progress };
   }
@@ -391,6 +391,7 @@ async function main() {
       "@/lib/courses/progress": { getUserCourseRoadmap: async () => ({ entries: [] }) },
       "@/lib/courses/chapters": { chapters: chapterDefinitions },
       "@/lib/placement/questions.json": { default: questionBank },
+      "./transfer-questions.json": { default: [] },
     });
     return { db, exams };
   }
@@ -442,6 +443,7 @@ async function main() {
 
   let placementWrites = 0;
   const placement = loadTs("lib/placement/placement.ts", {
+    "@/lib/courses/data": loadTs("lib/courses/data.ts"),
     "@/lib/courses/mission-telemetry": telemetry,
     "@/lib/supabase/admin": { createSupabaseAdminClient: () => clientFor(scoped.db) },
     "@/lib/courses/chapters": { chapters: chapterDefinitions },

@@ -63,10 +63,10 @@ async function verifyCourseVariant(browser, course, prompt, answer) {
         const text = (await page.locator(".eq-game-prompt-sub").innerText()).trim();
         const options = await page.getByRole("radio").locator("span").allTextContents();
         const q = bank.find((q) => q.course > (chapter-1)*10 && q.course <= chapter*10 && q.question === text &&
-          q.options.join("|") === options.join("|"));
+          [...q.options].sort().join("|") === [...options].sort().join("|"));
         assert.ok(q, text);
         const chosen = chapter === 1 ? q.correctAnswer : (q.correctAnswer+1)%q.options.length;
-        await page.getByRole("radio").nth(chosen).click();
+        await page.getByRole("radio").nth(options.indexOf(q.options[chosen])).click();
         await page.getByTestId("placement-confirm").click();
       }
       if (chapter === 1) await page.getByTestId("placement-step").getByRole("button").click();

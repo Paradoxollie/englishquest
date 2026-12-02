@@ -23,7 +23,7 @@ function checkText(text, context) {
 
 let files = 0;
 let items = 0;
-for (let course = 1; course <= 50; course += 1) {
+for (let course = 1; course <= 70; course += 1) {
   const file = path.join(dir, `course${course}.json`);
   if (!fs.existsSync(file)) {
     assert.ok(!requireAll, `Cours ${course}: fichier d'exercices manquant`);

@@ -1,6 +1,7 @@
 import "server-only";
 import { isCoursePlacementSkip, COURSE_PLACEMENT_SKIP_MARK } from "@/lib/courses/mission-telemetry";
 import { chapters } from "@/lib/courses/chapters";
+import { getCourseById } from "@/lib/courses/data";
 import { getUserCourseRoadmap } from "@/lib/courses/progress";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import bank from "./questions.json";
@@ -15,8 +16,8 @@ import bank from "./questions.json";
 
 export const PLACEMENT_QUESTIONS_PER_CHAPTER = 6;
 export const PLACEMENT_PASS_COUNT = 4;
-/** Dernier chapitre testable : réussir le 4 place au chapitre 5. */
-export const PLACEMENT_LAST_TESTED_CHAPTER = 4;
+/** La réussite de l’avant-dernier chapitre ouvre le dernier. */
+export const PLACEMENT_LAST_TESTED_CHAPTER = chapters.length - 1;
 /** Marqueur dans best_score : cours acquis au test de niveau, pas joué. */
 export const PLACEMENT_SKIP_MARK = COURSE_PLACEMENT_SKIP_MARK;
 
@@ -26,12 +27,18 @@ type BankQuestion = {
   question: string;
   options: string[];
   correctAnswer: number;
+  explanation: string;
+};
+
+export type PlacementCorrection = {
+  id: string; course: number; correctAnswer: number; question: string; answer: string; explanation: string;
 };
 
 export type PlacementQuestion = {
   id: string;
   question: string;
   options: string[];
+  optionOrder: number[];
 };
 
 export type PlacementStep = {
@@ -69,14 +76,15 @@ export function buildPlacementStep(chapterId: number): PlacementStep | null {
     const pool = questions.filter((question) => question.course === courseId);
     const choice = shuffle(pool)[0];
     if (choice) {
-      picked.push({ id: choice.id, question: choice.question, options: choice.options });
+      picked.push({ id: choice.id, question: choice.question, options: choice.options, optionOrder: shuffle(choice.options.map((_, index) => index)) });
     }
   }
   return { chapter: chapter.id, chapterName: chapter.name, level: chapter.level, questions: picked };
 }
 
 export function gradePlacementStep(answers: Record<string, number>, chapterId: number) {
-  const invalid = { correct: 0, total: 0, passed: false, valid: false, corrections: [] as { id: string; correctAnswer: number }[] };
+  const strengths: { course: number; title: string; example: string }[] = [];
+  const invalid = { correct: 0, total: 0, passed: false, valid: false, strengths: [], corrections: [] as PlacementCorrection[] };
   const chapter = chapters.find((item) => item.id === chapterId);
   if (!chapter || chapterId > PLACEMENT_LAST_TESTED_CHAPTER || !answers || typeof answers !== "object" || Array.isArray(answers)
     || Object.keys(answers).length !== PLACEMENT_QUESTIONS_PER_CHAPTER) return invalid;
@@ -84,7 +92,7 @@ export function gradePlacementStep(answers: Record<string, number>, chapterId: n
   const seenCourses = new Set<number>();
   let correct = 0;
   let total = 0;
-  const corrections: { id: string; correctAnswer: number }[] = [];
+  const corrections: PlacementCorrection[] = [];
   for (const [id, answer] of Object.entries(answers)) {
     const question = byId.get(id);
     if (!question || !allowedCourses.has(question.course) || seenCourses.has(question.course)
@@ -93,10 +101,16 @@ export function gradePlacementStep(answers: Record<string, number>, chapterId: n
     total += 1;
     if (question.correctAnswer === answer) {
       correct += 1;
+      if (strengths.length < 2) {
+        const course = getCourseById(question.course);
+        if (course) strengths.push({ course: course.id, title: course.publicTitle ?? course.title, example: question.options[answer] });
+      }
+    } else {
+      corrections.push({ id, course: question.course, correctAnswer: question.correctAnswer,
+        question: question.question, answer: question.options[question.correctAnswer], explanation: question.explanation });
     }
-    corrections.push({ id, correctAnswer: question.correctAnswer });
   }
-  return { correct, total, passed: correct >= PLACEMENT_PASS_COUNT, valid: true, corrections };
+  return { correct, total, passed: correct >= PLACEMENT_PASS_COUNT, valid: true, strengths, corrections };
 }
 
 /**
@@ -104,7 +118,7 @@ export function gradePlacementStep(answers: Record<string, number>, chapterId: n
  * transaction. Les notes antérieures et les récompenses déjà versées sont conservées.
  */
 export async function applyPlacement(userId: string, chapterId: number, results: { course: number; score: number }[] = []) {
-  await getUserCourseRoadmap(userId); // Initialise les 50 entrées du compte avant la transaction.
+  await getUserCourseRoadmap(userId); // Initialise les entrées du compte avant la transaction.
   const { data, error } = await createSupabaseAdminClient().rpc("apply_verified_placement", {
     p_user_id: userId, p_chapter: chapterId, p_results: results,
   });

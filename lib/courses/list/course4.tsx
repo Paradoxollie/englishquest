@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course4: LessonContent = {
   courseNumber: 4,
   title: "Le Duel du Présent (I do vs I am doing)",
-  objective: "Ne plus confondre habitudes et actions en cours.",
+  objective: "Faire comprendre si une action relève d’une habitude ou d’une situation provisoire.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Demande d’abord si tu présentes une habitude ou la situation du moment. Un verbe d’état comme know décrit habituellement ce que l’on sait au présent simple."}
+          examples={[
+            { english: "Jo takes the bus to the club.", meaning: "Le trajet habituel intéresse la personne qui parle." },
+            { english: "Jo is cycling to the club this week.", meaning: "Le déplacement à vélo est présenté comme temporaire." },
+          ]}
+        >
+          {"Le même samedi peut être raconté comme une habitude ou comme une exception. Jo va habituellement au club en bus. Son vélo est réparé pour cette semaine seulement."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Deux façons de parler de Londres",
       content: (
@@ -54,20 +67,23 @@ export const course4: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "Attention ! I ___ (understand) this lesson now.",
-              options: ["understand", "am understanding", "understanding", "understands"],
+              reviewSection: 0,
+              question: "Au moment où tu parles, Mina goûte une sauce pour vérifier le sel. Que raconte « Mina is tasting the sauce » ?",
+              options: ["Elle participe à une dégustation en cours.", "La sauce a un goût salé quelle que soit la personne.", "C’est son repas habituel.", "Mina décrit le goût habituel de la recette à quelqu’un."],
               correctAnswer: 0,
-              explanation: "Piège ! 'Understand' est un verbe d'état (Cerveau). Même avec 'now', on ne met JAMAIS de ING.",
+              explanation: "Taste peut nommer l’action volontaire de goûter. Ici le continu décrit cette action.",
             },
             {
               id: 2,
-              question: "I usually drive to work, but this week I ___ (take) the bus.",
-              options: ["take", "am taking", "takes", "taking"],
+              reviewSection: 0,
+              question: "Quelle observation explique « Jo takes the bus to the club. » ?",
+              options: ["Le déplacement à vélo est présenté comme temporaire.", "Le trajet habituel intéresse la personne qui parle.", "Le trajet en bus est déjà terminé aujourd’hui.", "Le trajet en bus est seulement prévu pour la semaine prochaine."],
               correctAnswer: 1,
-              explanation: "C'est une situation TEMPORAIRE (juste cette semaine) contrairement à l'habitude. ➔ Continuous (Nuage).",
+              explanation: "Demande d’abord si tu présentes une habitude ou la situation du moment. Un verbe d’état comme know décrit habituellement ce que l’on sait au présent simple.",
             },
             {
               id: 3,
+              reviewSection: 1,
               question: "She ___ (live) in New York. It's her home.",
               options: ["is living", "live", "lives", "living"],
               correctAnswer: 2,
@@ -75,6 +91,7 @@ export const course4: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 2,
               question: "Look! The bus ___ (come)!",
               options: ["comes", "coming", "is coming", "come"],
               correctAnswer: 2,
@@ -82,6 +99,7 @@ export const course4: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 2,
               question: "I ___ (think) you are right.",
               options: ["am thinking", "think", "thinks", "thinking"],
               correctAnswer: 1,
@@ -89,13 +107,15 @@ export const course4: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 2,
               question: "Il loge provisoirement à l’hôtel pendant les travaux. This week he ___ at the Hilton.",
               options: ["stays", "is staying", "stay", "staying"],
               correctAnswer: 1,
-              explanation: "Situation temporaire (juste 2 nuits). ➔ Continuous.",
+              explanation: "This week et le contexte des travaux présentent un hébergement temporaire. Is staying convient.",
             },
             {
               id: 7,
+              reviewSection: 2,
               question: "Water ___ (boil) at 100°C.",
               options: ["is boiling", "boils", "boil", "boiling"],
               correctAnswer: 1,
@@ -103,6 +123,7 @@ export const course4: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 2,
               question: "Quelqu’un te fixe en ce moment. Why ___ you ___ at me like that?",
               options: ["do / look", "are / looking", "is / looking", "do / looking"],
               correctAnswer: 1,
@@ -110,17 +131,19 @@ export const course4: LessonContent = {
             },
             {
               id: 9,
-              question: "She ___ (love) chocolate.",
-              options: ["is loving", "loves", "love", "loving"],
+              reviewSection: 0,
+              question: "Lequel décrit une connaissance actuelle d’un itinéraire ?",
+              options: ["I’m finding my way to the station.", "I know the way to the station.", "I usually follow Jo to the station.", "I’m looking for the way to the station."],
               correctAnswer: 1,
-              explanation: "Sentiment/Goût = Verbe d'état. Jamais de ING (sauf chez McDonald's !).",
+              explanation: "Know présente une connaissance. Finding my way décrit une recherche en cours.",
             },
             {
               id: 10,
-              question: "Listen! Somebody ___ (sing).",
-              options: ["sings", "is singing", "sing", "singing"],
+              reviewSection: 0,
+              question: "Jo prend habituellement le bus. Son ami lui prête un vélo pour cette semaine. Quel message annonce ce changement provisoire ?",
+              options: ["Jo takes the bus to the club.", "Jo is cycling to the club this week.", "Jo sold his bike last week.", "Jo left her bike at the club last Saturday."],
               correctAnswer: 1,
-              explanation: "Action sonore en train de se dérouler. ➔ Continuous.",
+              explanation: "Is cycling et this week présentent le vélo comme une solution temporaire. Takes the bus décrit ici l’habitude.",
             },
           ]}
         />

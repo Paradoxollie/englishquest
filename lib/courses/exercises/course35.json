@@ -7,7 +7,8 @@
       "question": "Complète : Chloé ___ me that she was moving to Lyon.",
       "options": ["said", "told", "says", "talked"],
       "correctAnswer": 1,
-      "explanation": "Il y a une personne juste après le verbe (me) : on utilise tell. Say ne s'emploie pas directement avec la personne."
+      "explanation": "Il y a une personne juste après le verbe (me) : on utilise tell. Say ne s'emploie pas directement avec la personne.",
+      "reviewSection": 2
     },
     {
       "id": "x2",
@@ -15,7 +16,8 @@
       "question": "Inès disait « I love my new school ». Rapporte ses paroles en décalant le temps au passé.",
       "options": ["Inès said she loved her new school.", "Inès said I loved my new school.", "Inès said she loved my new school.", "Inès told she loved her new school."],
       "correctAnswer": 0,
-      "explanation": "On change les pronoms : I devient she et my devient her. Le verbe recule d'un pas : loved."
+      "explanation": "On change les pronoms : I devient she et my devient her. Le verbe recule d'un pas : loved.",
+      "reviewSection": 2
     },
     {
       "id": "x3",
@@ -23,7 +25,8 @@
       "question": "Le projet est terminé. Mehdi avait dit « I’ll help ». Mehdi said he ___ me with my project.",
       "options": ["would helped", "will helped", "would help"],
       "correctAnswer": 2,
-      "explanation": "Will recule d'un pas et devient would. Après would, le verbe reste à la base verbale : help."
+      "explanation": "Will recule d'un pas et devient would. Après would, le verbe reste à la base verbale : help.",
+      "reviewSection": 2
     },
     {
       "id": "x4",
@@ -31,7 +34,8 @@
       "question": "La fête a eu lieu hier. Lisa avait dit « I can’t come ». Lisa said she ___ come to the party.",
       "options": ["didn't can", "couldn't", "doesn't can", "not could"],
       "correctAnswer": 1,
-      "explanation": "Can recule d'un pas et devient could. À la forme négative : couldn't, sans did."
+      "explanation": "Can recule d'un pas et devient could. À la forme négative : couldn't, sans did.",
+      "reviewSection": 2
     },
     {
       "id": "x5",
@@ -39,7 +43,8 @@
       "question": "Les examens sont passés. Hugo disait « I’m revising for my exams ». Comment raconter ce moment ?",
       "options": ["Hugo said he revising for his exams.", "Hugo said he were revising for his exams.", "Hugo told he was revising for his exams.", "Hugo said he was revising for his exams."],
       "correctAnswer": 3,
-      "explanation": "Am revising recule d'un pas : was revising. My devient his, car on parle de Hugo."
+      "explanation": "Am revising recule d'un pas : was revising. My devient his, car on parle de Hugo.",
+      "reviewSection": 3
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Léo disait « I don’t like horror films ». Choisis la phrase qui décale le temps au passé.",
       "options": ["Léo said he doesn't liked horror films.", "Léo said he didn't liked horror films.", "Léo said he didn't like horror films.", "Léo said he not liked horror films."],
       "correctAnswer": 2,
-      "explanation": "Don't recule d'un pas et devient didn't. Après didn't, le verbe reste à la base verbale : like."
+      "explanation": "Don't recule d'un pas et devient didn't. Après didn't, le verbe reste à la base verbale : like.",
+      "reviewSection": 2
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "Last year, Emma said she ___ swim. Now she swims every week! (not / can)",
       "answers": ["couldn't", "could not"],
-      "explanation": "Au discours indirect, can recule d'un pas et devient could. À la forme négative : couldn't."
+      "explanation": "Au discours indirect, can recule d'un pas et devient could. À la forme négative : couldn't.",
+      "reviewSection": 2
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "When I called Yanis yesterday, he said he ___ busy at that moment. (be)",
       "answers": ["was"],
-      "explanation": "Au discours indirect, am recule d'un pas et devient was."
+      "explanation": "Au discours indirect, am recule d'un pas et devient was.",
+      "reviewSection": 2
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "Jade ___ us that she was nervous before the exam.",
       "answers": ["told"],
-      "explanation": "Il y a une personne juste après le verbe (us) : on utilise tell, ici au prétérit, told."
+      "explanation": "Il y a une personne juste après le verbe (us) : on utilise tell, ici au prétérit, told.",
+      "reviewSection": 2
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "Last summer, Sara told me she ___ in a café. She doesn't work there anymore. (work)",
       "answers": ["worked", "was working"],
-      "explanation": "Au discours indirect, le présent recule d'un pas : work devient worked (ou am working devient was working)."
+      "explanation": "Au discours indirect, le présent recule d'un pas : work devient worked (ou am working devient was working).",
+      "reviewSection": 2
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["Lucie told her mum she wasn't hungry."],
       "translation": "Lucie a dit à sa mère qu'elle n'avait pas faim.",
-      "explanation": "Tell est suivi de la personne (her mum). Lucie a dit « I'm not hungry » : am not recule d'un pas et devient wasn't."
+      "explanation": "Tell est suivi de la personne (her mum). Lucie a dit « I'm not hungry » : am not recule d'un pas et devient wasn't.",
+      "reviewSection": 0
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["He said that he would help me."],
       "translation": "Il a dit qu'il m'aiderait.",
-      "explanation": "Say n'est pas suivi de la personne. Will recule d'un pas et devient would."
+      "explanation": "Say n'est pas suivi de la personne. Will recule d'un pas et devient would.",
+      "reviewSection": 0
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["My friends said they couldn't come."],
       "translation": "Mes amis ont dit qu'ils ne pouvaient pas venir.",
-      "explanation": "Ils ont dit « We can't come » : we devient they et can't recule d'un pas, couldn't."
+      "explanation": "Ils ont dit « We can't come » : we devient they et can't recule d'un pas, couldn't.",
+      "reviewSection": 2
     }
   ]
 }

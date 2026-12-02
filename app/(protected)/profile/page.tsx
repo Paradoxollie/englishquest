@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { courseCount } from "@/lib/courses/data";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { loginForCurrentPage } from "@/lib/navigation/login-return";
@@ -149,7 +150,7 @@ export default async function ProfilePage({
         </div>
         <div className="is-missions">
           <dt>Missions validées</dt>
-          <dd>{completedCourses} / 50</dd>
+          <dd>{completedCourses} / {courseCount}</dd>
         </div>
         <div className="is-streak">
           <dt>Parties jouées</dt>
@@ -163,12 +164,12 @@ export default async function ProfilePage({
           <h2 id="profile-progress" className="eq-h3">
             {currentCourse
               ? `Mission ${currentCourse.course_number} · ${lessons[currentCourse.course_number]?.title ?? currentCourse.title}`
-              : completedCourses >= 50
-                ? "Les 50 missions sont validées."
+              : completedCourses >= courseCount
+                ? "Les 70 missions sont validées."
                 : "Aucune mission lancée"}
           </h2>
           <p className="eq-muted">
-            {completedCourses} mission{completedCourses > 1 ? "s" : ""} validée{completedCourses > 1 ? "s" : ""} sur 50.
+            {completedCourses} mission{completedCourses > 1 ? "s" : ""} validée{completedCourses > 1 ? "s" : ""} sur {courseCount}.
           </p>
           <div className="eq-home-actions">
             <Link href="/profile/suivi" className="eq-btn eq-btn-primary" prefetch={false}>Mon suivi et mes conseils</Link>

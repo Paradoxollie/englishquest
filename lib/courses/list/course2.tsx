@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course2: LessonContent = {
   courseNumber: 2,
   title: "L'Action en direct (Present Continuous)",
-  objective: "Décrire une action en cours et une situation temporaire autour du présent.",
+  objective: "Décrire ce qui se passe sous tes yeux et une activité temporaire qui s’étend sur plusieurs jours.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Am, is ou are porte la personne et le verbe prend -ing. Sit donne sitting, avec un t doublé. Dans fix → fixing, on garde un seul x."}
+          examples={[
+            { english: "I’m fixing my bike now.", meaning: "La réparation est en cours pendant l’appel." },
+            { english: "I’m reading a novel this month.", meaning: "La lecture est temporaire, même si le livre est fermé pendant l’appel." },
+          ]}
+        >
+          {"Au téléphone, Liv raconte ce qu’elle fait pendant l’appel et le projet qui l’occupe ce mois-ci."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Maintenant et ces jours-ci",
       content: (
@@ -103,13 +116,15 @@ export const course2: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "Quelle phrase décrit une action en cours ?",
-              options: ["I play tennis every Sunday", "I am playing tennis right now", "I played tennis yesterday", "I play tennis"],
+              reviewSection: 0,
+              question: "Quelle observation explique « I’m fixing my bike now. » ?",
+              options: ["La lecture est temporaire, même si le livre est fermé pendant l’appel.", "La réparation est en cours pendant l’appel.", "Le vélo appartient à quelqu’un d’autre.", "La personne explique à quelle fréquence elle fait réparer son vélo."],
               correctAnswer: 1,
-              explanation: "'Right now' (maintenant) indique une action en cours ➔ Present Continuous.",
+              explanation: "Am, is ou are porte la personne et le verbe prend -ing. Sit donne sitting, avec un t doublé. Dans fix → fixing, on garde un seul x.",
             },
             {
               id: 2,
+              reviewSection: 0,
               question: "Complète : Look! She ___ (watch) TV right now.",
               options: ["is watching", "are watching", "watches", "is watch"],
               correctAnswer: 0,
@@ -117,6 +132,7 @@ export const course2: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 3,
               question: "Orthographe : Comment écrire 'Run' au continu ?",
               options: ["Runing", "Running", "Runnning", "Runeing"],
               correctAnswer: 1,
@@ -124,6 +140,7 @@ export const course2: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 3,
               question: "Choisis la forme correcte :",
               options: ["We are makeing a cake", "We are making a cake", "We is making a cake", "We making a cake"],
               correctAnswer: 1,
@@ -131,13 +148,15 @@ export const course2: LessonContent = {
             },
             {
               id: 5,
-              question: "Piège ! Je 'veux' un café.",
-              options: ["I am wanting a coffee", "I want a coffee", "I wanting a coffee", "I am want a coffee"],
+              reviewSection: 4,
+              question: "Un camarade demande ce que tu souhaites pour ton anniversaire. Quelle réponse présente ton souhait de façon naturelle ?",
+              options: ["I own a camera.", "I want a camera.", "I’m using a camera.", "I already have a camera."],
               correctAnswer: 1,
-              explanation: "'Want' est un verbe de volonté (état). Jamais de ING ! On utilise le present simple.",
+              explanation: "Want exprime ici un souhait actuel. Own annonce une possession et use une activité.",
             },
             {
               id: 6,
+              reviewSection: 2,
               question: "Question : ___ you ___ ?",
               options: ["Do / sleeping", "Are / sleeping", "Is / sleeping", "Are / sleep"],
               correctAnswer: 1,
@@ -145,6 +164,7 @@ export const course2: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 2,
               question: "Au téléphone, tu précises qu’ils ne sont pas en train de travailler. Quelle phrase convient ?",
               options: ["They not working", "They aren't working", "They don't working", "They isn't working"],
               correctAnswer: 1,
@@ -152,6 +172,7 @@ export const course2: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 2,
               question: "Pourquoi évite-t-on 'I am loving you' pour dire 'je t'aime' ?",
               options: ["Parce que love exprime généralement un état ou un sentiment", "Parce que le sujet I est interdit", "Parce que love n'existe pas", "Parce que am doit toujours être suivi de a"],
               correctAnswer: 0,
@@ -159,17 +180,19 @@ export const course2: LessonContent = {
             },
             {
               id: 9,
-              question: "Le verbe 'Die' (Mourir) au continu ?",
-              options: ["Dieing", "Dying", "Diing", "Dyyng"],
+              reviewSection: 0,
+              question: "Le livre est fermé pendant la récréation. Nina dit « I’m reading it this month ». Que comprend-on ?",
+              options: ["Elle le lit nécessairement à cette seconde.", "Elle est en train de le lire sur une période plus longue.", "Elle l’a terminé le mois dernier.", "Elle a terminé le livre avant le début du mois."],
               correctAnswer: 1,
-              explanation: "Les verbes en -IE (Die, Lie, Tie) changent en -Ying. Die ➔ Dying.",
+              explanation: "Le mois fournit le cadre d’une activité temporaire.",
             },
             {
               id: 10,
-              question: "Listen! The baby ___.",
-              options: ["cries", "is crying", "cry", "are crying"],
+              reviewSection: 0,
+              question: "Liv a refermé son livre pour répondre au téléphone. Son amie demande quelle lecture l’occupe ce mois-ci. Que répond Liv ?",
+              options: ["I’m fixing my bike now.", "I’m reading a novel this month.", "I read the news every day.", "I finished the novel last month."],
               correctAnswer: 1,
-              explanation: "'Listen!' (Écoute !) implique que l'action se passe maintenant.",
+              explanation: "I’m reading a novel this month désigne un projet en cours sur plusieurs semaines. Liv peut faire une pause pendant l’appel.",
             },
           ]}
         />

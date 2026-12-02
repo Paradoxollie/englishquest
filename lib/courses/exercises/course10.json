@@ -7,7 +7,8 @@
       "question": "Complète : My mum is ___ engineer.",
       "options": ["a", "an", "the", "Ø"],
       "correctAnswer": 1,
-      "explanation": "Devant un métier, on met toujours un article. Engineer commence par un son voyelle, donc an."
+      "explanation": "Devant un métier, on met toujours un article. Engineer commence par un son voyelle, donc an.",
+      "reviewSection": 2
     },
     {
       "id": "x2",
@@ -15,7 +16,8 @@
       "question": "Comment dire « J'adore la musique » (la musique en général) ?",
       "options": ["I love the music.", "I love a music.", "I love musics.", "I love music."],
       "correctAnswer": 3,
-      "explanation": "On parle de la musique en général : article zéro. Pas de the devant une généralité."
+      "explanation": "On parle de la musique en général : article zéro. Pas de the devant une généralité.",
+      "reviewSection": 2
     },
     {
       "id": "x3",
@@ -23,7 +25,8 @@
       "question": "Complète : I have a cat and a dog. ___ cat is black.",
       "options": ["The", "A", "An", "Ø"],
       "correctAnswer": 0,
-      "explanation": "Le chat a déjà été mentionné : il est connu, donc the."
+      "explanation": "Le chat a déjà été mentionné : il est connu, donc the.",
+      "reviewSection": 0
     },
     {
       "id": "x4",
@@ -31,15 +34,17 @@
       "question": "Complète : It's ___ useful app.",
       "options": ["an", "a", "Ø"],
       "correctAnswer": 1,
-      "explanation": "Useful commence par le son « you », un son consonne : on dit a. C'est le son qui compte, pas la lettre."
+      "explanation": "Useful commence par le son « you », un son consonne : on dit a. C'est le son qui compte, pas la lettre.",
+      "reviewSection": 2
     },
     {
       "id": "x5",
       "type": "mcq",
-      "question": "Complète : Every morning, Inès goes to ___ school by bike.",
+      "question": "Inès est élève et va en classe chaque matin. Every morning, Inès goes to ___ school by bike.",
       "options": ["the", "a", "an", "Ø"],
       "correctAnswer": 3,
-      "explanation": "Elle y va comme élève, pour étudier : c'est la fonction du lieu, donc pas d'article. Go to school."
+      "explanation": "Elle y va comme élève, pour étudier : c'est la fonction du lieu, donc pas d'article. Go to school.",
+      "reviewSection": 4
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Complète : My cousin lives in ___ United Kingdom.",
       "options": ["Ø", "a", "the", "an"],
       "correctAnswer": 2,
-      "explanation": "Le Royaume-Uni est une union de plusieurs pays : on met the, comme pour the USA."
+      "explanation": "Le Royaume-Uni est une union de plusieurs pays : on met the, comme pour the USA.",
+      "reviewSection": 4
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "I eat ___ egg every morning.",
       "answers": ["an"],
-      "explanation": "Un œuf parmi d'autres : article indéfini. Egg commence par un son voyelle, donc an."
+      "explanation": "Un œuf parmi d'autres : article indéfini. Egg commence par un son voyelle, donc an.",
+      "reviewSection": 0
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "Can you close ___ door, please?",
       "answers": ["the"],
-      "explanation": "On parle d'une porte précise, celle de la pièce où l'on est : the."
+      "explanation": "On parle d'une porte précise, celle de la pièce où l'on est : the.",
+      "reviewSection": 0
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "Paris is ___ capital of France.",
       "answers": ["the"],
-      "explanation": "La France n'a qu'une capitale : elle est unique et spécifique, donc the."
+      "explanation": "La France n'a qu'une capitale : elle est unique et spécifique, donc the.",
+      "reviewSection": 4
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "My brother has got ___ horse.",
       "answers": ["a"],
-      "explanation": "Le h de horse se prononce : c'est un son consonne, donc a."
+      "explanation": "Le h de horse se prononce : c'est un son consonne, donc a.",
+      "reviewSection": 2
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["My dad is a firefighter."],
       "translation": "Mon père est pompier.",
-      "explanation": "En anglais, on met toujours a ou an devant un métier, contrairement au français."
+      "explanation": "Pour présenter le métier d’une personne par un nom comptable singulier, on dit ici My father is a firefighter.",
+      "reviewSection": 1
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["I don't like horror films."],
       "translation": "Je n'aime pas les films d'horreur.",
-      "explanation": "On parle des films d'horreur en général : article zéro, même si le français dit les."
+      "explanation": "On parle des films d'horreur en général : article zéro, même si le français dit les.",
+      "reviewSection": 1
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["She has got an older brother."],
       "translation": "Elle a un grand frère.",
-      "explanation": "Older commence par un son voyelle : on dit an. C'est le mot qui suit l'article qui compte, même si c'est un adjectif."
+      "explanation": "Older commence par un son voyelle : on dit an. C'est le mot qui suit l'article qui compte, même si c'est un adjectif.",
+      "reviewSection": 0
     }
   ]
 }

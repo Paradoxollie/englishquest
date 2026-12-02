@@ -1,0 +1,115 @@
+{
+  "course": 66,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « That’s quite ambitious. How much testing time does that leave? » ?",
+      "options": ["La personne salue le calendrier et garantit qu’il laisse assez de temps.", "La question suggère une réserve sur le délai.", "La personne refuse explicitement de faire le moindre test."],
+      "correctAnswer": 1,
+      "explanation": "La question sur le temps disponible motive l’interprétation prudente. Quite ambitious seul resterait équivoque.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « I’m not against the idea itself. » ?",
+      "options": ["Jo accepte le calendrier et rejette le projet.", "Jo confirme que tous les détails lui conviennent.", "Jo précise que son éventuelle réserve ne porte pas sur le principe du projet."],
+      "correctAnswer": 2,
+      "explanation": "The idea itself porte sur le principe. La réserve sur le calendrier peut subsister.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « Could we trial it with one group first? » ?",
+      "options": ["Jo ouvre la possibilité d’un essai limité.", "Jo demande le lancement immédiat pour tous les groupes.", "Jo annonce qu’un seul groupe a déjà terminé l’essai."],
+      "correctAnswer": 0,
+      "explanation": "Could we…? ouvre une proposition. First et one group en limitent l’étendue.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Le calendrier semble ambitieux.",
+      "options": ["The timetable seems ambitious.", "The timetable has been judged impossible.", "The timetable seems unusually relaxed."],
+      "correctAnswer": 0,
+      "explanation": "Seems conserve la prudence. Ambitious décrit le degré d’exigence perçu.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Quelle partie vous inquiète ?",
+      "options": ["Which part have you already rejected?", "Which part worries you?", "Why does the whole project worry you?"],
+      "correctAnswer": 1,
+      "explanation": "Which part cherche à localiser l’inquiétude sans supposer un rejet global.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Nous pourrions commencer doucement.",
+      "options": ["We should delay the start indefinitely.", "We have already made a slow start.", "We could start slowly."],
+      "correctAnswer": 2,
+      "explanation": "Could propose une possibilité. Start slowly concerne la manière de commencer.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "Is anyone concerned ___ staffing? (about / across)",
+      "answers": ["about"],
+      "explanation": "Worried about et concerned about introduisent la préoccupation.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "What do you ___ by ambitious? Tu demandes à Jo de préciser le sens de ce mot.",
+      "answers": ["mean"],
+      "explanation": "Mean by demande le sens attribué à un terme.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "That could ___ a polite reservation. (be)",
+      "answers": ["be"],
+      "explanation": "Un modal est suivi de la base verbale.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "He sounds cautious rather ___ hostile. (than / as)",
+      "answers": ["than"],
+      "explanation": "Rather than permet d’affiner l’interprétation.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Le calendrier semble ambitieux.",
+      "answers": ["The timetable seems ambitious."],
+      "explanation": "Seems présente une impression. Ambitious décrit le calendrier dans ce contexte.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Quelle partie vous inquiète ?",
+      "answers": ["Which part worries you?"],
+      "explanation": "Which part est le sujet de worries. La question demande ce qui provoque la réserve.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Nous pourrions commencer doucement.",
+      "answers": ["We could start slowly."],
+      "explanation": "Could start propose une manière de procéder. Slowly précise la façon de commencer.",
+      "reviewSection": 1
+    }
+  ]
+}

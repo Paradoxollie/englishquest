@@ -3,7 +3,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getGameBySlug } from "@/lib/games/config";
 import { COURSE_CATALOG_TAG } from "./cache";
 import { getCourseMetadata, getCourseRewardProfile } from "./metadata";
-import { getCourseById, paliers, type CourseType } from "./data";
+import { adjacentCourseId, guidedCourseIds, getCourseById, paliers, type CourseType } from "./data";
 import { COURSE_PLACEMENT_SKIP_MARK, encodeCourseMissionTelemetry } from "./mission-telemetry";
 
 export type CourseStatus = "locked" | "unlocked" | "in_progress" | "completed";
@@ -90,6 +90,11 @@ function buildCatalogSeed() {
   );
 }
 
+function inGuidedOrder(rows: DbCourseRecord[]) {
+  const byNumber = new Map(rows.map((row) => [row.course_number, row]));
+  return guidedCourseIds.flatMap((id) => byNumber.get(id) ?? []);
+}
+
 async function ensureCourseCatalog(): Promise<DbCourseRecord[]> {
   const adminClient = createSupabaseAdminClient();
   const seedRows = buildCatalogSeed();
@@ -121,7 +126,7 @@ async function ensureCourseCatalog(): Promise<DbCourseRecord[]> {
     });
 
   if (!needsSync) {
-    return existingEntries;
+    return inGuidedOrder(existingEntries);
   }
 
   const { error: upsertError } = await adminClient
@@ -141,12 +146,12 @@ async function ensureCourseCatalog(): Promise<DbCourseRecord[]> {
     throw error ?? new Error("Unable to load courses catalog");
   }
 
-  return data as DbCourseRecord[];
+  return inGuidedOrder(data as DbCourseRecord[]);
 }
 
 const getCachedCourseCatalog = unstable_cache(
   async () => ensureCourseCatalog(),
-  ["course-catalog"],
+  ["course-catalog-A1-B2plus"],
   {
     revalidate: 3600,
     tags: [COURSE_CATALOG_TAG],
@@ -373,7 +378,7 @@ export function buildGuestCourseRoadmap(scores = new Map<number, number>(), plac
   if (recommendedCourse) recommendedCourse.status = "unlocked";
   const completedCount = entries.filter((entry) => entry.status === "completed").length;
   const nextCourse =
-    recommendedCourse ? entries.find((entry) => entry.courseId === recommendedCourse.courseId + 1) ?? null : null;
+    recommendedCourse ? entries.find((entry) => entry.courseId === adjacentCourseId(recommendedCourse.courseId, 1)) ?? null : null;
   const reviewCourse = null;
 
   const roadmap: CourseRoadmap = {
@@ -420,7 +425,7 @@ export async function getUserCourseRoadmap(userId: string): Promise<CourseRoadma
       null;
     const nextCourse =
       recommendedCourse
-        ? entries.find((entry) => entry.courseId === recommendedCourse.courseId + 1) ?? null
+        ? entries.find((entry) => entry.courseId === adjacentCourseId(recommendedCourse.courseId, 1)) ?? null
         : null;
     const reviewCourse =
       [...entries]
@@ -470,7 +475,7 @@ export async function updateCourseProgressStatus(userId: string, courseNumber: n
     return;
   }
 
-  const previousCourse = catalog.find((entry) => entry.course_number === courseNumber - 1);
+  const previousCourse = catalog.find((entry) => entry.course_number === adjacentCourseId(courseNumber, -1));
   const previousProgress = previousCourse
     ? progressRows.find((row) => row.course_id === previousCourse.id)
     : null;
@@ -484,7 +489,7 @@ export async function updateCourseProgressStatus(userId: string, courseNumber: n
     return;
   }
 
-  const nextCourse = catalog.find((entry) => entry.course_number === courseNumber + 1);
+  const nextCourse = catalog.find((entry) => entry.course_number === adjacentCourseId(courseNumber, 1));
   const nextProgress = nextCourse
     ? progressRows.find((row) => row.course_id === nextCourse.id)
     : null;
@@ -516,7 +521,7 @@ export async function launchCourseMission(userId: string, courseNumber: number) 
     throw new Error("Course not found");
   }
 
-  const previousCourse = catalog.find((entry) => entry.course_number === courseNumber - 1);
+  const previousCourse = catalog.find((entry) => entry.course_number === adjacentCourseId(courseNumber, -1));
   const relatedCourseIds = [targetCourse.id];
   if (previousCourse) {
     relatedCourseIds.push(previousCourse.id);

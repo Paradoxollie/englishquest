@@ -1,5 +1,6 @@
 "use server";
 
+import { courseCount } from "@/lib/courses/data";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/classes/classes-data";
@@ -55,7 +56,7 @@ export async function leaveGuestClass() {
 }
 
 export async function saveGuestHomework(assignment: string, course: number, answers: unknown[]): Promise<boolean> {
-  if (!isUuid(assignment) || !Number.isInteger(course) || course < 1 || course > 50 || !Array.isArray(answers) || answers.length > 40) return false;
+  if (!isUuid(assignment) || !Number.isInteger(course) || course < 1 || course > courseCount || !Array.isArray(answers) || answers.length > 40) return false;
   const credential = await guestCredential();
   if (!credential || await getViewer()) return false;
   const marks = gradeLiveAnswers(getCourseQuizPool(course), answers).map(({ id, ok }) => ({ id, ok }));

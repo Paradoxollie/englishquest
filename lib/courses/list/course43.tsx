@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course43: LessonContent = {
     courseNumber: 43,
     title: "Le Futur Antérieur et Continu (Will be doing / have done)",
-    objective: "Distinguer une action en cours dans le futur d'un résultat déjà achevé avant un repère futur.",
+    objective: "Décrire ce qui sera en cours à une heure donnée et ce qui sera terminé avant une échéance.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"At situe un moment. By fixe une limite au plus tard. Le futur antérieur peut aussi mesurer une durée cumulée, par exemple By June, I’ll have lived here for ten years."}
+          examples={[
+            { english: "At ten thirty, the group will be rehearsing.", meaning: "Le regard porte sur une activité en cours à une heure précise." },
+            { english: "By noon, the crew will have built the stage.", meaning: "Midi sert de date limite pour une réalisation achevée." },
+          ]}
+        >
+          {"Le festival ouvre à neuf heures. Un atelier dure de dix à onze heures. La scène sera montée avant midi."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Deux manières de regarder le futur",
             content: (
@@ -109,76 +122,86 @@ export const course43: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "À cette heure-ci demain, nous serons en plein vol au-dessus des Alpes. We ___ over the Alps.",
-                            options: ["will have flown", "will be flying"],
-                            correctAnswer: 1,
-                            explanation: "On imagine l'action en cours à un moment précis du futur.",
-                        },
-                        {
-                            id: 2,
-                            question: "Vendredi à neuf heures, le rapport sera déjà terminé. By then I ___ the report.",
-                            options: ["will be finishing", "will have finished"],
-                            correctAnswer: 1,
-                            explanation: "By Friday indique une action terminée avant ce repère.",
-                        },
-                        {
-                            id: 3,
-                            question: "Le rendez-vous dure de 19 h 30 à 20 h 30. À 20 h, la réunion sera en cours. She ___ her clients.",
-                            options: ["will have met", "will be meeting"],
-                            correctAnswer: 1,
-                            explanation: "À 20 h, la réunion sera en cours.",
-                        },
-                        {
-                            id: 4,
-                            question: "Tu demandes si le trajet sera terminé à minuit. Do you think they ___ there by midnight?",
-                            options: ["will have got", "will be getting"],
-                            correctAnswer: 0,
-                            explanation: "On vise un résultat atteint avant minuit.",
-                        },
-                        {
-                            id: 5,
-                            question: "Don't call at 7. I ___ dinner then.",
-                            options: ["will have cooked", "will be cooking"],
-                            correctAnswer: 1,
-                            explanation: "Then renvoie à un moment où l'action sera en cours.",
-                        },
-                        {
-                            id: 6,
-                            question: "By next month, we ___ here for a year.",
-                            options: ["will have lived", "will be living only"],
-                            correctAnswer: 0,
-                            explanation: "On regarde une période complète avant un repère futur.",
-                        },
-                        {
-                            id: 7,
-                            question: "At noon, the team ___ the presentation, so wait until 1 p.m.",
-                            options: ["will be giving", "will have given"],
-                            correctAnswer: 0,
-                            explanation: "À midi, la présentation sera en train de se dérouler.",
-                        },
-                        {
-                            id: 8,
-                            question: "Tout sera prêt avant ton arrivée. By the time you arrive, I ___ everything.",
-                            options: ["will be preparing", "will have prepared"],
-                            correctAnswer: 1,
-                            explanation: "By the time annonce une action achevée avant ton arrivée.",
-                        },
-                        {
-                            id: 9,
-                            question: "Tu veux lire sa rédaction dès 21 heures. Quelle réponse promet un texte prêt à ce moment-là ?",
-                            options: ["By nine I’ll have written it.", "At nine I’ll be writing it.", "I’ll start writing it at nine."],
-                            correctAnswer: 0,
-                            explanation: "Le futur antérieur situe la fin de la rédaction avant ou au plus tard à neuf heures.",
-                        },
-                        {
-                            id: 10,
-                            question: "By June, she ___ at the company for ten years. Which form stresses duration?",
-                            options: ["will have been working", "will be working"],
-                            correctAnswer: 0,
-                            explanation: "Le future perfect continuous met l'accent sur la durée.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « At ten thirty, the group will be rehearsing. » ?",
+                        options: ["Midi sert de date limite pour une réalisation achevée.", "Le regard porte sur une activité en cours à une heure précise.", "Le groupe aura quitté la scène avant le début de la répétition."],
+                        correctAnswer: 1,
+                        explanation: "At situe un moment. By fixe une limite au plus tard. Le futur antérieur peut aussi mesurer une durée cumulée, par exemple By June, I’ll have lived here for ten years.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 1,
+                        question: "Vendredi à neuf heures, le rapport sera déjà terminé. By then I ___ the report.",
+                        options: ["will be finishing", "will have finished"],
+                        correctAnswer: 1,
+                        explanation: "By Friday indique une action terminée avant ce repère.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 2,
+                        question: "Le rendez-vous dure de 19 h 30 à 20 h 30. À 20 h, la réunion sera en cours. She ___ her clients.",
+                        options: ["will have met", "will be meeting"],
+                        correctAnswer: 1,
+                        explanation: "À 20 h, la réunion sera en cours.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 3,
+                        question: "Tu demandes si le trajet sera terminé à minuit. Do you think they ___ there by midnight?",
+                        options: ["will have got", "will be getting"],
+                        correctAnswer: 0,
+                        explanation: "On vise un résultat atteint avant minuit.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 1,
+                        question: "Don't call at 7. I ___ dinner then.",
+                        options: ["will have cooked", "will be cooking"],
+                        correctAnswer: 1,
+                        explanation: "Then renvoie à un moment où l'action sera en cours.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 0,
+                        question: "Le 1er juin, Kim habitera ici depuis dix ans. Quel message met en avant la durée cumulée à cette date ?",
+                        options: ["By June, Kim will have lived here for ten years.", "In June, Kim will be moving here for the first time.", "Kim left the city ten years ago."],
+                        correctAnswer: 0,
+                        explanation: "Will have lived mesure la durée acquise à l’échéance future.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 2,
+                        question: "At noon, the team ___ the presentation, so wait until 1 p.m.",
+                        options: ["will be giving", "will have given"],
+                        correctAnswer: 0,
+                        explanation: "À midi, la présentation sera en train de se dérouler.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 2,
+                        question: "Tout sera prêt avant ton arrivée. By the time you arrive, I ___ everything.",
+                        options: ["will be preparing", "will have prepared"],
+                        correctAnswer: 1,
+                        explanation: "By the time annonce une action achevée avant ton arrivée.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 4,
+                        question: "Tu veux lire sa rédaction dès 21 heures. Quelle réponse promet un texte prêt à ce moment-là ?",
+                        options: ["By nine I’ll have written it.", "At nine I’ll be writing it.", "I’ll start writing it at nine."],
+                        correctAnswer: 0,
+                        explanation: "Le futur antérieur situe la fin de la rédaction avant ou au plus tard à neuf heures.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Les techniciens s’engagent à livrer une scène entièrement montée pour midi. Quelle phrase annonce que ce travail sera terminé à cette échéance ?",
+                        options: ["By noon, the crew will have built the stage.", "At ten thirty, the group will be rehearsing.", "The crew painted the stage last year."],
+                        correctAnswer: 0,
+                        explanation: "By noon fixe une échéance. Will have built présente le montage comme achevé à ce moment. Will be rehearsing placerait une activité en cours à une heure donnée.",
+                      },
                     ]}
                 />
             )

@@ -221,7 +221,7 @@ export function HomeView({
                 Toutes les missions sont validées
               </h2>
               <p className="eq-muted">
-                Tu as terminé les 50 cours. Tu peux les revoir sur la carte ou retrouver Maya et Sam dans la BD.
+                Tu as terminé les 70 cours. Tu peux les revoir sur la carte ou retrouver Maya et Sam dans la BD.
               </p>
               <div className="eq-home-actions">
                 <Link href="/play" className="eq-btn eq-btn-gold">

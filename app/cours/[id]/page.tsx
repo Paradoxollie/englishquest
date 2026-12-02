@@ -1,6 +1,7 @@
 import { getGuestRoadmap } from "@/lib/courses/guest-progress-server";
 import { createHash } from "node:crypto";
 import { LessonPractice } from "@/components/courses/lesson-practice";
+import { LessonListening } from "@/components/courses/lesson-listening";
 import { getCoursePracticeHref } from "@/lib/courses/practice";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import {
 import { CourseMissionProvider } from "@/components/courses/course-mission-provider";
 import { CourseTableOfContents } from "@/components/courses/course-table-of-contents";
 import { MissionBar } from "@/components/courses/mission-bar";
-import { getCourseById, getPalierForCourse, paliers } from "@/lib/courses/data";
+import { adjacentCourseId, getCourseById, getPalierForCourse, paliers } from "@/lib/courses/data";
 import { lessons } from "@/lib/courses/lessons";
 import { getCourseMissionPlan } from "@/lib/courses/campaign";
 import { getResolvedCourseMissionPlan } from "@/lib/courses/campaign-server";
@@ -75,7 +76,8 @@ export default async function CoursePage({ params }: CoursePageProps) {
   const user = await getServerUser();
   const roadmap = user ? await getCachedUserCourseRoadmap(user.id) : await getGuestRoadmap();
   const roadmapEntry = roadmap.entries.find((entry) => entry.courseId === courseId) ?? null;
-  const nextEntry = roadmap.entries.find((entry) => entry.courseId === courseId + 1) ?? null;
+  const previousId = adjacentCourseId(courseId, -1);
+  const nextEntry = roadmap.entries.find((entry) => entry.courseId === adjacentCourseId(courseId, 1)) ?? null;
   const palier = getPalierForCourse(courseId);
   const chapter = getChapterForCourse(courseId);
 
@@ -117,6 +119,9 @@ export default async function CoursePage({ params }: CoursePageProps) {
 
   const chapterLabel = `Chapitre ${chapter.id} · ${chapter.name}`;
   const prompt = lessonPrompts[courseId];
+  const contents = sectionAnchors.flatMap(section => /^quiz\b/i.test(section.title)
+    ? [{ id: "ecoute", title: "À l’écoute" }, ...(prompt ? [{ id: "entrainement", title: "À toi de jouer" }] : []), section]
+    : [section]);
   const mission = roadmapEntry ? missionPlan ?? getCourseMissionPlan(roadmapEntry) : null;
   const practiceHref = mission?.primaryGameSlug && (!user || roadmapEntry?.status !== "locked") ? getCoursePracticeHref(courseId) : null;
   const reader = user ? createHash("sha256").update(user.id).digest("hex").slice(0, 20) : "guest";
@@ -124,6 +129,8 @@ export default async function CoursePage({ params }: CoursePageProps) {
   return (
     <CourseMissionProvider
       courseNumber={lesson.courseNumber}
+      reader={reader}
+      reviewSections={sectionAnchors.filter(section => !/^quiz\b/i.test(section.title))}
       isAuthenticated={Boolean(user)}
       isMissionTrackingEnabled={isMissionTrackingEnabled}
       initialMissionState={missionState}
@@ -149,7 +156,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
         }
         aside={
           sectionAnchors.length > 1 ? (
-            <CourseTableOfContents sections={sectionAnchors} estimatedMinutes={roadmapEntry?.estimatedMinutes} />
+            <CourseTableOfContents sections={contents} estimatedMinutes={roadmapEntry?.estimatedMinutes} />
           ) : null
         }
       >
@@ -158,6 +165,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
           return <div key={sectionAnchors[index].id}>
             {index === 0 && <h2 className="eq-course-part" id="lecon"><small>Partie 1</small> Le cours</h2>}
             {quiz && <>
+              <LessonListening course={courseId} />
               {prompt && <LessonPractice key={`${reader}-${courseId}`} course={courseId} prompt={prompt} gameHref={practiceHref} reader={reader} />}
               <h2 className="eq-course-part" id="validation"><small>Partie 3</small> Le quiz</h2>
             </>}
@@ -165,9 +173,9 @@ export default async function CoursePage({ params }: CoursePageProps) {
           </div>;
         })}
         <nav className="eq-lesson-nav" aria-label="Cours voisins">
-          {courseId > 1 ? (
-            <Link href={`/cours/${courseId - 1}`} className="eq-btn eq-btn-ghost">
-              Cours {courseId - 1}
+          {previousId ? (
+            <Link href={`/cours/${previousId}`} className="eq-btn eq-btn-ghost">
+              Cours {previousId}
             </Link>
           ) : (
             <span />

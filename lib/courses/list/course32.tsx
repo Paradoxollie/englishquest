@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course32: LessonContent = {
     courseNumber: 32,
     title: "L'Imaginaire (Second Conditional)",
-    objective: "Exprimer des rêves, des hypothèses et des situations imaginaires.",
+    objective: "Imaginer une autre situation et dire ce que tu y ferais.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Après if, une forme passée peut exprimer la distance avec la réalité présente. If I were you reste une formule courante pour donner un conseil. If I was se rencontre aussi à l’oral dans certaines hypothèses."}
+          examples={[
+            { english: "If I win, I’ll buy a bike.", meaning: "La victoire est traitée comme une possibilité ouverte." },
+            { english: "If I won, I’d buy a bike.", meaning: "Le locuteur prend davantage de distance avec cette hypothèse." },
+          ]}
+        >
+          {"Deux amis envisagent le même concours. L’un prépare déjà la suite. L’autre imagine ce qu’il ferait si la victoire lui souriait."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Boîte à Outils (Vocabulaire)",
             content: (
@@ -127,76 +140,86 @@ export const course32: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "Dans une hypothèse, choisis la forme traditionnelle de registre soigné. If I ___ rich, I would help everyone.",
-                            options: ["was", "were"],
-                            correctAnswer: 1,
-                            explanation: "Were est la forme visée en registre soigné. Was existe aussi à l’oral.",
-                        },
-                        {
-                            id: 2,
-                            question: "If I found a wallet, I ___ return it.",
-                            options: ["will", "would"],
-                            correctAnswer: 1,
-                            explanation: "Found est au passé (imaginaire) ➔ Donc on utilise WOULD (le rêve).",
-                        },
-                        {
-                            id: 3,
-                            question: "What would you do if you ___ fly?",
-                            options: ["can", "could"],
-                            correctAnswer: 1,
-                            explanation: "On doit utiliser le passé pour l'imaginaire : CAN devient COULD.",
-                        },
-                        {
-                            id: 4,
-                            question: "If I didn't know the answer, I ___ ask.",
-                            options: ["would", "will"],
-                            correctAnswer: 0,
-                            explanation: "Didn't (Passé) ➔ Would (Conditionnel).",
-                        },
-                        {
-                            id: 5,
-                            question: "___ you go if I paid for you?",
-                            options: ["Would", "Will"],
-                            correctAnswer: 0,
-                            explanation: "Paid est au passé. On est dans une hypothèse ➔ Would.",
-                        },
-                        {
-                            id: 6,
-                            question: "If I ___ you, I would study harder.",
-                            options: ["am", "were"],
-                            correctAnswer: 1,
-                            explanation: "Expression classique du conseil : 'If I WERE you' (Si j'étais toi).",
-                        },
-                        {
-                            id: 7,
-                            question: "If we lived in Spain, we ___ happy.",
-                            options: ["would be", "will be"],
-                            correctAnswer: 0,
-                            explanation: "Lived (Passé) implique l'imaginaire ➔ Would be.",
-                        },
-                        {
-                            id: 8,
-                            question: "Tu conseilles ton ami. Quelle expression toute faite emploie-t-on habituellement ?",
-                            options: ["If I were you, I’d wait.", "If I am you, I’d wait.", "If I had you, I’d wait."],
-                            correctAnswer: 0,
-                            explanation: "If I were you signifie « à ta place ».",
-                        },
-                        {
-                            id: 9,
-                            question: "If I had a dog, I ___ walk him every day.",
-                            options: ["would", "will"],
-                            correctAnswer: 0,
-                            explanation: "Had (Passé) ➔ Would (Conditionnel).",
-                        },
-                        {
-                            id: 10,
-                            question: "If she ___ the truth, she would be angry.",
-                            options: ["knows", "knew"],
-                            correctAnswer: 1,
-                            explanation: "Pour que la conséquence soit 'Would', la condition doit être au PASSÉ (Knew).",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « If I win, I’ll buy a bike. » ?",
+                        options: ["Le locuteur prend davantage de distance avec cette hypothèse.", "La victoire est traitée comme une possibilité ouverte.", "La personne affirme avoir déjà gagné."],
+                        correctAnswer: 1,
+                        explanation: "Après if, une forme passée peut exprimer la distance avec la réalité présente. If I were you reste une formule courante pour donner un conseil. If I was se rencontre aussi à l’oral dans certaines hypothèses.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 3,
+                        question: "If I found a wallet, I ___ return it.",
+                        options: ["will", "would", "have"],
+                        correctAnswer: 1,
+                        explanation: "Found est au passé (imaginaire) ➔ Donc on utilise WOULD (le rêve).",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 5,
+                        question: "What would you do if you ___ fly?",
+                        options: ["can", "could", "will"],
+                        correctAnswer: 1,
+                        explanation: "On doit utiliser le passé pour l'imaginaire : CAN devient COULD.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 5,
+                        question: "If I didn't know the answer, I ___ ask.",
+                        options: ["would", "will", "was"],
+                        correctAnswer: 0,
+                        explanation: "Didn't (Passé) ➔ Would (Conditionnel).",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 5,
+                        question: "___ you go if I paid for you?",
+                        options: ["Would", "Will", "Did"],
+                        correctAnswer: 0,
+                        explanation: "Paid est au passé. On est dans une hypothèse ➔ Would.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 2,
+                        question: "« If I won the raffle, I’d travel. » Quelle lecture convient ?",
+                        options: ["Elle annonce qu’elle a gagné hier.", "La personne imagine une victoire et son effet.", "Elle donne le résultat officiel du tirage."],
+                        correctAnswer: 1,
+                        explanation: "Le prétérit marque ici une distance avec une hypothèse actuelle ou future.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 3,
+                        question: "If we lived in Spain, we ___ happy.",
+                        options: ["would be", "will be"],
+                        correctAnswer: 0,
+                        explanation: "Lived (Passé) implique l'imaginaire ➔ Would be.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 4,
+                        question: "Tu conseilles ton ami. Quelle expression toute faite emploie-t-on habituellement ?",
+                        options: ["If I were you, I’d wait.", "If I am you, I’d wait.", "If I had you, I’d wait."],
+                        correctAnswer: 0,
+                        explanation: "If I were you signifie « à ta place ».",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 2,
+                        question: "If I had a dog, I ___ walk him every day.",
+                        options: ["would", "will", "was"],
+                        correctAnswer: 0,
+                        explanation: "Had (Passé) ➔ Would (Conditionnel).",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Tu trouves ta victoire peu probable. Un ami te demande tout de même d’imaginer ce que tu ferais du premier prix. Que lui dis-tu ?",
+                        options: ["If I win, I’ll buy a bike.", "If I won, I’d buy a bike.", "I bought a bike after I won."],
+                        correctAnswer: 1,
+                        explanation: "If I won, I’d buy a bike présente la victoire comme une hypothèse plus distante. If I win, I’ll buy a bike laisse plus directement ouverte la possibilité d’un gain.",
+                      },
                     ]}
                 />
             )

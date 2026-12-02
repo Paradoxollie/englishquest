@@ -1,0 +1,115 @@
+{
+  "course": 65,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « The hall was initially rumoured to be reopening on Monday. » ?",
+      "options": ["La première date venait d’une rumeur.", "Une autorité avait d’abord confirmé la réouverture de lundi.", "La rumeur provenait d’une inspection achevée lundi."],
+      "correctAnswer": 0,
+      "explanation": "Was initially rumoured attribue l’information initiale à une rumeur. La réouverture reste à vérifier.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « An inspection is scheduled for Monday, according to the council. » ?",
+      "options": ["La mairie confirme que la salle rouvrira lundi.", "Le communiqué confirme l’inspection de lundi.", "Selon la mairie, l’inspection de lundi est déjà terminée."],
+      "correctAnswer": 1,
+      "explanation": "Is scheduled porte sur une inspection à venir. According to the council identifie la source de l’annonce.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « The reopening date has yet to be confirmed. » ?",
+      "options": ["La date a été confirmée une seconde fois.", "La salle ne rouvrira à aucune date.", "La date d’ouverture reste en attente de confirmation."],
+      "correctAnswer": 2,
+      "explanation": "Has yet to be confirmed signifie que la confirmation est encore attendue.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? La date reste incertaine.",
+      "options": ["The date has been ruled out.", "The date remains unchanged.", "The date remains uncertain."],
+      "correctAnswer": 2,
+      "explanation": "Uncertain décrit un manque de certitude. Unchanged indiquerait l’absence de modification.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Une inspection est prévue lundi.",
+      "options": ["An inspection is scheduled for Monday.", "An inspection was completed on Monday.", "The reopening is scheduled for Monday."],
+      "correctAnswer": 0,
+      "explanation": "Scheduled indique une programmation. L’événement programmé est l’inspection.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Qui a publié le communiqué ?",
+      "options": ["Who received the statement?", "Who issued the statement?", "Who was named in the statement?"],
+      "correctAnswer": 1,
+      "explanation": "Issued cherche l’auteur de la publication, tandis que received en viserait le destinataire.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "The report is expected ___ appear tomorrow. (to / for)",
+      "answers": ["to"],
+      "explanation": "Expected to est suivi de la base du verbe.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "The route has not ___ approved yet. (be, participe passé)",
+      "answers": ["been"],
+      "explanation": "Has been + participe passé forme un passif au present perfect.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "___ to the notice, the bridge is closed. Attribue l’information au panneau.",
+      "answers": ["According"],
+      "explanation": "According to nomme une source.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Approval depends ___ a further check. (on / to)",
+      "answers": ["on"],
+      "explanation": "Depend on introduit la condition déterminante.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "La date reste incertaine.",
+      "answers": ["The date remains uncertain."],
+      "explanation": "Remains uncertain décrit le statut de la date, sans prédire un retard.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Une inspection est prévue lundi.",
+      "answers": ["An inspection is scheduled for Monday.", "For Monday an inspection is scheduled."],
+      "explanation": "Is scheduled for Monday annonce une inspection programmée. For introduit le jour prévu.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Qui a publié le communiqué ?",
+      "answers": ["Who issued the statement?"],
+      "explanation": "Who issued cherche l’auteur. Issued a statement signifie « a publié un communiqué ».",
+      "reviewSection": 1
+    }
+  ]
+}

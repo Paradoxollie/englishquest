@@ -1,3 +1,4 @@
+import { courseCount } from "@/lib/courses/data";
 import type { ExerciseAnswer } from "@/lib/courses/exercise-check";
 import { isGameSessionSlug, type GameSessionSlug } from "@/lib/games/game-session-rules";
 
@@ -53,7 +54,7 @@ export function validateLiveRounds(input: unknown): LiveRound[] | null {
     const durationSeconds = item.durationSeconds as number;
     total += durationSeconds;
     if (item.kind === "game" && isGameSessionSlug(item.slug)) rounds.push({ kind: "game", slug: item.slug, durationSeconds });
-    else if (item.kind === "course" && Number.isInteger(item.courseId) && item.courseId >= 1 && item.courseId <= 50) {
+    else if (item.kind === "course" && Number.isInteger(item.courseId) && item.courseId >= 1 && item.courseId <= courseCount) {
       rounds.push({ kind: "course", courseId: item.courseId, durationSeconds });
     } else return null;
   }

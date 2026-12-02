@@ -1,0 +1,115 @@
+{
+  "course": 53,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « The workshop could help pupils repair punctures themselves. » ?",
+      "options": ["L’atelier pourrait aider les élèves à réparer eux-mêmes leurs crevaisons.", "Les élèves savent déjà tous réparer une crevaison.", "L’atelier garantit la réparation de tous les vélos."],
+      "correctAnswer": 0,
+      "explanation": "Could help exprime un bénéfice possible. Themselves vise l’autonomie des élèves.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « Twelve school bikes had punctures this term. » ?",
+      "options": ["Douze élèves se sont inscrits à l’atelier.", "Le relevé donne un exemple chiffré du besoin.", "Il y a douze réparations à faire chaque semaine."],
+      "correctAnswer": 1,
+      "explanation": "Twelve school bikes compte les vélos touchés. This term fixe la période observée.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « We still need a quote for spare parts. » ?",
+      "options": ["Un devis pour les réparations a été accepté.", "Le tarif des pièces est déjà inclus dans le devis.", "Le coût des pièces reste à établir."],
+      "correctAnswer": 2,
+      "explanation": "Still need a quote signale un devis à obtenir. Spare parts désigne les pièces de rechange.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Ce chiffre appuie notre proposition.",
+      "options": ["This figure is our final proposal.", "Our proposal predicts this figure.", "This figure supports our proposal."],
+      "correctAnswer": 2,
+      "explanation": "Supports fait du chiffre un élément qui appuie la proposition. Il ne garantit pas sa réussite.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Les pièces ont aussi un coût.",
+      "options": ["Spare parts also cost money.", "Spare parts cost more than the repairs.", "Spare parts are included at no extra cost."],
+      "correctAnswer": 0,
+      "explanation": "Also ajoute les pièces aux dépenses. Aucun montant ni classement n’est donné.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Quel exemple explique cette difficulté ?",
+      "options": ["Which difficulty does this example cause?", "Which example explains this difficulty?", "How often does this difficulty occur?"],
+      "correctAnswer": 1,
+      "explanation": "L’exemple est sujet de explains. La question cherche un cas qui éclaire le problème.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "We need lights ___ the path is dark. Introduis la raison avec une conjonction.",
+      "answers": ["because", "as", "since"],
+      "explanation": "La seconde proposition justifie le besoin.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "For ___, the library has only two desks. (instance / contrast)",
+      "answers": ["instance"],
+      "explanation": "For instance introduit un cas concret.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "The attendance log gives us ___. Choisis la forme nominale de evident.",
+      "answers": ["evidence"],
+      "explanation": "Evidence est ici un nom non comptable.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "The lights failed. As a ___, the concert started late. (result / reason)",
+      "answers": ["result"],
+      "explanation": "As a result annonce une conséquence.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Ce chiffre appuie notre proposition.",
+      "answers": ["This figure supports our proposal."],
+      "explanation": "Figure désigne ici une donnée. Supports relie cette donnée à la proposition.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Les pièces ont aussi un coût.",
+      "answers": ["Spare parts also cost money.", "Spare parts cost money also."],
+      "explanation": "Spare parts est le sujet pluriel de cost. Also ajoute un coût au raisonnement.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Quel exemple explique cette difficulté ?",
+      "answers": ["Which example explains this difficulty?"],
+      "explanation": "Which example est le sujet de explains. La question ne demande aucun auxiliaire do.",
+      "reviewSection": 1
+    }
+  ]
+}

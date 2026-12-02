@@ -7,7 +7,8 @@
       "question": "Complète : Maya really enjoys ___ photos of street art.",
       "options": ["to take", "taking", "take", "takes"],
       "correctAnswer": 1,
-      "explanation": "Enjoy est toujours suivi du verbe en -ing : enjoy taking."
+      "explanation": "Enjoy est toujours suivi du verbe en -ing : enjoy taking.",
+      "reviewSection": 0
     },
     {
       "id": "x2",
@@ -15,7 +16,8 @@
       "question": "Complète : My friend suggested ___ a film at home instead of going out.",
       "options": ["to watch", "watch", "watching", "we to watch"],
       "correctAnswer": 2,
-      "explanation": "Suggest est suivi du verbe en -ing : suggested watching. Suggest to watch est une erreur fréquente."
+      "explanation": "Dans cette phrase, suggest est suivi de watching. Une proposition entière est aussi possible, par exemple My friend suggested that we watch a film.",
+      "reviewSection": 2
     },
     {
       "id": "x3",
@@ -23,7 +25,8 @@
       "question": "Comment dire « Évite de manger juste avant de nager » ?",
       "options": ["Avoid eating just before swimming.", "Avoid to eat just before swimming.", "Avoid eating just before to swim.", "Avoid eat just before swim."],
       "correctAnswer": 0,
-      "explanation": "Avoid est suivi de -ing (eating). Before est une préposition : le verbe qui suit prend aussi -ing (swimming)."
+      "explanation": "Avoid est suivi de -ing (eating). Before est une préposition : le verbe qui suit prend aussi -ing (swimming).",
+      "reviewSection": 1
     },
     {
       "id": "x4",
@@ -31,7 +34,8 @@
       "question": "Complète : I'm tired ___ the same songs on the radio.",
       "options": ["to hear", "of hear", "hearing", "of hearing"],
       "correctAnswer": 3,
-      "explanation": "On dit tired of. Après une préposition comme of, le verbe se met toujours en -ing."
+      "explanation": "On dit tired of. Après une préposition comme of, le verbe se met toujours en -ing.",
+      "reviewSection": 2
     },
     {
       "id": "x5",
@@ -39,7 +43,8 @@
       "question": "Complète : Even when she's exhausted, Clara keeps ___ for the marathon.",
       "options": ["to train", "training", "train", "trains"],
       "correctAnswer": 1,
-      "explanation": "Keep, au sens de « continuer à », est suivi du verbe en -ing : keeps training."
+      "explanation": "Keep, au sens de « continuer à », est suivi du verbe en -ing : keeps training.",
+      "reviewSection": 2
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Quelle phrase est correcte ?",
       "options": ["Léo is good to draw manga.", "Léo is good at draw manga.", "Léo is good at drawing manga.", "Léo is good to drawing manga."],
       "correctAnswer": 2,
-      "explanation": "On dit good at. At est une préposition : le verbe qui suit se met en -ing (drawing)."
+      "explanation": "On dit good at. At est une préposition : le verbe qui suit se met en -ing (drawing).",
+      "reviewSection": 3
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "I don't mind ___ the dishes if you cook. (do)",
       "answers": ["doing"],
-      "explanation": "Mind est toujours suivi du verbe en -ing : don't mind doing."
+      "explanation": "Mind est toujours suivi du verbe en -ing : don't mind doing.",
+      "reviewSection": 2
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "Thanks for ___ me with my presentation! (help)",
       "answers": ["helping"],
-      "explanation": "For est une préposition : le verbe qui suit se met en -ing."
+      "explanation": "For est une préposition : le verbe qui suit se met en -ing.",
+      "reviewSection": 3
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "My brother has finally stopped ___ his nails. (bite)",
       "answers": ["biting"],
-      "explanation": "Stop + -ing signifie arrêter une habitude ou une activité. Bite perd son e : biting."
+      "explanation": "Stop + -ing signifie arrêter une habitude ou une activité. Bite perd son e : biting.",
+      "reviewSection": 2
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "She's interested in ___ marine biology at university. (study)",
       "answers": ["studying"],
-      "explanation": "In est une préposition : le verbe qui suit se met en -ing (studying)."
+      "explanation": "In est une préposition : le verbe qui suit se met en -ing (studying).",
+      "reviewSection": 3
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["I really enjoy cooking for my friends."],
       "translation": "J'aime vraiment cuisiner pour mes amis.",
-      "explanation": "Enjoy est suivi du verbe en -ing : enjoy cooking. Really se place devant le verbe."
+      "explanation": "Enjoy est suivi du verbe en -ing : enjoy cooking. Really se place devant le verbe.",
+      "reviewSection": 2
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["Avoid using your phone before going to bed.", "Before going to bed avoid using your phone."],
       "translation": "Évite d'utiliser ton téléphone avant d'aller te coucher.",
-      "explanation": "Avoid est suivi de -ing (using). Before est une préposition : going."
+      "explanation": "Avoid est suivi de -ing (using). Before est une préposition : going.",
+      "reviewSection": 3
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["We are thinking of moving to Spain."],
       "translation": "Nous envisageons de déménager en Espagne.",
-      "explanation": "Of est une préposition : le verbe qui suit se met en -ing (moving)."
+      "explanation": "Of est une préposition : le verbe qui suit se met en -ing (moving).",
+      "reviewSection": 3
     }
   ]
 }

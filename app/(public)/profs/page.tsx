@@ -18,7 +18,7 @@ const features = [
   },
   {
     title: "Le suivi de chaque élève",
-    copy: "Missions validées sur cinquante, mission en cours, dernière activité, expérience, moyenne aux quiz. Le tableau se trie d'un clic sur chaque colonne.",
+    copy: "Missions validées sur soixante-dix, mission en cours, dernière activité, expérience, moyenne aux quiz. Le tableau se trie d'un clic sur chaque colonne.",
   },
   {
     title: "Les notions qui coincent",
@@ -65,7 +65,7 @@ export default function TeachersLandingPage() {
               Demander un compte professeur
             </Link>
             <Link href="/tous-les-cours" className="eq-btn eq-btn-ghost eq-btn-lg">
-              Voir les cinquante cours
+              Voir les soixante-dix cours
             </Link>
           </div>
         </header>
@@ -75,8 +75,8 @@ export default function TeachersLandingPage() {
             Pour qui
           </h2>
           <p className="mt-3 max-w-3xl text-[var(--muted)]">
-            Les professeurs d&apos;anglais de collège et de lycée, de la 6e à la terminale. Les cinquante missions vont du
-            niveau A1 au niveau B1+ : chaque élève travaille à son niveau, le test de niveau le place au bon endroit de la
+            Les professeurs d&apos;anglais de collège et de lycée, de la 6e à la terminale. Les soixante-dix missions vont du
+            niveau A1 au niveau B2+ : chaque élève travaille à son niveau, le test de niveau le place au bon endroit de la
             carte. Chaque mission, c&apos;est un cours court, un quiz de dix questions à réussir à 80 % et un jeu qui reprend
             la notion.
           </p>

@@ -7,7 +7,8 @@
       "question": "Complète : Last year, Yasmine decided ___ a vegetarian.",
       "options": ["becoming", "to become", "become", "to becoming"],
       "correctAnswer": 1,
-      "explanation": "Decide est suivi de to + base verbale : decided to become."
+      "explanation": "Decide est suivi de to + base verbale : decided to become.",
+      "reviewSection": 1
     },
     {
       "id": "x2",
@@ -15,7 +16,8 @@
       "question": "Comment dire « Mes parents veulent que je fasse des études de médecine » ?",
       "options": ["My parents want that I study medicine.", "My parents want me study medicine.", "My parents want I study medicine.", "My parents want me to study medicine."],
       "correctAnswer": 3,
-      "explanation": "Pour vouloir que quelqu'un fasse quelque chose : want + personne (me) + to + base verbale. Jamais want that."
+      "explanation": "Pour vouloir que quelqu'un fasse quelque chose : want + personne (me) + to + base verbale. Jamais want that.",
+      "reviewSection": 3
     },
     {
       "id": "x3",
@@ -23,7 +25,8 @@
       "question": "Complète : Nathan promised ___ anyone about the surprise party.",
       "options": ["not to tell", "to not telling", "not telling", "don't tell"],
       "correctAnswer": 0,
-      "explanation": "Promise est suivi de to + base verbale. À la forme négative, not se place devant to : not to tell."
+      "explanation": "Promise est suivi de to + base verbale. À la forme négative, not se place devant to : not to tell.",
+      "reviewSection": 1
     },
     {
       "id": "x4",
@@ -31,7 +34,8 @@
       "question": "Complète : The teacher told us ___ our phones in our bags.",
       "options": ["put", "putting", "to put", "that we put"],
       "correctAnswer": 2,
-      "explanation": "Tell someone to do something : told + personne (us) + to + base verbale."
+      "explanation": "Tell someone to do something : told + personne (us) + to + base verbale.",
+      "reviewSection": 1
     },
     {
       "id": "x5",
@@ -39,7 +43,8 @@
       "question": "Complète : My cousin offered ___ me to the airport.",
       "options": ["driving", "to drive", "drive", "to driving"],
       "correctAnswer": 1,
-      "explanation": "Offer est suivi de to + base verbale : offered to drive."
+      "explanation": "Offer est suivi de to + base verbale : offered to drive.",
+      "reviewSection": 1
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Quelle phrase est correcte ?",
       "options": ["She agreed to lend me her bike.", "She agreed lending me her bike.", "She agreed me to lend her bike.", "She agreed lend me her bike."],
       "correctAnswer": 0,
-      "explanation": "Agree est suivi de to + base verbale : agreed to lend. On ne place pas de personne entre agree et to."
+      "explanation": "Agree est suivi de to + base verbale : agreed to lend. On ne place pas de personne entre agree et to.",
+      "reviewSection": 1
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "My sister is planning ___ a year in Australia. (spend)",
       "answers": ["to spend", "on spending"],
-      "explanation": "Plan est suivi de to + base verbale : planning to spend. Plan on + -ing existe aussi."
+      "explanation": "Plan est suivi de to + base verbale : planning to spend. Plan on + -ing existe aussi.",
+      "reviewSection": 2
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "My mum wants me ___ my room before dinner. (tidy)",
       "answers": ["to tidy", "to tidy up"],
-      "explanation": "Want + personne + to + base verbale : wants me to tidy."
+      "explanation": "Want + personne + to + base verbale : wants me to tidy.",
+      "reviewSection": 1
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "He decided ___ social media for a month. (not / use)",
-      "answers": ["not to use"],
-      "explanation": "Decide est suivi de to + base verbale. À la forme négative, not se place devant to : not to use."
+      "answers": ["not to use", "to not use"],
+      "explanation": "Not to use est l’ordre courant. To not use, avec la négation entre to et le verbe, est également admis.",
+      "reviewSection": 0
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "The coach told the players ___ more water. (drink)",
       "answers": ["to drink"],
-      "explanation": "Tell + personne + to + base verbale : told the players to drink."
+      "explanation": "Tell + personne + to + base verbale : told the players to drink.",
+      "reviewSection": 1
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["I want you to listen to me."],
       "translation": "Je veux que tu m'écoutes.",
-      "explanation": "Want + personne (you) + to + base verbale. On ne dit jamais want that you."
+      "explanation": "Want + personne (you) + to + base verbale. On ne dit jamais want that you.",
+      "reviewSection": 3
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["She has decided to learn Korean."],
       "translation": "Elle a décidé d'apprendre le coréen.",
-      "explanation": "Decide est suivi de to + base verbale : decided to learn."
+      "explanation": "Decide est suivi de to + base verbale : decided to learn.",
+      "reviewSection": 1
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["They promised to call us back."],
       "translation": "Ils ont promis de nous rappeler.",
-      "explanation": "Promise est suivi de to + base verbale. Le pronom us se place entre call et back."
+      "explanation": "Promise est suivi de to + base verbale. Le pronom us se place entre call et back.",
+      "reviewSection": 2
     }
   ]
 }

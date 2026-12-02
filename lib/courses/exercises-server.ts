@@ -9,13 +9,13 @@ import { courseExercises } from "./exercises";
  * (identifiants 1 à 10) plus les exercices x1 à x13.
  */
 
-type BankQuestion = { id: string; course: number; question: string; options: string[]; correctAnswer: number };
+type BankQuestion = { id: string; course: number; question: string; options: string[]; correctAnswer: number; explanation: string };
 
 const cache = new Map<number, ExerciseItem[]>();
 const quizPools = new Map<number, readonly ExerciseItem[]>();
 
 export function getCourseExtraExercises(courseNumber: number): ExerciseItem[] {
-  if (!Number.isInteger(courseNumber) || courseNumber < 1 || courseNumber > 50) return [];
+  if (!Number.isInteger(courseNumber) || courseNumber < 1 || !courseExercises[courseNumber]) return [];
   const known = cache.get(courseNumber);
   if (known) return known;
   const data = courseExercises[courseNumber];
@@ -34,7 +34,7 @@ export function getCourseNativeQuestions(courseNumber: number): McqItem[] {
       question: question.question,
       options: question.options,
       correctAnswer: question.correctAnswer,
-      explanation: "",
+      explanation: question.explanation,
     }));
 }
 

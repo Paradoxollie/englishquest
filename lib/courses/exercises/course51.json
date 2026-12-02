@@ -1,0 +1,115 @@
+{
+  "course": 51,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « Coach: £12 per person. Arrival at 10.00. » ?",
+      "options": ["Les douze livres couvrent le groupe entier.", "Le car arrive à dix heures et coûte douze livres par personne.", "Le car quitte la gare à dix heures."],
+      "correctAnswer": 1,
+      "explanation": "Per person donne un prix individuel. Arrival indique l’heure d’arrivée.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « Rail: £9 per person. Arrival at 10.20. » ?",
+      "options": ["Le billet de train est à neuf livres pour le groupe.", "Le train part à 10 h 20 pour neuf livres par personne.", "Le train arrive à 10 h 20 et le billet coûte neuf livres par personne."],
+      "correctAnswer": 2,
+      "explanation": "Rail désigne le train. L’horaire indiqué est celui de l’arrivée.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « Both prices include the return journey. » ?",
+      "options": ["Dans les deux cas, le retour est compris.", "Le retour coûte le même prix dans les deux cas, en plus de l’aller.", "Seul le tarif du train inclut le retour."],
+      "correctAnswer": 0,
+      "explanation": "Both porte sur les deux tarifs. Include précise que le retour est déjà payé.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Le billet couvre les deux trajets.",
+      "options": ["The fare covers both journeys.", "The fare covers the outward journey only.", "Each journey has a separate fare."],
+      "correctAnswer": 0,
+      "explanation": "Both journeys inclut l’aller et le retour dans le même tarif.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Le car arrive plus tôt.",
+      "options": ["The coach leaves earlier.", "The coach arrives earlier.", "The coach arrives sooner than expected."],
+      "correctAnswer": 1,
+      "explanation": "Earlier compare les heures d’arrivée des moyens de transport. Sooner than expected compare l’arrivée avec une prévision.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Pourquoi le train convient-il à notre budget ?",
+      "options": ["How much over budget is the train?", "Which budget did the railway set?", "Why does the train fit our budget?"],
+      "correctAnswer": 2,
+      "explanation": "Why demande une justification. Fit our budget indique que le prix respecte notre enveloppe.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "With 12 chairs against 6, we have twice as ___ chairs. (many / much)",
+      "answers": ["many"],
+      "explanation": "Seats et chairs sont des noms comptables au pluriel.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "This ticket costs £6 instead of £8. It costs two pounds ___. (less / fewer)",
+      "answers": ["less"],
+      "explanation": "Less porte sur le prix. Fewer servirait à compter des objets.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "The new arrival is 7.00, the old one was 8.00. We arrive an hour ___. (early, comparatif)",
+      "answers": ["earlier"],
+      "explanation": "On compare deux heures d’arrivée.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "A costs the same as B. It is as costly ___ B. (as / than)",
+      "answers": ["as"],
+      "explanation": "La comparaison d’égalité se construit avec as… as.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Le billet couvre les deux trajets.",
+      "answers": ["The fare covers both journeys."],
+      "explanation": "Both devant journeys compte les deux trajets couverts par un tarif.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Le car arrive plus tôt.",
+      "answers": ["The coach arrives earlier."],
+      "explanation": "Earlier compare les heures d’arrivée. La terminaison -er suffit.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Pourquoi le train convient-il à notre budget ?",
+      "answers": ["Why does the train fit our budget?"],
+      "explanation": "Après why, does porte la marque du présent. Fit reste à la base.",
+      "reviewSection": 1
+    }
+  ]
+}

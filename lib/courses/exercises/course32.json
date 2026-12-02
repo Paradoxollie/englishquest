@@ -7,7 +7,8 @@
       "question": "Complète : If I ___ more free time, I would learn the guitar.",
       "options": ["have", "had", "would have", "will have"],
       "correctAnswer": 1,
-      "explanation": "Situation imaginaire : if + prétérit (had), puis would + base verbale. Jamais would juste après if."
+      "explanation": "Situation imaginaire : if + prétérit (had), puis would + base verbale. Jamais would juste après if.",
+      "reviewSection": 3
     },
     {
       "id": "x2",
@@ -15,15 +16,17 @@
       "question": "Comment dire « Si elle habitait plus près, elle viendrait plus souvent » ?",
       "options": ["If she would live closer, she would come more often.", "If she lived closer, she will come more often.", "If she lives closer, she would come more often.", "If she lived closer, she would come more often."],
       "correctAnswer": 3,
-      "explanation": "« Habitait » se traduit par le prétérit (lived) et « viendrait » par would come. Would ne se met jamais dans la partie avec if."
+      "explanation": "« Habitait » se traduit par le prétérit (lived) et « viendrait » par would come. Would ne se met jamais dans la partie avec if.",
+      "reviewSection": 2
     },
     {
       "id": "x3",
       "type": "mcq",
-      "question": "Complète : If Sacha ___ so shy, he would make friends more easily.",
+      "question": "Dans une hypothèse soignée, choisis la forme traditionnelle. If Sacha ___ so shy, he would make friends more easily.",
       "options": ["weren't", "isn't", "wouldn't be", "won't be"],
       "correctAnswer": 0,
-      "explanation": "Dans une condition imaginaire, be devient were à toutes les personnes. À la forme négative : weren't."
+      "explanation": "Weren’t est la forme soignée attendue. Wasn’t est également fréquent dans des usages moins formels.",
+      "reviewSection": 5
     },
     {
       "id": "x4",
@@ -31,7 +34,8 @@
       "question": "Complète : If I lived in the countryside, I ___ see my friends very often.",
       "options": ["won't", "wouldn't to", "wouldn't", "don't"],
       "correctAnswer": 2,
-      "explanation": "La condition est imaginaire (lived) : la conséquence négative se fait avec wouldn't + base verbale, sans to."
+      "explanation": "La condition est imaginaire (lived) : la conséquence négative se fait avec wouldn't + base verbale, sans to.",
+      "reviewSection": 5
     },
     {
       "id": "x5",
@@ -39,7 +43,8 @@
       "question": "Quelle question est correcte ?",
       "options": ["Where would you live if you could choose any city?", "Where you would live if you could choose any city?", "Where will you live if you could choose any city?", "Where would you live if you can choose any city?"],
       "correctAnswer": 0,
-      "explanation": "Dans la question, would passe devant le sujet. Dans la condition imaginaire, can devient could."
+      "explanation": "Dans la question, would passe devant le sujet. Dans la condition imaginaire, can devient could.",
+      "reviewSection": 3
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Laquelle de ces phrases décrit une situation imaginaire, contraire à la réalité ?",
       "options": ["If it rains, we'll stay at home.", "If I had wings, I would fly to school.", "If you call me, I'll answer.", "If she studies, she'll pass."],
       "correctAnswer": 1,
-      "explanation": "If + prétérit, puis would : c'est le second conditional, pour l'imaginaire. Les autres phrases parlent de situations réelles et possibles."
+      "explanation": "If + prétérit, puis would : c'est le second conditional, pour l'imaginaire. Les autres phrases parlent de situations réelles et possibles.",
+      "reviewSection": 2
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "If I ___ how to cook, I would make dinner for my friends. (know)",
       "answers": ["knew"],
-      "explanation": "Condition imaginaire : if + prétérit. Know est irrégulier : knew."
+      "explanation": "Condition imaginaire : if + prétérit. Know est irrégulier : knew.",
+      "reviewSection": 3
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "If my parents gave me more pocket money, I ___ a new phone. (buy)",
       "answers": ["would buy", "'d buy"],
-      "explanation": "Conséquence imaginaire : would + base verbale. On peut contracter : I'd buy."
+      "explanation": "Conséquence imaginaire : would + base verbale. On peut contracter : I'd buy.",
+      "reviewSection": 3
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "If we ___ in London, we would go to concerts every weekend. (be)",
       "answers": ["were"],
-      "explanation": "Dans une condition imaginaire, be se met au prétérit : were."
+      "explanation": "Dans une condition imaginaire, be se met au prétérit : were.",
+      "reviewSection": 3
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "If I had a car, I ___ the bus every morning. (not / take)",
       "answers": ["wouldn't take", "would not take"],
-      "explanation": "Conséquence imaginaire à la forme négative : wouldn't (ou would not) + base verbale."
+      "explanation": "Conséquence imaginaire à la forme négative : wouldn't (ou would not) + base verbale.",
+      "reviewSection": 5
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["I would travel more if I had enough money.", "If I had enough money I would travel more."],
       "translation": "Je voyagerais plus si j'avais assez d'argent.",
-      "explanation": "Would + base verbale pour le résultat imaginaire, if + prétérit pour la condition."
+      "explanation": "Would + base verbale pour le résultat imaginaire, if + prétérit pour la condition.",
+      "reviewSection": 3
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["What would you do if you were invisible?", "If you were invisible what would you do?"],
       "translation": "Que ferais-tu si tu étais invisible ?",
-      "explanation": "Question : would passe devant le sujet. Avec be, la condition imaginaire se fait avec were."
+      "explanation": "Question : would passe devant le sujet. Avec be, la condition imaginaire se fait avec were.",
+      "reviewSection": 3
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["She wouldn't be late if she got up earlier.", "If she got up earlier she wouldn't be late."],
       "translation": "Elle ne serait pas en retard si elle se levait plus tôt.",
-      "explanation": "Wouldn't + base verbale pour la conséquence, prétérit après if : got up."
+      "explanation": "Wouldn't + base verbale pour la conséquence, prétérit après if : got up.",
+      "reviewSection": 5
     }
   ]
 }

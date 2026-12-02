@@ -1,0 +1,115 @@
+{
+  "course": 58,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « Most visitors should use the garden door. » ?",
+      "options": ["Chaque visiteur doit utiliser la porte du jardin.", "Seuls les visiteurs du jardin doivent utiliser cette porte.", "La plupart des visiteurs doivent emprunter la porte du jardin."],
+      "correctAnswer": 2,
+      "explanation": "Most visitors désigne la majorité. Le mot laisse une place à des itinéraires adaptés.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « Wheelchair users should leave through reception. » ?",
+      "options": ["L’accueil constitue l’itinéraire accessible indiqué.", "Les personnes en fauteuil doivent attendre qu’on vienne les chercher à l’accueil.", "Les personnes en fauteuil doivent uniquement entrer par l’accueil."],
+      "correctAnswer": 0,
+      "explanation": "Leave through reception indique la sortie. Aucun temps d’attente n’est mentionné.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « Both routes lead to the square. » ?",
+      "options": ["Tout le monde doit emprunter le même itinéraire.", "Tous les visiteurs peuvent se retrouver sur la même place.", "Les deux itinéraires commencent obligatoirement sur la place."],
+      "correctAnswer": 1,
+      "explanation": "Lead to donne la destination commune. Le point de départ peut varier.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Les deux portes mènent dehors.",
+      "options": ["Both doors open inwards.", "Both doors lead outside.", "Only the second door leads outside."],
+      "correctAnswer": 1,
+      "explanation": "Both inclut les deux portes. Lead outside indique où elles mènent.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Gardez votre billet à portée de main.",
+      "options": ["Hand in your ticket now.", "Keep a spare ticket at home.", "Keep your ticket handy."],
+      "correctAnswer": 2,
+      "explanation": "Handy veut dire à portée de main. L’instruction demande de garder le billet accessible.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Quel chemin allez-vous prendre ?",
+      "options": ["Which route will you take?", "Which route did you take?", "Which route should everyone take?"],
+      "correctAnswer": 0,
+      "explanation": "Will you take interroge le destinataire sur son itinéraire à venir.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "This corridor leads ___ reception. (to / at)",
+      "answers": ["to"],
+      "explanation": "Lead to introduit une destination.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "All pupils may enter ___ those without a ticket. Introduis l’exception avec except, without ou during, seuls ou suivis de for selon le sens.",
+      "answers": ["except", "except for"],
+      "explanation": "Except signale l’exception à la règle.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "Please bring ___ pass with you. Le badge appartient à la personne à qui on s’adresse.",
+      "answers": ["your"],
+      "explanation": "Your reprend le visiteur auquel on s’adresse.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "The discount applies ___ under-twelves. (to / of)",
+      "answers": ["to"],
+      "explanation": "Apply to précise qui est concerné.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Les deux portes mènent dehors.",
+      "answers": ["Both doors lead outside."],
+      "explanation": "Both doors est pluriel, d’où lead sans -s. Outside indique la destination.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Gardez votre billet à portée de main.",
+      "answers": ["Keep your ticket handy."],
+      "explanation": "L’impératif Keep s’adresse au visiteur. Handy signifie ici « à portée de main ».",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Quel chemin allez-vous prendre ?",
+      "answers": ["Which route will you take?"],
+      "explanation": "Which route est le complément de take. L’auxiliaire will précède you.",
+      "reviewSection": 1
+    }
+  ]
+}

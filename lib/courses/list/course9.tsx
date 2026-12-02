@@ -8,8 +8,21 @@ export const course9: LessonContent = {
   description: "Définir l'indéfini : Du, De la, Des.",
   icon: "⚖️",
   difficulty: "Difficile",
-  objective: "Choisir some ou any dans une offre, une question ou une phrase négative.",
+  objective: "Demander s’il reste quelque chose et proposer de partager ce que l’on a.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Some présente une quantité indéfinie. Any est fréquent quand l’existence reste ouverte. Dans Choose any seat, il indique le libre choix."}
+          examples={[
+            { english: "Would you like some bread?", meaning: "L’offre suppose que du pain est disponible." },
+            { english: "Is there any juice left?", meaning: "La question vérifie s’il en reste, sans supposer la réponse." },
+          ]}
+        >
+          {"Au pique-nique, tu offres le pain que tu as devant toi. Plus tard, tu ignores s’il reste du jus."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Faire les courses",
       content: (
@@ -88,13 +101,15 @@ export const course9: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "I don't have ___ money.",
-              options: ["some", "any", "many", "no"],
+              reviewSection: 0,
+              question: "Quelle observation explique « Would you like some bread? » ?",
+              options: ["La question vérifie s’il en reste, sans supposer la réponse.", "L’offre suppose que du pain est disponible.", "Le locuteur informe d’une rupture de stock.", "La personne demande à son interlocuteur de lui donner le pain."],
               correctAnswer: 1,
-              explanation: "Phrase Négative (-) ➔ ANY.",
+              explanation: "Some présente une quantité indéfinie. Any est fréquent quand l’existence reste ouverte. Dans Choose any seat, il indique le libre choix.",
             },
             {
               id: 2,
+              reviewSection: 4,
               question: "Tu poses une question neutre pour savoir si quelqu’un a des frères. Do you have ___ brothers?",
               options: ["a", "any", "an", "much"],
               correctAnswer: 1,
@@ -102,6 +117,7 @@ export const course9: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 2,
               question: "Wait! I have ___ good news.",
               options: ["any", "some", "many", "a"],
               correctAnswer: 1,
@@ -109,6 +125,7 @@ export const course9: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 3,
               question: "Tu demandes poliment un peu d’eau. Could I have ___ water, please?",
               options: ["a", "some", "many", "an"],
               correctAnswer: 1,
@@ -116,6 +133,7 @@ export const course9: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 4,
               question: "I don't have ___ time to do this.",
               options: ["many", "much", "some", "a"],
               correctAnswer: 1,
@@ -123,6 +141,7 @@ export const course9: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 4,
               question: "Tu veux dire « beaucoup d’amis ». Do you have ___ friends at work?",
               options: ["much", "many", "a lot", "a"],
               correctAnswer: 1,
@@ -130,13 +149,15 @@ export const course9: LessonContent = {
             },
             {
               id: 7,
-              question: "Would you like ___ coffee?",
-              options: ["any", "some", "much", "many"],
+              reviewSection: 0,
+              question: "Devant un plateau plein, tu offres un biscuit. Quelle réplique formule directement cette offre ?",
+              options: ["Did you buy any biscuits?", "Would you like some biscuits?", "Did anyone eat the biscuits?", "Would you bring some biscuits tomorrow?"],
               correctAnswer: 1,
-              explanation: "Exception de Politesse (Offre) ➔ SOME.",
+              explanation: "Some convient à l’offre de biscuits disponibles. Les deux questions au passé portent sur l’achat ou la consommation.",
             },
             {
               id: 8,
+              reviewSection: 2,
               question: "He doesn't have ___ idea what to do.",
               options: ["some", "any", "no", "much"],
               correctAnswer: 1,
@@ -144,6 +165,7 @@ export const course9: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 0,
               question: "There are ___ people in the street.",
               options: ["much", "a lot of", "any", "little"],
               correctAnswer: 1,
@@ -151,10 +173,11 @@ export const course9: LessonContent = {
             },
             {
               id: 10,
-              question: "I refused without ___ difficulty.",
-              options: ["some", "any", "no", "many"],
+              reviewSection: 0,
+              question: "Au pique-nique, tu voudrais du jus. La carafe est opaque et tu ignores si elle est vide. Quelle question poses-tu ?",
+              options: ["Would you like some bread?", "Is there any juice left?", "Any guest can choose a seat.", "Is there any bread left in the basket?"],
               correctAnswer: 1,
-              explanation: "Without implique une négation ➔ ANY (difficulty est indénombrable : pas de many).",
+              explanation: "Is there any juice left? vérifie s’il reste du jus. Would you like some bread? propose du pain à quelqu’un d’autre.",
             },
           ]}
         />

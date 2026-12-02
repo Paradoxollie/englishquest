@@ -1,3 +1,4 @@
+import { courseCount, guidedCourseIds } from "@/lib/courses/data";
 import "server-only";
 
 import { cache } from "react";
@@ -99,7 +100,7 @@ async function fetchAllRows<T>(
   }
 }
 
-/** Correspondance uuid de la table courses ↔ numéro de cours (1 à 50). */
+/** Correspondance uuid de la table courses ↔ numéro de cours (numéros de mission). */
 const getCourseNumberMap = unstable_cache(
   async (): Promise<Array<[string, number]>> => {
     const admin = createSupabaseAdminClient();
@@ -124,7 +125,7 @@ export function courseTitle(courseId: number) {
   return getCourseById(courseId)?.title ?? `Cours ${courseId}`;
 }
 
-/** Les cinquante missions, rangées par chapitre, pour la liste « Donner en devoir ». */
+/** Les missions, rangées par chapitre, pour la liste « Donner en devoir ». */
 export function buildMissionOptionGroups(assignedCourseIds: number[]) {
   const assigned = new Set(assignedCourseIds);
   return chapters.map((chapter) => ({
@@ -331,9 +332,9 @@ function summarizeProgress(rows: ProgressRecord[], numbers: Map<string, number>)
 
 function currentMissionOf(progress: PupilProgress | undefined): { id: number | null; label: string } {
   if (!progress) return { id: null, label: "Pas commencé" };
-  const current = [...progress.inProgress].sort((a, b) => a - b)[0] ?? [...progress.unlocked].sort((a, b) => a - b)[0];
+  const current = [...progress.inProgress].sort((a, b) => guidedCourseIds.indexOf(a) - guidedCourseIds.indexOf(b))[0] ?? [...progress.unlocked].sort((a, b) => guidedCourseIds.indexOf(a) - guidedCourseIds.indexOf(b))[0];
   if (current) return { id: current, label: courseLabel(current) };
-  if (progress.completed.size >= 50) return { id: null, label: "Carte terminée" };
+  if (progress.completed.size >= courseCount) return { id: null, label: "Carte terminée" };
   return { id: null, label: "Pas commencé" };
 }
 

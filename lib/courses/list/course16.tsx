@@ -5,11 +5,24 @@ import { Quiz } from "@/components/courses/quiz";
 export const course16: LessonContent = {
   courseNumber: 16,
   title: "L'Obligation (Must / Have to)",
-  description: "La loi interne vs la loi externe.",
+  description: "Une même règle vue par la personne qui l’énonce et celle qui doit la suivre.",
   icon: "👮",
   difficulty: "Difficile",
-  objective: "Exprimer une obligation, une interdiction ou une absence d’obligation.",
+  objective: "Transmettre une règle en distinguant obligation, interdiction et liberté de choisir.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Must et have to peuvent porter sur la même règle. La négation change leur sens. You don’t have to pay indique une absence d’obligation de payer. Seul le contexte dit que tout est gratuit."}
+          examples={[
+            { english: "You mustn’t take photos in this room.", meaning: "Prendre une photo ici enfreint la règle." },
+            { english: "You don’t have to join the tour.", meaning: "On peut suivre la visite ou la faire seul." },
+          ]}
+        >
+          {"Le musée interdit les photos dans une salle. La visite guidée est facultative. Que peut choisir une famille ?"}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Parler d’une obligation",
       content: (
@@ -96,7 +109,7 @@ export const course16: LessonContent = {
                 <span className="text-amber-400 font-bold">Note Orale :</span> "I have got to go" (ou "I've gotta go") est très courant pour dire "I have to go".
               </p>
               <p className="text-white text-sm">
-                <span className="text-red-500 font-bold">RAPPEL :</span> "You mustn't pay" = Interdit de payer. "You don't have to pay" = Gratuit.
+                <span className="text-red-500 font-bold">RAPPEL :</span> "You mustn't pay" = Interdit de payer. "You don't have to pay" = Le paiement est facultatif.
               </p>
             </div>
           </div>
@@ -111,13 +124,15 @@ export const course16: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "It's a secret. You ___ tell anyone.",
-              options: ["mustn't", "don't have to", "haven't to", "must not to"],
+              reviewSection: 0,
+              question: "Quelle observation explique « You mustn’t take photos in this room. » ?",
+              options: ["Prendre une photo ici enfreint la règle.", "On peut suivre la visite ou la faire seul.", "Le panneau dit combien coûte la visite.", "La règle dispense le visiteur d’apporter un appareil photo."],
               correctAnswer: 0,
-              explanation: "Interdiction formelle (Secret). ➔ MUSTN'T.",
+              explanation: "Must et have to peuvent porter sur la même règle. La négation change leur sens. You don’t have to pay indique une absence d’obligation de payer. Seul le contexte dit que tout est gratuit.",
             },
             {
               id: 2,
+              reviewSection: 3,
               question: "Il bâille après sa nuit de travail. Complète « He ___ be tired » avec le modal qui exprime une forte déduction.",
               options: ["might", "must", "shouldn’t", "can’t"],
               correctAnswer: 1,
@@ -125,20 +140,23 @@ export const course16: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 4,
               question: "You ___ come if you don't want to. It's optional.",
               options: ["mustn't", "don't have to", "haven't to", "must not"],
               correctAnswer: 1,
-              explanation: "Absence d'obligation (C'est ton choix). ➔ DON'T HAVE TO (ou Needn't).",
+              explanation: "Don’t have to laisse le choix. Mustn’t exprimerait une interdiction.",
             },
             {
               id: 4,
+              reviewSection: 3,
               question: "She is running a marathon? But her leg is broken! It ___ be true.",
               options: ["mustn't", "can't", "doesn't have to", "shouldn't"],
               correctAnswer: 1,
-              explanation: "DÉDUCTION NÉGATIVE (Impossible). On n'utilise jamais Mustn't pour dire 'C'est impossible'. On utilise CAN'T.",
+              explanation: "Pour présenter ici une déduction négative à partir des indices, emploie can’t.",
             },
             {
               id: 5,
+              reviewSection: 2,
               question: "Yesterday, I ___ work late.",
               options: ["must", "had to", "have to", "musted"],
               correctAnswer: 1,
@@ -146,13 +164,15 @@ export const course16: LessonContent = {
             },
             {
               id: 6,
-              question: "Entrance is free. You ___ pay.",
-              options: ["mustn't", "needn't", "cannot", "won't"],
+              reviewSection: 0,
+              question: "La visite guidée est facultative. Que peut dire l’accueil ?",
+              options: ["You mustn’t join the tour.", "You don’t have to join the tour.", "You must join the tour.", "You can join the tour only if you booked yesterday."],
               correctAnswer: 1,
-              explanation: "Absence de nécessité. NEEDN'T est un synonyme chic de 'Don't have to'.",
+              explanation: "Don’t have to laisse le choix. Mustn’t interdit et must oblige.",
             },
             {
               id: 7,
+              reviewSection: 1,
               question: "Sur un panneau, choisis le modal qui exprime une obligation. Passengers ___ wear seat belts.",
               options: ["might", "must", "may", "could"],
               correctAnswer: 1,
@@ -160,6 +180,7 @@ export const course16: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 2,
               question: "Tu anticipes ce que ton nouvel horaire va t’imposer. Tomorrow I ___ get up early.",
               options: ["must to", "will must", "will have to", "had to"],
               correctAnswer: 2,
@@ -167,6 +188,7 @@ export const course16: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 1,
               question: "She ___ wear a uniform at work.",
               options: ["musts", "has to", "have to", "must to"],
               correctAnswer: 1,
@@ -174,10 +196,11 @@ export const course16: LessonContent = {
             },
             {
               id: 10,
-              question: "Que signifie « You don’t have to come tomorrow » ?",
-              options: ["Ta présence est interdite.", "Ta présence est facultative.", "Ta présence est obligatoire."],
+              reviewSection: 0,
+              question: "Une famille veut visiter le musée seule. La visite avec un guide est proposée au même prix et reste facultative. Que lui réponds-tu ?",
+              options: ["You mustn’t take photos in this room.", "You don’t have to join the tour.", "You must join the tour before noon."],
               correctAnswer: 1,
-              explanation: "Don’t have to laisse le choix. Mustn’t exprimerait une interdiction.",
+              explanation: "You don’t have to join the tour laisse le choix. Must join rendrait le guide obligatoire et mustn’t exprimerait une interdiction.",
             },
           ]}
         />

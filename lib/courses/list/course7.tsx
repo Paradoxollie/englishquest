@@ -8,8 +8,21 @@ export const course7: LessonContent = {
   description: "Adjectifs Possessifs, Cas Génitif et Pronoms Possessifs.",
   icon: "🎓",
   difficulty: "Moyen",
-  objective: "Comprendre la logique et le contexte de la possession.",
+  objective: "Identifier qui agit, qui reçoit l’action et à qui appartient un objet.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Après knows ou calls, cherche le complément. Devant un nom on utilise my, her ou their. Si le nom est déjà compris, mine, hers ou theirs peuvent suffire."}
+          examples={[
+            { english: "She knows me. I know her.", meaning: "She et I font l’action. Me et her désignent les personnes connues." },
+            { english: "This is her bag. The blue one is hers.", meaning: "Her accompagne bag. Hers remplace le groupe « son sac »." },
+          ]}
+        >
+          {"Sam et Nina cherchent un sac. Distingue la personne qui agit de celle qui reçoit l’action, puis le sac de sa propriétaire."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "À qui appartient l’objet ?",
       content: (
@@ -133,13 +146,15 @@ export const course7: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "I have a brother. ___ name is Paul.",
-              options: ["His", "Her", "He", "Him"],
+              reviewSection: 0,
+              question: "Quelle observation explique « She knows me. I know her. » ?",
+              options: ["She et I font l’action. Me et her désignent les personnes connues.", "Her accompagne bag. Hers remplace le groupe « son sac ».", "La personne décrit la couleur des yeux de Sam.", "Me et her remplacent les objets que les deux personnes possèdent."],
               correctAnswer: 0,
-              explanation: "Le possesseur est 'Brother' (Homme) ➔ HIS.",
+              explanation: "Après knows ou calls, cherche le complément. Devant un nom on utilise my, her ou their. Si le nom est déjà compris, mine, hers ou theirs peuvent suffire.",
             },
             {
               id: 2,
+              reviewSection: 1,
               question: "This is my sister. ___ car is red.",
               options: ["His", "Her", "She", "Hers"],
               correctAnswer: 1,
@@ -147,13 +162,15 @@ export const course7: LessonContent = {
             },
             {
               id: 3,
-              question: "This is the office of the boss.",
-              options: ["It's the boss's office", "It's the office's boss", "It's the boss office", "It's the office boss"],
+              reviewSection: 0,
+              question: "Nina porte un sac. Ton camarade demande « Which bag belongs to Nina? ». Réponds sans répéter bag.",
+              options: ["The red one is hers.", "She knows the owner.", "That’s her sister.", "The red one belongs to me."],
               correctAnswer: 0,
-              explanation: "Structure Génitif : Boss + 's + Office.",
+              explanation: "Hers remplace her bag et permet de désigner son sac rouge.",
             },
             {
               id: 4,
+              reviewSection: 3,
               question: "___ shoes are these?",
               options: ["Who", "Who's", "Whose", "Whom"],
               correctAnswer: 2,
@@ -161,6 +178,7 @@ export const course7: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 4,
               question: "It is my sandwich. It is ___.",
               options: ["mine", "my", "me", "mines"],
               correctAnswer: 0,
@@ -168,6 +186,7 @@ export const course7: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 4,
               question: "These keys are not yours. They are ___.",
               options: ["our", "ours", "us", "we"],
               correctAnswer: 1,
@@ -175,6 +194,7 @@ export const course7: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 2,
               question: "Le fabricant parle du robot qu’il a construit. « The robot can move ___ arms. » Choisis le possessif de it.",
               options: ["It’s", "Its", "It", "Its’"],
               correctAnswer: 1,
@@ -182,13 +202,15 @@ export const course7: LessonContent = {
             },
             {
               id: 8,
-              question: "The children are playing with ___ toys.",
-              options: ["theirs", "their", "they", "there"],
+              reviewSection: 0,
+              question: "Léa te connaît. Comment décrire cette relation en commençant par She ?",
+              options: ["I know her.", "She knows me.", "She knows mine.", "She knows my name."],
               correctAnswer: 1,
-              explanation: "Adjectif devant 'toys' ➔ THEIR.",
+              explanation: "She représente Léa, sujet de knows. Me est la personne connue.",
             },
             {
               id: 9,
+              reviewSection: 4,
               question: "Is this pen ___?",
               options: ["your", "you", "yours", "you's"],
               correctAnswer: 2,
@@ -196,10 +218,11 @@ export const course7: LessonContent = {
             },
             {
               id: 10,
-              question: "___ time to go.",
-              options: ["Its", "It's", "His", "Her"],
+              reviewSection: 0,
+              question: "Tu rends un sac à Nina, puis tu précises que le bleu lui appartient aussi. Quelle phrase transmet les deux informations ?",
+              options: ["She knows me. I know her.", "This is her bag. The blue one is hers.", "They own two bags.", "This is my bag. The blue one is mine."],
               correctAnswer: 1,
-              explanation: "Contraction de 'It is' ➔ IT'S.",
+              explanation: "Her bag désigne un sac de Nina. Dans the blue one is hers, hers reprend l’idée de possession sans répéter her bag.",
             },
           ]}
         />

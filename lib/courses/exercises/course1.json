@@ -7,7 +7,8 @@
       "question": "Comment dire « Elle a soif » ?",
       "options": ["She has thirsty", "She is thirsty", "She have thirsty", "She are thirsty"],
       "correctAnswer": 1,
-      "explanation": "Avoir soif est un état : on utilise be. Avec she, be devient is."
+      "explanation": "Avoir soif est un état : on utilise be. Avec she, be devient is.",
+      "reviewSection": 1
     },
     {
       "id": "x2",
@@ -15,7 +16,8 @@
       "question": "Complète : I ___ got two brothers.",
       "options": ["have", "has", "am", "is"],
       "correctAnswer": 0,
-      "explanation": "Avec I, on dit have got. Has got est réservé à he, she et it."
+      "explanation": "Avec I, on dit have got. Has got est réservé à he, she et it.",
+      "reviewSection": 0
     },
     {
       "id": "x3",
@@ -23,7 +25,8 @@
       "question": "Quelle phrase est correcte ?",
       "options": ["My parents is at home.", "My parents are at home.", "My parents am at home.", "My parents has at home."],
       "correctAnswer": 1,
-      "explanation": "My parents = they, donc are."
+      "explanation": "My parents = they, donc are.",
+      "reviewSection": 2
     },
     {
       "id": "x4",
@@ -31,7 +34,8 @@
       "question": "Comment dire « Tu as peur » ?",
       "options": ["You have afraid", "You are afraid", "You have fear of", "You is afraid"],
       "correctAnswer": 1,
-      "explanation": "Avoir peur se dit be afraid : c'est un état, comme avoir faim ou avoir froid."
+      "explanation": "Avoir peur se dit be afraid : c'est un état, comme avoir faim ou avoir froid.",
+      "reviewSection": 4
     },
     {
       "id": "x5",
@@ -39,7 +43,8 @@
       "question": "Complète : Tom ___ got a bike.",
       "options": ["have", "has", "is", "are"],
       "correctAnswer": 1,
-      "explanation": "Tom = he. À la 3e personne du singulier, have devient has."
+      "explanation": "Tom = he. À la 3e personne du singulier, have devient has.",
+      "reviewSection": 3
     },
     {
       "id": "x6",
@@ -47,21 +52,24 @@
       "question": "Quelle phrase parle de possession ?",
       "options": ["I am tired.", "She is twelve.", "We have got a dog.", "They are cold."],
       "correctAnswer": 2,
-      "explanation": "Avoir un chien est une possession : have got. Les trois autres phrases décrivent un état ou l'âge, avec be."
+      "explanation": "Avoir un chien est une possession : have got. Les trois autres phrases décrivent un état ou l'âge, avec be.",
+      "reviewSection": 3
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "My brother ___ fourteen years old.",
       "answers": ["is", "'s"],
-      "explanation": "L'âge se dit avec be. My brother = he, donc is."
+      "explanation": "L'âge se dit avec be. My brother = he, donc is.",
+      "reviewSection": 4
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "We ___ hungry. Let's eat!",
       "answers": ["are", "'re"],
-      "explanation": "Avoir faim = be hungry. Avec we, be devient are."
+      "explanation": "Avoir faim = be hungry. Avec we, be devient are.",
+      "reviewSection": 4
     },
     {
       "id": "x9",
@@ -69,35 +77,40 @@
       "prompt": "She ___ blue eyes. (have ou have got)",
       "answers": ["has got", "has", "'s got"],
       "previousAnswers": [["has", "'s"]],
-      "explanation": "« She has got blue eyes » et « She has blue eyes » veulent toutes les deux dire « Elle a les yeux bleus ». La forme courte est « She's got blue eyes »."
+      "explanation": "« She has got blue eyes » et « She has blue eyes » veulent toutes les deux dire « Elle a les yeux bleus ». La forme courte est « She's got blue eyes ».",
+      "reviewSection": 1
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "I ___ cold. Close the window, please.",
       "answers": ["am", "'m"],
-      "explanation": "Avoir froid = be cold. Avec I, be devient am."
+      "explanation": "Avoir froid = be cold. Avec I, be devient am.",
+      "reviewSection": 4
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["I am eleven years old."],
       "translation": "J'ai onze ans.",
-      "explanation": "L'âge se dit avec be : I am + âge + years old."
+      "explanation": "L'âge se dit avec be : I am + âge + years old.",
+      "reviewSection": 4
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["She has got a black cat."],
       "translation": "Elle a un chat noir.",
-      "explanation": "Possession avec has got. L'adjectif se place avant le nom : a black cat."
+      "explanation": "Possession avec has got. L'adjectif se place avant le nom : a black cat.",
+      "reviewSection": 3
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["They are very happy today.", "Today they are very happy."],
       "translation": "Ils sont très contents aujourd'hui.",
-      "explanation": "Very précède happy. Today peut ouvrir la phrase ou venir à la fin."
+      "explanation": "Very précède happy. Today peut ouvrir la phrase ou venir à la fin.",
+      "reviewSection": 2
     }
   ]
 }

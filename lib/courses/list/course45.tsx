@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course45: LessonContent = {
     courseNumber: 45,
     title: "Nuances de déduction passée (Must have / Can't have)",
-    objective: "Exprimer des déductions sur un événement passé avec le bon niveau de certitude.",
+    objective: "Tirer une conclusion à partir d’un indice passé et en signaler le degré de certitude.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Must have marque une déduction forte, might have une possibilité et can’t have une incompatibilité avec un fait connu. Le degré de certitude porte sur ce que l’on peut inférer."}
+          examples={[
+            { english: "The car must have been in the car park.", meaning: "Le ticket fournit un indice fort sur le véhicule." },
+            { english: "Mo might have lent the car to someone.", meaning: "Une autre personne pouvait conduire. Son identité reste ouverte." },
+          ]}
+        >
+          {"On retrouve le ticket de stationnement de Mo daté d’hier. Il indique l’immatriculation de sa voiture. Il ne dit pas qui tenait le volant."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Deviner le passé avec précision",
             content: (
@@ -132,76 +145,86 @@ export const course45: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "The lights are off and nobody is answering. They ___ home.",
-                            options: ["must have gone", "can't have gone"],
-                            correctAnswer: 0,
-                            explanation: "Les indices rendent le départ très probable.",
-                        },
-                        {
-                            id: 2,
-                            question: "She ___ driven here. Her car keys are still on the table.",
-                            options: ["must have", "can't have"],
-                            correctAnswer: 1,
-                            explanation: "Les indices contredisent cette hypothèse.",
-                        },
-                        {
-                            id: 3,
-                            question: "He isn't answering. He ___ his phone at home.",
-                            options: ["might have left", "can't have left for sure"],
-                            correctAnswer: 0,
-                            explanation: "C'est une possibilité, pas une certitude.",
-                        },
-                        {
-                            id: 4,
-                            question: "La serrure est intacte. Le témoin conclut que le voleur avait forcément une clé. The thief ___ had a key.",
-                            options: ["might have", "must have", "ought to"],
-                            correctAnswer: 1,
-                            explanation: "Must have exprime la forte déduction que le témoin formule.",
-                        },
-                        {
-                            id: 5,
-                            question: "It ___ been Julia I saw. She is abroad this week.",
-                            options: ["must have", "couldn't have"],
-                            correctAnswer: 1,
-                            explanation: "La situation rend cette hypothèse impossible.",
-                        },
-                        {
-                            id: 6,
-                            question: "Quelle phrase exprime un reproche dans ce contexte ?",
-                            options: ["You should have called. I waited an hour for you.", "Your train should have arrived by now, according to the timetable.", "You might have left your phone at home."],
-                            correctAnswer: 0,
-                            explanation: "Dans la première phrase, la personne reproche à son interlocuteur de ne pas avoir appelé.",
-                        },
-                        {
-                            id: 7,
-                            question: "Police think the suspect ___ the country using a fake passport.",
-                            options: ["can't have left", "may have left"],
-                            correctAnswer: 1,
-                            explanation: "L'enquête n'apporte qu'une hypothèse possible.",
-                        },
-                        {
-                            id: 8,
-                            question: "Seul Mo a fait les courses hier. Son ticket indique du lait et la bouteille est dans le frigo. Mo ___ the milk yesterday.",
-                            options: ["can’t have bought", "must have bought", "might buy tomorrow"],
-                            correctAnswer: 1,
-                            explanation: "Les indices concordent et désignent Mo. Must have bought formule une forte déduction.",
-                        },
-                        {
-                            id: 9,
-                            question: "The train is late, so they ___ arrived yet.",
-                            options: ["must have", "can't have"],
-                            correctAnswer: 1,
-                            explanation: "Les indices rendent l'arrivée déjà accomplie très improbable.",
-                        },
-                        {
-                            id: 10,
-                            question: "Which form means 'possible but not certain'?",
-                            options: ["must have", "might have"],
-                            correctAnswer: 1,
-                            explanation: "Might have exprime une déduction ouverte.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « The car must have been in the car park. » ?",
+                        options: ["Le ticket fournit un indice fort sur le véhicule.", "Une autre personne pouvait conduire. Son identité reste ouverte.", "Le ticket identifie à coup sûr la personne au volant."],
+                        correctAnswer: 0,
+                        explanation: "Must have marque une déduction forte, might have une possibilité et can’t have une incompatibilité avec un fait connu. Le degré de certitude porte sur ce que l’on peut inférer.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 2,
+                        question: "She was with us on the train the whole way and left her only car at home. She ___ driven here.",
+                        options: ["must have", "can't have", "should"],
+                        correctAnswer: 1,
+                        explanation: "La personne a fait tout le trajet en train. Can’t have driven écarte le trajet en voiture à partir de ce fait.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 2,
+                        question: "He isn't answering. He ___ his phone at home.",
+                        options: ["might have left", "can't have left for sure"],
+                        correctAnswer: 0,
+                        explanation: "C'est une possibilité, pas une certitude.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 4,
+                        question: "La serrure est intacte. Le témoin conclut que le voleur avait forcément une clé. The thief ___ had a key.",
+                        options: ["might have", "must have", "ought to"],
+                        correctAnswer: 1,
+                        explanation: "Must have exprime la forte déduction que le témoin formule.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 1,
+                        question: "It ___ been Julia I saw. She is abroad this week.",
+                        options: ["must have", "couldn't have", "may"],
+                        correctAnswer: 1,
+                        explanation: "La situation rend cette hypothèse impossible.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 0,
+                        question: "Le reçu confirme que la voiture était au parking. Qui conduisait reste inconnu. Quelle hypothèse respecte cette limite ?",
+                        options: ["Mo might have lent the car to someone.", "Mo definitely drove it himself.", "No one could have driven that day."],
+                        correctAnswer: 0,
+                        explanation: "Might have lent est compatible avec le ticket sans identifier le conducteur.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 2,
+                        question: "Police think the suspect ___ the country using a fake passport.",
+                        options: ["can't have left", "may have left"],
+                        correctAnswer: 1,
+                        explanation: "L'enquête n'apporte qu'une hypothèse possible.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 0,
+                        question: "Seul Mo a fait les courses hier. Son ticket indique du lait et la bouteille est dans le frigo. Mo ___ the milk yesterday.",
+                        options: ["can’t have bought", "must have bought", "might buy tomorrow"],
+                        correctAnswer: 1,
+                        explanation: "Les indices concordent et désignent Mo. Must have bought formule une forte déduction.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 3,
+                        question: "Les voyageurs sont toujours dans le train à dix kilomètres de la gare. They ___ arrived at the station yet.",
+                        options: ["must have", "can't have"],
+                        correctAnswer: 1,
+                        explanation: "Les indices rendent l'arrivée déjà accomplie très improbable.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Le ticket d’hier indique l’immatriculation de la voiture de Mo. Personne n’a vu le conducteur. Quelle hypothèse sur son identité peux-tu encore envisager ?",
+                        options: ["The car must have been in the car park.", "Mo might have lent the car to someone.", "Mo is going to sell the car."],
+                        correctAnswer: 1,
+                        explanation: "Mo might have lent the car to someone présente un prêt comme possible. La présence de la voiture ne permet pas de confirmer que Mo conduisait.",
+                      },
                     ]}
                 />
             )

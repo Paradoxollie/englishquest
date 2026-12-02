@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course24: LessonContent = {
     courseNumber: 24,
     title: "Present Perfect Continuous : L'Action",
-    objective: "Mettre l'accent sur l'activité elle-même.",
+    objective: "Présenter soit une activité en cours, soit ce qu’elle a permis d’obtenir.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Une quantité peut figurer au continu dans I’ve been running five kilometres a day. Ce qui compte est la répétition de l’activité. Au simple, I’ve run five kilometres présente un total."}
+          examples={[
+            { english: "We’ve painted three signs.", meaning: "Le bilan porte sur les panneaux terminés." },
+            { english: "Kim’s been painting signs all morning.", meaning: "La deuxième phrase s’intéresse à l’activité et peut expliquer les traces de peinture." },
+          ]}
+        >
+          {"À l’atelier, nous avons peint trois panneaux terminés. Kim rentre avec les mains bleues après avoir peint toute la matinée."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "1. La Formation",
             content: (
@@ -59,76 +72,86 @@ export const course24: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "Ton ami est essoufflé. Tu lui demandes quelle activité l’occupait. ___ you ___?",
-                            options: ["Have / been running", "Has / running", "Are / been running"],
-                            correctAnswer: 0,
-                            explanation: "Le present perfect continu demande la cause de son essoufflement.",
-                        },
-                        {
-                            id: 2,
-                            question: "Look! Someone ___ that window.",
-                            options: ["has broken", "has been breaking"],
-                            correctAnswer: 0,
-                            explanation: "La fenêtre est cassée (Résultat final visible, pas l'action en cours) = Simple.",
-                        },
-                        {
-                            id: 3,
-                            question: "I ___ my keys. I can't find them.",
-                            options: ["have been losing", "have lost"],
-                            correctAnswer: 1,
-                            explanation: "Perdre n'est pas une activité qu'on fait 'pendant' une durée. C'est un résultat = Simple.",
-                        },
-                        {
-                            id: 4,
-                            question: "Insiste sur l’activité qui explique ta fatigue. I ___ all afternoon.",
-                            options: ["have been working", "have been work", "am been working"],
-                            correctAnswer: 0,
-                            explanation: "Have been + -ing rend compte de l’activité.",
-                        },
-                        {
-                            id: 5,
-                            question: "Le compteur affiche dix messages envoyés. Quel résultat annonces-tu ?",
-                            options: ["I’ve written ten emails.", "I’ve been writing an email.", "I’ll write ten emails."],
-                            correctAnswer: 0,
-                            explanation: "Le premier énoncé annonce le total effectivement atteint.",
-                        },
-                        {
-                            id: 6,
-                            question: "Tes vêtements sont terreux. Choisis la forme continue correcte. I ___ in the garden.",
-                            options: ["have been working", "have working", "have been worked"],
-                            correctAnswer: 0,
-                            explanation: "Le sol sur les vêtements est un indice de l’activité récente.",
-                        },
-                        {
-                            id: 7,
-                            question: "Where is the book? I ___ it yet.",
-                            options: ["haven't been finishing", "haven't finished"],
-                            correctAnswer: 1,
-                            explanation: "Négation d'accomplissement (fini ou pas) = Simple.",
-                        },
-                        {
-                            id: 8,
-                            question: "He ___ emails for two hours.",
-                            options: ["has been writing", "has written"],
-                            correctAnswer: 0,
-                            explanation: "Pas de quantité mentionnée, juste la durée = Continuous.",
-                        },
-                        {
-                            id: 9,
-                            question: "It is the first time I ___ a car.",
-                            options: ["have been driving", "have driven"],
-                            correctAnswer: 1,
-                            explanation: "Structure 'It is the first time...' = Toujours SIMPLE (C'est un bilan d'expérience).",
-                        },
-                        {
-                            id: 10,
-                            question: "Demande la durée de l’attente avec le present perfect continu. ___ you ___ long?",
-                            options: ["Have / waited", "Have / been waiting"],
-                            correctAnswer: 1,
-                            explanation: "Question classique sur la durée de l'attente = Continuous.",
-                        },
+                      {
+                        id: 1,
+                        reviewSection: 2,
+                        question: "Ton ami est essoufflé. Tu lui demandes quelle activité l’occupait. ___ you ___?",
+                        options: ["Have / been running", "Has / running", "Are / been running"],
+                        correctAnswer: 0,
+                        explanation: "Le present perfect continu demande la cause de son essoufflement.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 1,
+                        question: "La fenêtre est en morceaux. Fais le bilan du dommage. Someone ___ that window.",
+                        options: ["has broken", "has been breaking"],
+                        correctAnswer: 0,
+                        explanation: "La fenêtre est cassée (Résultat final visible, pas l'action en cours) = Simple.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 0,
+                        question: "Fais le bilan actuel de cette perte. I ___ my keys and cannot open the door.",
+                        options: ["have been losing", "have lost"],
+                        correctAnswer: 1,
+                        explanation: "Perdre n'est pas une activité qu'on fait 'pendant' une durée. C'est un résultat = Simple.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « We’ve painted three signs. » ?",
+                        options: ["Le bilan porte sur les panneaux terminés.", "La deuxième phrase s’intéresse à l’activité et peut expliquer les traces de peinture.", "Le nombre de panneaux encore à peindre est connu."],
+                        correctAnswer: 0,
+                        explanation: "Une quantité peut figurer au continu dans I’ve been running five kilometres a day. Ce qui compte est la répétition de l’activité. Au simple, I’ve run five kilometres présente un total.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 3,
+                        question: "« I’ve been running five kilometres every morning. » Quel aspect est mis en avant ?",
+                        options: ["Une activité répétée, même avec une distance chiffrée.", "Un seul total définitif pour toute la période.", "Un projet encore jamais commencé."],
+                        correctAnswer: 0,
+                        explanation: "Every morning répartit la distance sur plusieurs occasions. Une quantité peut accompagner le continu.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 2,
+                        question: "Tes vêtements sont terreux. Choisis la forme continue correcte. I ___ in the garden.",
+                        options: ["have been working", "have working", "have been worked"],
+                        correctAnswer: 0,
+                        explanation: "Le sol sur les vêtements est un indice de l’activité récente.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 0,
+                        question: "Where is the book? I ___ it yet.",
+                        options: ["haven't been finishing", "haven't finished", "didn’t finish"],
+                        correctAnswer: 1,
+                        explanation: "Négation d'accomplissement (fini ou pas) = Simple.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 0,
+                        question: "Tu as les mains couvertes d’encre après avoir écrit toute la matinée. Quelle phrase explique ces traces par l’activité ?",
+                        options: ["I’ve been writing letters.", "I’m about to buy a pen.", "I wrote one letter last summer."],
+                        correctAnswer: 0,
+                        explanation: "Le continu met au premier plan l’activité récente qui explique les traces.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 0,
+                        question: "It is the first time I ___ a car.",
+                        options: ["have been driving", "have driven"],
+                        correctAnswer: 1,
+                        explanation: "La formule It is the first time présente ici le bilan d’une première expérience. Have driven convient.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Kim rentre les mains bleues. Tu veux expliquer ce qui l’a occupée toute la matinée. Le nombre de panneaux terminés est inconnu. Que dis-tu ?",
+                        options: ["We’ve painted three signs.", "Kim’s been painting signs all morning.", "We’ll buy paint tomorrow."],
+                        correctAnswer: 1,
+                        explanation: "Kim’s been painting signs all morning explique les traces par une activité prolongée. We’ve painted three signs annoncerait un nombre de réalisations.",
+                      },
                     ]}
                 />
             )

@@ -1,11 +1,25 @@
+import { LessonExamples } from "@/components/courses/lesson-examples";
 import { LessonContent } from "@/lib/courses/types";
 import { Quiz } from "@/components/courses/quiz";
 
 export const course48: LessonContent = {
     courseNumber: 48,
     title: "Prépositions et Gérondif (Préposition + -ing)",
-    objective: "Maîtriser la règle préposition + -ing, y compris avec les expressions en to qui ne sont pas des infinitifs.",
+    objective: "Distinguer une ancienne habitude, un état familier et une adaptation en cours.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Dans When it comes to organising events, I enjoy planning, la préposition to est suivie de -ing. Compare avec I want to organise an event, où to introduit un infinitif."}
+          examples={[
+            { english: "I’m getting used to starting early.", meaning: "Le changement est en cours. To est une préposition avant starting." },
+            { english: "I used to start late. Now I’m used to starting early.", meaning: "Une ancienne habitude est suivie d’une situation devenue familière." },
+          ]}
+        >
+          {"Jo découvre le travail matinal. Elle s’y habitue peu à peu. Dans son ancien poste, elle commençait tard."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. La règle d'or",
             content: (
@@ -125,76 +139,86 @@ export const course48: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "Thank you for ___ me.",
-                            options: ["helping", "to help"],
-                            correctAnswer: 0,
-                            explanation: "Après la préposition for, on met -ing.",
-                        },
-                        {
-                            id: 2,
-                            question: "She is interested in ___ abroad.",
-                            options: ["to work", "working"],
-                            correctAnswer: 1,
-                            explanation: "In est une préposition : working.",
-                        },
-                        {
-                            id: 3,
-                            question: "I am looking forward to ___ you.",
-                            options: ["seeing", "see"],
-                            correctAnswer: 0,
-                            explanation: "Ici, to est une préposition, pas un infinitif.",
-                        },
-                        {
-                            id: 4,
-                            question: "He left without ___ goodbye.",
-                            options: ["to say", "saying"],
-                            correctAnswer: 1,
-                            explanation: "Without + -ing.",
-                        },
-                        {
-                            id: 5,
-                            question: "They are used to ___ early.",
-                            options: ["getting up", "get up"],
-                            correctAnswer: 0,
-                            explanation: "Be used to = être habitué à, donc to + -ing.",
-                        },
-                        {
-                            id: 6,
-                            question: "Choose the sentence about a past habit.",
-                            options: ["I used to play tennis.", "I am used to playing tennis."],
-                            correctAnswer: 0,
-                            explanation: "Used to + base verbale exprime une ancienne habitude.",
-                        },
-                        {
-                            id: 7,
-                            question: "She insisted on ___ the bill herself.",
-                            options: ["pay", "paying"],
-                            correctAnswer: 1,
-                            explanation: "On est une préposition : paying.",
-                        },
-                        {
-                            id: 8,
-                            question: "Before ___, lock the door.",
-                            options: ["leaving", "leave"],
-                            correctAnswer: 0,
-                            explanation: "Before + -ing.",
-                        },
-                        {
-                            id: 9,
-                            question: "He objected to ___ more money.",
-                            options: ["pay", "paying"],
-                            correctAnswer: 1,
-                            explanation: "Object to + -ing.",
-                        },
-                        {
-                            id: 10,
-                            question: "Tu réponds à une invitation. Quelle formule termine naturellement ton message ?",
-                            options: ["I’m looking forward to seeing you.", "I’m looking forward to see you.", "I looking forward seeing you."],
-                            correctAnswer: 0,
-                            explanation: "Le to de look forward to est une préposition. Seeing peut donc le suivre.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « I’m getting used to starting early. » ?",
+                        options: ["Le changement est en cours. To est une préposition avant starting.", "Une ancienne habitude est suivie d’une situation devenue familière.", "Jo promet de revenir à son ancien horaire."],
+                        correctAnswer: 0,
+                        explanation: "Dans When it comes to organising events, I enjoy planning, la préposition to est suivie de -ing. Compare avec I want to organise an event, où to introduit un infinitif.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 3,
+                        question: "She is interested in ___ abroad.",
+                        options: ["to work", "working", "worked"],
+                        correctAnswer: 1,
+                        explanation: "In est une préposition : working.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 3,
+                        question: "I am looking forward to ___ you.",
+                        options: ["seeing", "see", "saw"],
+                        correctAnswer: 0,
+                        explanation: "Ici, to est une préposition, pas un infinitif.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 1,
+                        question: "He left without ___ goodbye.",
+                        options: ["to say", "saying", "said"],
+                        correctAnswer: 1,
+                        explanation: "Without + -ing.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 4,
+                        question: "They are used to ___ early.",
+                        options: ["getting up", "get up", "got up"],
+                        correctAnswer: 0,
+                        explanation: "Be used to = être habitué à, donc to + -ing.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 0,
+                        question: "« I’m getting used to starting early » présente…",
+                        options: ["Une adaptation en cours.", "Une ancienne habitude abandonnée.", "Un souhait au sujet du lendemain."],
+                        correctAnswer: 0,
+                        explanation: "Getting used to met en avant l’évolution. Starting nomme l’activité.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 3,
+                        question: "She insisted on ___ the bill herself.",
+                        options: ["pay", "paying", "paid"],
+                        correctAnswer: 1,
+                        explanation: "On est une préposition : paying.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 2,
+                        question: "Before ___, lock the door.",
+                        options: ["leaving", "leave"],
+                        correctAnswer: 0,
+                        explanation: "Before + -ing.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 3,
+                        question: "He objected to ___ more money.",
+                        options: ["pay", "paying", "paid"],
+                        correctAnswer: 1,
+                        explanation: "Object to + -ing.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Dans ton ancien poste, tu commençais tard. Aujourd’hui les horaires matinaux te sont devenus familiers. Quelle réponse raconte ces deux étapes ?",
+                        options: ["I used to start late. Now I’m used to starting early.", "I’m getting used to starting early.", "I’d like to start later tomorrow."],
+                        correctAnswer: 0,
+                        explanation: "I used to start late décrit l’ancienne habitude. Now I’m used to starting early présente les horaires matinaux comme familiers aujourd’hui.",
+                      },
                     ]}
                 />
             )

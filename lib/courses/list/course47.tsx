@@ -1,11 +1,25 @@
+import { LessonExamples } from "@/components/courses/lesson-examples";
 import { LessonContent } from "@/lib/courses/types";
 import { Quiz } from "@/components/courses/quiz";
 
 export const course47: LessonContent = {
     courseNumber: 47,
     title: "Connecteurs logiques avancés (Although, Despite...)",
-    objective: "Relier deux idées opposées avec la bonne structure grammaticale et le bon niveau de contraste.",
+    objective: "Reconnaître une objection puis maintenir ou adapter une proposition.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Dans la construction de base, observe ce qui suit le connecteur. On rencontre aussi des propositions réduites comme Although tired, she carried on. Though en fin de phrase est courant à l’oral."}
+          examples={[
+            { english: "Although the project was expensive, the council approved it. Despite the cost, it was approved.", meaning: "Although introduit ici une proposition complète. Despite est suivi d’un groupe nominal." },
+            { english: "One group values speed, whereas the other values comfort. The plan was costly. However, it was approved.", meaning: "Whereas oppose deux points de vue. However rattache une seconde phrase à la précédente." },
+          ]}
+        >
+          {"Le projet coûte cher. Le conseil l’accepte. Deux groupes, eux, n’ont pas la même priorité. Choisis quel type de contraste présenter."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Dire l'opposition sans casser la phrase",
             content: (
@@ -135,82 +149,86 @@ export const course47: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "___ it was raining, we went out.",
-                            options: ["Despite", "Although"],
-                            correctAnswer: 1,
-                            explanation: "Après although, on peut mettre une clause complète : it was raining.",
-                        },
-                        {
-                            id: 2,
-                            question: "___ the rain, we went out.",
-                            options: ["Although", "Despite"],
-                            correctAnswer: 1,
-                            explanation: "Après despite, on met un nom ou groupe nominal : the rain.",
-                        },
-                        {
-                            id: 3,
-                            question: "In spite of ___ tired, she finished the task.",
-                            options: ["being", "was"],
-                            correctAnswer: 0,
-                            explanation: "Après in spite of, on utilise ici le -ing.",
-                        },
-                        {
-                            id: 4,
-                            question: "Choose the correct sentence.",
-                            options: [
-                                "Despite he had no money, he travelled a lot.",
-                                "Although he had no money, he travelled a lot.",
-                            ],
-                            correctAnswer: 1,
-                            explanation: "Despite ne peut pas être suivi directement d'une clause complète.",
-                        },
-                        {
-                            id: 5,
-                            question: "___ having very little time, they finished on schedule.",
-                            options: ["Although", "Despite"],
-                            correctAnswer: 1,
-                            explanation: "Having very little time est une forme en -ing.",
-                        },
-                        {
-                            id: 6,
-                            question: "« Even though the path was flooded, we got home. » Quel effet produit even though ?",
-                            options: ["Le retour est surprenant vu l’état du chemin.", "Le chemin inondé explique la rapidité du retour.", "La phrase donne une condition pour rentrer demain."],
-                            correctAnswer: 0,
-                            explanation: "Even though souligne le contraste entre la difficulté et le résultat.",
-                        },
-                        {
-                            id: 7,
-                            question: "___ the fact that he apologized, she stayed upset.",
-                            options: ["Despite", "Although"],
-                            correctAnswer: 0,
-                            explanation: "Despite the fact that permet d'introduire une clause.",
-                        },
-                        {
-                            id: 8,
-                            question: "Nice idea. A bit risky, ___.",
-                            options: ["despite", "though"],
-                            correctAnswer: 1,
-                            explanation: "Though peut se placer en fin de phrase dans un style courant.",
-                        },
-                        {
-                            id: 9,
-                            question: "Which pair is correct and has the same meaning?",
-                            options: [
-                                "Although she was ill / Despite being ill",
-                                "Although being ill / Despite she was ill"
-                            ],
-                            correctAnswer: 0,
-                            explanation: "La première paire respecte les deux structures correctes.",
-                        },
-                        {
-                            id: 10,
-                            question: "Transforme « Although she was tired, she finished » en gardant le même sens.",
-                            options: ["Despite being tired, she finished.", "Despite she was tired, she finished.", "Because she was tired, she finished."],
-                            correctAnswer: 0,
-                            explanation: "Despite introduit ici le groupe being tired.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « Although the project was expensive, the council approved it. Despite the cost, it was approved. » ?",
+                        options: ["Whereas oppose deux points de vue. However rattache une seconde phrase à la précédente.", "Although introduit ici une proposition complète. Despite est suivi d’un groupe nominal.", "Le projet a été rejeté à cause du prix."],
+                        correctAnswer: 1,
+                        explanation: "Dans la construction de base, observe ce qui suit le connecteur. On rencontre aussi des propositions réduites comme Although tired, she carried on. Though en fin de phrase est courant à l’oral.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 1,
+                        question: "___ the rain, we went out.",
+                        options: ["Although", "Despite", "Even though"],
+                        correctAnswer: 1,
+                        explanation: "Après despite, on met un nom ou groupe nominal : the rain.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 2,
+                        question: "In spite of ___ tired, she finished the task.",
+                        options: ["being", "was", "were"],
+                        correctAnswer: 0,
+                        explanation: "Après in spite of, on utilise ici le -ing.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 4,
+                        question: "Choose the correct sentence.",
+                        options: ["Despite he had no money, he travelled a lot.", "Although he had no money, he travelled a lot."],
+                        correctAnswer: 1,
+                        explanation: "Despite ne peut pas être suivi directement d'une clause complète.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 2,
+                        question: "Complète avant le groupe nominal. ___ the lack of time, we finished the job.",
+                        options: ["Although", "Despite", "Even though"],
+                        correctAnswer: 1,
+                        explanation: "The lack of time est un groupe nominal. Despite convient dans cette construction.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 3,
+                        question: "« Even though the path was flooded, we got home. » Quel effet produit even though ?",
+                        options: ["Le retour est surprenant vu l’état du chemin.", "Le chemin inondé explique la rapidité du retour.", "La phrase donne une condition pour rentrer demain."],
+                        correctAnswer: 0,
+                        explanation: "Even though souligne le contraste entre la difficulté et le résultat.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 3,
+                        question: "___ the fact that he apologized, she stayed upset.",
+                        options: ["Despite", "Although", "Even though"],
+                        correctAnswer: 0,
+                        explanation: "Despite the fact that permet d'introduire une clause.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 3,
+                        question: "Nice idea. A bit risky, ___.",
+                        options: ["despite", "though", "in spite"],
+                        correctAnswer: 1,
+                        explanation: "Though peut se placer en fin de phrase dans un style courant.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 0,
+                        question: "Deux équipes n’ont pas la même priorité. Quelle phrase compare explicitement leurs points de vue ?",
+                        options: ["One team values speed, whereas the other values comfort.", "Both teams value speed and comfort equally.", "The teams met when the doors opened."],
+                        correctAnswer: 0,
+                        explanation: "Whereas oppose ici deux propositions, chacune avec son sujet et son verbe.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Rédige deux observations pour un compte rendu. La première compare ce que privilégient deux groupes. La seconde indique que le projet a été adopté malgré son prix. Quel passage transmet les deux ?",
+                        options: ["One group values speed, whereas the other values comfort. The plan was costly. However, it was approved.", "Although the project was expensive, the council approved it. Despite the cost, it was approved.", "Both groups prefer speed."],
+                        correctAnswer: 0,
+                        explanation: "Whereas oppose vitesse et confort, les priorités des groupes. However introduit ensuite la décision surprenante compte tenu du prix. La réponse portant seulement sur le coût omet les groupes.",
+                      },
                     ]}
                 />
             )

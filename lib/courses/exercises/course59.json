@@ -1,0 +1,115 @@
+{
+  "course": 59,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « We had enough money to start. » ?",
+      "options": ["Le groupe avait suffisamment d’argent pour démarrer.", "Le groupe disposait de tout le financement pour l’année.", "Il a fallu trouver de l’argent avant de pouvoir commencer."],
+      "correctAnswer": 0,
+      "explanation": "Enough … to start établit que le budget initial suffisait. Le financement ultérieur reste ouvert.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « Hardly anyone knew where to meet. » ?",
+      "options": ["La plupart connaissaient le lieu mais le trouvaient peu pratique.", "La difficulté initiale concerne l’information sur le lieu.", "Les participants savaient où aller mais ignoraient l’horaire."],
+      "correctAnswer": 1,
+      "explanation": "Hardly anyone signifie presque personne. Where to meet identifie la difficulté de localisation.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « What helped people find the meeting point? » ?",
+      "options": ["La relance demande qui avait initialement choisi le lieu.", "La relance suppose que le lieu a été déplacé.", "La relance explore la solution au problème nommé."],
+      "correctAnswer": 2,
+      "explanation": "What helped…? porte sur l’aide reçue pour trouver le lieu. Aucun déménagement n’est présupposé.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Qu’est-ce qui a changé ensuite ?",
+      "options": ["What had changed beforehand?", "What should change next?", "What changed afterwards?"],
+      "correctAnswer": 2,
+      "explanation": "Afterwards demande ce qui a changé ensuite dans le récit.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Pouvez-vous donner un exemple ?",
+      "options": ["Could you give an example?", "Could you make an exception?", "Could you confirm that my example is right?"],
+      "correctAnswer": 0,
+      "explanation": "Give an example invite l’interlocuteur à fournir sa propre illustration.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Le témoin a mentionné le lieu.",
+      "options": ["The witness chose the venue.", "The witness mentioned the venue.", "The witness ruled out that venue."],
+      "correctAnswer": 1,
+      "explanation": "Mentioned indique que le lieu a été évoqué. Le choix et le rejet seraient des affirmations supplémentaires.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "What does Jo mean ___ access? (by / at)",
+      "answers": ["by"],
+      "explanation": "Mean by demande le sens attribué à un terme.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "Could you explain ___ happened next? (what / where)",
+      "answers": ["what"],
+      "explanation": "What demande l’événement ou le changement.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "May I follow ___ on that detail? (up / off)",
+      "answers": ["up"],
+      "explanation": "Follow up on signifie approfondir.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Hardly ___ heard the first notice. Le message dit que presque personne n’a entendu l’annonce.",
+      "answers": ["anyone", "anybody"],
+      "explanation": "Hardly anyone signifie « presque personne ».",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Qu’est-ce qui a changé ensuite ?",
+      "answers": ["What changed afterwards?"],
+      "explanation": "What est le sujet de changed. Afterwards demande la suite des événements.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Pouvez-vous donner un exemple ?",
+      "answers": ["Could you give an example?"],
+      "explanation": "Could you give…? invite poliment la personne à préciser un exemple.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Le témoin a mentionné le lieu.",
+      "answers": ["The witness mentioned the venue."],
+      "explanation": "The venue désigne le lieu de l’événement. Mentioned attribue cette information au témoin.",
+      "reviewSection": 1
+    }
+  ]
+}

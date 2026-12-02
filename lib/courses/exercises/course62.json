@@ -1,0 +1,115 @@
+{
+  "course": 62,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « The organiser says the basic ticket price stayed the same. » ?",
+      "options": ["L’organisatrice parle du tarif de base.", "Le prix total payé par chaque famille est inchangé.", "Les frais de réservation restent inchangés selon le trésorier."],
+      "correctAnswer": 0,
+      "explanation": "The basic ticket price se limite au tarif de base et says identifie l’organisatrice comme source.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « The treasurer reports a rise in booking fees. » ?",
+      "options": ["Le trésorier annonce une hausse du prix de base du billet.", "Le trésorier vise un supplément distinct du tarif de base.", "Le trésorier propose de supprimer les frais de réservation."],
+      "correctAnswer": 1,
+      "explanation": "Reports a rise décrit une augmentation des seuls booking fees.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « Both mention higher transport costs. » ?",
+      "options": ["Les deux sources attribuent la hausse du transport à la même cause.", "Les deux sources annoncent un montant identique pour la hausse.", "Les deux sources convergent sur les frais de transport."],
+      "correctAnswer": 2,
+      "explanation": "Both mention établit un point commun. Ni la cause ni le montant ne sont donnés.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Les deux témoins reconnaissent le retard.",
+      "options": ["Both witnesses caused the delay.", "Both witnesses dispute the delay.", "Both witnesses acknowledge the delay."],
+      "correctAnswer": 2,
+      "explanation": "Acknowledge indique que les deux témoins admettent l’existence du retard.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Le rapport distingue deux tarifs.",
+      "options": ["The report distinguishes two fares.", "The report sets both fares at the same price.", "The report proposes a second fare."],
+      "correctAnswer": 0,
+      "explanation": "Distinguishes sépare deux tarifs dans l’analyse. Le verbe ne fixe aucun prix.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Quelle source mentionne les frais ?",
+      "options": ["Which fees does the source reject?", "Which source mentions the fees?", "Which source introduced the fees?"],
+      "correctAnswer": 1,
+      "explanation": "Mentions attribue une mention à une source. Introduced lui attribuerait la mise en place des frais.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "According ___ both witnesses, the queue grew. (to / of)",
+      "answers": ["to"],
+      "explanation": "According to marque l’attribution.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "Both accounts ___ the delay. (mention, présent simple)",
+      "answers": ["mention"],
+      "explanation": "Both marque un sujet pluriel.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "Neither account ___ an exact date. (give, présent simple)",
+      "answers": ["gives"],
+      "explanation": "Neither report est traité ici comme un groupe singulier.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Demand rose, ___ the price stayed the same. Emploie une conjonction de contraste formée d’un seul mot.",
+      "answers": ["whereas", "while", "but", "yet"],
+      "explanation": "Whereas relie deux propositions en contraste.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Les deux témoins reconnaissent le retard.",
+      "answers": ["Both witnesses acknowledge the delay."],
+      "explanation": "Both witnesses prend acknowledge au pluriel. Le retard est leur point d’accord.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Le rapport distingue deux tarifs.",
+      "answers": ["The report distinguishes two fares."],
+      "explanation": "Distinguishes two fares indique que le rapport traite séparément deux tarifs.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Quelle source mentionne les frais ?",
+      "answers": ["Which source mentions the fees?"],
+      "explanation": "Which source est le sujet de mentions. The fees désigne ici les frais additionnels.",
+      "reviewSection": 1
+    }
+  ]
+}

@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course40: LessonContent = {
     courseNumber: 40,
     title: "Gérondif ou Infinitif (2) : Verbes + TO",
-    objective: "Maîtriser les verbes suivis obligatoirement de l'Infinitif Complet (To + Verbe).",
+    objective: "Présenter une décision et demander à une personne précise d’agir.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"On apprend decide to do, want someone to do et would like someone to do avec leur construction. On rencontre aussi plan to stay et plan on staying."}
+          examples={[
+            { english: "We decided not to use social media.", meaning: "Not to use est l’ordre courant pour nier l’infinitif. To not use est également possible." },
+            { english: "We’d like Sam to turn his phone off.", meaning: "Sam est la personne appelée à agir." },
+          ]}
+        >
+          {"Une équipe décide d’éviter les réseaux pendant le projet. Un adulte souhaite que Sam éteigne son téléphone."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "L’infinitif avec to",
             content: (
@@ -59,76 +72,86 @@ export const course40: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "I want ___ home.",
-                            options: ["to go", "going"],
-                            correctAnswer: 0,
-                            explanation: "WANT + TO (Intention).",
-                        },
-                        {
-                            id: 2,
-                            question: "He promised ___ late.",
-                            options: ["not to be", "not being"],
-                            correctAnswer: 0,
-                            explanation: "PROMISE + TO (Engagement futur).",
-                        },
-                        {
-                            id: 3,
-                            question: "We decided ___ a pizza.",
-                            options: ["ordering", "to order"],
-                            correctAnswer: 1,
-                            explanation: "DECIDE + TO (Décision d'une action future).",
-                        },
-                        {
-                            id: 4,
-                            question: "I want ___ to clean your room.",
-                            options: ["that you", "you"],
-                            correctAnswer: 1,
-                            explanation: "Structure : Want + PERSONNE + To... (Jamais 'Want that').",
-                        },
-                        {
-                            id: 5,
-                            question: "She offered ___ us.",
-                            options: ["to help", "helping"],
-                            correctAnswer: 0,
-                            explanation: "OFFER + TO (Proposition).",
-                        },
-                        {
-                            id: 6,
-                            question: "Tu rappelles une tâche à faire avant de sortir. Don’t forget ___ the door when you leave.",
-                            options: ["locking", "to lock"],
-                            correctAnswer: 1,
-                            explanation: "Forget to lock vise l’action qu’il reste à accomplir.",
-                        },
-                        {
-                            id: 7,
-                            question: "He plans ___ his job.",
-                            options: ["quit", "to quit"],
-                            correctAnswer: 1,
-                            explanation: "PLAN + TO (Projet).",
-                        },
-                        {
-                            id: 8,
-                            question: "She asked him ___ quiet.",
-                            options: ["be", "to be"],
-                            correctAnswer: 1,
-                            explanation: "Ask + Someone + TO + Verb.",
-                        },
-                        {
-                            id: 9,
-                            question: "I hope ___ the exam.",
-                            options: ["passing", "to pass"],
-                            correctAnswer: 1,
-                            explanation: "HOPE + TO (Espoir futur).",
-                        },
-                        {
-                            id: 10,
-                            question: "Choisis la demande qu’un ami peut réellement t’adresser. « Elle m’a demandé d’attendre. »",
-                            options: ["She asked me to wait.", "She asked that me wait.", "She asked me waiting."],
-                            correctAnswer: 0,
-                            explanation: "Ask + personne + to + base verbale exprime la demande.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « We decided not to use social media. » ?",
+                        options: ["Not to use est l’ordre courant pour nier l’infinitif. To not use est également possible.", "Sam est la personne appelée à agir.", "Le sujet envisage de doubler le temps passé en ligne."],
+                        correctAnswer: 0,
+                        explanation: "On apprend decide to do, want someone to do et would like someone to do avec leur construction. On rencontre aussi plan to stay et plan on staying.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 2,
+                        question: "He promised ___ late.",
+                        options: ["not to be", "not being", "not been"],
+                        correctAnswer: 0,
+                        explanation: "PROMISE + TO (Engagement futur).",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 2,
+                        question: "We decided ___ a pizza.",
+                        options: ["ordering", "to order", "ordered"],
+                        correctAnswer: 1,
+                        explanation: "DECIDE + TO (Décision d'une action future).",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 0,
+                        question: "I want ___ to clean your room.",
+                        options: ["that you", "you", "yours"],
+                        correctAnswer: 1,
+                        explanation: "Dans la construction avec une personne à qui on demande d’agir, on peut employer want + personne + to + base.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 2,
+                        question: "She offered ___ us.",
+                        options: ["to help", "helping", "helped"],
+                        correctAnswer: 0,
+                        explanation: "OFFER + TO (Proposition).",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 3,
+                        question: "Quelle demande confie bien à Sam l’action d’apporter le dossier ?",
+                        options: ["Sam would like me to bring the file.", "I’d like Sam to bring the file.", "I’d like to bring Sam the file."],
+                        correctAnswer: 1,
+                        explanation: "Le groupe Sam to bring désigne Sam comme auteur de l’action souhaitée.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 0,
+                        question: "He plans ___ his job.",
+                        options: ["quit", "to quit", "quits"],
+                        correctAnswer: 1,
+                        explanation: "PLAN + TO (Projet).",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 3,
+                        question: "She asked him ___ quiet.",
+                        options: ["be", "to be", "staying"],
+                        correctAnswer: 1,
+                        explanation: "Ask + Someone + TO + Verb.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 1,
+                        question: "I hope ___ the exam.",
+                        options: ["passing", "to pass", "passed"],
+                        correctAnswer: 1,
+                        explanation: "HOPE + TO (Espoir futur).",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Sam consulte son téléphone pendant la répétition. Les organisateurs souhaitent que ce soit lui qui l’éteigne. Comment annoncent-ils leur demande ?",
+                        options: ["We’d like Sam to turn his phone off.", "We decided not to use social media.", "Sam asked to borrow my phone."],
+                        correctAnswer: 0,
+                        explanation: "We’d like Sam to turn his phone off nomme la personne appelée à agir. We decided not to use social media rapporte une décision du groupe.",
+                      },
                     ]}
                 />
             )

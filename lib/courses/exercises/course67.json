@@ -1,0 +1,115 @@
+{
+  "course": 67,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « Twenty minutes of rehearsal plus a ten-minute changeover leaves thirty minutes. » ?",
+      "options": ["Les trente minutes restantes comprennent le changement de salle.", "Quarante minutes restent disponibles une fois le relais pris en compte.", "Après répétition et changement, trente minutes restent disponibles."],
+      "correctAnswer": 2,
+      "explanation": "Twenty plus ten mobilise trente minutes. Les trente minutes restantes viennent après ces deux opérations.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « The radio team needs at least twenty-five uninterrupted minutes. » ?",
+      "options": ["La durée minimale de la prise de son est de vingt-cinq minutes d’un seul tenant.", "Deux prises totalisant vingt-cinq minutes conviennent.", "Vingt-cinq minutes est la durée maximale admise."],
+      "correctAnswer": 0,
+      "explanation": "At least fixe un minimum et uninterrupted exige une seule période continue.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « We can move the rehearsal as long as we keep our stage time. » ?",
+      "options": ["La chorale accepte de réduire la durée en échange d’un nouvel horaire.", "La chorale accepte de déplacer sa séance sous condition.", "La chorale accepte tout déplacement sans condition."],
+      "correctAnswer": 1,
+      "explanation": "As long as introduit la condition. Déplacer la répétition conserve ici sa durée sur scène.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Le changement prend dix minutes.",
+      "options": ["The changeover starts in ten minutes.", "The changeover takes ten minutes.", "The changeover must finish at ten."],
+      "correctAnswer": 1,
+      "explanation": "Takes ten minutes donne une durée. In ten minutes indiquerait un délai avant le départ.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Chaque équipe doit confirmer son horaire.",
+      "options": ["Either team may confirm the other team’s slot.", "Each team has already confirmed its slot.", "Each team must confirm its slot."],
+      "correctAnswer": 2,
+      "explanation": "Each team must… impose à chaque équipe de confirmer son propre horaire.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Pouvons-nous prolonger la séance ?",
+      "options": ["Can we extend the session?", "Can we move the session to a later date?", "Can we add a separate session?"],
+      "correctAnswer": 0,
+      "explanation": "Extend the session demande d’allonger la séance en question.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "Leave at ___ ten minutes for the change. (least / most, minimum)",
+      "answers": ["least"],
+      "explanation": "At least fixe un minimum.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "We agree as long ___ both teams can rehearse. (as / than)",
+      "answers": ["as"],
+      "explanation": "As long as introduit une condition.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "The offer falls short ___ our minimum. (of / to)",
+      "answers": ["of"],
+      "explanation": "Fall short of signifie être inférieur à ce qui est nécessaire.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "The backup slot runs ___ two to three. (from / since)",
+      "answers": ["from"],
+      "explanation": "From… to… donne les bornes du créneau.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Le changement prend dix minutes.",
+      "answers": ["The changeover takes ten minutes."],
+      "explanation": "The changeover est une opération qui prend une durée. Takes s’accorde avec le sujet singulier.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Chaque équipe doit confirmer son horaire.",
+      "answers": ["Each team must confirm its slot."],
+      "explanation": "Each team est singulier. Must confirm exprime l’obligation commune à chaque équipe.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Pouvons-nous prolonger la séance ?",
+      "answers": ["Can we extend the session?"],
+      "explanation": "Can we extend…? demande une prolongation. Session désigne le créneau concerné.",
+      "reviewSection": 1
+    }
+  ]
+}

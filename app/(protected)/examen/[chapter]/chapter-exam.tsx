@@ -118,6 +118,8 @@ export function ChapterExam({
                     <b>{item.question}</b>
                   </div>
                   <span>{item.answer}</span>
+                  <p>{item.explanation}</p>
+                  <Link href={`/cours/${item.course}#lecon`}>Revoir le cours {item.course}</Link>
                 </li>
               ))}
             </ul>
@@ -153,7 +155,7 @@ export function ChapterExam({
       <p className="eq-game-prompt-sub mt-5 text-[1.05rem] text-[var(--fg)]">{question.question}</p>
 
       <div className="eq-game-choices" role="radiogroup" aria-label="Réponses">
-        {question.options.map((option, optionIndex) => (
+        {question.optionOrder.map((optionIndex, displayIndex) => (
           <button
             key={`${question.id}-${optionIndex}`}
             type="button"
@@ -163,8 +165,8 @@ export function ChapterExam({
             onClick={() => setSelected(optionIndex)}
             disabled={pending}
           >
-            <kbd>{String.fromCharCode(65 + optionIndex)}</kbd>
-            <span>{option}</span>
+            <kbd>{String.fromCharCode(65 + displayIndex)}</kbd>
+            <span>{question.options[optionIndex]}</span>
           </button>
         ))}
       </div>

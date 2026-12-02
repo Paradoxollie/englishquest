@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course44: LessonContent = {
     courseNumber: 44,
     title: "Le Passé du Passé (Past Perfect)",
-    objective: "Montrer clairement qu'une action s'est produite avant un autre moment passé.",
+    objective: "Reconstituer l’ordre de deux événements et expliquer ce qui était déjà arrivé.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Choisis d’abord le repère passé, puis l’événement déjà accompli à ce moment. After et before peuvent suffire à rendre l’ordre clair, même avec deux prétérits."}
+          examples={[
+            { english: "When I arrived, they left.", meaning: "Leur départ est raconté à ton arrivée." },
+            { english: "When I arrived, they had left.", meaning: "Leur départ précède ton arrivée. Tu les as manqués." },
+          ]}
+        >
+          {"Tu ouvres la porte à huit heures. Dans un récit, tu croises tes amis qui partent. Dans l’autre, la salle est déjà vide."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "Es-tu arrivé à temps ?",
             content: (
@@ -122,84 +135,103 @@ export const course44: LessonContent = {
                 </div>
             )
         },
+    {
+      title: "Retrouver les deux moments d’un témoignage",
+      content: (
+        <div className="eq-lesson-examples">
+          <p>Écris séparément ce qui s’est produit en premier et le moment depuis lequel le témoin raconte. Garde cette chronologie lorsque tu changes l’ordre des phrases.</p>
+          <p lang="en">18:10 — the guests left. 18:20 — Nina arrived.</p>
+          <p>Nina s’exprime à 19 h. Commence son témoignage par By the time I arrived et fais comprendre si elle a rencontré les invités.</p>
+          <details><summary>Comparer ma réponse</summary><p lang="en">By the time I arrived, the guests had already left.</p><p>Arrived donne le point de repère. Had left situe le départ avant ce repère. Nina les a manqués.</p></details>
+          <details className="mt-3"><summary>Rappel d’un autre cours</summary><p>Reprends le cours 12. Cette fois, les invités mangeaient encore lorsque Nina est entrée. Que dit-elle ?</p><details><summary>Vérifier mon rappel</summary><p>When I arrived, the guests were still eating. Le repas était en cours au moment de son arrivée.</p></details></details>
+        </div>
+      ),
+    },
         {
             title: "Quiz · Remettre deux événements dans l’ordre",
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "Nous sommes entrés pendant la deuxième chanson. When we arrived, the concert ___.",
-                            options: ["had already started", "would start the next day", "has yet to start"],
-                            correctAnswer: 0,
-                            explanation: "Le début du concert précède notre arrivée.",
-                        },
-                        {
-                            id: 2,
-                            question: "She was upset because she ___ her phone.",
-                            options: ["had lost", "lost later"],
-                            correctAnswer: 0,
-                            explanation: "La perte du téléphone est antérieure à l'émotion.",
-                        },
-                        {
-                            id: 3,
-                            question: "By the time I called, he ___.",
-                            options: ["goes to bed", "had gone to bed"],
-                            correctAnswer: 1,
-                            explanation: "L'action plus ancienne prend le past perfect.",
-                        },
-                        {
-                            id: 4,
-                            question: "Choose the best option: After they ___ dinner, they went for a walk.",
-                            options: ["had finished", "finish"],
-                            correctAnswer: 0,
-                            explanation: "L'action de finir le repas est antérieure à la promenade.",
-                        },
-                        {
-                            id: 5,
-                            question: "The shop ___ by the time we got there.",
-                            options: ["closed now", "had closed"],
-                            correctAnswer: 1,
-                            explanation: "La fermeture était déjà accomplie à notre arrivée.",
-                        },
-                        {
-                            id: 6,
-                            question: "I couldn't pay because I ___ my wallet at home.",
-                            options: ["had left", "left after"],
-                            correctAnswer: 0,
-                            explanation: "L'oubli du portefeuille explique la situation passée.",
-                        },
-                        {
-                            id: 7,
-                            question: "Le past perfect sert surtout à montrer ...",
-                            options: ["une habitude présente", "une antériorité dans le passé"],
-                            correctAnswer: 1,
-                            explanation: "C'est le temps de l'action déjà accomplie avant un autre point passé.",
-                        },
-                        {
-                            id: 8,
-                            question: "By 2001, she ___ to five countries in Europe.",
-                            options: ["was being", "had been"],
-                            correctAnswer: 1,
-                            explanation: "On fait le bilan des expériences accumulées jusqu'à un point du passé.",
-                        },
-                        {
-                            id: 9,
-                            question: "Quel récit emploie le past perfect pour situer l’oubli avant l’arrivée à la porte ?",
-                            options: [
-                                "I forgot my keys and I couldn't get in.",
-                                "I couldn't get in because I had forgotten my keys."
-                            ],
-                            correctAnswer: 1,
-                            explanation: "L’explication avec had forgotten indique explicitement l’antériorité. Les deux événements pourraient aussi se raconter au prétérit dans l’ordre.",
-                        },
-                        {
-                            id: 10,
-                            question: "Had she ___ the message before the meeting started?",
-                            options: ["seen", "saw"],
-                            correctAnswer: 0,
-                            explanation: "Question au past perfect : Had + sujet + past participle.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Nous sommes entrés pendant la deuxième chanson. When we arrived, the concert ___.",
+                        options: ["had already started", "would start the next day", "has yet to start"],
+                        correctAnswer: 0,
+                        explanation: "Le début du concert précède notre arrivée.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 1,
+                        question: "« When we got to the station, the train had left. » Qu’est-il arrivé en premier ?",
+                        options: ["The train left.", "We reached the station.", "We boarded that train."],
+                        correctAnswer: 0,
+                        explanation: "Had left situe le départ avant l’arrivée à la gare.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « When I arrived, they left. » ?",
+                        options: ["Leur départ précède ton arrivée. Tu les as manqués.", "Leur départ est raconté à ton arrivée.", "Les convives étaient partis depuis longtemps quand le locuteur les a vus partir."],
+                        correctAnswer: 1,
+                        explanation: "Choisis d’abord le repère passé, puis l’événement déjà accompli à ce moment. After et before peuvent suffire à rendre l’ordre clair, même avec deux prétérits.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 3,
+                        question: "Choose the best option: After they ___ dinner, they went for a walk.",
+                        options: ["had finished", "finish", "are finishing"],
+                        correctAnswer: 0,
+                        explanation: "L'action de finir le repas est antérieure à la promenade.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 3,
+                        question: "The shop ___ by the time we got there.",
+                        options: ["closed now", "had closed"],
+                        correctAnswer: 1,
+                        explanation: "La fermeture était déjà accomplie à notre arrivée.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 0,
+                        question: "Tu as vu les danseurs quitter la salle au moment où tu es entré. Quelle phrase garde cet ordre ?",
+                        options: ["When I arrived, the dancers left.", "When I arrived, the dancers had already left.", "The dancers had left before I arrived."],
+                        correctAnswer: 0,
+                        explanation: "Le prétérit simple enchaîne ici l’arrivée puis le départ. Had already left situerait le départ auparavant.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 4,
+                        question: "Le past perfect sert surtout à montrer ...",
+                        options: ["une habitude présente", "une antériorité dans le passé", "une échéance future"],
+                        correctAnswer: 1,
+                        explanation: "C'est le temps de l'action déjà accomplie avant un autre point passé.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 1,
+                        question: "By 2001, she ___ to five countries in Europe.",
+                        options: ["was being", "had been"],
+                        correctAnswer: 1,
+                        explanation: "On fait le bilan des expériences accumulées jusqu'à un point du passé.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 2,
+                        question: "Quel récit emploie le past perfect pour situer l’oubli avant l’arrivée à la porte ?",
+                        options: ["I forgot my keys and I couldn't get in.", "I couldn't get in because I had forgotten my keys."],
+                        correctAnswer: 1,
+                        explanation: "L’explication avec had forgotten indique explicitement l’antériorité. Les deux événements pourraient aussi se raconter au prétérit dans l’ordre.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Tu es arrivé à huit heures. Tes amis étaient partis dix minutes avant et tu ne les as pas croisés. Quel récit respecte cet ordre ?",
+                        options: ["When I arrived, they had left.", "When I arrived, they left.", "They will leave after lunch tomorrow."],
+                        correctAnswer: 0,
+                        explanation: "When I arrived, they had left situe leur départ avant ton arrivée. When I arrived, they left les ferait partir au moment de ton arrivée.",
+                      },
                     ]}
                 />
             )

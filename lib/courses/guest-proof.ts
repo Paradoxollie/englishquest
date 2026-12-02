@@ -1,3 +1,4 @@
+import { courseCount } from "@/lib/courses/data";
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -24,7 +25,7 @@ export function readGuestScores(items: { name: string; value: string }[], now = 
     const parts = COURSE_NAME.exec(name);
     if (!parts) continue;
     const course = Number(parts[1]);
-    if (course > 50) continue;
+    if (course > courseCount) continue;
     const match = /^(8|9|10)\.([0-9a-z]{1,8})\.([\w-]{43})$/.exec(value);
     if (!match || match[1] !== parts[2] || Number.parseInt(match[2], 36) <= now / 1000) continue;
     const expected = signature(course, `${match[1]}.${match[2]}`);

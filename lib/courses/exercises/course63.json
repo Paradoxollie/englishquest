@@ -1,0 +1,115 @@
+{
+  "course": 63,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « Thanks for helping me carry the box on Thursday. » ?",
+      "options": ["La personne demande à son amie de venir porter le colis jeudi prochain.", "La personne remercie son interlocuteur de l’avoir aidée à porter la boîte jeudi.", "Le message remercie le transporteur d’avoir expédié le colis jeudi."],
+      "correctAnswer": 1,
+      "explanation": "Thanks for helping me carry… remercie pour une aide apportée au transport de la boîte jeudi.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « The parcel arrived two days after the agreed date. » ?",
+      "options": ["Le colis devait arriver deux jours après la commande.", "Le colis est arrivé deux jours avant la date convenue.", "Le courrier relève un écart de deux jours."],
+      "correctAnswer": 2,
+      "explanation": "After the agreed date mesure le retard par rapport à la date convenue.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « I would appreciate a refund of the delivery charge. » ?",
+      "options": ["La demande porte sur les frais de livraison.", "Le client exige le remboursement de tout le contenu.", "Le client indique que les frais ont déjà été remboursés."],
+      "correctAnswer": 0,
+      "explanation": "Would appreciate exprime la demande. The delivery charge en limite le montant aux frais de livraison.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? La commande est arrivée jeudi.",
+      "options": ["The order arrived on Thursday.", "The order was placed on Thursday.", "The order was dispatched on Thursday."],
+      "correctAnswer": 0,
+      "explanation": "Arrived correspond à la réception. Placed correspondrait à la commande et dispatched à l’envoi.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Je demande un remboursement intégral.",
+      "options": ["I confirm receipt of a full refund.", "I request a full refund.", "I request a refund of the delivery charge only."],
+      "correctAnswer": 1,
+      "explanation": "Request formule une demande. Full porte sur la totalité du montant.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Pourriez-vous confirmer la réception ?",
+      "options": ["Could you confirm dispatch?", "Could you send a new receipt for my records?", "Could you confirm receipt?"],
+      "correctAnswer": 2,
+      "explanation": "Confirm receipt demande de confirmer que l’envoi a été reçu. A receipt peut aussi désigner un justificatif dans un autre contexte.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "Could you send me ___ update? (a / an)",
+      "answers": ["an"],
+      "explanation": "Update commence par un son vocalique.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "We are writing ___ confirm receipt. (to / for)",
+      "answers": ["to"],
+      "explanation": "L’infinitif avec to donne le but du courrier.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "The receipt came one day ___ the event. L’événement était mardi, le reçu est arrivé mercredi.",
+      "answers": ["after"],
+      "explanation": "After situe l’événement ultérieur.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Please look ___ the delay. Tu demandes au service d’enquêter sur ce retard.",
+      "answers": ["into"],
+      "explanation": "Look into signifie examiner un problème.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "La commande est arrivée jeudi.",
+      "answers": ["The order arrived on Thursday.", "On Thursday the order arrived."],
+      "explanation": "On introduit ici le jour de la semaine. Arrived situe la livraison terminée.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Je demande un remboursement intégral.",
+      "answers": ["I request a full refund."],
+      "explanation": "A full refund porte sur la totalité de la somme visée. Nommer les frais si la demande leur est limitée.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Pourriez-vous confirmer la réception ?",
+      "answers": ["Could you confirm receipt?"],
+      "explanation": "Could you confirm receipt? demande un accusé de réception de façon concise.",
+      "reviewSection": 1
+    }
+  ]
+}

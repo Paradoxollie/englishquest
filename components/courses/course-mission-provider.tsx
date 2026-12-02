@@ -27,6 +27,8 @@ function isPerfectQuiz(state: CourseMissionState | null | undefined) {
 type CourseMissionContextValue = {
   keepGuestQuiz: (answers: CourseQuizAnswer[]) => Promise<"saved" | "blocked" | "failed">;
   courseNumber: number;
+  reader: string;
+  reviewSections: { id: string; title: string }[];
   isAuthenticated: boolean;
   isMissionTrackingEnabled: boolean;
   missionState: CourseMissionState | null;
@@ -46,6 +48,8 @@ const CourseMissionContext = createContext<CourseMissionContextValue | null>(nul
 
 type CourseMissionProviderProps = {
   courseNumber: number;
+  reader: string;
+  reviewSections: { id: string; title: string }[];
   isAuthenticated: boolean;
   isMissionTrackingEnabled: boolean;
   initialMissionState: CourseMissionState | null;
@@ -56,7 +60,7 @@ type CourseMissionProviderProps = {
 };
 
 export function CourseMissionProvider({
-  courseNumber,
+  courseNumber, reader, reviewSections,
   isAuthenticated,
   isMissionTrackingEnabled,
   initialMissionState,
@@ -164,6 +168,7 @@ export function CourseMissionProvider({
   return (
     <CourseMissionContext.Provider
       value={{
+        reader, reviewSections,
         keepGuestQuiz: async (answers) => {
           const { keepGuestQuizAction, confirmGuestQuizAction } = await import("@/app/cours/actions");
           const score = await keepGuestQuizAction(courseNumber, answers);

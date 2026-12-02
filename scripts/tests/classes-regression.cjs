@@ -35,6 +35,7 @@ function loadTs(relativePath, resolve) {
 }
 
 function pureResolver(name) {
+  if (name === "@/lib/courses/data") return loadTs("lib/courses/data.ts", pureResolver);
   throw new Error(`Unexpected import ${name}`);
 }
 
@@ -293,7 +294,7 @@ function baseSeed() {
       { id: PUPIL, role: "student", username: "renardgris", xp: 420, last_game_date: "2026-10-10", email: "eleve@example.invalid" },
       { id: PUPIL_2, role: "student", username: "élodie_b", xp: 90, last_game_date: null },
     ],
-    courses: Array.from({ length: 50 }, (_, index) => ({ id: courseUuid(index + 1), course_number: index + 1 })),
+    courses: Array.from({ length: 70 }, (_, index) => ({ id: courseUuid(index + 1), course_number: index + 1 })),
     classes: [
       { id: CLASS_A, teacher_id: TEACHER, name: "4e B", code: "KM47RT", created_at: "2026-09-01T08:00:00.000Z", archived_at: null },
       { id: CLASS_B, teacher_id: OTHER_TEACHER, name: "3e A", code: "PQ29XZ", created_at: "2026-09-01T08:00:00.000Z", archived_at: null },
@@ -360,7 +361,8 @@ function inDays(days) {
     assert.equal(classes.validateAssignmentNote("a".repeat(200)).ok, true);
     assert.equal(classes.validateAssignmentNote("a".repeat(201)).ok, false);
     assert.deepEqual(classes.validateCourseId("12"), { ok: true, value: 12 });
-    for (const bad of [0, 51, 1.5, "abc", null, undefined, "", NaN]) assert.equal(classes.validateCourseId(bad).ok, false, String(bad));
+    assert.equal(classes.validateCourseId(70).ok, true);
+    for (const bad of [0, 71, 1.5, "abc", null, undefined, "", NaN]) assert.equal(classes.validateCourseId(bad).ok, false, String(bad));
 
     const today = "2026-10-15";
     assert.deepEqual(classes.validateDueDate("", today), { ok: true, value: null });
@@ -661,7 +663,7 @@ function inDays(days) {
     const session = { userId: TEACHER };
     const { actions } = loadServer(db, session);
 
-    assert.match((await actions.assignMission(CLASS_A, 51, "", "")).error, /Choisissez une mission/);
+    assert.match((await actions.assignMission(CLASS_A, 71, "", "")).error, /Choisissez une mission/);
     assert.match((await actions.assignMission(CLASS_A, 20, inDays(-1), "")).error, /déjà passée/);
     assert.match((await actions.assignMission(CLASS_A, 20, "", "x".repeat(201))).error, /200 caractères/);
 

@@ -16,7 +16,7 @@ import { getServerUser } from "@/lib/supabase/auth-cache";
 export const metadata = publicPageMetadata({
   path: "/",
   title: "Apprendre l’anglais en jouant gratuitement | English Quest",
-  description: "Apprends l’anglais avec des jeux de vocabulaire, 50 cours avec quiz et une BD interactive pour débutants. Choisis une activité et commence sans inscription.",
+  description: "Apprends l’anglais avec des jeux de vocabulaire, 70 cours avec quiz et une BD interactive pour débutants. Choisis une activité et commence sans inscription.",
 });
 
 const website = { "@context": "https://schema.org", "@type": "WebSite", name: "English Quest", url: SITE_URL };
@@ -65,7 +65,7 @@ export default async function PublicHomePage({
       <section className="eq-home-hero-pro">
         <div className="eq-container eq-home-hero-grid">
           <div className="eq-home-hero-text">
-            <span className="eq-caption eq-slam">Anglais, du niveau A1 au niveau B1+</span>
+            <span className="eq-caption eq-slam">Anglais, du niveau A1 au niveau B2+</span>
             <h1 className="eq-cover-title is-home eq-slam eq-slam-2">
               Apprends l’anglais en jouant.
             </h1>
@@ -116,12 +116,12 @@ export default async function PublicHomePage({
       <section className="eq-container pb-10" aria-label="English Quest en chiffres">
         <ul className="eq-figures">
           <li>
-            <b>50</b>
+            <b>70</b>
             <span>leçons de grammaire, chacune avec son quiz</span>
           </li>
           <li>
-            <b>5</b>
-            <span>chapitres, du niveau A1 au niveau B1+</span>
+            <b>7</b>
+            <span>chapitres, du niveau A1 au niveau B2+</span>
           </li>
           <li>
             <b>{games.length}</b>
@@ -169,7 +169,7 @@ export default async function PublicHomePage({
             <div>
               <span className="eq-caption">Le parcours guidé des cours</span>
               <h2 id="home-path" className="eq-h2">
-                Des cours d’anglais du niveau A1 au B1+
+                Des cours d’anglais du niveau A1 au B2+
               </h2>
             </div>
             <Link href="/tous-les-cours/parcours" className="eq-text-link">

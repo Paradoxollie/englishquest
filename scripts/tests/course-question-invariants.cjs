@@ -20,7 +20,7 @@ function loadSource(filename) {
   mod.paths = Module._nodeModulePaths(path.dirname(filename));
   const originalRequire = mod.require.bind(mod);
   mod.require = (name) => {
-    if (name === "server-only") return {};
+    if (name === "server-only" || name === "@/lib/courses/progress" || name === "@/lib/supabase/admin") return {};
     if (name.startsWith("@/") || name.startsWith("./")) {
       const base = name.startsWith("@/") ? path.join(root, name.slice(2)) : path.resolve(path.dirname(filename), name);
       const resolved = [base, `${base}.ts`, `${base}.tsx`, path.join(base, "index.ts")].find((candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile());
@@ -73,7 +73,7 @@ const { GRAMMAR_RUSH_MAX_QUESTIONS, weaveRushQueue } = loadSource(path.join(root
 const bank = JSON.parse(fs.readFileSync(path.join(root, "lib/placement/questions.json"), "utf8"));
 const bankMap = new Map(bank.map((question) => [question.id, question]));
 assert.equal(bankMap.size, bank.length, "No duplicate question-bank IDs");
-const rushBank = buildRushPool({ maxChapter: 5 });
+const rushBank = buildRushPool({ maxChapter: chapters.length });
 const rushMap = new Map(rushBank.map(question => [question.id, question]));
 assert.equal(rushMap.size, rushBank.length, "Grammar Rush IDs are unique across all sources");
 for (const question of rushBank) checkQuestion(question, question.id);
@@ -93,8 +93,33 @@ for (let play = 0; play < 4; play += 1) {
 }
 const courseIds = chapters.flatMap((chapter) => chapter.courseIds);
 assert.equal(new Set(courseIds).size, courseIds.length, "Every course belongs to one chapter");
-assert.deepEqual([...courseIds].sort((a, b) => a - b), Array.from({ length: 50 }, (_, index) => index + 1));
+assert.deepEqual([...courseIds].sort((a, b) => a - b), Array.from({ length: 70 }, (_, index) => index + 1));
 assert.equal(chapters.length, paliers.length);
+assert.deepEqual(chapters[4].courseIds, [44,41,42,43,45,46,47,48,49,50]);
+const { buildChapterExam, gradeChapterExam } = loadSource(path.join(root, "lib/exams/exams.ts"));
+const { buildPlacementStep, gradePlacementStep } = loadSource(path.join(root, "lib/placement/placement.ts"));
+const transfer = loadSource(path.join(root, "lib/exams/transfer-questions.json"));
+const answerBank = new Map([...bank, ...transfer].map(q => [q.id, q]));
+for (const chapter of chapters) {
+  const exam = buildChapterExam(chapter.id);
+  assert.equal(exam.length, 15);
+  assert.equal(exam.filter(q => q.id.startsWith("transfer-")).length, 10);
+  assert.equal(new Set(exam.map(q => answerBank.get(q.id).course)).size, 10);
+  const responses = Object.fromEntries(exam.map(q => [q.id, answerBank.get(q.id).correctAnswer]));
+  assert.equal(gradeChapterExam(responses, chapter.id).correct, 15);
+  const stage = buildPlacementStep(chapter.id);
+  if (chapter.id === chapters.length) assert.equal(stage, null);
+  else {
+    assert.equal(stage.questions.length, 6);
+    const result = gradePlacementStep(Object.fromEntries(stage.questions.map(q => [q.id, answerBank.get(q.id).correctAnswer])), chapter.id);
+    assert.ok(result.passed);
+    assert.equal(result.strengths.length, 2);
+  }
+  for (const q of [...exam, ...(stage?.questions ?? [])]) {
+    assert.deepEqual([...q.optionOrder].sort(), q.options.map((_, i) => i));
+    assert.equal(q.correctAnswer, undefined);
+  }
+}
 const lessonIndex = fs.readFileSync(path.join(root, "lib/courses/lessons.tsx"), "utf8");
 let nativeCount = 0;
 for (const course of courseIds) {
@@ -124,7 +149,7 @@ for (const question of bank) checkQuestion(question, `Bank ${question.id}`);
 const { gradeCourseQuiz } = loadSource(path.join(root, "lib/courses/quiz-grading.ts"));
 const { getCourseQuizPool } = loadSource(path.join(root, "lib/courses/exercises-server.ts"));
 const { gradeLiveAnswers } = loadSource(path.join(root, "lib/classes/live-grading.ts"));
-for (const course of [1, 27, 50]) {
+for (const course of [1, 27, 50, 51, 60, 61, 70]) {
   const own = bank.filter((question) => question.course === course);
   const perfect = own.map((question) => ({ id: Number(question.id.split("-")[1]), choice: question.correctAnswer }));
   assert.deepEqual(gradeCourseQuiz(course, perfect), { score: own.length, total: own.length }, `Course ${course}: perfect copy`);
@@ -202,7 +227,7 @@ assert.equal(check.displayToken("I", 0), "I");
 let seed = 7;
 const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
 let exerciseCount = 0;
-for (let course = 1; course <= 50; course += 1) {
+for (let course = 1; course <= courseIds.length; course += 1) {
   const pool = getCourseQuizPool(course);
   for (const item of pool) {
     exerciseCount++;
@@ -217,7 +242,10 @@ for (let course = 1; course <= 50; course += 1) {
     }
   }
   for (let draw = 0; draw < 4; draw += 1) {
-    const series = check.drawQuizSeries(pool, rnd);
+    const series = check.drawQuizSeries(pool, rnd, 10, course);
+    if ([5, 20, 44].includes(course)) {
+      assert.equal(series.filter(item => check.getQuizRecallCourse(course, item.id)).length, 1);
+    }
     assert.equal(series.length, 10, `Course ${course}: ten exercises`);
     assert.equal(new Set(series.map((item) => item.id)).size, 10, `Course ${course}: no repeat`);
     assert.equal(series.filter((item) => item.type === "gap").length, 2);
@@ -226,7 +254,7 @@ for (let course = 1; course <= 50; course += 1) {
     assert.deepEqual(gradeCourseQuiz(course, answers), { score: 10, total: 10 }, `Course ${course}: perfect mixed series`);
   }
 }
-console.log("PASS Course quizzes are graded on the server from the answers only, mixed series of 50 courses included.");
+console.log("PASS Course quizzes are graded on the server from the answers only, mixed series of 70 courses included.");
 console.log(`PASS All answer options and listed written variants of ${exerciseCount} exercises agree in the browser, solo scores and live marks.`);
 
 process.env.SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "test-only-key";

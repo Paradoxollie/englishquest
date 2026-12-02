@@ -11,6 +11,7 @@ export type McqItem = {
   options: string[];
   correctAnswer: number;
   explanation: string;
+  reviewSection?: number;
 };
 
 export type GapItem = {
@@ -21,6 +22,7 @@ export type GapItem = {
   /** Réponses des anciens énoncés, dans l’ordre des révisions. */
   previousAnswers?: string[][];
   explanation: string;
+  reviewSection?: number;
 };
 
 export type OrderItem = {
@@ -29,6 +31,7 @@ export type OrderItem = {
   answers: string[];
   translation?: string;
   explanation: string;
+  reviewSection?: number;
 };
 
 export type ExerciseItem = McqItem | GapItem | OrderItem;
@@ -139,15 +142,30 @@ function shuffled<T>(items: T[], random: () => number): T[] {
   return copy;
 }
 
-/**
- * Tire une série : des phrases à compléter et à remettre dans l'ordre quand
- * il y en a, le reste en QCM, puis mélange l'ordre de passage.
- */
-export function drawQuizSeries(pool: ExerciseItem[], random: () => number = Math.random, size = QUIZ_SIZE) {
+const quizObjectives: Record<number, { meaning: string[]; recall: Record<string, number> }> = {
+  5: { meaning: ["1", "2", "5", "10", "x2", "x3"], recall: { "3": 1, "7": 2, x1: 1, x4: 3 } },
+  20: { meaning: ["1", "2", "5", "7", "8", "9", "10", "x4", "x6"], recall: { "3": 16, x5: 16 } },
+  44: { meaning: ["1", "2", "7", "9", "10", "x3"], recall: { "3": 11, "6": 11 } },
+};
+
+export function getQuizRecallCourse(course: number | undefined, id: string) {
+  return course ? quizObjectives[course]?.recall[id] : undefined;
+}
+
+/** Six QCM, deux textes à compléter et deux reformulations guidées quand la banque le permet. */
+export function drawQuizSeries(pool: ExerciseItem[], random: () => number = Math.random, size = QUIZ_SIZE, course?: number) {
   const byType = (type: ExerciseItem["type"]) => shuffled(pool.filter((item) => item.type === type), random);
   const gaps = byType("gap").slice(0, QUIZ_MIX.gap);
   const orders = byType("order").slice(0, QUIZ_MIX.order);
-  const mcqs = byType("mcq").slice(0, Math.max(0, size - gaps.length - orders.length));
+  const choices = byType("mcq");
+  const plan = course ? quizObjectives[course] : undefined;
+  if (plan && size === QUIZ_SIZE && gaps.length === 2 && orders.length === 2) {
+    const meaning = choices.filter(item => plan.meaning.includes(item.id)).slice(0, 4);
+    const form = choices.find(item => !plan.meaning.includes(item.id) && !plan.recall[item.id]);
+    const recall = choices.find(item => plan.recall[item.id]);
+    if (meaning.length === 4 && form && recall) return shuffled([...meaning, form, recall, ...gaps, ...orders], random);
+  }
+  const mcqs = choices.slice(0, Math.max(0, size - gaps.length - orders.length));
   const series = [...mcqs, ...gaps, ...orders];
   if (series.length < size) {
     const used = new Set(series.map((item) => item.id));

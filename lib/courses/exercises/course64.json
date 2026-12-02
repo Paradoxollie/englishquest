@@ -1,0 +1,115 @@
+{
+  "course": 64,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « If we had kept the late bus, we would have a way home now. » ?",
+      "options": ["Une décision à prendre demain aurait un résultat aujourd’hui.", "La personne affirme qu’elle avait un moyen de rentrer hier soir.", "Une condition passée imaginée aurait une conséquence actuelle."],
+      "correctAnswer": 2,
+      "explanation": "Had kept imagine une décision passée. Would have a way home now en place la conséquence au présent.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « If we had kept it, we would have used it last night. » ?",
+      "options": ["Ici, la condition et la conséquence appartiennent toutes deux au passé.", "Le maintien du service aurait un effet seulement aujourd’hui.", "La phrase confirme qu’ils ont effectivement pris le bus hier soir."],
+      "correctAnswer": 0,
+      "explanation": "Had kept et would have used construisent deux événements imaginés dans le passé. Last night date la conséquence.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « We have no way home after eight at present. » ?",
+      "options": ["La personne imagine ce qu’elle ferait si le service fermait.", "Ce constat décrit la situation réelle actuelle.", "La personne décrit uniquement le problème rencontré hier soir."],
+      "correctAnswer": 1,
+      "explanation": "At present signale le constat actuel. La phrase est à l’indicatif.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Nous aurions une copie aujourd’hui.",
+      "options": ["We would have received a copy yesterday.", "We would have a copy today.", "We currently have a copy."],
+      "correctAnswer": 1,
+      "explanation": "Would have a copy today est un état hypothétique actuel. Dans cette phrase, have signifie posséder.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Le service a fermé hier.",
+      "options": ["The service had been closed for a day.", "The service was due to close yesterday.", "The service closed yesterday."],
+      "correctAnswer": 2,
+      "explanation": "Closed yesterday date la fermeture effective. Was due to annoncerait ce qui était prévu.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Qui serait ici maintenant ?",
+      "options": ["Who would be here now?", "Who would have been here yesterday?", "Who is definitely here now?"],
+      "correctAnswer": 0,
+      "explanation": "Would be et now associent une présence hypothétique au moment présent.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "If we ___ left earlier, we would be there now. (auxiliaire du past perfect)",
+      "answers": ["had"],
+      "explanation": "Had + participe passé construit la condition passée.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "If I had taken that job, I ___ live in York now. Exprime ici la conséquence attendue avec le conditionnel en would, en forme pleine ou contractée.",
+      "answers": ["would", "'d"],
+      "explanation": "Would suivi d’une base verbale marque le résultat actuel imaginé.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "They could have ___ the letter yesterday. (post, participe passé)",
+      "answers": ["posted"],
+      "explanation": "Have appelle un participe passé.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "If they had ___ the original date, we would be there now. (keep)",
+      "answers": ["kept"],
+      "explanation": "Le participe passé de keep est kept.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Nous aurions une copie aujourd’hui.",
+      "answers": ["We would have a copy today.", "Today we would have a copy."],
+      "explanation": "Would have a copy emploie have au sens de posséder. Today situe la conséquence imaginée.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Le service a fermé hier.",
+      "answers": ["The service closed yesterday.", "Yesterday the service closed."],
+      "explanation": "Closed yesterday décrit la décision réelle datée au prétérit.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Qui serait ici maintenant ?",
+      "answers": ["Who would be here now?"],
+      "explanation": "Who serait la personne présente dans la réalité imaginée. Now fixe le moment de la conséquence.",
+      "reviewSection": 1
+    }
+  ]
+}

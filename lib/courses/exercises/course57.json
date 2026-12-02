@@ -1,0 +1,115 @@
+{
+  "course": 57,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « The badge had been activated at 8.45. » ?",
+      "options": ["Le badge devait être activé après le problème.", "Le badge avait été activé à 8 h 45.", "La demande d’activation a été déposée à 8 h 45."],
+      "correctAnswer": 1,
+      "explanation": "Had been activated présente une activation terminée à 8 h 45, antérieure au repère du récit.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « A technician was checking the door when the visitor arrived. » ?",
+      "options": ["La vérification s’est achevée avant l’arrivée du visiteur.", "L’arrivée du visiteur a déclenché une vérification qui a commencé ensuite.", "La vérification était déjà en cours à l’arrivée."],
+      "correctAnswer": 2,
+      "explanation": "Was checking installe une activité en cours. When situe l’arrivée pendant cette activité.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « The visitor reported the fault at 9.15. » ?",
+      "options": ["Le signalement est un événement daté.", "La panne a forcément commencé à 9 h 15.", "Le visiteur a réparé la panne à 9 h 15."],
+      "correctAnswer": 0,
+      "explanation": "Reported date le signalement. L’heure de début de la panne peut être différente.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Le responsable a signalé la panne.",
+      "options": ["The manager reported the fault.", "The manager located the cause of the fault.", "The manager repaired the fault."],
+      "correctAnswer": 0,
+      "explanation": "Report signifie signaler. Le verbe laisse ouverte la question de la réparation.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? La lumière était déjà éteinte.",
+      "options": ["The light went off at that moment.", "The light was already off.", "The light was about to go off."],
+      "correctAnswer": 1,
+      "explanation": "Already off décrit un état déjà atteint au moment considéré.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Qui vérifiait le micro ?",
+      "options": ["Who checked the microphone afterwards?", "Who was the microphone being checked for?", "Who was checking the microphone?"],
+      "correctAnswer": 2,
+      "explanation": "Who was checking…? cherche l’auteur d’une vérification en cours.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "I ___ talking when the light went out. (be, prétérit)",
+      "answers": ["was"],
+      "explanation": "Was + -ing installe le décor au passé avec I.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "By noon, the crew ___ already checked the door. (have, auxiliaire du past perfect)",
+      "answers": ["had"],
+      "explanation": "Had construit l’antériorité au repère passé.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "The music stopped ___ we were dancing. Indique la simultanéité avec une conjonction.",
+      "answers": ["while", "as", "when", "whilst"],
+      "explanation": "While introduit ici une action en cours.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Yesterday we ___ very little about the fault. (know, prétérit)",
+      "answers": ["knew"],
+      "explanation": "Know a pour prétérit knew.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Le responsable a signalé la panne.",
+      "answers": ["The manager reported the fault."],
+      "explanation": "Reported situe le signalement du responsable dans le récit passé.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "La lumière était déjà éteinte.",
+      "answers": ["The light was already off.", "The light already was off."],
+      "explanation": "Already précède ici off et signale un état déjà établi.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Qui vérifiait le micro ?",
+      "answers": ["Who was checking the microphone?"],
+      "explanation": "Who est le sujet de was checking. Cette question porte sur l’identité.",
+      "reviewSection": 1
+    }
+  ]
+}

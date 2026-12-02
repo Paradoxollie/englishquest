@@ -1,5 +1,6 @@
 "use client";
 
+import { courseCount } from "@/lib/courses/data";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -97,7 +98,7 @@ export function PupilsTable({ classId, pupils, today }: PupilsTableProps) {
               </th>
               <td className="is-num">
                 <b>{pupil.completedCount}</b>
-                <span className="eq-muted"> / 50</span>
+                <span className="eq-muted"> / {courseCount}</span>
               </td>
               <td>
                 <span className={pupil.currentCourseId ? undefined : "eq-muted"}>{pupil.currentCourseLabel ?? "Pas commencé"}</span>

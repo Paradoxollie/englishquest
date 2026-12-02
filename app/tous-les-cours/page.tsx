@@ -12,7 +12,7 @@ import { getServerUser } from "@/lib/supabase/auth-cache";
 
 export const metadata = publicPageMetadata({
   path: "/tous-les-cours",
-  title: "Cours d’anglais gratuits avec exercices et quiz, de A1 à B1+",
+  title: "Cours d’anglais gratuits avec exercices et quiz, de A1 à B2+",
   description: "Débute avec be et have ou révise une notion précise. Chaque cours d’anglais propose une leçon, des exercices interactifs et un quiz de dix questions. Accès sans inscription.",
 });
 
@@ -28,16 +28,16 @@ export default async function TousLesCoursPage() {
   return (
     <div>
       {!user ? <RecoverGuestPlacement /> : null}
-      <PageHead caption="La bibliothèque · A1 à B1+" title="Cours d’anglais avec exercices et quiz">
+      <PageHead caption="La bibliothèque · A1 à B2+" title="Cours d’anglais avec exercices et quiz">
         <p>
-          Choisis parmi 50 leçons gratuites. Tu peux commencer par{" "}
+          Choisis parmi 70 leçons gratuites. Tu peux commencer par{" "}
           <Link href="/cours/1" className="eq-text-link">être et avoir en anglais</Link>, revoir{" "}
           <Link href="/cours/19" className="eq-text-link">quand employer much ou many</Link>{" "}
-          ou suivre les cinq chapitres dans l’ordre.
+          ou suivre les sept chapitres dans l’ordre.
           {!user && " Sans compte, tes quiz réussis restent sur ce navigateur. Avec un compte, tu peux les retrouver sur un autre appareil."}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-primary">Mon parcours guidé de 50 cours</Link>
+          <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-primary">Mon parcours guidé de 70 cours</Link>
           {(isLoggedIn || guest?.placementChapter || roadmap.completedCount > 0) && recommendedCourse ? (
             <>
               <Link href={`/cours/${recommendedCourse.courseId}`} className="eq-text-link">

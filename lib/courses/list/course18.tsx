@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course18: LessonContent = {
   courseNumber: 18,
   title: "Comparaisons & Superlatifs",
-  objective: "Maîtriser les degrés de l'adjectif.",
+  objective: "Comparer deux options puis distinguer celle qui satisfait le mieux une contrainte donnée.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Pour une distance, farther et further sont possibles. Ne confonds pas shorter avec cheaper. Le chemin le plus court ici coûte davantage que celui du bois."}
+          examples={[
+            { english: "The lake path is shorter than the forest path.", meaning: "La comparaison porte sur deux distances." },
+            { english: "Of the three, the lake path is the shortest.", meaning: "On repère le minimum du groupe entier." },
+          ]}
+        >
+          {"Le sentier du lac fait 4 km et coûte 5 €. Celui du bois fait 6 km et coûte 3 €. Un troisième sentier fait 9 km. Aide un marcheur."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Introduction : Les Degrés de Comparaison",
       content: (
@@ -113,20 +126,23 @@ export const course18: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "Comparatif de Supériorité : Tall",
-              options: ["Taller", "More tall", "Tallest", "The taller"],
+              reviewSection: 0,
+              question: "Quelle observation explique « The lake path is shorter than the forest path. » ?",
+              options: ["La comparaison porte sur deux distances.", "On repère le minimum du groupe entier.", "Le sentier du lac est gratuit.", "La comparaison porte sur la durée de deux visites guidées."],
               correctAnswer: 0,
-              explanation: "Adjectif court (1 syllabe) -> -ER.",
+              explanation: "Pour une distance, farther et further sont possibles. Ne confonds pas shorter avec cheaper. Le chemin le plus court ici coûte davantage que celui du bois.",
             },
             {
               id: 2,
-              question: "Comparatif de Supériorité : Interesting",
-              options: ["Interestingler", "More interesting", "Most interesting", "So interesting"],
+              reviewSection: 0,
+              question: "Le bois est à six kilomètres, le lac à quatre. Quelle comparaison respecte les distances ?",
+              options: ["The woods are closer than the lake.", "The lake is closer than the woods.", "Both places are equally far away.", "The lake is two kilometres farther away than the woods."],
               correctAnswer: 1,
-              explanation: "Adjectif long (plusieurs syllabes) -> MORE interesting.",
+              explanation: "Quatre kilomètres représentent la distance la plus courte.",
             },
             {
               id: 3,
+              reviewSection: 5,
               question: "Complète avec le superlatif de good. She’s my ___ friend.",
               options: ["goodest", "best", "the best", "better"],
               correctAnswer: 1,
@@ -134,6 +150,7 @@ export const course18: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 2,
               question: "Orthographe : Big (Comparatif)",
               options: ["Biger", "Bigger", "More big", "Bigest"],
               correctAnswer: 1,
@@ -141,6 +158,7 @@ export const course18: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 3,
               question: "Orthographe : Heavy (Comparatif)",
               options: ["Heavyer", "Heavier", "More heavy", "Heaviest"],
               correctAnswer: 1,
@@ -148,6 +166,7 @@ export const course18: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 4,
               question: "Infériorité : He is ___ intelligent as his brother.",
               options: ["not", "not as", "so", "less"],
               correctAnswer: 1,
@@ -155,6 +174,7 @@ export const course18: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 5,
               question: "Comparatif : Bad",
               options: ["Badder", "Worse", "Worst", "More bad"],
               correctAnswer: 1,
@@ -162,6 +182,7 @@ export const course18: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 5,
               question: "Un seul billet coûte plus que tous les autres. This is ___ ticket on sale.",
               options: ["the expensivest", "the most expensive", "more expensive", "the more expensive"],
               correctAnswer: 1,
@@ -169,17 +190,19 @@ export const course18: LessonContent = {
             },
             {
               id: 9,
-              question: "Égalité : She is as ___ as me.",
-              options: ["smart", "smarter", "smartest", "more smart"],
+              reviewSection: 0,
+              question: "Une famille veut le plus court des trois sentiers. Lac, 4 km ; bois, 6 km ; crête, 9 km. Quelle réponse situe le sentier choisi parmi les trois ?",
+              options: ["Of the three, the lake path is the shortest.", "The lake path is shorter than the forest path.", "The forest path is the longest of the three.", "The lake path is cheaper than the forest path."],
               correctAnswer: 0,
-              explanation: "Comparatif d'égalité : L'adjectif reste invariable. As SMART as.",
+              explanation: "The shortest classe le sentier du lac parmi les trois. Shorter than the forest path ne le compare qu’au sentier du bois.",
             },
             {
               id: 10,
-              question: "Comparatif : Far",
-              options: ["Farer", "Further", "Farthest", "More far"],
+              reviewSection: 0,
+              question: "En anglais standard, quelles formes peuvent comparer deux distances physiques ?",
+              options: ["farthest and furthest", "farther and further", "far and far away", "farthest and further"],
               correctAnswer: 1,
-              explanation: "Irrégulier. Far -> Further.",
+              explanation: "Farther et further sont des comparatifs. Farthest et furthest sont des superlatifs.",
             },
           ]}
         />

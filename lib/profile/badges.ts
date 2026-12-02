@@ -82,6 +82,8 @@ const CHAPTER_BADGES: Array<{ chapter: number; name: string; chapterName: string
   { chapter: 2, name: "Élan pris", chapterName: "Élan", tier: "bronze" },
   { chapter: 3, name: "Connexion établie", chapterName: "Connexion", tier: "argent" },
   { chapter: 4, name: "Tacticien", chapterName: "Tactique", tier: "argent" },
+  { chapter: 6, name: "Décision argumentée", chapterName: "Décisions", tier: "or" },
+  { chapter: 7, name: "Perspectives croisées", chapterName: "Perspectives", tier: "or" },
   { chapter: 5, name: "Maîtrise totale", chapterName: "Maîtrise", tier: "or" },
 ];
 
@@ -101,8 +103,10 @@ export const BADGES: readonly BadgeDefinition[] = [
   // Missions
   { key: "mission_1", name: "Premier pas", description: "Valide ta première mission.", tier: "bronze", category: "mission", target: 1, measure: (s) => count(s.missionsCompleted) },
   { key: "missions_5", name: "En route", description: "Valide 5 missions.", tier: "bronze", category: "mission", target: 5, measure: (s) => count(s.missionsCompleted) },
-  { key: "missions_25", name: "Mi-parcours", description: "Valide 25 missions.", tier: "argent", category: "mission", target: 25, measure: (s) => count(s.missionsCompleted) },
-  { key: "missions_50", name: "Carte complète", description: "Valide les 50 missions de la carte.", tier: "or", category: "mission", target: 50, measure: (s) => count(s.missionsCompleted) },
+  { key: "missions_25", name: "25 missions", description: "Valide 25 missions.", tier: "argent", category: "mission", target: 25, measure: (s) => count(s.missionsCompleted) },
+  { key: "missions_50", name: "50 missions", description: "Valide 50 missions.", tier: "or", category: "mission", target: 50, measure: (s) => count(s.missionsCompleted) },
+
+  { key: "missions_70", name: "Carte complète", description: "Valide les 70 missions de la carte.", tier: "or", category: "mission", target: 70, measure: (s) => count(s.missionsCompleted) },
 
   // Chapitres
   ...CHAPTER_BADGES.map(

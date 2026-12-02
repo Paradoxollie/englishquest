@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course22: LessonContent = {
     courseNumber: 22,
     title: "Present Perfect (2) : Expérience de vie",
-    objective: "Parler de ses expériences de vie avec le Present Perfect et revenir au Past Simple dès qu'un moment précis est donné.",
+    objective: "Demander à quelqu’un s’il a déjà vécu une expérience puis relancer sur un épisode précis.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Already présente un fait accompli, parfois plus tôt que prévu. Yet permet de vérifier si ce que l’on attend est déjà arrivé. I haven’t seen it yet laisse la possibilité ouverte."}
+          examples={[
+            { english: "Have you ever seen a silent film? Yes, I have.", meaning: "Ever ouvre la période de l’expérience jusqu’à aujourd’hui." },
+            { english: "When did you see it? I saw it last Friday.", meaning: "La relance porte sur une occasion datée." },
+          ]}
+        >
+          {"Au club de cinéma, tu découvres les expériences de Sam avant de lui demander les détails d’une séance précise."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "Faire le bilan d’une expérience",
             content: (
@@ -103,76 +116,86 @@ export const course22: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "___ you ever been to Australia?",
-                            options: ["Did", "Have"],
-                            correctAnswer: 1,
-                            explanation: "Question sur l'expérience de vie (Ever) = Present Perfect.",
-                        },
-                        {
-                            id: 2,
-                            question: "I ___ golf in my life.",
-                            options: ["didn't play", "have never played"],
-                            correctAnswer: 1,
-                            explanation: "Expérience de vie négative jusqu'à maintenant = Have never played.",
-                        },
-                        {
-                            id: 3,
-                            question: "Where is Bill? He ___ to the shops.",
-                            options: ["has been", "has gone"],
-                            correctAnswer: 1,
-                            explanation: "Il n'est pas là (on demande où il est). Il est parti = Has GONE.",
-                        },
-                        {
-                            id: 4,
-                            question: "Hello Bill! I see you have ___ to the shops.",
-                            options: ["been", "gone"],
-                            correctAnswer: 0,
-                            explanation: "Bill est là (on lui parle). Il est allé et revenu = Has BEEN.",
-                        },
-                        {
-                            id: 5,
-                            question: "It is the first time I ___ sushi.",
-                            options: ["eat", "have eaten"],
-                            correctAnswer: 1,
-                            explanation: "Structure 'It is the first time...' = Present Perfect obligatoire.",
-                        },
-                        {
-                            id: 6,
-                            question: "Have you ever been to Paris? Yes, I ___ there in 2015.",
-                            options: ["have been", "went"],
-                            correctAnswer: 1,
-                            explanation: "Détail de temps précis (in 2015) = SWITCH au Past Simple.",
-                        },
-                        {
-                            id: 7,
-                            question: "I have never ___ a horse.",
-                            options: ["ridden", "rode"],
-                            correctAnswer: 0,
-                            explanation: "Participe passé de RIDE = RIDDEN.",
-                        },
-                        {
-                            id: 8,
-                            question: "This is the first time I ___ a book in English.",
-                            options: ["read", "have read"],
-                            correctAnswer: 1,
-                            explanation: "Après 'This is the first time', on utilise le Present Perfect : c'est un bilan de mon expérience jusqu'à maintenant.",
-                        },
-                        {
-                            id: 9,
-                            question: "Fais le bilan de ses voyages jusqu’à aujourd’hui. She ___ to China three times.",
-                            options: ["has been", "was"],
-                            correctAnswer: 0,
-                            explanation: "Expérience répétée dans une vie non terminée (elle est toujours vivante) = Present Perfect.",
-                        },
-                        {
-                            id: 10,
-                            question: "« Have you ever watched a play in English? » Quelle relance situe une représentation passée ?",
-                            options: ["When did you see it?", "When have you saw it?", "When you did see it?"],
-                            correctAnswer: 0,
-                            explanation: "La relance demande la date d’une représentation précise.",
-                        },
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « Have you ever seen a silent film? Yes, I have. » ?",
+                        options: ["La relance porte sur une occasion datée.", "Ever ouvre la période de l’expérience jusqu’à aujourd’hui.", "Le témoin annonce le programme de vendredi prochain."],
+                        correctAnswer: 1,
+                        explanation: "Already présente un fait accompli, parfois plus tôt que prévu. Yet permet de vérifier si ce que l’on attend est déjà arrivé. I haven’t seen it yet laisse la possibilité ouverte.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 3,
+                        question: "I ___ golf in my life.",
+                        options: ["didn't play", "have never played"],
+                        correctAnswer: 1,
+                        explanation: "Expérience de vie négative jusqu'à maintenant = Have never played.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 4,
+                        question: "Where is Bill? He ___ to the shops.",
+                        options: ["has been", "has gone"],
+                        correctAnswer: 1,
+                        explanation: "Il n'est pas là (on demande où il est). Il est parti = Has GONE.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 4,
+                        question: "Hello Bill! I see you have ___ to the shops.",
+                        options: ["been", "gone", "being"],
+                        correctAnswer: 0,
+                        explanation: "Bill est là (on lui parle). Il est allé et revenu = Has BEEN.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 5,
+                        question: "It is the first time I ___ sushi.",
+                        options: ["eat", "have eaten"],
+                        correctAnswer: 1,
+                        explanation: "Structure 'It is the first time...' = Present Perfect obligatoire.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 1,
+                        question: "Have you ever been to Paris? Yes, I ___ there in 2015.",
+                        options: ["have been", "went", "will go"],
+                        correctAnswer: 1,
+                        explanation: "Détail de temps précis (in 2015) = SWITCH au Past Simple.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 1,
+                        question: "I have never ___ a horse.",
+                        options: ["ridden", "rode", "riding"],
+                        correctAnswer: 0,
+                        explanation: "Participe passé de RIDE = RIDDEN.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 0,
+                        question: "« Yes, I’ve been to Edinburgh. » Demande la date de cette visite précise.",
+                        options: ["Have you ever been there?", "When did you go?", "How long is the train?"],
+                        correctAnswer: 1,
+                        explanation: "I’ve been to Edinburgh établit l’expérience. When did you go? emploie le prétérit pour en demander la date.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 2,
+                        question: "Fais le bilan de ses voyages jusqu’à aujourd’hui. She ___ to China three times.",
+                        options: ["has been", "was"],
+                        correctAnswer: 0,
+                        explanation: "Expérience répétée dans une vie non terminée (elle est toujours vivante) = Present Perfect.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Sam vient de confirmer qu’il a déjà vu un film muet. Tu veux maintenant connaître la date de cette séance. Quel échange convient ?",
+                        options: ["When did you see it? I saw it last Friday.", "Have you ever seen a silent film? Yes, I have.", "I’ll go there next summer."],
+                        correctAnswer: 0,
+                        explanation: "When did you see it? appelle un moment précis. La réponse last Friday situe la séance au prétérit. Have you ever…? vérifiait d’abord l’expérience.",
+                      },
                     ]}
                 />
             )

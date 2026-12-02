@@ -1,3 +1,4 @@
+import { courseCount } from "@/lib/courses/data";
 import { NextResponse } from "next/server";
 import { isUuid } from "@/lib/classes/classes";
 import { gradeLiveAnswers } from "@/lib/classes/live-grading";
@@ -44,7 +45,7 @@ async function respond(input: Record<string, unknown>, write: boolean) {
       if (!record(progress) || !validCount(input.roundIndex) || input.roundIndex > 11) return failure("Relevé de manche invalide.", 400);
       args.p_index = input.roundIndex;
       if (progress.answers !== undefined) {
-        if (!validCount(progress.courseId) || progress.courseId < 1 || progress.courseId > 50 || !Array.isArray(progress.answers) || progress.answers.length > 40) {
+        if (!validCount(progress.courseId) || progress.courseId < 1 || progress.courseId > courseCount || !Array.isArray(progress.answers) || progress.answers.length > 40) {
           return failure("Réponses de cours invalides.", 400);
         }
         args.p_progress = { courseId: progress.courseId, marks: gradeLiveAnswers(getCourseQuizPool(progress.courseId), progress.answers) };

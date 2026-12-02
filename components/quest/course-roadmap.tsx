@@ -1,6 +1,8 @@
 import { GuestMissionTransfer } from "@/components/quest/guest-mission-transfer";
 import { getGuestProgress } from "@/lib/courses/guest-progress-server";
 import { RecoverGuestPlacement } from "@/components/quest/recover-guest-placement";
+import { createHash } from "node:crypto";
+import { CourseReviews } from "@/components/courses/course-reviews";
 import Image from "next/image";
 import Link from "next/link";
 import quay from "@/public/art/passage/quai.webp";
@@ -96,7 +98,7 @@ export async function CourseRoadmap() {
     user && currentCourse && currentCourse.status !== "locked"
       ? getUserCourseMissionState(user.id, currentCourse)
       : Promise.resolve(null),
-    user ? getPlacementStatus(user.id) : Promise.resolve({ taken: false, chapter: null }),
+    user ? getPlacementStatus(user.id) : Promise.resolve({ taken: guest.placementChapter !== null, chapter: guest.placementChapter }),
     user ? getUserChapterExams(user.id) : Promise.resolve([]),
     user ? getUserCoursePractice(user.id) : Promise.resolve(new Map<number, number>()),
   ]);
@@ -116,6 +118,7 @@ export async function CourseRoadmap() {
         return {
           courseId: entry.courseId,
           title,
+          objective: lessons[entry.courseId]?.objective ?? entry.summary,
           shortName: getCourseShortName(title),
           status: entry.status,
           placed: isPlacementSkip(entry.missionTelemetry),
@@ -177,7 +180,7 @@ export async function CourseRoadmap() {
           <div className="grid justify-items-start gap-4">
             <Link href="/tous-les-cours" className="eq-text-link">← Tous les cours</Link>
             <h1 className="eq-cover-title eq-slam eq-slam-2">
-              {player ? `${player.username}, ta carte des cours` : "50 missions, 5 chapitres"}
+              {player ? `${player.username}, ta carte des cours` : `${roadmap.totalCourses} missions, ${chapters.length} chapitres`}
             </h1>
             <div className="eq-quest-progress eq-slam eq-slam-3" aria-label="Ta progression">
               <b>
@@ -213,12 +216,12 @@ export async function CourseRoadmap() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {mission ? (
                 <Link href={mission.cta.href} className="eq-btn eq-btn-primary">
-                  {mission.cta.label}
+                  {roadmap.completedCount === 0 && currentCourse?.courseId === 1 ? "Commencer au début" : mission.cta.label}
                 </Link>
               ) : null}
-              {isLoggedIn && roadmap.completedCount === 0 && !placement.taken ? (
+              {roadmap.completedCount === 0 && !placement.taken ? (
                 <Link href="/test-de-niveau" className="eq-text-link">
-                  Tester mon niveau
+                  Trouver mon point de départ
                 </Link>
               ) : null}
               {!isLoggedIn ? (
@@ -231,6 +234,7 @@ export async function CourseRoadmap() {
         </div>
       </section>
 
+      <CourseReviews reader={user ? createHash("sha256").update(user.id).digest("hex").slice(0, 20) : "guest"} />
       <div className="eq-container eq-atlas-invitation">
         <Link href="/quest/atlas" prefetch={false} aria-labelledby="atlas-invitation-title" aria-describedby="atlas-invitation-intro">
           <Image src={quay} alt="" width={112} height={72} sizes="112px" />
@@ -247,7 +251,7 @@ export async function CourseRoadmap() {
           <div className="eq-quest-toast eq-pop" role="status">
             <b>Mission {justCompleted.courseId} validée.</b> {lessons[justCompleted.courseId]?.title ?? justCompleted.title} :
             {" "}+{justCompleted.rewardXp} XP et +{justCompleted.rewardGold} or.
-            {justCompleted.courseId === 50 ? " Tu as atteint la dernière mission." : " La mission suivante est ouverte."}
+            {justCompleted.courseId === roadmap.totalCourses ? " Tu as atteint la dernière mission." : " La mission suivante est ouverte."}
             {" "}<Link href="/recompenses?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
           </div>
         </div>
@@ -268,6 +272,14 @@ export async function CourseRoadmap() {
       </div>
 
       <div className="eq-container eq-quest-map-wrap">
+        <nav className="mb-5" aria-label="Aller à un chapitre">
+          <h2 className="eq-h3">Aller à un chapitre</h2>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {chapters.map(chapter => <a key={chapter.id} className="eq-btn eq-btn-ghost eq-btn-sm" href={`#chapitre-${chapter.id}`}>
+              {chapter.level.split(" - ")[0]} · {chapter.name}
+            </a>)}
+          </div>
+        </nav>
         <AdventureMap
           chapters={mapChapters}
           mission={mission}

@@ -1,0 +1,115 @@
+{
+  "course": 55,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « Could we move our chat to Monday? » ?",
+      "options": ["Les deux amis confirment qu’ils se sont vus lundi.", "La discussion de lundi doit être avancée à ce vendredi.", "Un échange informel propose une autre date."],
+      "correctAnswer": 2,
+      "explanation": "Could we move … to Monday? propose le lundi comme nouvelle date. Chat donne le ton informel.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « I would be grateful if we could reschedule Friday’s appointment. » ?",
+      "options": ["La personne demande poliment de reprogrammer le rendez-vous de vendredi.", "Le secrétariat a déjà confirmé le nouveau rendez-vous.", "Le message annule le rendez-vous sans demander de remplacement."],
+      "correctAnswer": 0,
+      "explanation": "I would be grateful if… atténue une demande de report du rendez-vous de vendredi.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « I can attend on Monday after two. » ?",
+      "options": ["Un rendez-vous est confirmé lundi à deux heures précises.", "La personne indique une disponibilité concrète.", "La personne est libre lundi uniquement avant deux heures."],
+      "correctAnswer": 1,
+      "explanation": "Can attend indique une disponibilité. After two exclut le créneau de 14 h exactement.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Pourrions-nous reporter la réunion ?",
+      "options": ["Could we bring the meeting forward?", "Could we postpone the meeting?", "Could we cancel the meeting altogether?"],
+      "correctAnswer": 1,
+      "explanation": "Postpone signifie remettre à plus tard. Bring forward avancerait la réunion.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Je suis disponible après midi.",
+      "options": ["I am available until midday.", "I am available at midday only.", "I am available after midday."],
+      "correctAnswer": 2,
+      "explanation": "After midday commence après midi. Until midday donnerait midi comme limite de fin.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Merci de confirmer le nouvel horaire.",
+      "options": ["Please confirm the new time.", "Thank you for already confirming the new time.", "Please suggest a new time."],
+      "correctAnswer": 0,
+      "explanation": "Please confirm demande une action au destinataire. Thank you for confirming la présente comme accomplie dans cet exemple.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "Would it be possible ___ change the date? (to / for)",
+      "answers": ["to"],
+      "explanation": "Possible est ici suivi d’un infinitif avec to.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "I would be grateful ___ you could confirm. (if / unless)",
+      "answers": ["if"],
+      "explanation": "Grateful if you could est une demande conventionnelle.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "I’m writing ___ your invitation. Introduis l’objet du courriel avec une préposition signifiant « au sujet de ».",
+      "answers": ["regarding", "concerning", "about"],
+      "explanation": "Regarding annonce le sujet de la demande.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Would you mind ___ the file? (send)",
+      "answers": ["sending"],
+      "explanation": "Après mind le verbe prend -ing.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Pourrions-nous reporter la réunion ?",
+      "answers": ["Could we postpone the meeting?"],
+      "explanation": "Could we suivi de postpone propose un report. Le point d’interrogation garde la demande ouverte.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Je suis disponible après midi.",
+      "answers": ["I am available after midday."],
+      "explanation": "After midday commence après midi. At midday indiquerait midi précisément.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Merci de confirmer le nouvel horaire.",
+      "answers": ["Please confirm the new time."],
+      "explanation": "Confirm porte sur the new time, l’information que le destinataire doit vérifier.",
+      "reviewSection": 1
+    }
+  ]
+}

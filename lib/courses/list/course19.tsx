@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course19: LessonContent = {
   courseNumber: 19,
   title: "Quantité précise (Much / Many)",
-  objective: "Dire combien il y en a. Demande « How many apples? » pour des pommes et « How much water? » pour de l’eau.",
+  objective: "Compter des unités et estimer une quantité disponible pour une commande.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"A few bottles donne une orientation plus positive. Little water suggère que la quantité est faible. How much water? et How many bottles? distinguent quantité et unités. Two waters est courant pour commander deux portions."}
+          examples={[
+            { english: "There’s a little water left.", meaning: "A little présente une petite quantité disponible, avec un nom non comptable." },
+            { english: "There are few bottles left.", meaning: "Few insiste sur le petit nombre de bouteilles restantes." },
+          ]}
+        >
+          {"Au buffet, distingue la boisson et les récipients. Il reste un peu d’eau mais seulement deux petites bouteilles."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "1. Le Concept Fondamental : Dénombrable vs Indénombrable",
       content: (
@@ -33,7 +46,7 @@ export const course19: LessonContent = {
                 <li>Money (Pas "two monies").</li>
                 <li>Time, Love, Music, Bread...</li>
               </ul>
-              <p className="mt-2 text-xs text-purple-400 italic">Indice : Ils restent toujours au singulier.</p>
+              <p className="mt-2 text-xs text-purple-400 italic">Dans ce sens non comptable, on emploie la forme singulière.</p>
             </div>
           </div>
         </div>
@@ -119,13 +132,15 @@ export const course19: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "Type de mot : 'Water' (Eau)",
-              options: ["Countable (Dénombrable)", "Uncountable (Indénombrable)"],
+              reviewSection: 0,
+              question: "Quelle observation explique « There’s a little water left. » ?",
+              options: ["Few insiste sur le petit nombre de bouteilles restantes.", "A little présente une petite quantité disponible, avec un nom non comptable.", "La quantité de jus est forcément nulle."],
               correctAnswer: 1,
-              explanation: "L'eau est un liquide, on ne peut pas la compter à l'unité (one water, two waters... non).",
+              explanation: "A few bottles donne une orientation plus positive. Little water suggère que la quantité est faible. How much water? et How many bottles? distinguent quantité et unités. Two waters est courant pour commander deux portions.",
             },
             {
               id: 2,
+              reviewSection: 3,
               question: "Phrase Correcte : I don't have ___ money.",
               options: ["many", "much", "a lot"],
               correctAnswer: 1,
@@ -133,6 +148,7 @@ export const course19: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 1,
               question: "Phrase Correcte : She has ___ friends.",
               options: ["many", "much", "plenty"],
               correctAnswer: 0,
@@ -140,6 +156,7 @@ export const course19: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 4,
               question: "À l’oral, quelle expression est la plus courante pour dire « J’ai beaucoup de temps » ? I have ___ time.",
               options: ["much", "many", "a lot of"],
               correctAnswer: 2,
@@ -147,6 +164,7 @@ export const course19: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 1,
               question: "How ___ stars are there in the sky?",
               options: ["much", "many", "lots"],
               correctAnswer: 1,
@@ -154,13 +172,15 @@ export const course19: LessonContent = {
             },
             {
               id: 6,
-              question: "How ___ does it cost?",
-              options: ["much", "many", "lot"],
+              reviewSection: 0,
+              question: "À la buvette, que demande « How many bottles of water? » ?",
+              options: ["Le nombre de bouteilles.", "Le volume exact en litres sans compter les bouteilles.", "Le prix d’entrée au buffet."],
               correctAnswer: 0,
-              explanation: "Le prix (l'argent) est indénombrable -> How MUCH.",
+              explanation: "La question porte sur bottles, un nom comptable.",
             },
             {
               id: 7,
+              reviewSection: 3,
               question: "Il y a trop de sel. Too ___ salt.",
               options: ["many", "much", "lots"],
               correctAnswer: 1,
@@ -168,13 +188,15 @@ export const course19: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 5,
               question: "People (Gens) est...",
               options: ["Singulier", "Pluriel"],
               correctAnswer: 1,
-              explanation: "People est toujours pluriel (One person, two people). Donc on utilise MANY.",
+              explanation: "People est le pluriel courant de person dans ce contexte. Many people compte les personnes.",
             },
             {
               id: 9,
+              reviewSection: 1,
               question: "News (Nouvelles/Infos) est...",
               options: ["Singulier (Uncountable)", "Pluriel (Countable)"],
               correctAnswer: 0,
@@ -182,10 +204,11 @@ export const course19: LessonContent = {
             },
             {
               id: 10,
-              question: "Traffic (Circulation) est...",
-              options: ["Singulier (Uncountable)", "Pluriel (Countable)"],
+              reviewSection: 0,
+              question: "Le responsable compte les bouteilles pour trente joueurs. Il n’en reste que deux. Quelle remarque fait entendre que le nombre de bouteilles est faible ?",
+              options: ["There are few bottles left.", "There’s a little water left.", "There are no bottles left."],
               correctAnswer: 0,
-              explanation: "Traffic est un concept de masse. On ne dit pas 'one traffic'. Donc MUCH traffic.",
+              explanation: "Few bottles left met l’accent sur leur petit nombre. A little water parle du liquide. No bottles voudrait dire qu’il n’en reste aucune.",
             },
           ]}
         />

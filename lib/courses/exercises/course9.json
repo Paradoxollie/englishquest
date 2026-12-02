@@ -7,7 +7,8 @@
       "question": "Complète : There are ___ apples in the fridge.",
       "options": ["any", "much", "a", "some"],
       "correctAnswer": 3,
-      "explanation": "Phrase affirmative : some, pour une quantité non précisée."
+      "explanation": "Phrase affirmative : some, pour une quantité non précisée.",
+      "reviewSection": 2
     },
     {
       "id": "x2",
@@ -15,15 +16,17 @@
       "question": "Complète : We haven't got ___ milk.",
       "options": ["some", "a", "any", "many"],
       "correctAnswer": 2,
-      "explanation": "Phrase négative : any. Milk est indénombrable, donc ni a ni many."
+      "explanation": "Phrase négative : any. Milk est indénombrable, donc ni a ni many.",
+      "reviewSection": 2
     },
     {
       "id": "x3",
       "type": "mcq",
-      "question": "Complète : Are there ___ good films on TV tonight?",
+      "question": "Tu ignores totalement si des films intéressants sont programmés. Choisis la question neutre avec any. Are there ___ good films on TV tonight?",
       "options": ["any", "some", "much", "a"],
       "correctAnswer": 0,
-      "explanation": "C'est une vraie question : on ne sait pas s'il y en a, donc any."
+      "explanation": "Any garde l’existence ouverte. Some exprimerait ici une attente différente.",
+      "reviewSection": 0
     },
     {
       "id": "x4",
@@ -31,7 +34,8 @@
       "question": "Comment dire « J'ai besoin de conseils » ?",
       "options": ["I need an advice.", "I need some advice.", "I need some advices.", "I need any advice."],
       "correctAnswer": 1,
-      "explanation": "Advice est indénombrable : jamais de an ni de s. Phrase affirmative, donc some advice."
+      "explanation": "Advice est indénombrable : jamais de an ni de s. Phrase affirmative, donc some advice.",
+      "reviewSection": 2
     },
     {
       "id": "x5",
@@ -39,7 +43,8 @@
       "question": "Complète : I can't find ___ socks in my drawer!",
       "options": ["some", "no", "a", "any"],
       "correctAnswer": 3,
-      "explanation": "Can't rend la phrase négative : any. Avec no, on ferait une double négation."
+      "explanation": "Can't rend la phrase négative : any. Avec no, on ferait une double négation.",
+      "reviewSection": 2
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Quelle phrase est correcte ?",
       "options": ["She has got some informations.", "She has got an information.", "She has got some information.", "She has got any informations."],
       "correctAnswer": 2,
-      "explanation": "Information est indénombrable en anglais : jamais de an ni de s. On dit some information."
+      "explanation": "Information est indénombrable en anglais : jamais de an ni de s. On dit some information.",
+      "reviewSection": 1
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "I've got ___ sweets. Do you want one?",
       "answers": ["some"],
-      "explanation": "Phrase affirmative : some, pour une quantité non précisée."
+      "explanation": "Phrase affirmative : some, pour une quantité non précisée.",
+      "reviewSection": 2
     },
     {
       "id": "x8",
       "type": "gap",
-      "prompt": "There isn't ___ shampoo in the bathroom.",
+      "prompt": "Il ne reste plus du tout de shampoing. There isn't ___ shampoo in the bathroom. (some / any / much)",
       "answers": ["any"],
-      "explanation": "Phrase négative (isn't) : on utilise any."
+      "explanation": "Any sous la négation traduit ici l’absence totale. Not much signifierait qu’il en reste peu.",
+      "reviewSection": 0
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "Have you got ___ pets?",
       "answers": ["any"],
-      "explanation": "C'est une vraie question : on ne sait pas si la personne a des animaux, donc any."
+      "explanation": "C'est une vraie question : on ne sait pas si la personne a des animaux, donc any.",
+      "reviewSection": 2
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "There are ___ students in the canteen at noon. (beaucoup de)",
       "answers": ["a lot of", "lots of", "many"],
-      "explanation": "Dans une phrase affirmative, a lot of (ou lots of) marche avec tous les noms. Many est aussi possible devant un pluriel."
+      "explanation": "Dans une phrase affirmative, a lot of (ou lots of) marche avec tous les noms. Many est aussi possible devant un pluriel.",
+      "reviewSection": 4
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["Is there any juice in the fridge?"],
       "translation": "Est-ce qu'il y a du jus dans le frigo ?",
-      "explanation": "C'est une vraie question : on ne sait pas s'il y en a, donc any."
+      "explanation": "C'est une vraie question : on ne sait pas s'il y en a, donc any.",
+      "reviewSection": 0
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["We need some eggs for the cake."],
       "translation": "Nous avons besoin d'œufs pour le gâteau.",
-      "explanation": "Phrase affirmative : some + nom, pour une quantité non précisée."
+      "explanation": "Phrase affirmative : some + nom, pour une quantité non précisée.",
+      "reviewSection": 2
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["My brother doesn't eat any vegetables."],
       "translation": "Mon frère ne mange aucun légume.",
-      "explanation": "Phrase négative (doesn't) : any + nom. Any se place juste devant le nom."
+      "explanation": "Phrase négative (doesn't) : any + nom. Any se place juste devant le nom.",
+      "reviewSection": 2
     }
   ]
 }

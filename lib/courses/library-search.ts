@@ -8,9 +8,9 @@ const courseSearchPhrases: Record<number, string> = {
   4: "présent simple présent continu present progressive",
   5: "poser former une question en anglais mots interrogatifs question words",
   8: "dire ce qu'il y a décrire un lieu",
-  11: "verbes irréguliers irregular verbs simple past preterite raconter hier",
-  12: "prétérit continu prétérit progressif past progressive",
-  13: "habitudes passées autrefois",
+  11: "verbes irréguliers irregular verbs simple past preterite raconter hier raconter un souvenir",
+  12: "prétérit continu prétérit progressif past progressive raconter un souvenir",
+  13: "habitudes passées autrefois raconter un souvenir",
   18: "comparatif superlatif comparer comparative superlative",
   21: "participe passé past participle",
   22: "parler de ses expériences have you ever",
@@ -22,10 +22,33 @@ const courseSearchPhrases: Record<number, string> = {
   35: "reported speech",
   36: "reported questions indirect questions",
   41: "troisième conditionnel hypothèse passée",
-  44: "plus que parfait pluperfect",
+  44: "plus que parfait pluperfect raconter un souvenir",
+  45: "raconter un souvenir émettre une hypothèse",
   49: "verbes à particule",
   50: "verbes à particule",
+  52: "comprendre une source",
+  53: "donner mon avis",
+  54: "donner mon avis",
+  61: "comprendre une source",
+  67: "donner mon avis",
+  68: "comprendre une source",
 };
+
+export const courseSearchGuides = [
+  { query: "Raconter un souvenir", routes: [
+    { course: 11, use: "Raconter ce qui s’est passé" }, { course: 12, use: "Planter le décor d’un incident" },
+    { course: 13, use: "Évoquer une ancienne habitude" }, { course: 44, use: "Revenir sur un événement antérieur" },
+    { course: 45, use: "Dire ce qui a pu se passer" },
+  ] },
+  { query: "Donner mon avis", routes: [
+    { course: 53, use: "Construire mon premier argument" }, { course: 54, use: "Répondre à une objection" },
+    { course: 67, use: "Négocier un choix avec un partenaire" },
+  ] },
+  { query: "Comprendre une source", routes: [
+    { course: 52, use: "Séparer un fait d’une supposition" }, { course: 61, use: "Interpréter un sondage" },
+    { course: 68, use: "Confronter plusieurs témoignages" },
+  ] },
+];
 
 // These expressions point to material actually present in the corresponding game.
 const arcadeTopics = [

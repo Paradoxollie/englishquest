@@ -10,7 +10,7 @@ export type ExamResult = {
   correct: number;
   total: number;
   passed: boolean;
-  corrections: { id: string; correctAnswer: number; question: string; answer: string }[];
+  corrections: { id: string; correctAnswer: number; question: string; answer: string; course: number; explanation: string }[];
   rewards: { xp: number; gold: number };
   newLevel: number | null;
   firstPass: boolean;

@@ -1,3 +1,4 @@
+import { courseCount } from "@/lib/courses/data";
 import type { CourseMissionPlan } from "@/lib/courses/campaign";
 import { getCoursePracticeHref } from "@/lib/courses/practice";
 import type { CourseMissionState } from "@/lib/courses/mission-state";
@@ -49,7 +50,7 @@ export function buildMissionSummary(params: {
       ? `Quiz ${state.quizScore} / ${state.quizTotal}`
       : "Quiz à 80 %";
 
-  let note = entry.courseId === 50
+  let note = entry.courseId === courseCount
     ? "Lis le cours et réussis le quiz à 80 % pour valider la dernière mission."
     : "Lis le cours et réussis le quiz à 80 % pour ouvrir la mission suivante.";
   let cta: MissionSummary["cta"] = {

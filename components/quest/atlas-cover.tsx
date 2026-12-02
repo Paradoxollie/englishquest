@@ -48,7 +48,7 @@ export async function AtlasCover() {
           </details>;
         })}
       </details>}
-      <Link href="/tous-les-cours/parcours" className="atlas-course-map">Retrouver ma carte des 50 cours <span aria-hidden="true">→</span></Link>
+      <Link href="/tous-les-cours/parcours" className="atlas-course-map">Retrouver ma carte des 70 cours <span aria-hidden="true">→</span></Link>
     </div>
     {atlasChapters.map((chapter, i) => {
       const stops = passages.filter(p => p.id >= chapter.first && p.id <= chapter.last);

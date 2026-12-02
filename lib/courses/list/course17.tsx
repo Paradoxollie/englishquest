@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course17: LessonContent = {
   courseNumber: 17,
   title: "Conseil (Should / Ought to)",
-  objective: "Formuler des conseils, des avertissements et des regrets avec should, ought to, had better et should have.",
+  objective: "Conseiller une personne qui peut encore agir et lui expliquer la conséquence de son choix.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Should et ought to permettent de conseiller. Après should et had better, le verbe reste à la base. Pour revenir plus tard sur un choix déjà fait, tu rencontreras should have + participe passé."}
+          examples={[
+            { english: "You should leave now.", meaning: "C’est un conseil pour prendre le bus." },
+            { english: "You’d better leave now, or you’ll miss the last bus.", meaning: "La conséquence précise donne au conseil la force d’un avertissement." },
+          ]}
+        >
+          {"Il est 21 h 50. Le dernier bus part à 22 h. Un ami hésite à finir sa partie."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Un conseil à un ami",
       content: (
@@ -80,20 +93,23 @@ export const course17: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "You ___ smoke here. It's forbidden.",
-              options: ["shouldn't", "don't have to", "mustn't", "had better"],
+              reviewSection: 0,
+              question: "Quelle observation explique « You should leave now. » ?",
+              options: ["La conséquence précise donne au conseil la force d’un avertissement.", "La personne annonce le prix du trajet.", "C’est un conseil pour prendre le bus.", "La personne exprime son regret à propos d’un bus déjà parti."],
               correctAnswer: 2,
-              explanation: "Interdiction formelle (Forbidden). MUSTN'T. 'Shouldn't' est trop faible.",
+              explanation: "Should et ought to permettent de conseiller. Après should et had better, le verbe reste à la base. Pour revenir plus tard sur un choix déjà fait, tu rencontreras should have + participe passé.",
             },
             {
               id: 2,
-              question: "You missed the train! You ___ left earlier.",
-              options: ["should", "should have", "must", "had to"],
+              reviewSection: 1,
+              question: "Le contrôle est demain. Quel conseil aide encore ton camarade à se préparer ?",
+              options: ["You should have revised last week.", "You should revise tonight.", "You revised last week.", "You revised before the last test."],
               correctAnswer: 1,
-              explanation: "Regret sur le passé. SHOULD HAVE + V3.",
+              explanation: "Tonight présente une action encore possible avant le contrôle.",
             },
             {
               id: 3,
+              reviewSection: 2,
               question: "It's formal. You ___ to wear a tie.",
               options: ["should", "must", "ought", "better"],
               correctAnswer: 2,
@@ -101,13 +117,15 @@ export const course17: LessonContent = {
             },
             {
               id: 4,
-              question: "Donne un avertissement avec had better. You ___ be late, or you’ll miss the last bus.",
-              options: ["shouldn't", "had better not", "don't have to", "mustn't to"],
+              reviewSection: 0,
+              question: "Le dernier bus part dans trois minutes. Quel avertissement porte sur la conséquence annoncée ?",
+              options: ["You’d better hurry, or the shop will close next week.", "You’d better hurry, or you’ll miss the last bus.", "You can take another bus later tonight.", "The last bus left half an hour ago."],
               correctAnswer: 1,
-              explanation: "Menace/Danger clair (or... fire you). HAD BETTER NOT.",
+              explanation: "Le dernier bus rend la conséquence concrète et imminente.",
             },
             {
               id: 5,
+              reviewSection: 2,
               question: "Quel conseil pourrait suivre « I feel ill » ?",
               options: ["You should get some rest.", "You should resting.", "You ought get some rest."],
               correctAnswer: 0,
@@ -115,6 +133,7 @@ export const course17: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 0,
               question: "Choisis la forme complète en anglais écrit. I ___ leave now or I’ll miss the train.",
               options: ["better to", "had better", "should to", "ought"],
               correctAnswer: 1,
@@ -122,13 +141,15 @@ export const course17: LessonContent = {
             },
             {
               id: 7,
-              question: "I didn't study and I failed. I ___ studied more.",
-              options: ["should", "should have", "must have", "had better"],
+              reviewSection: 2,
+              question: "Une amie débute le sport et demande un conseil pour aujourd’hui. Quelle réponse l’aide à régler son effort ?",
+              options: ["You started slowly yesterday.", "You ought to start slowly.", "You might have started early last week.", "You ought to sign up for next year’s race."],
               correctAnswer: 1,
-              explanation: "Regret personnel passé. I SHOULD HAVE studied.",
+              explanation: "Ought to suivi de la base présente un conseil applicable maintenant.",
             },
             {
               id: 8,
+              reviewSection: 0,
               question: "You ___ tell him the truth. He deserves to know.",
               options: ["ought", "ought to", "should to", "better"],
               correctAnswer: 1,
@@ -136,6 +157,7 @@ export const course17: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 4,
               question: "Le bus part dans une minute. Quel conseil le groupe se donne-t-il ?",
               options: ["We’d better hurry.", "We had better hurrying.", "We’d better to hurry."],
               correctAnswer: 0,
@@ -143,10 +165,11 @@ export const course17: LessonContent = {
             },
             {
               id: 10,
-              question: "Where is the bank? You ___ ask a policeman.",
-              options: ["should", "ought", "better", "should have"],
+              reviewSection: 0,
+              question: "Ton ami joue encore. Il est 21 h 50 et le dernier bus part à 22 h. Quel message lui conseille de partir ET lui indique ce qu’il risque ?",
+              options: ["You’d better leave now, or you’ll miss the last bus.", "You should leave now.", "Did you catch yesterday’s bus?", "You needn’t leave yet. There’s another bus after ten."],
               correctAnswer: 0,
-              explanation: "Suggestion simple sans danger ni regret. SHOULD est parfait.",
+              explanation: "You’d better leave now, or you’ll miss the last bus contient le conseil et sa conséquence. You should leave now donne le conseil seul.",
             },
           ]}
         />

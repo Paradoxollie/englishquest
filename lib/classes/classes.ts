@@ -1,3 +1,4 @@
+import { courseCount } from "@/lib/courses/data";
 /**
  * Espace classe : règles pures (sans base, sans réseau), partagées par les
  * actions serveur, les pages et les tests (scripts/tests/classes-regression.cjs).
@@ -11,7 +12,7 @@ export const CLASS_CODE_PATTERN = new RegExp(`^[${CLASS_CODE_ALPHABET}]{${CLASS_
 export const CLASS_NAME_MAX = 60;
 export const ASSIGNMENT_NOTE_MAX = 200;
 export const COURSE_ID_MIN = 1;
-export const COURSE_ID_MAX = 50;
+export const COURSE_ID_MAX = courseCount;
 
 /** Un élève peut suivre plusieurs classes (anglais + AMC, par exemple), pas davantage. */
 export const MAX_CLASSES_PER_PUPIL = 5;

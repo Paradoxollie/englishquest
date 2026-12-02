@@ -141,7 +141,8 @@ const chapterDefinitions = [1, 2, 3, 4, 5].map((id) => ({ id, courseIds: Array.f
   const badges = loadSource("lib/profile/badges.ts");
 
   await test("Badge catalogue: shared milestones and a unique, short French badge per game", () => {
-    assert.equal(badges.BADGES.length, 21 + badges.BADGE_GAMES.length);
+    assert.equal(badges.BADGES.length, 24 + badges.BADGE_GAMES.length);
+    for (const key of ["missions_50", "missions_70", "chapter_6", "chapter_7"]) assert.ok(badges.getBadgeDefinition(key));
     assert.equal(new Set(badges.BADGES.map((badge) => badge.key)).size, badges.BADGES.length, "unique keys");
     for (const badge of badges.BADGES) {
       assert.match(badge.key, /^[a-z0-9_]{1,64}$/, badge.key);

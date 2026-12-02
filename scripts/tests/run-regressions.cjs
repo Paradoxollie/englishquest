@@ -13,6 +13,7 @@ for (const script of [
   'scripts/tests/inkbound-mistakes.mjs',
   'scripts/tests/quiz-interaction-regression.cjs',
   'scripts/tests/course-question-invariants.cjs',
+  'scripts/tests/advanced-courses-postgres.cjs',
   'scripts/tests/atlas-regression.cjs',
   'scripts/tests/exercise-invariants.cjs',
   'scripts/tests/auth-pagination-regression.cjs',

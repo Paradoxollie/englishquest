@@ -1,7 +1,7 @@
 import { paliers } from "@/lib/courses/data";
 
 /**
- * Les cinq chapitres de l'aventure. Un chapitre = un palier de dix cours.
+ * Les chapitres du parcours de cours. Un chapitre = un palier de dix cours.
  *
  * `artSrc` pointe vers l'image de fond du chapitre sur la carte. Le fichier
  * peut ne pas exister encore : la page vérifie et bascule sur un dégradé.
@@ -59,6 +59,14 @@ const chapterDefinitions: Omit<Chapter, "courseIds" | "level">[] = [
     accent: "#ff6b6b",
     gradient: ["#421a1f", "#0e1526"],
     artSrc: "/art/bd/numero-5.jpg",
+  },
+  {
+    id: 6, name: "Décisions", tagline: "Expliquer, comparer et défendre un choix.",
+    accent: "#48b6b0", gradient: ["#163e40", "#0e1526"], artSrc: "/art/bd/numero-3.jpg",
+  },
+  {
+    id: 7, name: "Perspectives", tagline: "Nuancer les sources et construire un compromis.",
+    accent: "#edbb67", gradient: ["#473a2a", "#0e1526"], artSrc: "/art/bd/tactique-plan-de-londres.webp",
   },
 ];
 

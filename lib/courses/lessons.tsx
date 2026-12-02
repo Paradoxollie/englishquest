@@ -57,6 +57,26 @@ import { course47 } from "./list/course47";
 import { course48 } from "./list/course48";
 import { course49 } from "./list/course49";
 import { course50 } from "./list/course50";
+import { course51 } from "./list/course51";
+import { course52 } from "./list/course52";
+import { course53 } from "./list/course53";
+import { course54 } from "./list/course54";
+import { course55 } from "./list/course55";
+import { course56 } from "./list/course56";
+import { course57 } from "./list/course57";
+import { course58 } from "./list/course58";
+import { course59 } from "./list/course59";
+import { course60 } from "./list/course60";
+import { course61 } from "./list/course61";
+import { course62 } from "./list/course62";
+import { course63 } from "./list/course63";
+import { course64 } from "./list/course64";
+import { course65 } from "./list/course65";
+import { course66 } from "./list/course66";
+import { course67 } from "./list/course67";
+import { course68 } from "./list/course68";
+import { course69 } from "./list/course69";
+import { course70 } from "./list/course70";
 
 export const lessons: Record<number, LessonContent> = {
   1: course1,
@@ -109,4 +129,24 @@ export const lessons: Record<number, LessonContent> = {
   48: course48,
   49: course49,
   50: course50,
+  51: course51,
+  52: course52,
+  53: course53,
+  54: course54,
+  55: course55,
+  56: course56,
+  57: course57,
+  58: course58,
+  59: course59,
+  60: course60,
+  61: course61,
+  62: course62,
+  63: course63,
+  64: course64,
+  65: course65,
+  66: course66,
+  67: course67,
+  68: course68,
+  69: course69,
+  70: course70,
 };

@@ -1,0 +1,115 @@
+{
+  "course": 54,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « I understand why evening noise worries you. » ?",
+      "options": ["La personne confirme que la répétition sera annulée.", "La personne reconnaît précisément l’objection.", "La personne juge la plainte infondée."],
+      "correctAnswer": 1,
+      "explanation": "Understand why reconnaît la logique de la crainte. Cela laisse la décision ouverte.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « Although the hall is larger, sound travels outside after dark. » ?",
+      "options": ["La grande salle empêche les voisins d’entendre la répétition.", "Le bruit extérieur diminue après la tombée de la nuit.", "La capacité n’efface pas le problème acoustique."],
+      "correctAnswer": 2,
+      "explanation": "Although concède la taille de la salle. Le son reste audible à l’extérieur après la tombée de la nuit.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « We could use the insulated room before six. » ?",
+      "options": ["La réponse apporte une modification qui traite l’objection.", "L’équipe a déjà réservé la salle après six heures.", "La proposition consiste à isoler la grande salle avant six heures."],
+      "correctAnswer": 0,
+      "explanation": "Could use propose une salle déjà isolée et un créneau antérieur à six heures.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Votre inquiétude au sujet du bruit est compréhensible.",
+      "options": ["Your concern about noise is understandable.", "Your concern about noise has been resolved.", "I share your conclusion that rehearsals must stop."],
+      "correctAnswer": 0,
+      "explanation": "Understandable reconnaît la préoccupation. Aucune solution ni annulation n’est encore annoncée.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? La salle du bas est disponible.",
+      "options": ["The downstairs room has been booked for us.", "The downstairs room is available.", "The downstairs room will soon become available."],
+      "correctAnswer": 1,
+      "explanation": "Is available indique la disponibilité actuelle. La réservation serait une étape supplémentaire.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Pourrions-nous finir avant six heures ?",
+      "options": ["Could we start before six?", "Could we finish at six on the dot?", "Could we finish before six?"],
+      "correctAnswer": 2,
+      "explanation": "Before six fixe une fin antérieure à six heures. At six signifierait à six heures exactement.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "___ the hall is old, it is accessible. Introduis la concession avec une conjonction.",
+      "answers": ["Although", "Though", "Even though"],
+      "explanation": "Although peut introduire une proposition sujet-verbe.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "___ the delay, we finished today. Introduis la concession devant ce nom, sans ajouter de verbe.",
+      "answers": ["Despite", "In spite of", "Notwithstanding"],
+      "explanation": "Despite est ici suivi d’un groupe nominal.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "The grant helps. ___, some costs remain. Ouvre la seconde phrase avec un adverbe de contraste.",
+      "answers": ["However", "Nevertheless", "Nonetheless", "Still"],
+      "explanation": "However rattache une phrase autonome à la précédente.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "I agree ___ Jo about access. (with / for)",
+      "answers": ["with"],
+      "explanation": "Agree with introduit la personne dont on partage l’avis.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Votre inquiétude au sujet du bruit est compréhensible.",
+      "answers": ["Your concern about noise is understandable."],
+      "explanation": "Concern about introduit l’objet précis de l’inquiétude.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "La salle du bas est disponible.",
+      "answers": ["The downstairs room is available."],
+      "explanation": "Downstairs, placé devant room, identifie la salle. Available annonce son état.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Pourrions-nous finir avant six heures ?",
+      "answers": ["Could we finish before six?"],
+      "explanation": "Could devant le sujet we formule une proposition ouverte. Before six en fixe la limite.",
+      "reviewSection": 1
+    }
+  ]
+}

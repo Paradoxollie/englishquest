@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course5: LessonContent = {
   courseNumber: 5,
   title: "L'Art de la Question (Inversion & Do/Does)",
-  objective: "Maîtriser la mécanique de l'interrogation.",
+  objective: "Demander qui fait une action, puis sur qui ou sur quoi elle porte.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"La formule mot interrogatif + auxiliaire + sujet + verbe aide pour une question sur le complément. Si who est le sujet au présent simple affirmatif, on garde le verbe conjugué."}
+          examples={[
+            { english: "Who calls Sam every Friday?", meaning: "Alex. Who remplace la personne qui appelle." },
+            { english: "Who does Alex call every Friday?", meaning: "Sam. Alex est le sujet déjà connu." },
+          ]}
+        >
+          {"Une fiche indique « Alex calls Sam every Friday. » Tu as oublié qui téléphone, puis qui reçoit l’appel."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "À qui s’adresse la question ?",
       content: (
@@ -176,7 +189,7 @@ export const course5: LessonContent = {
 
           {/* QUASI Formula Summary */}
           <div className="bg-slate-900 rounded-xl p-4 border border-slate-700">
-            <p className="text-center text-slate-400 text-xs uppercase tracking-widest mb-4">Résumé : La Formule QUASI</p>
+            <p className="text-center text-slate-400 text-xs uppercase tracking-widest mb-4">Questions avec un mot interrogatif et un auxiliaire. Pour chercher le sujet au présent simple, utilise Who lives here?</p>
             <div className="grid grid-cols-4 gap-1 text-center font-mono">
               <div className="text-indigo-400 font-black text-2xl">Q</div>
               <div className="text-amber-400 font-black text-2xl">A</div>
@@ -193,6 +206,18 @@ export const course5: LessonContent = {
       )
     },
     {
+      title: "Faire préciser une réponse",
+      content: (
+        <div className="eq-lesson-examples">
+          <p>Quand tu n’as entendu qu’une partie d’un renseignement, garde la partie sûre et demande une seule chose à la fois.</p>
+          <p lang="en">At ten.</p>
+          <p>La réponse donne une heure. Tu sais toujours que le club ouvre samedi. Reconstruis la question qui permet de retrouver uniquement cette heure.</p>
+          <details><summary>Comparer ma réponse</summary><p lang="en">What time does the club open on Saturday?</p><p>What time appelle une heure. Saturday reste dans ta question puisque le jour est déjà connu.</p></details>
+          <details className="mt-3"><summary>Rappel d’un autre cours</summary><p>Repars du cours 3. Lee opens the club. Quelle partie change lorsque tu introduis does ?</p><details><summary>Vérifier mon rappel</summary><p>Does Lee open the club? Does porte la marque de la troisième personne.</p></details></details>
+        </div>
+      ),
+    },
+    {
       title: "Quiz · Construire une question",
       content: (
         <Quiz
@@ -200,20 +225,23 @@ export const course5: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "___ they play football on Sundays?",
-              options: ["Are", "Do", "Does", "Is"],
+              reviewSection: 0,
+              question: "Alex calls Sam every Friday. Dans « Who calls Sam every Friday? », qui cherches-tu ?",
+              options: ["Sam. Alex est le sujet déjà connu.", "Alex. Who remplace la personne qui appelle.", "Le prénom demandé est celui de la personne appelée.", "La question demande quel vendredi Sam a reçu un appel."],
               correctAnswer: 1,
-              explanation: "Verbe 'play' (pas 'be') + Sujet 'They' ➔ Auxiliaire DO.",
+              explanation: "La formule mot interrogatif + auxiliaire + sujet + verbe aide pour une question sur le complément. Si who est le sujet au présent simple affirmatif, on garde le verbe conjugué.",
             },
             {
               id: 2,
-              question: "What time ___ the film start?",
-              options: ["do", "does", "is", "are"],
+              reviewSection: 0,
+              question: "Sur la fiche « Sam calls Lee », tu cherches le nom de la personne appelée. Quelle question donne Lee en réponse ?",
+              options: ["Who calls Lee?", "Who does Sam call?", "When does Sam call Lee?", "Where does Sam make the call?"],
               correctAnswer: 1,
-              explanation: "Sujet 'the film' (3e pers.) + Verbe 'start' ➔ Auxiliaire DOES.",
+              explanation: "Sam est le sujet connu. Who remplace son complément.",
             },
             {
               id: 3,
+              reviewSection: 7,
               question: "___ he happy?",
               options: ["Does", "Do", "Is", "Has"],
               correctAnswer: 2,
@@ -221,6 +249,7 @@ export const course5: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 7,
               question: "What ___ you doing?",
               options: ["are", "do", "does", "is"],
               correctAnswer: 0,
@@ -228,6 +257,7 @@ export const course5: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 1,
               question: "La réponse est « John lives here ». Demande qui habite ici.",
               options: ["Who lives here?", "Who do lives here?", "Where does John live?"],
               correctAnswer: 0,
@@ -235,6 +265,7 @@ export const course5: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 7,
               question: "How often ___ they travel?",
               options: ["do", "does", "are", "have"],
               correctAnswer: 0,
@@ -242,6 +273,7 @@ export const course5: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 7,
               question: "Why ___ she crying?",
               options: ["does", "is", "do", "are"],
               correctAnswer: 1,
@@ -249,6 +281,7 @@ export const course5: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 4,
               question: "___ you like pizza?",
               options: ["Are", "Have", "Do", "Does"],
               correctAnswer: 2,
@@ -256,6 +289,7 @@ export const course5: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 7,
               question: "Where ___ your parents live?",
               options: ["does", "do", "are", "is"],
               correctAnswer: 1,
@@ -263,10 +297,11 @@ export const course5: LessonContent = {
             },
             {
               id: 10,
-              question: "___ it rain often here?",
-              options: ["Do", "Is", "Does", "Are"],
+              reviewSection: 0,
+              question: "Tu sais qu’Alex téléphone à quelqu’un chaque vendredi. On doit pouvoir répondre à ta question par « Sam ». Que demandes-tu ?",
+              options: ["Who calls Sam every Friday?", "What time does Sam call Alex?", "Who does Alex call every Friday?", "When does Alex call Sam?"],
               correctAnswer: 2,
-              explanation: "It (le temps/3e pers. du singulier) + Rain (verbe). ➔ DOES.",
+              explanation: "Dans Who does Alex call?, Alex passe l’appel et who remplace la personne appelée. Who calls Sam? chercherait le nom de la personne qui téléphone.",
             },
           ]}
         />

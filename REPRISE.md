@@ -1,6 +1,14 @@
 # Reprendre English Quest Omega
 
-**Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+**Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+
+## Cours et parcours guidé du 2 décembre 2026
+
+La bibliothèque regroupe 70 cours dans sept chapitres, dont dix cours B2 et dix B2+. Les cinquante premières leçons proposent chacune une situation contrastée et une production avec deux modèles et des critères de relecture. Les vingt dernières ajoutent des dossiers à sources multiples, un article original de journal de lycée et une tâche de décision ou de médiation. Chacun des 70 cours comporte une écoute et sa transcription. Les dialogues sont réutilisés avec une consigne propre à la leçon et une réponse commentée ou un modèle. [Tous les cours](https://englishquest-omega.vercel.app/tous-les-cours)
+
+Le parcours place le cours 44 avant les cours 41 et 42. Le test oriente jusqu’au cours 61 et illustre la recommandation avec des réponses de l’élève. Les quiz signalent le passage à relire et la carte conserve les rappels sur l’appareil. Les cours 5, 20 et 44 comportent aussi un rappel de prérequis dans chaque tirage. Les 1 610 exercices des leçons et les 70 situations inédites des examens ont des corrigés vérifiables. [Parcours guidé](https://englishquest-omega.vercel.app/tous-les-cours/parcours)
+
+Les contrôles couvrent les variantes admises, les scores en solo et en classe, les passages entre chapitres, les anciens résultats et l’absence de double récompense. Les durées, la compréhension spontanée des consignes et le réemploi lors d’une séance ultérieure restent à observer avec des élèves.
 
 ## Catalogue des douze jeux — 2 décembre 2026
 

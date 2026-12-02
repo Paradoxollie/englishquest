@@ -7,6 +7,25 @@ import { confirmGuestPlacementAction, restartPlacementAction, submitPlacementSte
 
 type Phase = "intro" | "question" | "stepResult" | "done";
 
+function ReviewPlacement({ result }: { result: PlacementStepResult }) {
+  return <>
+    {result.strengths.length > 0 && <div className="my-4">
+      <h3 className="eq-h3">Ce que tu as su reconnaître</h3>
+      <ul className="mt-2 grid gap-2">{result.strengths.map(item =>
+        <li key={item.course}><Link className="eq-text-link" href={`/cours/${item.course}#lecon`}>{item.title}</Link> · {item.example}</li>
+      )}</ul>
+    </div>}
+    {result.corrections.length > 0 && <details className="my-4">
+    <summary>Comprendre mes erreurs ({result.corrections.length})</summary>
+    <ul className="mt-2 grid gap-3">
+      {result.corrections.map(item => <li key={item.id}>
+        <p>{item.question}</p><p><strong>{item.answer}</strong> · {item.explanation}</p>
+        <Link className="eq-text-link" href={`/cours/${item.course}#lecon`}>Revoir le cours {item.course}</Link>
+      </li>)}
+    </ul>
+  </details>}</>;
+}
+
 export function PlacementTest({
   firstStep,
   compact = false,
@@ -126,6 +145,7 @@ export function PlacementTest({
             ? "Ta carte et la bibliothèque gardent ce point de départ sur cet appareil."
             : "La sauvegarde sur cet appareil est indisponible. Tu peux ouvrir le cours conseillé ci-dessous."}
         </p>
+        <ReviewPlacement result={result} />
         <div className="eq-home-actions mt-5">
           <Link href={`/cours/${placed.firstCourseId}`} className="eq-btn eq-btn-gold">
             Ouvrir le cours {placed.firstCourseId}
@@ -149,6 +169,7 @@ export function PlacementTest({
             : "Le chapitre 1 pose les bases dont tout le reste dépend. On y va dans l'ordre."}{" "}
           Dernière série : {result.correct} sur {result.total}.
         </p>
+        <ReviewPlacement result={result} />
         <div className="eq-home-actions mt-5">
           <Link href={`/cours/${placed.firstCourseId}`} className="eq-btn eq-btn-gold">
             Ouvrir la première mission
@@ -171,6 +192,7 @@ export function PlacementTest({
         <p className="mt-2 text-[var(--muted)]">
           On monte d&apos;un cran : chapitre {step.chapter + 1}, {result.next?.chapterName} ({result.next?.level}).
         </p>
+        <ReviewPlacement result={result} />
         <div className="eq-home-actions mt-5">
           <button type="button" className="eq-btn eq-btn-gold" onClick={continueToNext} data-testid="placement-next">
             Continuer
@@ -201,7 +223,7 @@ export function PlacementTest({
       <p className="eq-game-prompt-sub mt-5 text-[1.05rem] text-[var(--fg)]">{question.question}</p>
 
       <div className="eq-game-choices" role="radiogroup" aria-label="Réponses">
-        {question.options.map((option, optionIndex) => (
+        {question.optionOrder.map((optionIndex, displayIndex) => (
           <button
             key={`${question.id}-${optionIndex}`}
             type="button"
@@ -211,8 +233,8 @@ export function PlacementTest({
             onClick={() => setSelected(optionIndex)}
             disabled={pending}
           >
-            <kbd>{String.fromCharCode(65 + optionIndex)}</kbd>
-            <span>{option}</span>
+            <kbd>{String.fromCharCode(65 + displayIndex)}</kbd>
+            <span>{question.options[optionIndex]}</span>
           </button>
         ))}
       </div>

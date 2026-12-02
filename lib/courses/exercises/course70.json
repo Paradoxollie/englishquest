@@ -1,0 +1,115 @@
+{
+  "course": 70,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « Two Fridays would cost £160 with the extra cover. » ?",
+      "options": ["Chaque vendredi coûte 160 £ avant le renfort.", "Les 160 £ correspondent uniquement au salaire de l’agent supplémentaire.", "Les deux dates coûteraient 160 £ en incluant la nouvelle obligation."],
+      "correctAnswer": 2,
+      "explanation": "Two Fridays fixe la durée. With the extra cover signifie que le supplément est intégré.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « The volunteers want a review after the first session. » ?",
+      "options": ["Le groupe demande une évaluation intermédiaire.", "Le groupe promet dès maintenant d’organiser les deux séances.", "Le groupe souhaite attendre la fin des deux séances pour les évaluer."],
+      "correctAnswer": 0,
+      "explanation": "After the first session place la réévaluation entre les deux ouvertures.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « The council has set a ceiling of £200. » ?",
+      "options": ["Le conseil promet de dépenser exactement 200 £.", "Le financement ne doit pas dépasser deux cents livres.", "Le conseil exige une dépense minimale de 200 £."],
+      "correctAnswer": 1,
+      "explanation": "Ceiling est un plafond. La dépense réelle peut être inférieure à la somme indiquée.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? La première séance est financée.",
+      "options": ["Funding for the first session has been requested.", "The first session is funded.", "The first session has already been held."],
+      "correctAnswer": 1,
+      "explanation": "Is funded présente le financement comme acquis. Il est distinct de la tenue effective de la séance.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Le conseil examinera la fréquentation.",
+      "options": ["The council will guarantee attendance.", "The council has already reviewed attendance.", "The council will review attendance."],
+      "correctAnswer": 2,
+      "explanation": "Will review annonce une analyse future de la fréquentation.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Qui prendra en charge le surcoût ?",
+      "options": ["Who will cover the extra cost?", "Who approved the original cost?", "Who will calculate the extra cost?"],
+      "correctAnswer": 0,
+      "explanation": "Cover the extra cost demande qui assumera le paiement. Calculate demanderait qui en déterminera le montant.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "The extension is subject ___ funding. (to / at)",
+      "answers": ["to"],
+      "explanation": "Subject to annonce une condition.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "We can run one trial ___ our spending limit. Choisis entre within, despite et beyond pour dire que le budget suffit.",
+      "answers": ["within"],
+      "explanation": "Within situe la dépense dans la limite.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "Check the cost ___ promising another date. Indique que la vérification doit avoir lieu en premier.",
+      "answers": ["before"],
+      "explanation": "Before place la vérification en premier.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Both groups have ___ on a review date. (agree, participe passé)",
+      "answers": ["agreed"],
+      "explanation": "Have + participe passé annonce ici le résultat de la discussion.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "La première séance est financée.",
+      "answers": ["The first session is funded."],
+      "explanation": "Is funded présente le financement comme acquis pour la première séance.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Le conseil examinera la fréquentation.",
+      "answers": ["The council will review attendance."],
+      "explanation": "Will review attendance annonce ce que le conseil examinera. Attendance signifie la fréquentation.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Qui prendra en charge le surcoût ?",
+      "answers": ["Who will cover the extra cost?"],
+      "explanation": "Who will cover the extra cost? recherche la personne ou l’organisme qui prendra en charge le supplément.",
+      "reviewSection": 1
+    }
+  ]
+}

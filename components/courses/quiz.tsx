@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { adjacentCourseId } from "@/lib/courses/data";
+import { rememberReview } from "@/lib/courses/review";
 import { Burst } from "@/components/comic/burst";
 import { Mascot } from "@/components/comic/mascot";
 import { useCourseMission } from "@/components/courses/course-mission-provider";
@@ -10,6 +12,7 @@ import {
   QUIZ_SIZE,
   displayToken,
   drawQuizSeries,
+  getQuizRecallCourse,
   expectedAnswerText,
   isExerciseAnswerCorrect,
   orderPunctuation,
@@ -25,6 +28,7 @@ export type Question = {
   options: string[];
   correctAnswer: number;
   explanation: string;
+  reviewSection?: number;
 };
 
 interface QuizProps {
@@ -38,7 +42,7 @@ const letters = ["A", "B", "C", "D", "E", "F"];
  * Une série : chaque exercice avec l'ordre d'affichage de ses propositions
  * (QCM) ou de ses étiquettes (phrase à remettre dans l'ordre).
  */
-type DeckEntry = { item: ExerciseItem; order: number[] };
+type DeckEntry = { item: ExerciseItem; order: number[]; ready: boolean };
 
 function shuffled<T>(items: T[]): T[] {
   const copy = [...items];
@@ -57,20 +61,21 @@ function toItems(questions: Question[]): ExerciseItem[] {
     options: question.options,
     correctAnswer: question.correctAnswer,
     explanation: question.explanation,
+    reviewSection: question.reviewSection,
   }));
 }
 
 function entryFor(item: ExerciseItem, shuffle: boolean): DeckEntry {
   const size = item.type === "mcq" ? item.options.length : item.type === "order" ? orderTokens(item).length : 0;
   const order = Array.from({ length: size }, (_, index) => index);
-  if (!shuffle) return { item, order };
-  if (item.type !== "order") return { item, order: shuffled(order) };
+  if (!shuffle) return { item, order, ready: false };
+  if (item.type !== "order") return { item, order: shuffled(order), ready: true };
   // Jamais l'ordre de la bonne réponse : ce serait la donner.
   let next = shuffled(order);
   for (let attempt = 0; attempt < 5 && size > 1 && next.every((value, index) => value === index); attempt += 1) {
     next = shuffled(order);
   }
-  return { item, order: next };
+  return { item, order: next, ready: true };
 }
 
 /** Au rendu serveur : les questions du cours dans l'ordre, sans hasard (pas d'écart d'hydratation). */
@@ -80,12 +85,13 @@ function initialDeck(questions: Question[]): DeckEntry[] {
     .map((item) => entryFor(item, false));
 }
 
-function randomDeck(pool: ExerciseItem[]): DeckEntry[] {
-  return drawQuizSeries(pool).map((item) => entryFor(item, true));
+function randomDeck(pool: ExerciseItem[], course?: number): DeckEntry[] {
+  return drawQuizSeries(pool, Math.random, QUIZ_SIZE, course).map((item) => entryFor(item, true));
 }
 
 export function Quiz({ questions }: QuizProps) {
   const mission = useCourseMission();
+  const nextCourse = mission ? adjacentCourseId(mission.courseNumber, 1) : undefined;
   const [deck, setDeck] = useState<DeckEntry[]>(() => initialDeck(questions));
   const shuffledRef = useRef(false);
   const answersRef = useRef<ExerciseAnswer[]>([]);
@@ -96,6 +102,7 @@ export function Quiz({ questions }: QuizProps) {
   const [lastCorrect, setLastCorrect] = useState(false);
   const [isAnswered, setIsAnswered] = useState(false);
   const [score, setScore] = useState(0);
+  const [recallResult, setRecallResult] = useState<{ course: number; correct: boolean } | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
@@ -118,8 +125,8 @@ export function Quiz({ questions }: QuizProps) {
   useEffect(() => {
     if (shuffledRef.current) return;
     shuffledRef.current = true;
-    setDeck(randomDeck([...toItems(questions), ...(mission?.extraExercises ?? [])]));
-  }, [questions, mission?.extraExercises]);
+    setDeck(randomDeck([...toItems(questions), ...(mission?.extraExercises ?? [])], mission?.courseNumber));
+  }, [questions, mission?.extraExercises, mission?.courseNumber]);
 
   useEffect(() => {
     if (
@@ -188,7 +195,7 @@ export function Quiz({ questions }: QuizProps) {
         if (outcome.courseCompleted) {
           const { xp, gold, newLevel } = outcome.courseCompleted;
           setSyncMessage(
-            `Mission validée. +${xp} XP et +${gold} or${newLevel ? `, niveau ${newLevel} atteint` : ""}. ${mission.courseNumber === 50 ? "Tu as atteint la dernière mission." : "Le cours suivant est ouvert sur la carte."}`
+            `Mission validée. +${xp} XP et +${gold} or${newLevel ? `, niveau ${newLevel} atteint` : ""}. ${!adjacentCourseId(mission.courseNumber, 1) ? "Tu as atteint la dernière mission." : "Le cours suivant est ouvert sur la carte."}`
           );
           return;
         }
@@ -214,6 +221,8 @@ export function Quiz({ questions }: QuizProps) {
     if (current.finished || current.answered || current.index !== currentQuestion) return false;
     current.answered = true;
     const correct = isExerciseAnswerCorrect(entry.item, answer);
+    const recallCourse = getQuizRecallCourse(mission?.courseNumber, entry.item.id);
+    if (recallCourse) setRecallResult({ course: recallCourse, correct });
     answersRef.current = [...answersRef.current.filter((given) => given.id !== entry.item.id), answer];
     setLastCorrect(correct);
     setIsAnswered(true);
@@ -225,6 +234,8 @@ export function Quiz({ questions }: QuizProps) {
       setScore((prev) => prev + 1);
     } else {
       setCombo(0);
+      const section = mission?.reviewSections?.[entry.item.reviewSection ?? 0];
+      if (mission && section) rememberReview(mission.reader, mission.courseNumber, section);
     }
     return true;
   };
@@ -277,11 +288,12 @@ export function Quiz({ questions }: QuizProps) {
     attemptRef.current += 1;
     receiptRef.current = null;
     answersRef.current = [];
-    setDeck(randomDeck(pool()));
+    setDeck(randomDeck(pool(), mission?.courseNumber));
     roundRef.current = { index: 0, answered: false, finished: false };
     setCurrentQuestion(0);
     resetAnswerInputs();
     setScore(0);
+    setRecallResult(null);
     setShowResult(false);
     setCombo(0);
     setMaxCombo(0);
@@ -296,6 +308,7 @@ export function Quiz({ questions }: QuizProps) {
     return <div className="eq-quiz">Ce quiz n&apos;est pas disponible pour le moment.</div>;
   }
   const item = entry.item;
+  const review = mission?.reviewSections?.[item.reviewSection ?? 0];
   const progress = Math.round(((currentQuestion + (isAnswered ? 1 : 0)) / total) * 100);
 
   if (showResult) {
@@ -322,6 +335,9 @@ export function Quiz({ questions }: QuizProps) {
             : `${accuracy} %. Il faut 80 % pour valider. Relis la section qui coince, puis recommence : les exercices changent à chaque essai.`}
           {maxCombo >= 5 ? ` Meilleure série : ${maxCombo} bonnes réponses d'affilée.` : ""}
         </p>
+        {recallResult && <p className="eq-quiz-sync">
+          {recallResult.correct ? "Rappel réussi" : "Rappel à reprendre"} · <Link className="eq-text-link" href={`/cours/${recallResult.course}#lecon`}>Revoir le cours {recallResult.course}</Link>
+        </p>}
         {syncMessage ? <p className="eq-quiz-sync" role="status">{syncMessage}</p> : null}
         {mission?.isAuthenticated && saveState === "saved" && <Link href="/profile/suivi" className="eq-text-link">Voir mon suivi</Link>}
         {passed && mission && !mission.isAuthenticated ? (
@@ -348,9 +364,9 @@ export function Quiz({ questions }: QuizProps) {
           ) : null}
           {passed && mission && !mission.isAuthenticated && saveState !== "saving" && saveState !== "idle" ? (
             <>
-              {mission.courseNumber < 50 ? (
-                <Link href={`/cours/${mission.courseNumber + 1}`} className="eq-btn eq-btn-gold">
-                  Continuer vers la mission {mission.courseNumber + 1}
+              {nextCourse ? (
+                <Link href={`/cours/${nextCourse}`} className="eq-btn eq-btn-gold">
+                  Continuer vers la mission {nextCourse}
                 </Link>
               ) : null}
               <Link href="/auth/signup?next=/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
@@ -362,7 +378,7 @@ export function Quiz({ questions }: QuizProps) {
             Refaire le quiz
           </button>
           {passed && (!mission || mission.isAuthenticated || (saveState !== "idle" && saveState !== "saving")) ? (
-            <Link href="/tous-les-cours/parcours" className={mission && !mission.isAuthenticated && mission.courseNumber < 50 ? "eq-btn eq-btn-ghost" : "eq-btn eq-btn-gold"}>
+            <Link href="/tous-les-cours/parcours" className={mission && !mission.isAuthenticated && nextCourse ? "eq-btn eq-btn-ghost" : "eq-btn eq-btn-gold"}>
               Retour à la carte
             </Link>
           ) : null}
@@ -374,7 +390,8 @@ export function Quiz({ questions }: QuizProps) {
   const kindLabel = item.type === "gap" ? "Complète la phrase" : item.type === "order" ? "Remets les mots dans l'ordre" : null;
 
   return (
-    <div id="quiz" ref={containerRef} className="eq-quiz" data-testid="quiz">
+    <div id="quiz" ref={containerRef} className="eq-quiz" data-testid="quiz" data-exercise-id={item.id}
+      aria-busy={!entry.ready} inert={!entry.ready}>
       <div className="eq-quiz-head">
         <span>
           Question {currentQuestion + 1} sur {total}
@@ -412,7 +429,7 @@ export function Quiz({ questions }: QuizProps) {
                   aria-pressed={selectedOption === index}
                 >
                   <span className="eq-quiz-letter">{letters[index] ?? index + 1}</span>
-                  <span>{option}</span>
+                  <span>{option}{state !== "idle" && <strong className="block text-xs">{state === "right" ? "Bonne réponse" : "Ta réponse"}</strong>}</span>
                 </button>
               );
             })}
@@ -542,12 +559,13 @@ export function Quiz({ questions }: QuizProps) {
                 {lastCorrect ? (combo >= 3 ? `Bonne réponse, ${combo} d'affilée.` : "Bonne réponse.") : "Pas celle-là."}
               </span>
             </div>
-            {!lastCorrect && item.type !== "mcq" ? (
+            {!lastCorrect ? (
               <p className="eq-quiz-expected">
-                Réponse attendue : <b lang="en">{expectedAnswerText(item)}</b>
+                Réponse attendue : <b lang={item.type === "mcq" ? undefined : "en"}>{expectedAnswerText(item)}</b>
               </p>
             ) : null}
             {item.explanation ? <p className="eq-quiz-explanation">{item.explanation}</p> : null}
+            {!lastCorrect && review && <a className="eq-text-link" href={`#${review.id}`}>Revoir le passage « {review.title} »</a>}
           </>
         ) : item.type === "mcq" ? (
           <p className="eq-quiz-hint">Choisis une réponse.</p>

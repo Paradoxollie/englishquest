@@ -1,0 +1,115 @@
+{
+  "course": 56,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « We can rehearse from 3.30 to 3.50. » ?",
+      "options": ["Le groupe propose de répéter de 15 h 30 à 15 h 50.", "La répétition commence à 15 h 50 et dure vingt minutes.", "Le groupe répète pendant trente minutes à partir de 15 h 30."],
+      "correctAnswer": 0,
+      "explanation": "De 15 h 30 à 15 h 50, vingt minutes s’écoulent.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « Provided the studio is quiet after 3.50, we can record until 4.20. » ?",
+      "options": ["L’enregistrement doit être terminé à 15 h 50.", "Le groupe peut enregistrer jusqu’à 16 h 20 si le studio reste silencieux après 15 h 50.", "Le studio doit être silencieux seulement après 16 h 20."],
+      "correctAnswer": 1,
+      "explanation": "Provided pose une condition de silence dès 15 h 50. Until 4.20 fixe la fin.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « So the handover is at ten to four. » ?",
+      "options": ["Le relais est prévu dix minutes après seize heures.", "Le relais dure dix minutes et commence à seize heures.", "Les deux groupes fixent le passage de relais à 15 h 50."],
+      "correctAnswer": 2,
+      "explanation": "Ten to four signifie dix minutes avant quatre heures, soit 15 h 50.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Nous avons besoin de vingt minutes.",
+      "options": ["We have twenty minutes left.", "We need at most twenty minutes.", "We need twenty minutes."],
+      "correctAnswer": 2,
+      "explanation": "Need indique un besoin. Have … left indiquerait le temps qu’il reste.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? La répétition finit avant quatre heures.",
+      "options": ["The rehearsal ends before four.", "The rehearsal starts before four.", "The rehearsal ends at four."],
+      "correctAnswer": 0,
+      "explanation": "Ends concerne la fin et before place cette fin avant 16 h.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Cet horaire vous conviendrait-il ?",
+      "options": ["Have you already agreed to that time?", "Would that time suit you?", "Will you tell us the time?"],
+      "correctAnswer": 1,
+      "explanation": "Would that time suit you? invite le partenaire à dire si le créneau lui convient.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "We agree as ___ as the door stays shut. (long / much)",
+      "answers": ["long"],
+      "explanation": "As long as introduit la condition.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "We cannot start ___ the lights work. Dis « à moins que » en un mot.",
+      "answers": ["unless"],
+      "explanation": "Unless correspond ici à « à moins que ».",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "Please hand it over ___ noon at the latest. (by / since)",
+      "answers": ["by"],
+      "explanation": "By exprime une échéance.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Will Friday work ___ the team? (for / of)",
+      "answers": ["for"],
+      "explanation": "Work for someone signifie lui convenir.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Nous avons besoin de vingt minutes.",
+      "answers": ["We need twenty minutes."],
+      "explanation": "Need prend directement la durée twenty minutes.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "La répétition finit avant quatre heures.",
+      "answers": ["The rehearsal ends before four."],
+      "explanation": "The rehearsal est singulier. Ends before four fixe la borne supérieure.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Cet horaire vous conviendrait-il ?",
+      "answers": ["Would that time suit you?"],
+      "explanation": "Would that time suit you? vérifie si le créneau convient à l’autre groupe.",
+      "reviewSection": 1
+    }
+  ]
+}

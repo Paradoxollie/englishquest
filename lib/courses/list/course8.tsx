@@ -8,8 +8,21 @@ export const course8: LessonContent = {
   description: "Dire qu'une chose existe vs la décrire.",
   icon: "📍",
   difficulty: "Facile",
-  objective: "Maîtriser la distinction entre 'Il y a' et 'C'est'.",
+  objective: "Guider un visiteur en disant ce qu’il y a dans une pièce et ce qui manque.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"There introduit un élément, puis it ou they permettent de le décrire. Une réponse courte reprend is ou are."}
+          examples={[
+            { english: "Is there a lamp? Yes, there is. It’s on the desk.", meaning: "La question vérifie si l’objet existe. It reprend la lampe identifiée." },
+            { english: "Are there any shelves? No, there aren’t.", meaning: "Shelves est pluriel. La réponse annonce une absence." },
+          ]}
+        >
+          {"Plan d’une salle vu depuis la porte. Une lampe sur le bureau, deux chaises près de la fenêtre, aucune étagère. Décris-la à quelqu’un qui prépare le déménagement."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Présenter ce qu’on voit",
       content: (
@@ -90,6 +103,7 @@ export const course8: LessonContent = {
           questions={[
             {
               id: 1,
+              reviewSection: 1,
               question: "Tu annonces la présence d’une nouvelle personne. Complète avec la tournure qui veut dire « il y a ». ___ a new student here.",
               options: ["There is", "It is", "There are", "He is"],
               correctAnswer: 0,
@@ -97,13 +111,15 @@ export const course8: LessonContent = {
             },
             {
               id: 2,
-              question: "Une seule chose est posée devant toi. ___ a laptop on the table.",
-              options: ["There is", "There are", "They are"],
+              reviewSection: 0,
+              question: "Quelle observation explique « Is there a lamp? Yes, there is. It’s on the desk. » ?",
+              options: ["La question vérifie si l’objet existe. It reprend la lampe identifiée.", "Shelves est pluriel. La réponse annonce une absence.", "La réponse situe la fenêtre dans le jardin."],
               correctAnswer: 0,
-              explanation: "A laptop est un groupe nominal singulier. La tournure d’existence est there is.",
+              explanation: "There introduit un élément, puis it ou they permettent de le décrire. Une réponse courte reprend is ou are.",
             },
             {
               id: 3,
+              reviewSection: 3,
               question: "Look at the stars. ___ beautiful.",
               options: ["There are", "They are", "It is", "There is"],
               correctAnswer: 1,
@@ -111,6 +127,7 @@ export const course8: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 2,
               question: "___ no milk left in the fridge.",
               options: ["There is", "It is", "There are", "They are"],
               correctAnswer: 0,
@@ -118,6 +135,7 @@ export const course8: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 0,
               question: "I see a spider. ___ huge!",
               options: ["There is", "It is", "It has", "There has"],
               correctAnswer: 1,
@@ -125,6 +143,7 @@ export const course8: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 4,
               question: "___ 50 states in the USA.",
               options: ["There is", "There are", "They are", "It is"],
               correctAnswer: 1,
@@ -132,6 +151,7 @@ export const course8: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 2,
               question: "___ usually a lot of traffic here.",
               options: ["There is", "It is", "There are", "There has"],
               correctAnswer: 0,
@@ -139,13 +159,15 @@ export const course8: LessonContent = {
             },
             {
               id: 8,
-              question: "On the table, ___ two books and a pen.",
-              options: ["there is", "there are", "it is", "they are"],
+              reviewSection: 0,
+              question: "Tu entres dans la salle. Tu annonces d’abord une lampe, puis son emplacement. Quel message convient ?",
+              options: ["The door is open. There are two lamps.", "There’s a lamp. It’s by the door.", "There’s a door. The chair is by it.", "There’s a bag. The lamp is by the window."],
               correctAnswer: 1,
-              explanation: "Règle de Proximité : Le premier élément est 'two books' (Pluriel) ➔ THERE ARE.",
+              explanation: "There’s introduit la lampe. It reprend cet objet pour le situer.",
             },
             {
               id: 9,
+              reviewSection: 0,
               question: "Do you like the cake? Yes, ___ delicious.",
               options: ["there is", "it is", "there has", "it has"],
               correctAnswer: 1,
@@ -153,10 +175,11 @@ export const course8: LessonContent = {
             },
             {
               id: 10,
-              question: "___ a reason for this problem.",
-              options: ["There is", "It is", "There are", "They are"],
+              reviewSection: 0,
+              question: "Le déménageur te demande s’il faut prévoir des cartons pour les étagères. Le plan montre une lampe et deux chaises. Il n’y a aucune étagère. Quel échange correspond au plan ?",
+              options: ["Are there any shelves? No, there aren’t.", "Is there a lamp? Yes, there is. It’s on the desk.", "The shelf is brown.", "Are there any shelves? Yes, there are two."],
               correctAnswer: 0,
-              explanation: "Constat d'existence (Singulier) ➔ THERE IS.",
+              explanation: "Are there any shelves? porte sur les étagères. No, there aren’t en confirme l’absence. Le nombre de chaises ne renseigne pas sur les étagères.",
             },
           ]}
         />

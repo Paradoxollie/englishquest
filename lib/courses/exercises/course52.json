@@ -1,0 +1,115 @@
+{
+  "course": 52,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « The library notice confirms a trial this Friday until 5.30. » ?",
+      "options": ["L’horaire devient permanent tous les vendredis.", "L’essai commence vendredi et se poursuit chaque soir.", "La bibliothèque confirme un essai limité au vendredi indiqué."],
+      "correctAnswer": 2,
+      "explanation": "A trial this Friday désigne un essai à une date précise. Jusqu’à 17 h 30 se rapporte à ce jour.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « A pupil thinks the room might open late on other days. » ?",
+      "options": ["Un élève évoque une possibilité pour d’autres jours.", "La direction confirme de nouveaux horaires les autres jours.", "L’élève exclut une ouverture tardive en semaine."],
+      "correctAnswer": 0,
+      "explanation": "Thinks et might présentent l’avis d’un élève et son degré d’incertitude.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « No decision on a permanent change has been announced. » ?",
+      "options": ["La direction a rejeté le changement définitif.", "La pérennisation n’a fait l’objet d’aucune annonce.", "Le changement est définitif, seule sa date reste inconnue."],
+      "correctAnswer": 1,
+      "explanation": "No decision … has been announced porte sur l’annonce. Le choix final demeure ouvert.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Le rapport confirme la date.",
+      "options": ["The report questions the date.", "The report confirms the date.", "The report proposes a date."],
+      "correctAnswer": 1,
+      "explanation": "Confirms indique une validation. Proposes placerait la date au stade d’une suggestion.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? La règle pourrait changer à nouveau.",
+      "options": ["The rule has changed again.", "The rule will definitely change again.", "The rule might change again."],
+      "correctAnswer": 2,
+      "explanation": "Might laisse la nouvelle modification possible. Has changed la donnerait pour accomplie.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? La source mentionne-t-elle jeudi ?",
+      "options": ["Does the source mention Thursday?", "Does the source confirm Thursday’s opening?", "Did the source publish the decision on Thursday?"],
+      "correctAnswer": 0,
+      "explanation": "Mention demande si le jour figure dans la source. Une mention peut précéder une confirmation.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "The signed notice ___ Friday’s trial. (confirm, présent simple)",
+      "answers": ["confirms"],
+      "explanation": "Un document signé peut confirmer le renseignement qu’il contient.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "Le club envisage un déménagement sans avoir pris de décision. The club ___ move next term. Exprime une possibilité avec un modal.",
+      "answers": ["might", "may", "could"],
+      "explanation": "Might présente une possibilité.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "According ___ the notice, the route is shorter. (to / at)",
+      "answers": ["to"],
+      "explanation": "According to attribue une information à sa source.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "We are waiting for confirmation. No reply has arrived ___. (yet / already)",
+      "answers": ["yet"],
+      "explanation": "Dans cette négation, yet marque l’attente.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Le rapport confirme la date.",
+      "answers": ["The report confirms the date."],
+      "explanation": "Report est un sujet singulier. Confirms attribue une date établie au rapport.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "La règle pourrait changer à nouveau.",
+      "answers": ["The rule might change again.", "The rule might again change."],
+      "explanation": "Might suivi de change maintient la possibilité ouverte.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "La source mentionne-t-elle jeudi ?",
+      "answers": ["Does the source mention Thursday?"],
+      "explanation": "Dans la question, does s’accorde avec source. Mention reste à la base.",
+      "reviewSection": 1
+    }
+  ]
+}

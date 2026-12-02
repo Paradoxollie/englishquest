@@ -1,0 +1,115 @@
+{
+  "course": 68,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « Twenty-one of the thirty respondents requested a daily vegetarian option. » ?",
+      "options": ["Le sondage mesure un souhait parmi les répondants.", "Vingt et un élèves ont acheté le plat mardi.", "Vingt et un répondants commandent déjà ce plat chaque jour."],
+      "correctAnswer": 0,
+      "explanation": "Requested exprime un souhait et respondents désigne les personnes ayant répondu.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « The till recorded fourteen vegetarian meals on Tuesday. » ?",
+      "options": ["Quatorze élèves voulaient le plat mais ne l’ont pas obtenu.", "Le registre compte les ventes d’un mardi.", "La caisse enregistre quatorze ventes par jour en moyenne."],
+      "correctAnswer": 1,
+      "explanation": "Recorded … on Tuesday donne un nombre de repas vendus ce mardi, sans décrire la demande non satisfaite.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « The cook says the dish sold out at 12.35. » ?",
+      "options": ["La cuisinière dit que les élèves ont cessé de vouloir ce plat à 12 h 35.", "La cuisinière dit que quatorze portions restaient à 12 h 35.", "Le témoignage donne une raison possible pour laquelle les ventes ont été plafonnées."],
+      "correctAnswer": 2,
+      "explanation": "Sold out décrit l’épuisement du stock. Les ventes suivantes peuvent être limitées même si la demande continue.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Le registre comptabilise les ventes.",
+      "options": ["The register predicts sales.", "The register records requests that could not be filled.", "The register records sales."],
+      "correctAnswer": 2,
+      "explanation": "Records sales désigne une trace des achats, distincte d’une prévision ou des demandes sans vente.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Les préférences peuvent évoluer.",
+      "options": ["Preferences can change.", "Preferences have already changed.", "Preferences must change before the trial."],
+      "correctAnswer": 0,
+      "explanation": "Can change présente une possibilité. Cela ne permet pas de dater ni d’imposer un changement.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Combien de demandes sont restées insatisfaites ?",
+      "options": ["How many requests were met?", "How many requests went unmet?", "How many requests were made altogether?"],
+      "correctAnswer": 1,
+      "explanation": "Went unmet vise le sous-ensemble des demandes qui n’ont pas abouti.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "Sales fell, ___ requests increased. Choisis entre whereas, because of et despite pour opposer les deux constats.",
+      "answers": ["whereas"],
+      "explanation": "Whereas met deux observations en regard.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "The cheaper tickets sold ___ early. Les places étaient toutes vendues à midi.",
+      "answers": ["out"],
+      "explanation": "Sell out signifie que tout le stock a été vendu.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "According ___ the log, fourteen were sold. (to / in)",
+      "answers": ["to"],
+      "explanation": "According to attribue une information.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "The team reached a cautious ___. Transforme le verbe conclude en nom.",
+      "answers": ["conclusion"],
+      "explanation": "Conclusion est le nom qui désigne le résultat du raisonnement.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Le registre comptabilise les ventes.",
+      "answers": ["The register records sales."],
+      "explanation": "Records décrit ce que mesure le registre. Sales correspond aux achats effectués.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Les préférences peuvent évoluer.",
+      "answers": ["Preferences can change."],
+      "explanation": "Can change exprime une possibilité. Preferences ne garantit aucun achat futur.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Combien de demandes sont restées insatisfaites ?",
+      "answers": ["How many requests went unmet?"],
+      "explanation": "How many requests est le sujet de went unmet. Cette expression désigne les demandes restées sans réponse.",
+      "reviewSection": 1
+    }
+  ]
+}

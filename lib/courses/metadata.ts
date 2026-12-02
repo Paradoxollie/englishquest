@@ -163,7 +163,7 @@ const courseSummaries: Record<number, string> = {
   13: "Used to pour une habitude ou un état du passé qui n'existe plus.",
   14: "Going to pour un projet décidé ou une prédiction qu'on voit venir.",
   15: "Can, could, be able to : savoir faire, pouvoir faire, demander la permission.",
-  16: "Must et have to : l'obligation qui vient de soi et celle qui vient de l'extérieur.",
+  16: "Distinguer une obligation, une interdiction et ce qui reste facultatif.",
   17: "Should et ought to pour donner un conseil sans donner un ordre.",
   18: "Plus grand, aussi grand, le plus grand : comparatifs et superlatifs, courts et longs.",
   19: "Much, many, little, few, a lot of : quelle quantité devant quel nom.",
@@ -183,7 +183,7 @@ const courseSummaries: Record<number, string> = {
   33: "La voix passive au présent et au passé : is done, was done, quand l'action compte plus que l'auteur.",
   34: "La voix passive aux formes continues et parfaites : is being done, has been done.",
   35: "Rapporter ce que quelqu'un a dit : he said that…, et le recul des temps.",
-  36: "Rapporter une question : she asked if…, sans inversion ni point d'interrogation.",
+  36: "Rapporter une question et garder l’ordre sujet-verbe dans la partie rapportée.",
   37: "Who, which, that : relier deux phrases autour d'une personne ou d'une chose.",
   38: "Quand on peut supprimer that dans une relative, et quand on ne peut pas.",
   39: "Les verbes suivis de -ing : enjoy doing, stop doing, et les plus fréquents à retenir.",
@@ -198,6 +198,49 @@ const courseSummaries: Record<number, string> = {
   48: "Interested in doing, good at doing : la préposition appelle le -ing.",
   49: "Les phrasal verbs : comment ils se construisent et pourquoi il faut les apprendre tels quels.",
   50: "Les phrasal verbs les plus utiles au quotidien : get up, look after, give up, et les autres.",
+  51: "Recommander une sortie en donnant deux comparaisons exactes.",
+  52: "Rédiger trois phrases où la source et le degré de certitude sont repérables.",
+  53: "Défendre le projet avec une raison et un exemple qui l’étaye réellement.",
+  54: "Reformuler fidèlement l’objection, puis y répondre avec un élément nouveau.",
+  55: "Écrire à une amie puis au responsable avec la même contrainte et une solution praticable.",
+  56: "Parvenir en quatre répliques à un accord dont les deux conditions sont respectées.",
+  57: "Rédiger un bref récit qui distingue l’état initial, l’incident et ce qui l’avait précédé.",
+  58: "Transmettre en anglais le lieu, l’action et l’exception sans ajouter une règle.",
+  59: "Citer l’indice qui modifie l’interprétation et enregistrer ou jouer une relance pertinente.",
+  60: "Rédiger un avis au conseil puis répondre oralement à une objection à partir du dossier.",
+  61: "Séparer une observation de l’inférence et préciser la population concernée.",
+  62: "Rapporter un point d’accord et une divergence en nommant les sources.",
+  63: "Produire deux versions qui conservent les faits et ajustent adresse, formulation et chute.",
+  64: "Distinguer le fait passé, la situation présente et la conséquence imaginée.",
+  65: "Réécrire un bref bulletin en attribuant deux informations et en retirant l’affirmation infondée.",
+  66: "Identifier une lecture plausible, citer le passage pertinent et demander confirmation.",
+  67: "Faire évoluer un accord provisoire après une objection et expliciter ce que chacun accepte.",
+  68: "Écrire une synthèse où les trois sources sont identifiables et la limite expliquée.",
+  69: "Réviser trois passages et expliquer comment chaque changement améliore le sens ou le ton.",
+  70: "Remettre une recommandation motivée, répondre à une relance et laisser une trace fidèle de l’accord.",
+};
+
+const advancedGoals: Record<number, { goal: string; tags: string[] }> = {
+  51: { goal: "Compter, comparer, qualifier l’écart. Reprendre 18 et 19, puis travailler slightly, nearly as…as et twice as many.", tags: ["tarif", "budget", "comparaison"] },
+  52: { goal: "Attribuer une information. Reprendre 35 et 45, puis introduire according to, appears to et suggests.", tags: ["source", "rumeur", "certitude"] },
+  53: { goal: "Organiser thèse, raison, exemple et conséquence. Réemployer 20 et 31.", tags: ["argument", "exemple", "preuve"] },
+  54: { goal: "Distinguer concession, opposition et réfutation. Prolonger 47 avec granted, whereas et however.", tags: ["objection", "concession", "bruit"] },
+  55: { goal: "Adapter demande, modalité et registre. Passer de 17 et 36 à Would it be possible…? et Would you mind…?", tags: ["courriel", "registre", "politesse"] },
+  56: { goal: "Formuler une contre-proposition et poser une condition. Reprendre 31–32 et travailler provided (that), unless et otherwise.", tags: ["accord", "condition", "horaire"] },
+  57: { goal: "Combiner prétérit, forme continue et antériorité au service du récit. Réinvestir 12 et 44.", tags: ["témoignage", "chronologie", "incident"] },
+  58: { goal: "Sélectionner l’essentiel et rendre explicites les références. Réutiliser obligation, passif et consignes.", tags: ["médiation", "consigne", "exception"] },
+  59: { goal: "Repérer attitude et rectification à l’écoute. Travailler Actually, what I meant was… et les questions de relance.", tags: ["interview", "relance", "écoute"] },
+  60: { goal: "Bilan du chapitre. Mobiliser comparaison, attribution, concession et justification.", tags: ["débat", "sortie", "décision"] },
+  61: { goal: "Passer d’une conclusion générale à une lecture prudente d’un petit échantillon. Quelques quantifieurs et limites de preuve.", tags: ["sondage", "échantillon", "limite"] },
+  62: { goal: "Choisir entre acknowledge, claim, suggest et report sans exagérer la position. Reprendre le discours indirect.", tags: ["sources", "témoignage", "divergence"] },
+  63: { goal: "Rendre la demande aussi précise dans un message informel que dans un courrier argumenté. Travailler les collocations et le ton.", tags: ["réclamation", "registre", "livraison"] },
+  64: { goal: "Construire des conditionnels mixtes et vérifier l’ancrage temporel. Réinvestir 32, 41 et 44.", tags: ["hypothèse", "conséquence", "chronologie"] },
+  65: { goal: "Comparer passif de reportage, source explicite et modalisation. Reprendre 33–35 et 52.", tags: ["brève", "rumeur", "attribution"] },
+  66: { goal: "Interpréter une réserve, l’intonation et une atténuation. Vérifier l’hypothèse par une question neutre.", tags: ["implicite", "intention", "relance"] },
+  67: { goal: "Reformuler les priorités, limiter une concession et vérifier l’accord. Réinvestir 55–56.", tags: ["négociation", "concession", "accord"] },
+  68: { goal: "Hiérarchiser, paraphraser et signaler un point non résolu avec les bons verbes d’attribution.", tags: ["synthèse", "sources", "demande"] },
+  69: { goal: "Travailler la cohésion, les reprises nominales, les collocations et les références ambiguës.", tags: ["réécriture", "précision", "ton"] },
+  70: { goal: "Bilan intégré. Articuler écoute, synthèse sourcée, concession et réponse à un imprévu.", tags: ["conseil", "négociation", "médiation"] },
 };
 
 function getRuleForCourseTitle(title: string): MetadataRule | undefined {
@@ -275,7 +318,7 @@ export function getCourseMetadata(courseId: number): CourseMetadata {
   const focusTags = unique([
     palier.level.split(" - ")[0],
     course.type === "grammar" ? "Grammaire" : "Méthodologie",
-    ...(matchedRule?.focusTags ?? []),
+    ...(advancedGoals[courseId]?.tags ?? matchedRule?.focusTags ?? []),
   ]).slice(0, 4);
 
   const recommendedGameSlugs = unique([
@@ -291,9 +334,9 @@ export function getCourseMetadata(courseId: number): CourseMetadata {
     type: course.type,
     typeLabel: course.type === "grammar" ? "Grammaire" : "Méthodologie",
     // Lecture (200 à 600 mots) plus quiz de dix questions : 7 minutes au niveau A1, un peu plus ensuite.
-    estimatedMinutes: 7 + (palier.id - 1),
+    estimatedMinutes: courseId === 60 || courseId === 70 ? 25 : palier.id > 5 ? 18 : 8 + palier.id,
     summary,
-    learningGoals: matchedRule?.learningGoals ?? defaultGoals,
+    learningGoals: advancedGoals[courseId] ? [advancedGoals[courseId].goal, summary] : matchedRule?.learningGoals ?? defaultGoals,
     focusTags,
     recommendedGameSlugs,
   };

@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course34: LessonContent = {
     courseNumber: 34,
     title: "La Voix Passive (2) : Formes continues et parfaites",
-    objective: "Dire 'C'est en train d'être fait' et 'Ça a été fait'.",
+    objective: "Annoncer si une intervention est prévue, en cours ou déjà terminée.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Au pluriel, are being repaired et have been repaired gardent la différence. Réfléchis à l’action possible pour le client avant de choisir."}
+          examples={[
+            { english: "Your bike is being repaired.", meaning: "La réparation est en cours au moment du premier message." },
+            { english: "Your bike has been repaired. You can collect it.", meaning: "Le second message présente une réparation achevée avec un résultat actuel." },
+          ]}
+        >
+          {"Le réparateur envoie un SMS à 10 h puis à midi. À 10 h le vélo est toujours sur l’établi. À midi le client peut le récupérer."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "0. Boîte à Outils (Vocabulaire)",
             content: (
@@ -108,76 +121,86 @@ export const course34: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "Look! The bridge is ___ repaired.",
-                            options: ["being", "been"],
-                            correctAnswer: 0,
-                            explanation: "Look! (Regarde !) ➔ Action en cours maintenant ➔ BEING.",
-                        },
-                        {
-                            id: 2,
-                            question: "The room looks nice. It has ___ cleaned.",
-                            options: ["being", "been"],
-                            correctAnswer: 1,
-                            explanation: "C'est fini, on voit le résultat ➔ HAS BEEN.",
-                        },
-                        {
-                            id: 3,
-                            question: "My car ___ stolen yesterday.",
-                            options: ["has been", "was"],
-                            correctAnswer: 1,
-                            explanation: "Yesterday ➔ Past Simple (WAS), pas Present Perfect.",
-                        },
-                        {
-                            id: 4,
-                            question: "Somebody is painting the door. (Passif ?)",
-                            options: ["The door is being painted.", "The door is painted."],
-                            correctAnswer: 0,
-                            explanation: "Action en cours (is painting) ➔ is BEING painted.",
-                        },
-                        {
-                            id: 5,
-                            question: "My keys have ___ stolen.",
-                            options: ["been", "being"],
-                            correctAnswer: 0,
-                            explanation: "On me les a volées : on voit le résultat maintenant. Have + BEEN.",
-                        },
-                        {
-                            id: 6,
-                            question: "Décris une pratique générale, sans référence à un match en cours. Football ___ played in many countries.",
-                            options: ["is", "is being"],
-                            correctAnswer: 0,
-                            explanation: "C'est une vérité générale/habitude ➔ IS (Simple).",
-                        },
-                        {
-                            id: 7,
-                            question: "I can't use my office. It is ___ painted.",
-                            options: ["being", "been"],
-                            correctAnswer: 0,
-                            explanation: "Je ne peux pas l'utiliser car l'action est en cours ➔ BEING.",
-                        },
-                        {
-                            id: 8,
-                            question: "The shirt has been ___.",
-                            options: ["wash", "washed"],
-                            correctAnswer: 1,
-                            explanation: "Toujours le Participe Passé (3e colonne) au passif.",
-                        },
-                        {
-                            id: 9,
-                            question: "Is the computer ___ used?",
-                            options: ["be", "being"],
-                            correctAnswer: 1,
-                            explanation: "Est-ce que l'ordi est (en train d'être) utilisé ? ➔ BEING.",
-                        },
-                        {
-                            id: 10,
-                            question: "Les places ont toutes été vendues. Quel message peut afficher le guichet ?",
-                            options: ["All the tickets have been sold.", "All the tickets are being sold right now.", "Tickets will go on sale tomorrow."],
-                            correctAnswer: 0,
-                            explanation: "Have been sold présente le résultat.",
-                        }
+                      {
+                        id: 1,
+                        reviewSection: 0,
+                        question: "« Your bike is being repaired. » Que peut raisonnablement en déduire le client ?",
+                        options: ["L’atelier est encore en train de le réparer.", "On lui confirme qu’il peut déjà le récupérer.", "Le vélo ne sera jamais réparé."],
+                        correctAnswer: 0,
+                        explanation: "Is being repaired présente l’opération en cours.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « Your bike is being repaired. » ?",
+                        options: ["Le second message présente une réparation achevée avec un résultat actuel.", "La réparation est en cours au moment du premier message.", "Le client a réparé le vélo lui-même."],
+                        correctAnswer: 1,
+                        explanation: "Au pluriel, are being repaired et have been repaired gardent la différence. Réfléchis à l’action possible pour le client avant de choisir.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 3,
+                        question: "My car ___ stolen yesterday.",
+                        options: ["has been", "was", "will be"],
+                        correctAnswer: 1,
+                        explanation: "Yesterday ➔ Past Simple (WAS), pas Present Perfect.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 2,
+                        question: "Somebody is painting the door. (Passif ?)",
+                        options: ["The door is being painted.", "The door is painted."],
+                        correctAnswer: 0,
+                        explanation: "Action en cours (is painting) ➔ is BEING painted.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 0,
+                        question: "Quel message permet d’annoncer qu’une réparation est terminée ?",
+                        options: ["Your phone has been repaired. You can collect it.", "Your phone is being repaired now.", "Your phone will be inspected tomorrow."],
+                        correctAnswer: 0,
+                        explanation: "Has been repaired indique ici le résultat disponible.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 2,
+                        question: "Décris une pratique générale, sans référence à un match en cours. Football ___ played in many countries.",
+                        options: ["is", "is being", "will be playing"],
+                        correctAnswer: 0,
+                        explanation: "C'est une vérité générale/habitude ➔ IS (Simple).",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 2,
+                        question: "I can't use my office. It is ___ painted.",
+                        options: ["being", "been"],
+                        correctAnswer: 0,
+                        explanation: "Je ne peux pas l'utiliser car l'action est en cours ➔ BEING.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 0,
+                        question: "The shirt has been ___.",
+                        options: ["wash", "washed", "washing"],
+                        correctAnswer: 1,
+                        explanation: "Toujours le Participe Passé (3e colonne) au passif.",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 0,
+                        question: "À midi, le réparateur vient de finir le travail. Quel SMS peut-il envoyer au client pour qu’il vienne récupérer son vélo ?",
+                        options: ["Your bike is being repaired.", "Your bike has been repaired. You can collect it.", "The bike will be checked next month."],
+                        correctAnswer: 1,
+                        explanation: "Has been repaired indique une réparation terminée dont le résultat compte maintenant. Is being repaired signifierait que le travail continue.",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "Les places ont toutes été vendues. Quel message peut afficher le guichet ?",
+                        options: ["All the tickets have been sold.", "All the tickets are being sold right now.", "Tickets will go on sale tomorrow."],
+                        correctAnswer: 0,
+                        explanation: "Have been sold présente le résultat.",
+                      },
                     ]}
                 />
             )

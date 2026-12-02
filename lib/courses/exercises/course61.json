@@ -1,0 +1,115 @@
+{
+  "course": 61,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « Of the 24 respondents, 18 supported Friday opening. » ?",
+      "options": ["Les trois quarts de tout le lycée soutiennent le projet.", "Dix-huit personnes ont effectivement utilisé la salle vendredi.", "La majorité concerne les personnes qui ont répondu."],
+      "correctAnswer": 2,
+      "explanation": "Respondents limite la proportion aux 24 répondants. Supported mesure une opinion déclarée.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « Eleven pupils used the room on the trial Friday. » ?",
+      "options": ["Le registre compte les usagers d’un jour précis.", "Onze élèves utilisent la salle chaque vendredi.", "Onze des personnes qui ont voté pour sont venues."],
+      "correctAnswer": 0,
+      "explanation": "On the trial Friday lie le décompte à une date. L’identité des votants n’est pas donnée.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « We cannot tell how many visitors answered the poll. » ?",
+      "options": ["On sait que les visiteurs sont tous différents des répondants.", "Le recoupement entre les deux groupes est inconnu.", "On sait que tous les visiteurs ont répondu, mais pas ce qu’ils ont choisi."],
+      "correctAnswer": 1,
+      "explanation": "Cannot tell how many laisse inconnue la taille du recoupement entre les groupes.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? L’échantillon était volontaire.",
+      "options": ["The sample was randomly selected.", "The sample was voluntary.", "Participation in the sample was compulsory."],
+      "correctAnswer": 1,
+      "explanation": "Voluntary indique que les personnes se sont portées volontaires. Le recrutement peut influencer les résultats.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Une seule soirée a été observée.",
+      "options": ["One evening was observed each week.", "Only one evening was left out of the study.", "Only one evening was observed."],
+      "correctAnswer": 2,
+      "explanation": "Only one evening limite à une soirée l’ensemble de l’observation.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Connaissons-nous le nombre de visiteurs réguliers ?",
+      "options": ["Do we know the number of regular visitors?", "Do we know how often each visitor comes?", "Do all regular visitors know how many people attend?"],
+      "correctAnswer": 0,
+      "explanation": "The number of regular visitors est un effectif. How often demanderait une fréquence.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "___ the twelve respondents, eight agreed. Délimite le groupe avec among, during ou despite.",
+      "answers": ["Among"],
+      "explanation": "Among délimite le groupe décrit.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "The figure describes visitors rather ___ residents. (than / as)",
+      "answers": ["than"],
+      "explanation": "Dans rather than, than introduit le terme opposé.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "The two figures ___ a possible link. Emploie le verbe de la famille de suggestion au présent simple.",
+      "answers": ["suggest"],
+      "explanation": "Suggest signale une interprétation prudente.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "The report does not say ___ the groups overlap. Introduis une question indirecte à réponse oui ou non.",
+      "answers": ["whether", "if"],
+      "explanation": "Whether introduit une question indirecte portant sur deux possibilités.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "L’échantillon était volontaire.",
+      "answers": ["The sample was voluntary."],
+      "explanation": "Voluntary indique le mode de recrutement de l’échantillon, pas sa représentativité.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Une seule soirée a été observée.",
+      "answers": ["Only one evening was observed."],
+      "explanation": "Only one evening limite la portée de l’observation. Was observed laisse l’observateur en arrière-plan.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Connaissons-nous le nombre de visiteurs réguliers ?",
+      "answers": ["Do we know the number of regular visitors?"],
+      "explanation": "Do we know ouvre une question sur les données disponibles. Regular distingue visiteurs habituels et occasionnels.",
+      "reviewSection": 1
+    }
+  ]
+}

@@ -8,8 +8,21 @@ export const course13: LessonContent = {
   description: "Le monde d'avant.",
   icon: "🎞️",
   difficulty: "Intermédiaire",
-  objective: "Parler d'habitudes passées qui n'existent plus aujourd'hui (Rupture).",
+  objective: "Comparer une ancienne habitude et ta situation d’aujourd’hui.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Dans Did you use to cycle?, did porte le passé. Dans be used to walking, to est une préposition et walking nomme l’activité. Prononce used to en liant les mots."}
+          examples={[
+            { english: "I used to cycle to school. Now I walk.", meaning: "Le vélo était une habitude et le trajet a changé." },
+            { english: "I’m used to walking to school.", meaning: "La marche m’est familière aujourd’hui." },
+          ]}
+        >
+          {"Pendant une interview, Liv compare ses déplacements d’autrefois avec ceux d’aujourd’hui. Puis elle parle de ce qui lui est devenu familier."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Une ancienne habitude",
       content: (
@@ -59,13 +72,15 @@ export const course13: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "I ___ smoke, but I stopped last year.",
-              options: ["used to", "use to", "usually", "was smoking"],
+              reviewSection: 0,
+              question: "Quelle observation explique « I used to cycle to school. Now I walk. » ?",
+              options: ["Le vélo était une habitude et le trajet a changé.", "La marche m’est familière aujourd’hui.", "La personne apprend à conduire pour la première fois.", "Le trajet à vélo reste le moyen de transport habituel aujourd’hui."],
               correctAnswer: 0,
-              explanation: "Habitude passée terminée. La structure affirmative prend un 'D'.",
+              explanation: "Dans Did you use to cycle?, did porte le passé. Dans be used to walking, to est une préposition et walking nomme l’activité. Prononce used to en liant les mots.",
             },
             {
               id: 2,
+              reviewSection: 2,
               question: "___ you ___ have long hair?",
               options: ["Did / used to", "Did / use to", "Do / use to", "Were / used to"],
               correctAnswer: 1,
@@ -73,6 +88,7 @@ export const course13: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 3,
               question: "Before the internet, people ___ (write) letters.",
               options: ["were writing", "used to write", "are writing", "use to write"],
               correctAnswer: 1,
@@ -80,6 +96,7 @@ export const course13: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 2,
               question: "I ___ like broccoli, but now I love it.",
               options: ["didn't used to", "didn't use to", "not used to", "don't use to"],
               correctAnswer: 1,
@@ -87,13 +104,15 @@ export const course13: LessonContent = {
             },
             {
               id: 5,
-              question: "Elle ne se lève généralement pas tôt aujourd’hui. She ___ usually wake up early.",
-              options: ["doesn’t", "isn’t", "hasn’t", "don’t"],
+              reviewSection: 3,
+              question: "Alex ne fait plus de skate. Quel message présente le skate comme une ancienne habitude ?",
+              options: ["Alex used to skate after school.", "Alex is used to skating after school.", "Alex wants to skate after school.", "Alex borrowed a skateboard once last week."],
               correctAnswer: 0,
-              explanation: "Au présent simple, she prend doesn’t devant la base wake.",
+              explanation: "Used to skate renvoie à l’habitude passée. Is used to skating décrit ce qui est familier.",
             },
             {
               id: 6,
+              reviewSection: 3,
               question: "I ___ live in London, but now I live in Paris.",
               options: ["used to", "was living", "am used to", "use to"],
               correctAnswer: 0,
@@ -101,6 +120,7 @@ export const course13: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 2,
               question: "Choisis l’affirmation qui décrit une ancienne habitude. « Avant, je marchais beaucoup. »",
               options: ["I used to walk a lot.", "I use to walked a lot.", "I am used to walk a lot."],
               correctAnswer: 0,
@@ -108,6 +128,7 @@ export const course13: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 3,
               question: "Je n'ai pas l'habitude de conduire (C'est nouveau pour moi).",
               options: ["I didn't use to drive", "I am not used to driving", "I don't use to drive", "I not usually drive"],
               correctAnswer: 1,
@@ -115,6 +136,7 @@ export const course13: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 0,
               question: "Where ___ you ___ go to school?",
               options: ["did / use to", "did / used to", "were / going", "are / using"],
               correctAnswer: 0,
@@ -122,10 +144,11 @@ export const course13: LessonContent = {
             },
             {
               id: 10,
-              question: "I went to Disney World once. I ___ (love) it.",
-              options: ["used to love", "loved", "was loving", "did use to love"],
+              reviewSection: 0,
+              question: "Liv va chaque jour à pied à l’école. Au début, le trajet la fatiguait. Aujourd’hui, marcher lui est tout à fait familier. Que dit-elle ?",
+              options: ["I used to cycle to school. Now I walk.", "I’m used to walking to school.", "I’ll walk tomorrow if it’s sunny.", "I’m getting used to the new bus timetable."],
               correctAnswer: 1,
-              explanation: "Une seule fois (Once) ? Alors 'Used to' est interdit. On utilise le Past Simple : I loved it.",
+              explanation: "I’m used to walking décrit ce qui est devenu familier. I used to cycle évoquerait une ancienne habitude et I’m getting used to… un changement encore en cours.",
             },
           ]}
         />

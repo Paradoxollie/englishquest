@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course20: LessonContent = {
   courseNumber: 20,
   title: "Lier ses idées (Logical Connectors)",
-  objective: "Raconter ce qui s’est passé en reliant la cause, le résultat et un contraste.",
+  objective: "Expliquer une cause, une conséquence et un contraste dans un même message.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"However relie aussi des idées opposées entre deux phrases. The bus was late. However, I arrived on time. As soon as indique le moment dans I called as soon as I arrived."}
+          examples={[
+            { english: "I walked because the bus was late. The bus was late, so I walked.", meaning: "Because introduit la raison. So introduit ce qui en résulte." },
+            { english: "The bus was late, but I arrived on time.", meaning: "But annonce un fait qui déjoue l’attente." },
+          ]}
+        >
+          {"Le bus était en retard. Le club était proche. Explique une cause, une conséquence puis un contraste à un ami."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Donner une raison avec because",
       content: (
@@ -87,33 +100,49 @@ export const course20: LessonContent = {
       )
     },
     {
+      title: "Préparer une explication orale",
+      content: (
+        <div className="eq-lesson-examples">
+          <p>Avant de parler, écris deux faits sur deux lignes. Trace une flèche de la cause vers la conséquence. Tu peux commencer ton message par l’une ou l’autre ligne.</p>
+          <p lang="en">The bridge was closed. We took the longer route.</p>
+          <p>Annonce d’abord la décision aux voyageurs. Recommence en expliquant d’abord le problème. Garde la même relation entre les événements.</p>
+          <details><summary>Comparer ma réponse</summary><p lang="en">We took the longer route because the bridge was closed. The bridge was closed, so we took the longer route.</p><p>Because introduit la raison du détour. So introduit ce que les voyageurs ont décidé en conséquence.</p></details>
+          <details className="mt-3"><summary>Rappel d’un autre cours</summary><p>Un visiteur demande s’il doit acheter un billet. Reprends le cours 16 pour dire que c’est facultatif, puis ajoute la raison.</p><details><summary>Vérifier mon rappel</summary><p>You don’t have to buy a ticket because entry is free today.</p></details></details>
+        </div>
+      ),
+    },
+    {
       title: "Quiz · Relier deux idées",
       content: (
         <Quiz
           questions={[
             {
               id: 1,
-              question: "Tu prends le parapluie maintenant, au cas où il pleuvrait. Take an umbrella ___ it rains.",
-              options: ["if", "in case"],
+              reviewSection: 0,
+              question: "Quelle observation explique « I walked because the bus was late. The bus was late, so I walked. » ?",
+              options: ["But annonce un fait qui déjoue l’attente.", "Because introduit la raison. So introduit ce qui en résulte.", "Le locuteur précise qui conduit le bus."],
               correctAnswer: 1,
-              explanation: "C'est une précaution (on le prend AVANT la pluie). Donc IN CASE.",
+              explanation: "However relie aussi des idées opposées entre deux phrases. The bus was late. However, I arrived on time. As soon as indique le moment dans I called as soon as I arrived.",
             },
             {
               id: 2,
-              question: "___ it was raining, we played.",
-              options: ["Despite", "Although", "Because of"],
+              reviewSection: 0,
+              question: "Le bus était en retard. Malgré cela, j’étais à l’heure. Quelle phrase transmet ce contraste ?",
+              options: ["The bus was late because I was on time.", "The bus was late, but I was on time.", "I was late, so I missed the bus."],
               correctAnswer: 1,
-              explanation: "'It was raining' est une phrase (S+V). Donc ALTHOUGH.",
+              explanation: "But relie deux faits qui semblent aller dans des directions différentes.",
             },
             {
               id: 3,
-              question: "You can't come in ___ you have a ticket.",
+              reviewSection: 4,
+              question: "L’entrée est réservée aux détenteurs d’un billet. You can’t come in ___ you have a ticket.",
               options: ["unless", "if"],
               correctAnswer: 0,
               explanation: "Sauf si tu as un ticket. UNLESS contient l'idée de 'Except if'.",
             },
             {
               id: 4,
+              reviewSection: 3,
               question: "We stayed home ___ the rain.",
               options: ["because", "because of", "as"],
               correctAnswer: 1,
@@ -121,6 +150,7 @@ export const course20: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 2,
               question: "Tu n’as pas mangé depuis ce matin. I was hungry, ___ I made a sandwich.",
               options: ["because", "although", "so"],
               correctAnswer: 2,
@@ -128,6 +158,7 @@ export const course20: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 1,
               question: "___ being tired, I ran.",
               options: ["Although", "Despite", "In spite"],
               correctAnswer: 1,
@@ -135,6 +166,7 @@ export const course20: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 1,
               question: "Explique pourquoi Maya est rentrée à pied. She walked home ___ she missed the last bus.",
               options: ["so", "because", "because of"],
               correctAnswer: 1,
@@ -142,6 +174,7 @@ export const course20: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 3,
               question: "La journée était froide, pourtant la baignade a eu lieu. ___ it was cold, we went swimming.",
               options: ["Because of", "Although", "So"],
               correctAnswer: 1,
@@ -149,6 +182,7 @@ export const course20: LessonContent = {
             },
             {
               id: 9,
+              reviewSection: 6,
               question: "Les deux activités avaient lieu en même temps. I was reading ___ Maya was cooking.",
               options: ["while", "so", "because of"],
               correctAnswer: 0,
@@ -156,10 +190,11 @@ export const course20: LessonContent = {
             },
             {
               id: 10,
-              question: "You can drive my car ___ you are careful.",
-              options: ["unless", "as long as"],
+              reviewSection: 0,
+              question: "Le bus est arrivé en retard. Ton entraîneur s’attend à ce que tu aies raté le début du match, pourtant tu étais là à temps. Quel message lui envoies-tu ?",
+              options: ["I walked because the bus was late. The bus was late, so I walked.", "The bus was late, but I arrived on time.", "We stayed home because the match was cancelled."],
               correctAnswer: 1,
-              explanation: "Condition positive : 'Tant que' (As long as).",
+              explanation: "The bus was late, but I arrived on time exprime le résultat inattendu. Because introduirait une cause et so une conséquence attendue.",
             },
           ]}
         />

@@ -5,8 +5,21 @@ import { Quiz } from "@/components/courses/quiz";
 export const course29: LessonContent = {
     courseNumber: 29,
     title: "Incertitude : May, Might & Maybe",
-    objective: "Dire « Il va peut-être pleuvoir » avec It may rain, It might rain ou Maybe it will rain. Tu verras aussi comment demander une permission avec may.",
+    objective: "Estimer la probabilité d’un événement et distinguer une hypothèse d’une autorisation.",
     sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"May et might permettent une hypothèse sans pourcentage fixe. Will peut présenter une prévision avec assurance sans garantir l’avenir."}
+          examples={[
+            { english: "The meeting may be upstairs. Maybe it’s upstairs.", meaning: "May be est ici un modal suivi du verbe. Maybe est un adverbe." },
+            { english: "May I come in?", meaning: "La question demande une permission." },
+          ]}
+        >
+          {"Le club a peut-être changé de salle. Tu le signales à une amie et demandes l’autorisation d’entrer à l’accueil."}
+        </LessonExamples>
+      ),
+    },
         {
             title: "Exprimer un degré de certitude",
             content: (
@@ -51,76 +64,86 @@ export const course29: LessonContent = {
             content: (
                 <Quiz
                     questions={[
-                        {
-                            id: 1,
-                            question: "___ he likes football.",
-                            options: ["May be", "Maybe"],
-                            correctAnswer: 1,
-                            explanation: "C'est en début de phrase et suivi d'un sujet + verbe ('he likes'). C'est l'adverbe.",
-                        },
-                        {
-                            id: 2,
-                            question: "He ___ at home.",
-                            options: ["maybe", "may be"],
-                            correctAnswer: 1,
-                            explanation: "Il manque le verbe. 'He may be' = Il se peut qu'il soit.",
-                        },
-                        {
-                            id: 3,
-                            question: "___ I have a glass of water, please?",
-                            options: ["May", "Will"],
-                            correctAnswer: 0,
-                            explanation: "Demande de permission polie = May.",
-                        },
-                        {
-                            id: 4,
-                            question: "The sky is blue. It ___ rain, but I doubt it.",
-                            options: ["must", "might"],
-                            correctAnswer: 1,
-                            explanation: "Probabilité faible ('I doubt it') = might. Must exprimerait une quasi-certitude.",
-                        },
-                        {
-                            id: 5,
-                            question: "She ___ not want to come.",
-                            options: ["mights", "might"],
-                            correctAnswer: 1,
-                            explanation: "Les modaux sont invariables. Jamais de 'S'.",
-                        },
-                        {
-                            id: 6,
-                            question: "Je considère l’Espagne comme une possibilité parmi d’autres. Choisis le modal de possibilité. I ___ go to Spain.",
-                            options: ["will", "may"],
-                            correctAnswer: 1,
-                            explanation: "Incertitude = May (ou Might). Will est une certitude.",
-                        },
-                        {
-                            id: 7,
-                            question: "Le parent donne explicitement la permission. You ___ leave the table now.",
-                            options: ["may", "might"],
-                            correctAnswer: 0,
-                            explanation: "Donner la permission (formalité/autorité) = You may leave.",
-                        },
-                        {
-                            id: 8,
-                            question: "It is strictly forbidden. You ___ not enter.",
-                            options: ["might", "may"],
-                            correctAnswer: 1,
-                            explanation: "'You may not' exprime une interdiction formelle (l'inverse de la permission).",
-                        },
-                        {
-                            id: 9,
-                            question: "Where is Sue? - She ___ stuck in traffic.",
-                            options: ["can be", "might be"],
-                            correctAnswer: 1,
-                            explanation: "Pour exprimer une probabilité sur un fait actuel, on utilise Might/May/Could, mais rarement Can (qui exprime plutôt la capacité).",
-                        },
-                        {
-                            id: 10,
-                            question: "___ you help me?",
-                            options: ["May", "Can"],
-                            correctAnswer: 1,
-                            explanation: "Piège ! On n'utilise pas 'May' pour demander une capacité ou un service physique ('Peux-tu m'aider'). On utilise Can ou Could. May est pour la permission.",
-                        },
+                      {
+                        id: 1,
+                        reviewSection: 2,
+                        question: "___ he likes football.",
+                        options: ["May be", "Maybe", "May"],
+                        correctAnswer: 1,
+                        explanation: "C'est en début de phrase et suivi d'un sujet + verbe ('he likes'). C'est l'adverbe.",
+                      },
+                      {
+                        id: 2,
+                        reviewSection: 2,
+                        question: "Tu envisages sa présence actuelle chez lui. He ___ at home right now. (hypothèse au présent)",
+                        options: ["maybe", "may be", "may have been"],
+                        correctAnswer: 1,
+                        explanation: "Il manque le verbe. 'He may be' = Il se peut qu'il soit.",
+                      },
+                      {
+                        id: 3,
+                        reviewSection: 0,
+                        question: "Quelle observation explique « The meeting may be upstairs. Maybe it’s upstairs. » ?",
+                        options: ["May be est ici un modal suivi du verbe. Maybe est un adverbe.", "La question demande une permission.", "Le locuteur garantit que la réunion est annulée."],
+                        correctAnswer: 0,
+                        explanation: "May et might permettent une hypothèse sans pourcentage fixe. Will peut présenter une prévision avec assurance sans garantir l’avenir.",
+                      },
+                      {
+                        id: 4,
+                        reviewSection: 1,
+                        question: "The sky is blue. It ___ rain, but I doubt it.",
+                        options: ["must", "might", "has to be"],
+                        correctAnswer: 1,
+                        explanation: "Probabilité faible ('I doubt it') = might. Must exprimerait une quasi-certitude.",
+                      },
+                      {
+                        id: 5,
+                        reviewSection: 1,
+                        question: "She ___ not want to come.",
+                        options: ["mights", "might", "is"],
+                        correctAnswer: 1,
+                        explanation: "Les modaux sont invariables. Jamais de 'S'.",
+                      },
+                      {
+                        id: 6,
+                        reviewSection: 0,
+                        question: "« I think the bus will come. » Quelle reformulation respecte le propos ?",
+                        options: ["L’arrivée est prouvée et irrévocable.", "La personne s’attend à voir le bus arriver.", "La personne interdit au bus de venir."],
+                        correctAnswer: 1,
+                        explanation: "Will présente ici une prévision. Il ne garantit pas l’événement.",
+                      },
+                      {
+                        id: 7,
+                        reviewSection: 3,
+                        question: "Le parent donne explicitement la permission. You ___ leave the table now.",
+                        options: ["may", "might", "were able to"],
+                        correctAnswer: 0,
+                        explanation: "Donner la permission (formalité/autorité) = You may leave.",
+                      },
+                      {
+                        id: 8,
+                        reviewSection: 3,
+                        question: "It is strictly forbidden. You ___ not enter.",
+                        options: ["might", "may", "are allowed to"],
+                        correctAnswer: 1,
+                        explanation: "'You may not' exprime une interdiction formelle (l'inverse de la permission).",
+                      },
+                      {
+                        id: 9,
+                        reviewSection: 1,
+                        question: "Sue est en retard en ce moment et on ignore pourquoi. She ___ stuck in traffic. Choisis l’hypothèse ouverte concernant ce trajet.",
+                        options: ["can be", "might be", "was"],
+                        correctAnswer: 1,
+                        explanation: "Pour exprimer une probabilité sur un fait actuel, on utilise Might/May/Could, mais rarement Can (qui exprime plutôt la capacité).",
+                      },
+                      {
+                        id: 10,
+                        reviewSection: 0,
+                        question: "La porte du bureau est ouverte mais tu veux recevoir l’autorisation d’entrer. Que dis-tu à la personne à l’accueil ?",
+                        options: ["The meeting may be upstairs. Maybe it’s upstairs.", "May I come in?", "I went in yesterday."],
+                        correctAnswer: 1,
+                        explanation: "May I come in? donne à l’interlocuteur la possibilité d’autoriser l’entrée. May be upstairs exprimerait une incertitude sur le lieu.",
+                      },
                     ]}
                 />
             )

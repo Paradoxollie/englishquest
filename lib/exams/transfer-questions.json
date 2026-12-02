@@ -1,0 +1,842 @@
+[
+  {
+    "course": 1,
+    "id": "transfer-1",
+    "question": "Au centre sportif, Jo dit « I’m thirteen and I have a helmet ». Quelle fiche lui correspond ?",
+    "options": [
+      "Age 13, equipment: bike only",
+      "Age 13, equipment: helmet",
+      "Age 30, equipment: helmet"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Thirteen donne l’âge et have indique le casque possédé."
+  },
+  {
+    "course": 2,
+    "id": "transfer-2",
+    "question": "Une élève dit « I’m staying with my aunt this week ». Quel point transmet-elle ?",
+    "options": [
+      "Sa tante habite chez elle toute l’année.",
+      "Elle a fini son séjour l’an dernier.",
+      "Son hébergement est temporaire."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Le séjour est envisagé pendant la semaine en cours."
+  },
+  {
+    "course": 3,
+    "id": "transfer-3",
+    "question": "« Does Eva coach the team? » Quelle affirmation donne une réponse affirmative complète ?",
+    "options": [
+      "Eva coaches the team.",
+      "Eva calls the coach.",
+      "The team coaches Eva."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Does porte le -s dans la question. Dans l’affirmation, coaches le reprend."
+  },
+  {
+    "course": 4,
+    "id": "transfer-4",
+    "question": "Mia habite depuis longtemps à Lille et rend visite à Ana cette semaine. Quelle présentation convient ?",
+    "options": [
+      "Mia has moved into Ana’s home permanently.",
+      "Mia lives in Lille and is visiting Ana.",
+      "Ana lives in Lille and Mia never visits her."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Live exprime ici le domicile et is visiting le séjour temporaire."
+  },
+  {
+    "course": 5,
+    "id": "transfer-5",
+    "question": "« Jo helps Mia. » Quelle question donne Jo en réponse ?",
+    "options": [
+      "Who does Jo help?",
+      "When does Jo help Mia?",
+      "Who helps Mia?"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Who remplace le sujet qui apporte l’aide."
+  },
+  {
+    "course": 6,
+    "id": "transfer-6",
+    "question": "« You don’t have to swim » et « You can’t swim here » sont affichés à deux endroits. Que permet le premier message ?",
+    "options": [
+      "De choisir de nager ou non.",
+      "De nager dans la zone interdite.",
+      "D’obliger le groupe à nager."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Don’t have to laisse le choix. L’autre message interdit la baignade à cet endroit."
+  },
+  {
+    "course": 7,
+    "id": "transfer-7",
+    "question": "Le dessin montre Ana avec son classeur et Jo sans classeur. « That folder is ___. » Choisis le possessif autonome.",
+    "options": [
+      "her",
+      "hers",
+      "she"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Hers remplace her folder à la fin de la phrase."
+  },
+  {
+    "course": 8,
+    "id": "transfer-8",
+    "question": "« Are there any desks? There’s one by the window. » Que sait le lecteur ?",
+    "options": [
+      "Il faut encore vérifier si un bureau existe.",
+      "La salle contient plusieurs fenêtres.",
+      "Un bureau se trouve près de la fenêtre."
+    ],
+    "correctAnswer": 2,
+    "explanation": "One répond au nombre et by the window donne la position."
+  },
+  {
+    "course": 9,
+    "id": "transfer-9",
+    "question": "Au café, quel message offre réellement de l’eau au visiteur ?",
+    "options": [
+      "Would you like some water?",
+      "Did you spill any water?",
+      "Where did you buy the water?"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Would you like…? convient pour offrir ce qui est disponible."
+  },
+  {
+    "course": 10,
+    "id": "transfer-10",
+    "question": "« A pupil found a map. The map was torn. » Qu’est-ce qui est déchiré ?",
+    "options": [
+      "Toutes les cartes du collège.",
+      "La carte que l’élève venait de trouver.",
+      "Une autre carte choisie au hasard."
+    ],
+    "correctAnswer": 1,
+    "explanation": "The renvoie à la carte introduite avec a."
+  },
+  {
+    "course": 11,
+    "id": "transfer-11",
+    "question": "Quel mot ajoute une syllabe à sa base quand on raconte le passé ?",
+    "options": [
+      "washed",
+      "called",
+      "wanted"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Want finit par /t/. Wanted se termine en /ɪd/."
+  },
+  {
+    "course": 12,
+    "id": "transfer-12",
+    "question": "« When I came in, Jo was opening the window. » Qu’as-tu vu ?",
+    "options": [
+      "Le geste d’ouvrir en cours.",
+      "Une fenêtre qui était restée fermée toute la journée.",
+      "La preuve que j’ai moi-même ouvert la fenêtre."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Was opening place le point d’observation pendant le geste."
+  },
+  {
+    "course": 13,
+    "id": "transfer-13",
+    "question": "« Are you used to travelling alone? » Sur quoi porte la question ?",
+    "options": [
+      "Sur une ancienne habitude abandonnée avec certitude.",
+      "Sur le caractère familier des voyages en solo.",
+      "Sur la date du prochain voyage."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Be used to + -ing décrit ce qui est familier."
+  },
+  {
+    "course": 14,
+    "id": "transfer-14",
+    "question": "Tu vois une étagère pencher dangereusement. Quelle parole avertit du risque visible ?",
+    "options": [
+      "I’ll buy a shelf next year.",
+      "I often carry shelves.",
+      "Look! The shelf is going to fall."
+    ],
+    "correctAnswer": 2,
+    "explanation": "L’inclinaison fonde la prévision."
+  },
+  {
+    "course": 15,
+    "id": "transfer-15",
+    "question": "« We managed to reach the summit yesterday. » Quel résultat est affirmé ?",
+    "options": [
+      "Le groupe a atteint le sommet.",
+      "Le groupe pouvait seulement l’apercevoir.",
+      "Le groupe prévoit un essai demain."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Managed to décrit le succès d’une occasion précise."
+  },
+  {
+    "course": 16,
+    "id": "transfer-16",
+    "question": "À l’atelier « You mustn’t touch the blade » signifie…",
+    "options": [
+      "Tu peux choisir de toucher la lame.",
+      "Ne touche pas la lame.",
+      "La lame sert uniquement aux démonstrations du matin."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Mustn’t porte une interdiction."
+  },
+  {
+    "course": 17,
+    "id": "transfer-17",
+    "question": "Un ami a mal aux yeux devant l’écran. Quel conseil concerne l’action qu’il peut faire maintenant ?",
+    "options": [
+      "You took a break yesterday.",
+      "You might have missed the bus.",
+      "You should take a break."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Should apporte une recommandation pour la situation actuelle."
+  },
+  {
+    "course": 18,
+    "id": "transfer-18",
+    "question": "Un album vaut 12 £, un autre 15 £. Quelle comparaison est vraie ?",
+    "options": [
+      "The first album is cheaper than the second.",
+      "The second album is cheaper.",
+      "They cost the same."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le premier coûte trois livres de moins."
+  },
+  {
+    "course": 19,
+    "id": "transfer-19",
+    "question": "À la cantine, le cuisinier dit « We have a few eggs and a little flour ». Que peut-il compter directement ?",
+    "options": [
+      "Each individual flour.",
+      "The eggs.",
+      "Neither ingredient."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Eggs désigne des unités. Flour est ici une matière."
+  },
+  {
+    "course": 20,
+    "id": "transfer-20",
+    "question": "L’équipe avait peu de temps. Elle a fini le travail. Quel connecteur garde l’idée de contraste ?",
+    "options": [
+      "We finished because we had plenty of time.",
+      "We had little time, so we gave up.",
+      "We had little time, but we finished."
+    ],
+    "correctAnswer": 2,
+    "explanation": "But présente le résultat qui surprend malgré la difficulté."
+  },
+  {
+    "course": 21,
+    "id": "transfer-21",
+    "question": "Quel message explique directement pourquoi la salle est accessible maintenant ?",
+    "options": [
+      "Someone has unlocked the door.",
+      "Someone locked it for a day last winter.",
+      "Someone might lock it next year."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le present perfect relie le déverrouillage à l’état actuel."
+  },
+  {
+    "course": 22,
+    "id": "transfer-22",
+    "question": "« Have you ever sung in public? » Quelle relance demande le lieu d’une représentation confirmée ?",
+    "options": [
+      "Have you ever sung anywhere?",
+      "Where did you sing?",
+      "Can anyone learn to sing?"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Where did… porte sur un événement maintenant identifié."
+  },
+  {
+    "course": 23,
+    "id": "transfer-23",
+    "question": "« We waited for an hour yesterday. » Que mesure for an hour ?",
+    "options": [
+      "Le moment précis où l’attente commence aujourd’hui.",
+      "Un projet pour demain.",
+      "La durée d’une attente terminée."
+    ],
+    "correctAnswer": 2,
+    "explanation": "For introduit une durée, même dans un récit passé."
+  },
+  {
+    "course": 24,
+    "id": "transfer-24",
+    "question": "« I’ve been repairing bikes all morning. » Quelle information serait nouvelle ?",
+    "options": [
+      "The number of finished bikes.",
+      "The activity occupying the morning.",
+      "The kind of object being repaired."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le continu décrit l’activité mais ne fixe aucun total terminé."
+  },
+  {
+    "course": 25,
+    "id": "transfer-25",
+    "question": "Un car part à 8 h et arrive à 11 h. « How long did it take? » Quelle réponse convient ?",
+    "options": [
+      "At eleven.",
+      "Three hours.",
+      "Since eight tomorrow."
+    ],
+    "correctAnswer": 1,
+    "explanation": "How long réclame une durée."
+  },
+  {
+    "course": 26,
+    "id": "transfer-26",
+    "question": "Quelle relance suit naturellement « I’ve seen that play twice » si l’on veut une date précise ?",
+    "options": [
+      "How many theatres are there?",
+      "Have you ever seen it at all?",
+      "When did you last see it?"
+    ],
+    "correctAnswer": 2,
+    "explanation": "La première information établit l’expérience. Last demande de dater une occurrence."
+  },
+  {
+    "course": 27,
+    "id": "transfer-27",
+    "question": "Ton ami laisse tomber ses livres. Quelle réplique prend immédiatement une tâche en charge ?",
+    "options": [
+      "I’ll pick them up.",
+      "I picked them up yesterday.",
+      "Books are expensive."
+    ],
+    "correctAnswer": 0,
+    "explanation": "I’ll exprime ici une offre en réponse à l’incident."
+  },
+  {
+    "course": 28,
+    "id": "transfer-28",
+    "question": "« I think the train will be busy » exprime…",
+    "options": [
+      "Le nombre officiel de passagers.",
+      "Une prévision personnelle.",
+      "Une promesse de monter dans le train."
+    ],
+    "correctAnswer": 1,
+    "explanation": "I think présente le jugement de la personne."
+  },
+  {
+    "course": 29,
+    "id": "transfer-29",
+    "question": "« May I borrow your pen? » Quel type de réponse attend la personne ?",
+    "options": [
+      "Une prévision météo.",
+      "Une estimation du prix.",
+      "Une autorisation."
+    ],
+    "correctAnswer": 2,
+    "explanation": "May I…? demande poliment la permission."
+  },
+  {
+    "course": 30,
+    "id": "transfer-30",
+    "question": "Ton fichier fait 12 Mo et la limite est 10 Mo. Quelle phrase décrit le problème ?",
+    "options": [
+      "The file is too large to upload.",
+      "The file is large enough to upload under this limit.",
+      "The limit is larger than the file."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le fichier dépasse la limite."
+  },
+  {
+    "course": 31,
+    "id": "transfer-31",
+    "question": "« I wonder if she’ll come » emploie if pour…",
+    "options": [
+      "Annoncer la conséquence d’une condition.",
+      "Introduire une question indirecte.",
+      "Présenter un ordre à la personne."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Wonder pose la question de sa venue."
+  },
+  {
+    "course": 32,
+    "id": "transfer-32",
+    "question": "Qu’exprime « If I lived nearer, I could walk here » ?",
+    "options": [
+      "Une marche prévue avec certitude demain.",
+      "Une preuve que je suis déjà voisin.",
+      "Un trajet possible dans une situation imaginée."
+    ],
+    "correctAnswer": 2,
+    "explanation": "La condition envisagée change le trajet possible."
+  },
+  {
+    "course": 33,
+    "id": "transfer-33",
+    "question": "Le panneau d’un musée veut mettre un manuscrit en premier. Quelle légende remplit cette demande ?",
+    "options": [
+      "The manuscript was discovered by a pupil.",
+      "A pupil discovered the manuscript.",
+      "The pupil owns several books."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le passif permet de commencer par l’objet découvert."
+  },
+  {
+    "course": 34,
+    "id": "transfer-34",
+    "question": "« The invitations have been printed. » Quelle suite est compatible avec le résultat ?",
+    "options": [
+      "The printer has never received them.",
+      "They are ready to collect.",
+      "They will be printed for the first time next year."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Le passif au present perfect présente l’impression comme achevée."
+  },
+  {
+    "course": 35,
+    "id": "transfer-35",
+    "question": "Jeudi, Lia dit « I’ll phone tomorrow ». Sam rapporte lundi que Lia avait promis d’appeler quel jour ?",
+    "options": [
+      "Tuesday.",
+      "Thursday of the following week.",
+      "Friday."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Tomorrow se rapporte au jour de parole initial."
+  },
+  {
+    "course": 36,
+    "id": "transfer-36",
+    "question": "« Do you remember where I put it? » Quelle partie porte l’inversion ?",
+    "options": [
+      "Do you remember.",
+      "Where I put it.",
+      "I put."
+    ],
+    "correctAnswer": 0,
+    "explanation": "La proposition principale est une question directe. La partie en where garde sujet puis verbe."
+  },
+  {
+    "course": 37,
+    "id": "transfer-37",
+    "question": "« The nurse that helped us is here. » À quoi renvoie that ?",
+    "options": [
+      "The place.",
+      "The nurse.",
+      "The people receiving help."
+    ],
+    "correctAnswer": 1,
+    "explanation": "L’antécédent est the nurse, sujet de helped."
+  },
+  {
+    "course": 38,
+    "id": "transfer-38",
+    "question": "Dans « The film we watched won a prize », quel est le sujet de watched ?",
+    "options": [
+      "The prize.",
+      "The film.",
+      "We."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Le relatif complément a été omis. We effectue l’action de regarder."
+  },
+  {
+    "course": 39,
+    "id": "transfer-39",
+    "question": "« She stopped talking to listen. » Quelle action cesse ?",
+    "options": [
+      "Talking.",
+      "Listening.",
+      "Walking."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Stopped talking nomme ce qui s’arrête. To listen en indique le but."
+  },
+  {
+    "course": 40,
+    "id": "transfer-40",
+    "question": "Qui enverra l’invitation dans « I’d like Lucy to send it » ?",
+    "options": [
+      "La personne qui prononce I, nécessairement.",
+      "Lucy.",
+      "La personne qui la recevra."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Lucy est placée avant to send comme auteur de l’action souhaitée."
+  },
+  {
+    "course": 41,
+    "id": "transfer-41",
+    "question": "« Had we known, we might have stayed home. » Que garde-t-on en suspens ?",
+    "options": [
+      "Whether the sentence discusses a past alternative.",
+      "Whether might expresses possibility here.",
+      "The choice we would actually have made."
+    ],
+    "correctAnswer": 2,
+    "explanation": "L’issue du scénario imaginé reste possible."
+  },
+  {
+    "course": 42,
+    "id": "transfer-42",
+    "question": "« I wish I hadn’t sent that message. » Quel fait motive le regret ?",
+    "options": [
+      "The message was sent.",
+      "The message was never written.",
+      "The message will be sent next week."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le regret imagine un passé contraire à l’envoi effectif."
+  },
+  {
+    "course": 43,
+    "id": "transfer-43",
+    "question": "Un train circule de 9 h à 11 h demain. Quelle prédiction est étayée pour 10 h ?",
+    "options": [
+      "We will have arrived at our destination by then.",
+      "We will be travelling then.",
+      "We left yesterday at ten."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Dix heures se trouve à l’intérieur du trajet annoncé."
+  },
+  {
+    "course": 44,
+    "id": "transfer-44",
+    "question": "« By the time the lights came on, the actor had gone. » Qu’a-t-on manqué ?",
+    "options": [
+      "The lights coming on.",
+      "A departure that is still in the future.",
+      "The actor’s departure."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Had gone place le départ avant le retour de la lumière."
+  },
+  {
+    "course": 45,
+    "id": "transfer-45",
+    "question": "Un objet est dans un coffre fermé depuis lundi. Mardi on croit l’avoir vu ailleurs. Quelle déduction respecte ces faits ?",
+    "options": [
+      "It can’t have been that same object.",
+      "It must have been that same object.",
+      "The owner must have sold it on Tuesday."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le lieu certain rend l’identification du même objet impossible."
+  },
+  {
+    "course": 46,
+    "id": "transfer-46",
+    "question": "« We had the windows replaced. » Quelle précision peut-on raisonnablement ajouter dans un récit de travaux commandés ?",
+    "options": [
+      "We did all the work ourselves.",
+      "Someone replaced them for us.",
+      "Nobody touched the windows."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Have + objet + participe permet de présenter le service reçu."
+  },
+  {
+    "course": 47,
+    "id": "transfer-47",
+    "question": "« The hall is small. It’s comfortable, though. » Quelle idée though nuance-t-il ?",
+    "options": [
+      "Les deux phrases annoncent une cause technique.",
+      "Le confort est prévu uniquement pour demain.",
+      "La petite taille pourrait faire penser que la salle est inconfortable."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Though final introduit ici un contrepoint."
+  },
+  {
+    "course": 48,
+    "id": "transfer-48",
+    "question": "« We look forward to meeting you. » Pourquoi meeting prend-il -ing ?",
+    "options": [
+      "To termine l’expression look forward to et fonctionne comme préposition.",
+      "Le rendez-vous est obligatoirement en cours.",
+      "Meeting est ici un prétérit."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Après cette préposition, un verbe prend la forme en -ing."
+  },
+  {
+    "course": 49,
+    "id": "transfer-49",
+    "question": "Le téléphone est nommé. Quelle demande signifie qu’il faut le décrocher ?",
+    "options": [
+      "Please look it up.",
+      "Please pick it up.",
+      "Please turn it down."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Pick up dans un appel signifie décrocher, avec it entre le verbe et up."
+  },
+  {
+    "course": 50,
+    "id": "transfer-50",
+    "question": "Après une panne, quelle instruction indique précisément où déposer la troupe ?",
+    "options": [
+      "Find out the theatre time.",
+      "Give up the theatre club.",
+      "Drop us off outside the theatre."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Drop someone off indique l’action de déposer, et outside the theatre le lieu."
+  },
+  {
+    "course": 51,
+    "id": "transfer-51",
+    "question": "Douze entrées coûtent 7 £ chacune au centre A. B facture 75 £ pour le groupe. Quel argument est exact ?",
+    "options": [
+      "B saves £9 for the whole group.",
+      "B saves £9 per pupil.",
+      "A costs £75 for everyone."
+    ],
+    "correctAnswer": 0,
+    "explanation": "A coûte 84 £. L’écart de 9 £ concerne le groupe."
+  },
+  {
+    "course": 52,
+    "id": "transfer-52",
+    "question": "La directrice confirme une visite mardi. Un prospectus ancien mentionne lundi. Quelle annonce convient ?",
+    "options": [
+      "Monday and Tuesday are both confirmed.",
+      "The head has confirmed Tuesday. The older leaflet gives a different date.",
+      "The old leaflet proves Tuesday was cancelled."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Chaque date doit être attribuée à sa source et à son moment."
+  },
+  {
+    "course": 53,
+    "id": "transfer-53",
+    "question": "Un club veut un accès plus tardif au gymnase. Quelle donnée étaye directement ce besoin ?",
+    "options": [
+      "The windows were cleaned in July.",
+      "The gym walls are blue.",
+      "Six practices had to end early because the building closed."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Le fait cité explique l’effet concret de la fermeture."
+  },
+  {
+    "course": 54,
+    "id": "transfer-54",
+    "question": "« We can afford it, but wheelchair access worries me. » Quelle suite traite l’objection ?",
+    "options": [
+      "Let’s check the step-free entrance before we book.",
+      "Let’s tell you the price again.",
+      "Everyone loves the hall."
+    ],
+    "correctAnswer": 0,
+    "explanation": "L’objection concerne l’accès physique au lieu."
+  },
+  {
+    "course": 55,
+    "id": "transfer-55",
+    "question": "Tu es indisponible jeudi et libre vendredi après midi. Quelle demande respecte les deux faits ?",
+    "options": [
+      "Could we meet on Thursday morning instead?",
+      "Could we move Thursday’s appointment to Friday afternoon?",
+      "Thank you for already moving it to Friday morning."
+    ],
+    "correctAnswer": 1,
+    "explanation": "La demande conserve la date initiale et une solution possible."
+  },
+  {
+    "course": 56,
+    "id": "transfer-56",
+    "question": "Le club a besoin de 15 minutes et la radio de 20. Une salle est libre de 14 h à 14 h 40. Quel partage convient sans chevauchement ?",
+    "options": [
+      "Club 2.00–2.15, radio 2.10–2.30.",
+      "Radio 2.00–2.10, club 2.10–2.25.",
+      "Club 2.00–2.15, radio 2.15–2.35."
+    ],
+    "correctAnswer": 2,
+    "explanation": "La première offre respecte les deux durées."
+  },
+  {
+    "course": 57,
+    "id": "transfer-57",
+    "question": "« The doors had closed when we arrived. » Quelle précision peut-on ajouter fidèlement ?",
+    "options": [
+      "We arrived after the closure.",
+      "We watched the doors close afterwards.",
+      "Our arrival caused the closure."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le past perfect fixe l’ordre sans donner la cause."
+  },
+  {
+    "course": 58,
+    "id": "transfer-58",
+    "question": "L’avis français dit « Entrée porte C, sauf pour les groupes qui se présentent à l’accueil ». Quel message garde l’exception ?",
+    "options": [
+      "All groups must use door C first.",
+      "Use door C. Groups should check in at reception.",
+      "Everyone must go to reception."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Le destinataire sait où se rendre selon sa situation."
+  },
+  {
+    "course": 59,
+    "id": "transfer-59",
+    "question": "Un bénévole dit « Money was fine, but nobody knew our address ». Quelle relance exploite sa réponse ?",
+    "options": [
+      "Why was the budget cut?",
+      "How much money did you lose?",
+      "How did you make the address easier to find?"
+    ],
+    "correctAnswer": 2,
+    "explanation": "La difficulté nommée est l’information sur l’adresse."
+  },
+  {
+    "course": 60,
+    "id": "transfer-60",
+    "question": "Un atelier prend 18 élèves à 6 £, un autre 20 à 7 £. Il y a 20 élèves et 145 £. Quel choix convient pour une seule séance ?",
+    "options": [
+      "The second workshop, at £140.",
+      "The first, with two pupils left out.",
+      "Neither, because both exceed £145."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le second satisfait capacité et budget à la fois."
+  },
+  {
+    "course": 61,
+    "id": "transfer-61",
+    "question": "Un sondage interroge 15 cyclistes et 12 demandent un abri. Quelle conclusion respecte l’échantillon ?",
+    "options": [
+      "Four fifths of all residents cycle daily.",
+      "Twelve of the cyclists asked favoured a shelter.",
+      "Only three residents oppose any shelter."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Les résultats portent sur les cyclistes interrogés."
+  },
+  {
+    "course": 62,
+    "id": "transfer-62",
+    "question": "Le coach parle de l’inscription, le trésorier de l’assurance. L’un dit « unchanged », l’autre « higher ». Quel bilan convient ?",
+    "options": [
+      "They necessarily contradict each other.",
+      "They agree that insurance is unchanged.",
+      "They describe different charges, so both reports could be accurate."
+    ],
+    "correctAnswer": 2,
+    "explanation": "On compare d’abord les objets précis des affirmations."
+  },
+  {
+    "course": 63,
+    "id": "transfer-63",
+    "question": "Pour une réclamation formelle, garde ce fait « My order arrived without the charger ».",
+    "options": [
+      "The charger was missing from my delivery.",
+      "The driver stole the charger.",
+      "Every item in the order was missing."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Le manque est constaté. Ni l’intention ni un autre manque ne sont établis."
+  },
+  {
+    "course": 64,
+    "id": "transfer-64",
+    "question": "La salle n’a pas été réservée hier. Nous cherchons aujourd’hui un lieu. Quelle conséquence actuelle est imaginée ?",
+    "options": [
+      "If we book tomorrow, we will have paid yesterday.",
+      "If we had booked, we would have a venue now.",
+      "We have already booked and paid."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Had booked imagine la décision passée et would have a venue décrit le résultat présent."
+  },
+  {
+    "course": 65,
+    "id": "transfer-65",
+    "question": "La mairie prévoit une réunion mercredi. Une rumeur promet une décision mercredi. Quel titre distingue les deux ?",
+    "options": [
+      "Final decision confirmed for Wednesday",
+      "Wednesday meeting already over",
+      "Wednesday meeting confirmed, decision date still unknown"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Le communiqué confirme la réunion seule."
+  },
+  {
+    "course": 66,
+    "id": "transfer-66",
+    "question": "« It’s an interesting proposal. How would we manage at lunchtime? » Quelle lecture est la mieux étayée ?",
+    "options": [
+      "The speaker may have a practical concern about timing.",
+      "The speaker has refused the project outright.",
+      "The speaker has accepted every detail."
+    ],
+    "correctAnswer": 0,
+    "explanation": "La question vise une condition pratique et laisse l’avis final ouvert."
+  },
+  {
+    "course": 67,
+    "id": "transfer-67",
+    "question": "Un créneau compte 45 minutes. A demande 20 minutes, B en demande 20, le changement en prend 10. Que négocier ?",
+    "options": [
+      "An agreement claiming both groups fit exactly.",
+      "Five extra minutes or an alternative arrangement.",
+      "A promise of an extra half hour that nobody authorised."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Les besoins font 50 minutes. Il manque 5 minutes à l’accord proposé."
+  },
+  {
+    "course": 68,
+    "id": "transfer-68",
+    "question": "Un registre compte 20 livres prêtés, une enquête 16 lecteurs intéressés. Quelle mise en garde convient ?",
+    "options": [
+      "Exactly four pupils borrowed twice.",
+      "All sixteen readers borrowed books that day.",
+      "Loans and interested readers measure different things."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Un lecteur peut emprunter plusieurs livres et les groupes peuvent différer."
+  },
+  {
+    "course": 69,
+    "id": "transfer-69",
+    "question": "« Teachers met parents. They should send the timetable. » La direction demande aux enseignants de l’envoyer. Quelle révision lève l’ambiguïté ?",
+    "options": [
+      "Teachers should send the timetable to parents.",
+      "They should send it to them.",
+      "Parents should send the timetable to teachers."
+    ],
+    "correctAnswer": 0,
+    "explanation": "La nouvelle phrase nomme l’expéditeur et le destinataire prévus."
+  },
+  {
+    "course": 70,
+    "id": "transfer-70",
+    "question": "Trois séances coûtent 45 £ chacune. Le plafond descend à 100 £. Quelle promesse est tenable ?",
+    "options": [
+      "Guarantee all three from the £100.",
+      "Guarantee two sessions and make the third subject to extra funding.",
+      "Guarantee two and say £25 remains."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Deux séances coûtent 90 £. Il reste 10 £ et la troisième dépend d’un financement."
+  }
+]

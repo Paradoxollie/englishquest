@@ -1,0 +1,115 @@
+{
+  "course": 69,
+  "items": [
+    {
+      "type": "mcq",
+      "id": "x1",
+      "question": "Quelle information transmet « The organisers should publish the costs. » ?",
+      "options": ["Les familles sont désignées pour fixer les tarifs.", "Le responsable de l’action est désormais explicite.", "Les organisateurs ont déjà publié les coûts."],
+      "correctAnswer": 1,
+      "explanation": "The organisers nomme le responsable. Should publish recommande une action encore à faire.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x2",
+      "question": "Quelle information transmet « Families cannot compare options without a price list. » ?",
+      "options": ["Les familles exigent que toutes les options coûtent le même prix.", "Une liste de prix suffira à garantir que toutes les familles accepteront.", "La révision dit ce qui pose concrètement problème."],
+      "correctAnswer": 2,
+      "explanation": "Cannot compare … without indique précisément ce qui manque pour comparer les choix.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x3",
+      "question": "Quelle information transmet « Publishing the figures by Friday would allow time for questions. » ?",
+      "options": ["La proposition relie une échéance à son utilité.", "Les familles devront poser leurs questions avant vendredi.", "Les chiffres ont déjà été publiés vendredi."],
+      "correctAnswer": 0,
+      "explanation": "Would allow indique le bénéfice attendu d’une publication by Friday. Le délai s’applique à la publication.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x4",
+      "question": "Quel message transmet cette intention en anglais ? Le nouveau texte nomme le responsable.",
+      "options": ["The revised text identifies the person in charge.", "The revised text assigns responsibility to the reader.", "The revised text changes the person in charge."],
+      "correctAnswer": 0,
+      "explanation": "Identifies rend le responsable explicite. Le texte peut le nommer sans modifier la répartition des rôles.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x5",
+      "question": "Quel message transmet cette intention en anglais ? Les familles ont besoin de l’adresse.",
+      "options": ["The families have supplied the address.", "Families need the address.", "The families need to change the address."],
+      "correctAnswer": 1,
+      "explanation": "Need the address exprime une information nécessaire. Rien n’indique qu’il faille la modifier.",
+      "reviewSection": 0
+    },
+    {
+      "type": "mcq",
+      "id": "x6",
+      "question": "Quel message transmet cette intention en anglais ? Qui va publier les chiffres ?",
+      "options": ["Who has approved the figures?", "Who will receive the figures?", "Who will publish the figures?"],
+      "correctAnswer": 2,
+      "explanation": "Will publish cherche l’auteur de la publication future, indépendamment de celui qui valide ou reçoit les chiffres.",
+      "reviewSection": 0
+    },
+    {
+      "id": "x7",
+      "type": "gap",
+      "prompt": "The organisers ___ asked to reply yesterday. (be, prétérit pluriel)",
+      "answers": ["were"],
+      "explanation": "Were + participe passé forme le passif au prétérit pluriel.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x8",
+      "type": "gap",
+      "prompt": "Naming the team makes its role ___. Choisis la forme adjectivale de clarity.",
+      "answers": ["clear", "clearer"],
+      "explanation": "Make + objet + adjectif décrit le résultat.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x9",
+      "type": "gap",
+      "prompt": "Please specify ___ approved the change. (who / where)",
+      "answers": ["who"],
+      "explanation": "Who est sujet du verbe qui suit.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x10",
+      "type": "gap",
+      "prompt": "Replace they ___ the organisers. (with / of)",
+      "answers": ["with"],
+      "explanation": "Replace X with Y désigne le remplacement.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x11",
+      "type": "order",
+      "translation": "Le nouveau texte nomme le responsable.",
+      "answers": ["The revised text identifies the organiser."],
+      "explanation": "Revised qualifie text. Identifies précise l’effet de la révision sur l’identité du responsable.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x12",
+      "type": "order",
+      "translation": "Les familles ont besoin de l’adresse.",
+      "answers": ["Families need the address."],
+      "explanation": "Need the address exprime une information nécessaire aux familles. The désigne l’adresse en question.",
+      "reviewSection": 1
+    },
+    {
+      "id": "x13",
+      "type": "order",
+      "translation": "Qui va publier les chiffres ?",
+      "answers": ["Who will publish the figures?"],
+      "explanation": "Who est le sujet de will publish. Figures désigne ici les données chiffrées.",
+      "reviewSection": 1
+    }
+  ]
+}

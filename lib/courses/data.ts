@@ -1,12 +1,12 @@
 /**
- * Structure de données pour les 50 cours de grammaire et méthodologie
- * Organisés en 5 paliers de 10 cours chacun
+ * Structure de données pour les cours de grammaire et méthodologie
+ * Organisés en paliers de 10 cours chacun
  */
 
 export type CourseType = "grammar" | "methodology";
 
 export type Course = {
-  id: number; // 1–50
+  id: number;
   title: string;
   /** Intitulé de la leçon pour la lecture et la recherche. Le catalogue de progression garde son titre de mission. */
   publicTitle?: string;
@@ -14,15 +14,15 @@ export type Course = {
 };
 
 export type Palier = {
-  id: number; // 1–5
+  id: number;
   title: string;
   description: string;
-  level: string; // A1, A2, A2+, B1, B1+ (niveaux visés, d'après l'English Grammar Profile)
+  level: string;
   courses: Course[];
 };
 
 /**
- * Données des 50 cours organisés en 5 paliers
+ * Données des cours organisés par palier
  */
 export const paliers: Palier[] = [
   {
@@ -103,16 +103,52 @@ export const paliers: Palier[] = [
     description: "Exprimer des regrets, utiliser des structures idiomatiques et complexes.",
     level: "B1+ - Confirmé",
     courses: [
+      { id: 44, title: "Le Passé du Passé (Past Perfect)", publicTitle: "Le past perfect (had + participe passé)", type: "grammar" },
       { id: 41, title: "Le Regret (Third Conditional)", publicTitle: "Le troisième conditionnel en anglais", type: "grammar" },
       { id: 42, title: "Les Souhaits et Regrets (I wish...)", publicTitle: "Exprimer un souhait ou un regret avec I wish et if only", type: "grammar" },
       { id: 43, title: "Le Futur Antérieur et Continu (Will be doing / have done)", publicTitle: "Le futur continu et le futur antérieur en anglais", type: "grammar" },
-      { id: 44, title: "Le Passé du Passé (Past Perfect)", publicTitle: "Le past perfect (had + participe passé)", type: "grammar" },
       { id: 45, title: "Nuances de déduction passée (Must have / Can't have)", publicTitle: "Must have, might have et can’t have au passé", type: "grammar" },
       { id: 46, title: "Faire faire quelque chose (Have something done)", publicTitle: "Faire faire quelque chose avec have something done", type: "grammar" },
       { id: 47, title: "Connecteurs logiques avancés (Although, Despite...)", publicTitle: "Les connecteurs de contraste en anglais", type: "grammar" },
       { id: 48, title: "Prépositions et Gérondif (Préposition + -ing)", publicTitle: "Le verbe en -ing après une préposition", type: "grammar" },
       { id: 49, title: "Phrasal Verbs (Introduction)", publicTitle: "Comment fonctionnent les phrasal verbs ?", type: "grammar" },
       { id: 50, title: "Phrasal Verbs (Les essentiels)", publicTitle: "Les phrasal verbs de la vie quotidienne", type: "grammar" },
+    ],
+  },
+  {
+    id: 6,
+    title: "Défendre un choix",
+    description: "Comparer des sources, expliquer une décision et répondre à une objection.",
+    level: "B2 - Autonome",
+    courses: [
+      { id: 51, title: "Comparer deux propositions", type: "methodology" },
+      { id: 52, title: "Distinguer fait, source et déduction", type: "methodology" },
+      { id: 53, title: "Construire un argument et l’étayer", type: "methodology" },
+      { id: 54, title: "Concéder et répondre à une objection", type: "methodology" },
+      { id: 55, title: "Demander un changement avec tact", type: "methodology" },
+      { id: 56, title: "Négocier un imprévu", type: "methodology" },
+      { id: 57, title: "Raconter un incident en ordonnant les faits", type: "methodology" },
+      { id: 58, title: "Reformuler des consignes pour un autre public", type: "methodology" },
+      { id: 59, title: "Comprendre et relancer une interview", type: "methodology" },
+      { id: 60, title: "Choisir un projet et défendre sa décision", type: "methodology" },
+    ],
+  },
+  {
+    id: 7,
+    title: "Nuancer et négocier",
+    description: "Attribuer les points de vue, mesurer les limites d’une preuve et négocier un compromis.",
+    level: "B2+ - Autonome avancé",
+    courses: [
+      { id: 61, title: "Délimiter la portée d’une affirmation", type: "methodology" },
+      { id: 62, title: "Attribuer et comparer deux récits", type: "methodology" },
+      { id: 63, title: "Réécrire pour changer de registre", type: "methodology" },
+      { id: 64, title: "Explorer une conséquence passée qui dure", type: "methodology" },
+      { id: 65, title: "Rapporter une information en gardant ses réserves", type: "methodology" },
+      { id: 66, title: "Comprendre un désaccord implicite", type: "methodology" },
+      { id: 67, title: "Conduire une négociation à plusieurs contraintes", type: "methodology" },
+      { id: 68, title: "Faire la synthèse de sources divergentes", type: "methodology" },
+      { id: 69, title: "Réviser une argumentation pour son public", type: "methodology" },
+      { id: 70, title: "Négocier, puis rédiger un compromis", type: "methodology" },
     ],
   },
 ];
@@ -133,4 +169,12 @@ export function getCourseById(id: number): Course | undefined {
  */
 export function getPalierForCourse(courseId: number): Palier | undefined {
   return paliers.find((palier) => palier.courses.some((c) => c.id === courseId));
+}
+
+export const guidedCourseIds = paliers.flatMap((palier) => palier.courses.map((course) => course.id));
+export const courseCount = guidedCourseIds.length;
+
+export function adjacentCourseId(courseId: number, direction: -1 | 1) {
+  const index = guidedCourseIds.indexOf(courseId);
+  return index < 0 ? undefined : guidedCourseIds[index + direction];
 }

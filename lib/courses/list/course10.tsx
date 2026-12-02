@@ -8,8 +8,21 @@ export const course10: LessonContent = {
   description: "La précision absolue : Un, Le ou Rien.",
   icon: "🔬",
   difficulty: "Difficile",
-  objective: "Maîtriser enfin 'The' vs 'Rien' (Zero Article).",
+  objective: "Présenter un objet pour la première fois puis le désigner quand l’autre sait lequel.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"A/an se choisit d’après le premier son du mot suivant. A uniform commence par le son /j/, an umbrella par une voyelle."}
+          examples={[
+            { english: "There’s a cat outside. The cat has a red collar.", meaning: "A introduit l’animal. The renvoie au chat que vous identifiez déjà." },
+            { english: "Cats often sleep during the day.", meaning: "Le pluriel sans article peut désigner les chats en général." },
+          ]}
+        >
+          {"À la fenêtre, tu découvres un chat. Il porte un collier rouge. Ton voisin, lui, parle de l’espèce en général."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Présenter, retrouver, généraliser",
       content: (
@@ -146,13 +159,15 @@ export const course10: LessonContent = {
           questions={[
             {
               id: 1,
-              question: "Tu demandes un parapluie quelconque, pour la première fois. I need ___ umbrella.",
-              options: ["a", "an", "the", "Ø"],
+              reviewSection: 0,
+              question: "Quelle observation explique « There’s a cat outside. The cat has a red collar. » ?",
+              options: ["Le pluriel sans article peut désigner les chats en général.", "A introduit l’animal. The renvoie au chat que vous identifiez déjà.", "Le locuteur identifie une catégorie de métiers.", "The indique que le voisin parle désormais de tous les chats."],
               correctAnswer: 1,
-              explanation: "Son voyelle ('Uh'). Donc AN.",
+              explanation: "A/an se choisit d’après le premier son du mot suivant. A uniform commence par le son /j/, an umbrella par une voyelle.",
             },
             {
               id: 2,
+              reviewSection: 4,
               question: "___ France is beautiful.",
               options: ["The", "A", "An", "Ø"],
               correctAnswer: 3,
@@ -160,6 +175,7 @@ export const course10: LessonContent = {
             },
             {
               id: 3,
+              reviewSection: 3,
               question: "Tu parles du chocolat en général. I love ___ chocolate.",
               options: ["the", "a", "an", "Ø"],
               correctAnswer: 3,
@@ -167,6 +183,7 @@ export const course10: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 0,
               question: "Look at ___ moon!",
               options: ["a", "an", "the", "Ø"],
               correctAnswer: 2,
@@ -174,6 +191,7 @@ export const course10: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 0,
               question: "Tu annonces son métier à quelqu’un qui le découvre. He is ___ doctor.",
               options: ["a", "an", "the", "Ø"],
               correctAnswer: 0,
@@ -181,6 +199,7 @@ export const course10: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 4,
               question: "___ USA is a big country.",
               options: ["Ø", "The", "A", "An"],
               correctAnswer: 1,
@@ -188,6 +207,7 @@ export const course10: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 4,
               question: "I go to ___ work at 8am.",
               options: ["the", "a", "an", "Ø"],
               correctAnswer: 3,
@@ -195,6 +215,7 @@ export const course10: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 2,
               question: "Tu identifies pour la première fois le type de bâtiment. This is ___ university.",
               options: ["an", "a", "the", "Ø"],
               correctAnswer: 1,
@@ -202,17 +223,19 @@ export const course10: LessonContent = {
             },
             {
               id: 9,
-              question: "Tu fais une généralisation sur les chiens. ___ dogs are faithful.",
-              options: ["The", "A", "An", "Ø"],
+              reviewSection: 5,
+              question: "« A dog came in. The dog sat down. » Que sait le lecteur de la seconde mention ?",
+              options: ["Il s’agit des chiens en général.", "Un deuxième chien vient d’apparaître.", "Le second chien est un autre animal de la même espèce.", "Il s’agit du chien qui vient d’entrer."],
               correctAnswer: 3,
-              explanation: "Généralité sur les chiens. Pas de 'The'.",
+              explanation: "The renvoie ici au chien identifié par la première phrase.",
             },
             {
               id: 10,
-              question: "Pass me ___ salt, please.",
-              options: ["a", "an", "the", "Ø"],
+              reviewSection: 0,
+              question: "Le journal du club prépare un encadré sur les habitudes de l’espèce féline. Quelle phrase conviendrait à cet encadré ?",
+              options: ["There’s a cat outside. The cat has a red collar.", "I need an umbrella.", "Cats often sleep during the day.", "The cat outside is sleeping now."],
               correctAnswer: 2,
-              explanation: "Celui qui est sur la table (spécifique). ➔ THE.",
+              explanation: "Cats often sleep during the day décrit une tendance générale. The cat outside désigne le chat précis que l’on voit dehors.",
             },
           ]}
         />

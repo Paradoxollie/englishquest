@@ -7,7 +7,8 @@
       "question": "Ton amie n’a plus de stylo. Fais une offre spontanée en utilisant will.",
       "options": ["I'm going to lend you one.", "I lend you one.", "I'll lend you one.", "I'm lending you one."],
       "correctAnswer": 2,
-      "explanation": "Tu proposes ton aide sur le moment : will. Attention, « je vais » ne se traduit pas toujours par going to."
+      "explanation": "Tu proposes ton aide sur le moment : will. Attention, « je vais » ne se traduit pas toujours par going to.",
+      "reviewSection": 1
     },
     {
       "id": "x2",
@@ -15,7 +16,8 @@
       "question": "Complète : I ___ forget your birthday this year, I promise!",
       "options": ["won't", "willn't", "don't will", "am not"],
       "correctAnswer": 0,
-      "explanation": "Pour une promesse, on utilise will. À la forme négative, will not devient won't."
+      "explanation": "Pour une promesse, on utilise will. À la forme négative, will not devient won't.",
+      "reviewSection": 2
     },
     {
       "id": "x3",
@@ -23,7 +25,8 @@
       "question": "Les billets sont achetés. Annonce ton intention avec be going to. I ___ take my sister to a concert.",
       "options": ["will", "am going to", "go to", "am going"],
       "correctAnswer": 1,
-      "explanation": "Les billets prouvent que le projet existait déjà avant la conversation : be going to."
+      "explanation": "Les billets prouvent que le projet existait déjà avant la conversation : be going to.",
+      "reviewSection": 1
     },
     {
       "id": "x4",
@@ -31,7 +34,8 @@
       "question": "Complète : I think Léa ___ love this present.",
       "options": ["will to", "wills", "does", "will"],
       "correctAnswer": 3,
-      "explanation": "Opinion ou prédiction après I think : will + base verbale, sans to et sans s."
+      "explanation": "Opinion ou prédiction après I think : will + base verbale, sans to et sans s.",
+      "reviewSection": 0
     },
     {
       "id": "x5",
@@ -39,7 +43,8 @@
       "question": "Dans quelle situation going to présente-t-il clairement une intention ?",
       "options": ["Tu proposes ton aide à quelqu'un.", "Tu fais une promesse.", "Tu parles d'un projet déjà organisé.", "Tu décides sur le moment."],
       "correctAnswer": 2,
-      "explanation": "Going to peut présenter une intention déjà formée. L’organisation peut être encore à venir."
+      "explanation": "Going to peut présenter une intention déjà formée. L’organisation peut être encore à venir.",
+      "reviewSection": 3
     },
     {
       "id": "x6",
@@ -47,56 +52,64 @@
       "question": "Complète : What ___ you going to do this summer?",
       "options": ["are", "will", "do", "is"],
       "correctAnswer": 0,
-      "explanation": "Going to se construit avec be : What are you going to do? On parle d'un projet."
+      "explanation": "Going to se construit avec be : What are you going to do? On parle d'un projet.",
+      "reviewSection": 0
     },
     {
       "id": "x7",
       "type": "gap",
       "prompt": "___ it rain tomorrow, do you think?",
       "answers": ["Will"],
-      "explanation": "Question sur une prédiction : will passe devant le sujet. Will it rain?"
+      "explanation": "Question sur une prédiction : will passe devant le sujet. Will it rain?",
+      "reviewSection": 2
     },
     {
       "id": "x8",
       "type": "gap",
       "prompt": "We ___ going to visit our cousins in Spain this summer.",
       "answers": ["are", "'re"],
-      "explanation": "Projet déjà décidé : be going to. Avec we, be devient are."
+      "explanation": "Projet déjà décidé : be going to. Avec we, be devient are.",
+      "reviewSection": 1
     },
     {
       "id": "x9",
       "type": "gap",
       "prompt": "Don't worry, I ___ be late, I promise! (will, négatif)",
       "answers": ["won't", "will not"],
-      "explanation": "Promesse : will. À la forme négative, will not ou won't + base verbale."
+      "explanation": "Promesse : will. À la forme négative, will not ou won't + base verbale.",
+      "reviewSection": 0
     },
     {
       "id": "x10",
       "type": "gap",
       "prompt": "My sister ___ going to study medicine. She has already chosen her university.",
       "answers": ["is", "'s"],
-      "explanation": "Elle a déjà choisi son université : c'est un projet, donc be going to. Avec she, be devient is."
+      "explanation": "Elle a déjà choisi son université : c'est un projet, donc be going to. Avec she, be devient is.",
+      "reviewSection": 1
     },
     {
       "id": "x11",
       "type": "order",
       "answers": ["I'll carry your bag for you."],
       "translation": "Je vais te porter ton sac.",
-      "explanation": "Tu proposes ton aide sur le moment : will, souvent contracté en 'll."
+      "explanation": "Tu proposes ton aide sur le moment : will, souvent contracté en 'll.",
+      "reviewSection": 2
     },
     {
       "id": "x12",
       "type": "order",
       "answers": ["We are going to visit Scotland next summer.", "Next summer we are going to visit Scotland."],
       "translation": "Nous allons visiter l'Écosse l'été prochain.",
-      "explanation": "Projet déjà décidé : be going to + base verbale."
+      "explanation": "Projet déjà décidé : be going to + base verbale.",
+      "reviewSection": 1
     },
     {
       "id": "x13",
       "type": "order",
       "answers": ["I think you will like this song."],
       "translation": "Je pense que tu vas aimer cette chanson.",
-      "explanation": "Opinion personnelle après I think : will + base verbale."
+      "explanation": "Opinion personnelle après I think : will + base verbale.",
+      "reviewSection": 0
     }
   ]
 }

@@ -7,8 +7,21 @@ import { AlertIcon } from "@/components/ui/icons";
 export const course1: LessonContent = {
   courseNumber: 1,
   title: "Être et Avoir (Les Fondamentaux)",
-  objective: "Te présenter, dire ton âge et décrire ce que tu possèdes avec be et have.",
+  objective: "Donner ton âge, te présenter et nommer un objet que tu as avec toi.",
   sections: [
+    {
+      title: "Observer et choisir",
+      content: (
+        <LessonExamples note={"Be relie le sujet à un âge, un état ou une identité. Have peut être suivi directement d’un objet. I have two keys et I’ve got two keys conviennent."}
+          examples={[
+            { english: "I’m twelve.", meaning: "La personne donne son âge." },
+            { english: "I’ve got two keys.", meaning: "La personne dit ce qu’elle possède." },
+          ]}
+        >
+          {"Au bureau des objets trouvés, Jo te demande ton âge puis ce que tu as dans ton sac."}
+        </LessonExamples>
+      ),
+    },
     {
       title: "Te présenter en deux phrases",
       content: (
@@ -174,6 +187,7 @@ export const course1: LessonContent = {
           questions={[
             {
               id: 1,
+              reviewSection: 1,
               question: "Comment traduire correctement 'J'ai faim' ?",
               options: ["I have hungry", "I am hungry", "I have hunger", "I am hunger"],
               correctAnswer: 1,
@@ -181,13 +195,15 @@ export const course1: LessonContent = {
             },
             {
               id: 2,
-              question: "Complète la phrase : My sister ___ got a new car.",
-              options: ["have", "is", "has", "are"],
+              reviewSection: 0,
+              question: "Quelle observation explique « I’m twelve. » ?",
+              options: ["La personne dit ce qu’elle possède.", "La personne donne l’âge du propriétaire du sac.", "La personne donne son âge.", "La personne indique combien d’objets elle a trouvés."],
               correctAnswer: 2,
-              explanation: "C'est une possession. À la 3ème personne du singulier (She), 'Have' devient 'Has'.",
+              explanation: "Be relie le sujet à un âge, un état ou une identité. Have peut être suivi directement d’un objet. I have two keys et I’ve got two keys conviennent.",
             },
             {
               id: 3,
+              reviewSection: 3,
               question: "Quelle est la conjugaison correcte pour 'You' ?",
               options: ["You is ready", "You am ready", "You are ready", "You be ready"],
               correctAnswer: 2,
@@ -195,6 +211,7 @@ export const course1: LessonContent = {
             },
             {
               id: 4,
+              reviewSection: 2,
               question: "Traduis : 'Ils sont contents' (They = ils, happy = contents / heureux)",
               options: ["They have happy", "They is happy", "They are happy", "They am happy"],
               correctAnswer: 2,
@@ -202,6 +219,7 @@ export const course1: LessonContent = {
             },
             {
               id: 5,
+              reviewSection: 4,
               question: "Piège ! Comment dire 'J'ai 25 ans' ?",
               options: ["I have 25 years", "I am 25 years old", "I have 25 years old", "I'm have 25"],
               correctAnswer: 1,
@@ -209,6 +227,7 @@ export const course1: LessonContent = {
             },
             {
               id: 6,
+              reviewSection: 0,
               question: "Complète : We ___ a big house.",
               options: ["are", "is", "have got", "has got"],
               correctAnswer: 2,
@@ -216,6 +235,7 @@ export const course1: LessonContent = {
             },
             {
               id: 7,
+              reviewSection: 3,
               question: "Quelle phrase est correcte ?",
               options: ["It are a dog", "It is a dog", "It am a dog", "It have a dog"],
               correctAnswer: 1,
@@ -223,6 +243,7 @@ export const course1: LessonContent = {
             },
             {
               id: 8,
+              reviewSection: 1,
               question: "Sensation : 'Nous avons froid' (Cold = Froid)",
               options: ["We have cold", "We are cold", "We has cold", "We is cold"],
               correctAnswer: 1,
@@ -230,17 +251,19 @@ export const course1: LessonContent = {
             },
             {
               id: 9,
-              question: "Possession : 'The cat ___ blue eyes' (les yeux bleus)",
-              options: ["is", "are", "have got", "has got"],
+              reviewSection: 0,
+              question: "Aux objets trouvés, Jo te demande ce que tu as déjà dans ton sac. Quelle réponse lui donne un renseignement sur son contenu actuel ?",
+              options: ["I’m twelve.", "My sister likes keys.", "I need two keys.", "I’ve got two keys."],
               correctAnswer: 3,
-              explanation: "Le chat (It/He) 'possède' des yeux bleus. 3ème personne du singulier = has got.",
+              explanation: "I’ve got two keys signifie que les deux clés sont dans tes affaires. I need two keys exprime un besoin, et I’m twelve donne ton âge.",
             },
             {
               id: 10,
-              question: "Maya se présente. Quelle phrase donne à la fois son âge et ce qu’elle possède ?",
-              options: ["I have twelve and I am a bicycle.", "I am twelve and I have a bicycle.", "I am twelve and I am a bicycle."],
+              reviewSection: 1,
+              question: "Maya a douze ans et vient à vélo. Elle veut aussi préciser que le vélo lui appartient. Quelle présentation donne ces deux informations ?",
+              options: ["I’m twelve and I like this bike.", "I’m twelve and I have a bike.", "I have a bike and my sister is twelve."],
               correctAnswer: 1,
-              explanation: "Be sert à donner l’âge. Have sert à exprimer la possession.",
+              explanation: "I’m twelve donne l’âge de Maya. I have a bike exprime la possession.",
             },
           ]}
         />
