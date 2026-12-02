@@ -1,6 +1,17 @@
 # Reprendre English Quest Omega
 
-**Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+**Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 13 jeux dont Soundcaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+
+
+## Soundcaster, intégration du 2 décembre 2026
+
+Les quatre pouvoirs font travailler les terminaisons -ed, l’accent tonique, les lettres muettes et les paires minimales. Le catalogue ouvre directement les lettres muettes depuis le filtre Orthographe et les sons proches depuis Compréhension orale. Le menu utilise les illustrations et les héros de la collection. Les quatre morceaux validés par Pierre tournent à leur vitesse d’origine avec un tirage aléatoire. Le jeu conserve les 700 prononciations, les réglages de latence et le rendu haute définition. [Jouer à Soundcaster](https://englishquest-omega.vercel.app/play/soundcaster)
+
+Le premier sceau arrive après au moins 3,5 secondes. Dans les simulations sur les quatre morceaux, le troisième palier arrive après 84 à 87 secondes, contre 47 à 49 dans l’essai précédent. Le cinquième arrive après 2 min 50 à 2 min 57. Le jeu laisse au moins 2,45 secondes pour lire dans les deux premiers paliers et 1,75 seconde aux paliers avancés. Les frappes restent alignées sur la musique.
+
+Les parties des comptes utilisent le versement commun d’English Quest et un classement distinct pour chaque pouvoir. Le serveur rejoue les frappes et les changements de morceau ou de calibration avant d’enregistrer le score. Trente réponses justes donnent 25 XP et 3 pièces, puis 6 XP et aucune pièce à partir de la sixième partie quotidienne du jeu. Un renvoi de la même partie restitue son reçu. En invité, le record reste local. En classe, les réponses alimentent la séance. [Classement par pouvoir](https://englishquest-omega.vercel.app/leaderboard?game=soundcaster&mode=ed-beatbox)
+
+Les contrôles locaux couvrent le tempo sur les quatre morceaux, les quatre activités jusqu’à 108 mots, les reçus de partie et la séparation des records par pouvoir. Le confort des élèves sur un téléphone en situation de classe et la latence d’un casque Bluetooth restent à observer.
 
 ## Cours et parcours guidé du 2 décembre 2026
 

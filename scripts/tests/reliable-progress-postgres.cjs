@@ -118,6 +118,10 @@ async function setup() {
   await db.exec(brewmasterMigration);
   await db.exec(brewmasterMigration);
   assert.equal((await first("select public_game_slug('brewmaster') as visible")).visible, true);
+  const soundcasterMigration = read("supabase/migrations/20261202160000_soundcaster.sql");
+  await db.exec(soundcasterMigration);
+  await db.exec(soundcasterMigration);
+  assert.equal((await first("select public_game_slug('soundcaster') as visible")).visible, true);
   await db.exec(read("supabase/migrations/20261119185629_retain_verified_placement.sql"));
   await db.exec("grant select,insert,update,delete on all tables in schema public to service_role");
   for (const row of await query("select oid from pg_proc where proname in ('finish_game_score','public_game_slug','import_guest_quiz_results','admin_dashboard_summary','apply_verified_placement')")) {
@@ -336,6 +340,72 @@ async function brewmasterBoardTests() {
   const firstRank = await saveGameScore({ ...attempt, score: 201, sessionId: await start("brewmaster", otherId) });
   assert.ok(firstRank.ok && firstRank.receipt.isNewGlobalBest);
   assert.equal(firstRank.receipt.previousBest, null);
+}
+
+async function soundcasterBoardTests() {
+  const { TRACKS } = await import("../../prototypes/beat-and-speak/phonology-bank.mjs");
+  const { computeGameRewards, gamePerformance, FULL_REWARD_PLAYS_PER_DAY, XP_PER_LEVEL } = load("lib/profile/economy.ts");
+  const powers = TRACKS.map(track => track.id);
+
+  function reward(performance, playsToday) {
+    return computeGameRewards({ performance, difficulty: "medium", playsToday,
+      isNewPersonalBest: false, isNewGlobalBest: false });
+  }
+  async function finish({ owner = userId, sessionId, power, score, correct = 30, eligible = true, difficulty = "medium" }) {
+    const performance = gamePerformance.soundcaster(correct);
+    const full = reward(performance, 0), reduced = reward(performance, FULL_REWARD_PLAYS_PER_DAY);
+    const { data } = await admin.rpc("finish_game_score", {
+      p_user_id: owner, p_session_id: sessionId, p_slug: "soundcaster", p_score: score,
+      p_max_score: correct, p_duration: 65_000, p_difficulty: difficulty, p_record_eligible: eligible,
+      p_full_plays: FULL_REWARD_PLAYS_PER_DAY, p_xp_level: XP_PER_LEVEL,
+      p_reward_options: { full: { standard: full, personal: full, global: full },
+        reduced: { standard: reduced, personal: reduced, global: reduced } },
+      p_context: { soundcasterPower: power, performance, focus: null },
+    });
+    return data;
+  }
+
+  const before = await profile(userId);
+  const plays = [...powers, powers[0], powers[1]];
+  const priorByPower = new Map();
+  for (const [i, power] of plays.entries()) {
+    const run = { sessionId: await start("soundcaster"), power, score: 500 - i * 10 };
+    const [a, b] = await Promise.all([finish(run), finish(run)]);
+    assert.notEqual(a.replayed, b.replayed);
+    assert.deepEqual({ ...a, replayed: false }, { ...b, replayed: false });
+    assert.equal(a.playsToday, i, "all four Soundcaster powers share one Paris-day quota");
+    const previous = priorByPower.get(power) ?? null;
+    assert.equal(a.previousBest, previous);
+    assert.equal(a.isNewPersonalBest, previous === null);
+    assert.equal(a.isNewGlobalBest, previous === null);
+    assert.deepEqual([a.rewards.xpEarned, a.rewards.goldEarned], i < FULL_REWARD_PLAYS_PER_DAY ? [25, 3] : [6, 0]);
+    priorByPower.set(power, Math.max(previous ?? 0, run.score));
+    if (i === 0) {
+      assert.equal((await finish({ ...run, power: powers[1] })).error, "used", "a receipt is bound to the chosen power");
+    }
+  }
+  const after = await profile(userId);
+  assert.deepEqual([after.xp - before.xp, after.gold - before.gold], [131, 15]);
+  const rows = await query(`select soundcaster_power as power, count(*)::int as attempts, max(score) as best
+    from public.game_scores s join public.games g on s.game_id=g.id
+    where g.slug='soundcaster' and s.user_id=$1 and record_eligible group by soundcaster_power`, [userId]);
+  assert.equal(rows.length, powers.length);
+  for (const row of rows) {
+    assert.equal(row.attempts, plays.filter(power => power === row.power).length);
+    assert.equal(row.best, priorByPower.get(row.power));
+  }
+
+  const sessionId = await start("soundcaster", otherId);
+  const attempt = { owner: otherId, sessionId, power: powers[0], score: 900 };
+  for (const changes of [{ power: null }, { power: "unknown" }, { difficulty: "hard" }]) {
+    await assert.rejects(finish({ ...attempt, ...changes }), /Invalid Soundcaster category/);
+  }
+  assert.equal((await first("select used_at from game_sessions where id=$1", [sessionId])).used_at, null);
+  const noRank = await finish({ ...attempt, correct: 0, eligible: false });
+  assert.deepEqual([noRank.rewards.xpEarned, noRank.rewards.goldEarned, noRank.isNewGlobalBest], [0, 0, false]);
+  const ranked = await finish({ ...attempt, sessionId: await start("soundcaster", otherId), score: 700 });
+  assert.equal(ranked.previousBest, null, "an ineligible run does not establish a personal best");
+  assert.ok(ranked.isNewPersonalBest && ranked.isNewGlobalBest, "only eligible scores count for global records");
 }
 
 async function wordRunBoardTests() {
@@ -686,6 +756,8 @@ async function retryControlsTest() {
     console.log("PASS Word Run 28 independent records, session replay, shared daily rewards and rejected categories");
     await brewmasterBoardTests();
     console.log("PASS Brewmaster eight independent records, session replay, shared daily rewards and rejected categories");
+    await soundcasterBoardTests();
+    console.log("PASS Soundcaster four power leaderboards, shared daily rewards, one credit per run and invalid categories");
     await brewmasterRosterTests();
     console.log("PASS Brewmaster restricts roster, session starts and score submissions to the player's collection");
   } finally {

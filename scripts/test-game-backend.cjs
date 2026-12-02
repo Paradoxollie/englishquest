@@ -559,6 +559,7 @@ async function main() {
       "inkbound-arena": /replayArenaRun\(input\)/,
       "word-run": /replayWordRun\(input\)/,
       "brewmaster": /replayBrewmaster\(input\)/,
+      "soundcaster": /replaySoundcaster\(input\)/,
     }[slug] ?? /score-plausibility/;
     assert.match(source, scoreCheck, `${slug} submit action must validate the played result`);
     assert.match(source, /eligible:\s*rewards\.xpEarned\s*>\s*0/, `${slug} daily challenge must require positive XP`);

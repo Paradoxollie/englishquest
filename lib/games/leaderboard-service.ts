@@ -5,6 +5,7 @@ import { leaderboardItem } from "@/lib/shop/visibility";
 import type { Difficulty } from "@/lib/profile/leveling";
 import type { WordRunMode } from "./leaderboard-config";
 import type { BrewmasterMode } from "./brewmaster-score";
+import type { SoundcasterPower } from "./soundcaster-score";
 import type { ShopItem } from "@/types/shop";
 
 type ScoreOrder = "asc" | "desc";
@@ -15,6 +16,7 @@ export interface LeaderboardBucket<TKey extends string> {
   cefrLevel?: number;
   wordRunMode?: WordRunMode;
   brewmasterMode?: BrewmasterMode;
+  soundcasterPower?: SoundcasterPower;
 }
 
 export interface BucketStandings {
@@ -117,10 +119,11 @@ async function computeBucketRanking<TKey extends string>({
       .order("id", { ascending: true })
       .range(offset, offset + pageSize - 1);
     if (bucket.difficulty) query = query.eq("difficulty", bucket.difficulty);
-    if (slug === "word-run" || slug === "brewmaster") query = query.eq("record_eligible", true);
+    if (slug === "word-run" || slug === "brewmaster" || slug === "soundcaster") query = query.eq("record_eligible", true);
     if (bucket.cefrLevel) query = query.eq("cefr_level", bucket.cefrLevel);
     if (bucket.wordRunMode) query = query.eq("word_run_mode", bucket.wordRunMode);
     if (bucket.brewmasterMode) query = query.eq("brewmaster_mode", bucket.brewmasterMode);
+    if (bucket.soundcasterPower) query = query.eq("soundcaster_power", bucket.soundcasterPower);
     const { data: page, error } = await query;
     if (error) {
       console.error(`[leaderboard] Unable to fetch scores for "${slug}" (${bucket.key})`, error);
@@ -395,7 +398,7 @@ export async function getUserBestScoresBySlug(
     for (const row of data as Array<{ score: number; record_eligible: boolean | null; games: { slug: string } | Array<{ slug: string }> | null }>) {
       const game = Array.isArray(row.games) ? row.games[0] ?? null : row.games;
       const slug = game?.slug;
-      if (!slug || ((slug === "word-run" || slug === "brewmaster") && !row.record_eligible)) continue;
+      if (!slug || ((slug === "word-run" || slug === "brewmaster" || slug === "soundcaster") && !row.record_eligible)) continue;
       const order = scoreOrderBySlug[slug] ?? "desc";
       const existing = result[slug];
       if (existing === undefined || isBetterScore(row.score, existing, order)) {
@@ -440,10 +443,11 @@ export async function getPersonalBests<TKey extends string>({
       .eq("game_id", game.id).eq("user_id", userId)
       .order("score", { ascending: scoreOrder === "asc" }).limit(1);
     if (bucket.difficulty) query = query.eq("difficulty", bucket.difficulty);
-    if (slug === "word-run" || slug === "brewmaster") query = query.eq("record_eligible", true);
+    if (slug === "word-run" || slug === "brewmaster" || slug === "soundcaster") query = query.eq("record_eligible", true);
     if (bucket.cefrLevel) query = query.eq("cefr_level", bucket.cefrLevel);
     if (bucket.wordRunMode) query = query.eq("word_run_mode", bucket.wordRunMode);
     if (bucket.brewmasterMode) query = query.eq("brewmaster_mode", bucket.brewmasterMode);
+    if (bucket.soundcasterPower) query = query.eq("soundcaster_power", bucket.soundcasterPower);
     const { data: best, error } = await query.maybeSingle();
     if (!error && best) result[bucket.key] = best.score;
   }

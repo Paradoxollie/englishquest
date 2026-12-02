@@ -4,18 +4,13 @@ const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 
-const root = process.cwd();
-const audio = path.join(root, "public", "audio");
-const packs = path.join(root, "media", "voice-packs");
-const index = path.join(packs, "index.json");
+const root = path.resolve(__dirname, "..");
 const readJson = file => JSON.parse(fs.readFileSync(file, "utf8"));
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
 // Partition by path so changing a recording affects just one archive. Keep
 // each archive small enough to transport independently of the rest of the set.
-function inventory() {
-  const games = readJson(path.join(audio, "recordings.json"));
-  const words = readJson(path.join(audio, "mots", "index.json"));
+function inventory(audio, soundcaster) {
   const shards = new Map();
   function add(folder, ids, count) {
     for (const id of ids) {
@@ -27,10 +22,17 @@ function inventory() {
       shards.get(name).push(file);
     }
   }
-  add("echo-signal", Object.keys(games.dialogues), 1);
-  add("spell-strike", [...games.words, ...games.sentences.map(id => id + "-sentence")], 2);
-  add("mots", words.normal, 12);
-  add("mots/lent", words.lent, 8);
+  if (soundcaster) {
+    const { clips } = readJson(path.join(audio, "audio-manifest.json"));
+    add("audio", clips.map(clip => clip.id), 8);
+  } else {
+    const games = readJson(path.join(audio, "recordings.json"));
+    const words = readJson(path.join(audio, "mots", "index.json"));
+    add("echo-signal", Object.keys(games.dialogues), 1);
+    add("spell-strike", [...games.words, ...games.sentences.map(id => id + "-sentence")], 2);
+    add("mots", words.normal, 12);
+    add("mots/lent", words.lent, 8);
+  }
   return Array.from(shards.keys()).sort().map(name => {
     const files = shards.get(name).sort();
     if (new Set(files).size !== files.length) throw Error("Duplicate audio path in " + name);
@@ -47,7 +49,7 @@ function contentDigest(directory, files) {
   return digest.digest("hex");
 }
 
-function alreadyRestored(files, expected) {
+function alreadyRestored(audio, files, expected) {
   try { return contentDigest(audio, files) === expected; }
   catch (error) {
     if (error.code === "ENOENT") return false;
@@ -63,7 +65,8 @@ function withStage(action) {
   finally { fs.rmSync(stage, { recursive: true, force: true }); }
 }
 
-function pack(shards) {
+function pack(shards, audio, packs) {
+  const index = path.join(packs, "index.json");
   const original = fs.existsSync(index) ? readJson(index) : {};
   const manifest = {};
   const pending = [];
@@ -96,12 +99,12 @@ function pack(shards) {
   });
 }
 
-function restore(shards) {
-  const manifest = readJson(index);
+function restore(shards, audio, packs) {
+  const manifest = readJson(path.join(packs, "index.json"));
   if (Object.keys(manifest).sort().join("\n") !== shards.map(shard => shard.name).join("\n")) {
     throw Error("Audio archives and public recording lists disagree. Regenerate the packs.");
   }
-  const pending = shards.filter(({ name, files }) => !alreadyRestored(files, manifest[name].contents));
+  const pending = shards.filter(({ name, files }) => !alreadyRestored(audio, files, manifest[name].contents));
   if (!pending.length) return;
   withStage(stage => {
     // Validate every pending archive before allowing tar to expand any of them.
@@ -126,9 +129,25 @@ function restore(shards) {
   });
 }
 
-const shards = inventory();
-if (process.argv[2] === "--pack") pack(shards);
-else if (process.argv.length === 2) restore(shards);
-else throw Error("Usage: node scripts/game-audio-packs.cjs [--pack]");
-const count = shards.reduce((sum, shard) => sum + shard.files.length, 0);
-console.log("Game audio ready:", count, "recordings in", shards.length, "archives.");
+const options = process.argv.slice(2);
+if (options.some(arg => arg !== "--pack" && arg !== "--soundcaster")) {
+  throw Error("Usage: node scripts/game-audio-packs.cjs [--pack] [--soundcaster]");
+}
+const soundcasterSource = path.join(root, "prototypes", "beat-and-speak");
+const soundcasterWeb = path.join(root, "public", "essais", "beat-and-speak");
+const publicAudio = path.join(root, "public", "audio");
+const sets = [
+  { archives: "voice-packs", source: publicAudio, destinations: [publicAudio] },
+  { archives: "soundcaster-voices", source: soundcasterSource, destinations: [soundcasterSource, soundcasterWeb] },
+];
+let total = 0;
+for (const set of sets) {
+  const soundcaster = set.source === soundcasterSource;
+  if (!soundcaster && options.includes("--soundcaster")) continue;
+  const packs = path.join(root, "media", set.archives);
+  const shards = inventory(set.source, soundcaster);
+  if (options.includes("--pack")) pack(shards, set.source, packs);
+  else for (const dest of set.destinations) restore(shards, dest, packs);
+  total += shards.reduce((sum, shard) => sum + shard.files.length, 0);
+}
+console.log("Game audio ready:", total, "recordings.");

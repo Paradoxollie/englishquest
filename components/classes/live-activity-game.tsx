@@ -5,6 +5,7 @@ import type { RushQuestion } from "@/lib/games/grammar-rush";
 import type { GameSessionSlug } from "@/lib/games/game-session-rules";
 
 const load = {
+  soundcaster: () => import("@/app/play/soundcaster/soundcaster-game").then(m => m.SoundcasterGame),
   brewmaster: () => import("@/app/play/brewmaster/brewmaster-game").then(m => m.BrewmasterGame),
   "word-run": () => import("@/app/play/word-run/word-run-game").then(m => m.WordRunGame),
   "inkbound-arena": () => import("@/app/play/inkbound-arena/inkbound-arena-game").then(m => m.InkboundArenaGame),
@@ -33,6 +34,7 @@ const Echo = dynamic(load["echo-signal"]);
 const Arena = dynamic(load["inkbound-arena"]);
 const WordRun = dynamic(load["word-run"]);
 const Brewmaster = dynamic(load.brewmaster);
+const Soundcaster = dynamic(load.soundcaster);
 
 // Class progress is recorded by the surrounding session. Ordinary game scores and rewards are separate.
 const options = { isLoggedIn: false, missionTarget: null, suggestedLevel: 1 } as const;
@@ -42,6 +44,7 @@ export function LiveGameActivity({ slug, questions, audioMap, lineStarts }: {
 }) {
   switch (slug) {
     case "brewmaster": return <Brewmaster userId={null} classroom />;
+    case "soundcaster": return <Soundcaster userId={null} classroom />;
     case "word-run": return <WordRun userId={null} classroom />;
     case "inkbound-arena": return <Arena userId={null} classroom />;
     case "enigma-scroll": return <Enigma {...options} />;

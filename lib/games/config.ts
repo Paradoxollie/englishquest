@@ -224,6 +224,22 @@ export const games: GameConfig[] = [
     iconBg: "bg-gradient-to-br from-cyan-600 to-rose-600",
     iconColor: "text-cyan-400",
   },
+  {
+    slug: "soundcaster",
+    skills: [
+      { skill: "comprehension-orale", focus: "Distinguer deux sons", instruction: "Dans « Duel des Sosies », écoute le mot anglais. Deux mots se ressemblent, comme ship et sheep. Touche celui que tu entends." },
+      { skill: "orthographe", focus: "Repérer les lettres muettes", instruction: "Dans « Lettres Fantômes », lis et écoute le mot anglais, puis touche la lettre qui ne se prononce pas." },
+    ],
+    name: "Soundcaster",
+    description:
+      "Écoute les mots anglais et joue en rythme avec leurs sons, leurs syllabes accentuées et leurs lettres muettes.",
+    difficulty: "medium",
+    tags: ["Phonologie", "Écoute", "Rythme"],
+    icon: "SC",
+    gradient: "linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(245, 158, 11, 0.2) 100%)",
+    iconBg: "bg-gradient-to-br from-violet-600 to-amber-500",
+    iconColor: "text-violet-400",
+  },
 ];
 
 /**

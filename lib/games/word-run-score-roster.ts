@@ -5,9 +5,9 @@ import { characterFaceUrl, starterReplacementKey } from "@/lib/shop/characters";
 import { isCollectionItemAvailable, isPublicShopItem } from "@/lib/shop/collection";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
-export async function loadWordRunRoster(userId: string) {
+export async function loadWordRunRoster(userId: string, collectionData = loadProfileCollection(userId)) {
   const [collection, profile] = await Promise.all([
-    loadProfileCollection(userId),
+    collectionData,
     createSupabaseAdminClient().from("profiles").select("level,xp").eq("id", userId).maybeSingle(),
   ]);
   if (collection.unavailable || profile.error || !profile.data) throw new Error("Collection indisponible");

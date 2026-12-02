@@ -100,7 +100,8 @@ export function GameLeaderboard({
     url.searchParams.set("game", selectedGame.slug);
     const bucket = meta.buckets.find((entry) => entry.key === selectedBucketKey);
     if (mode) {
-      url.searchParams.set("difficulty", selectedBucketKey);
+      if (meta.hasDifficultyTabs) url.searchParams.set("difficulty", selectedBucketKey);
+      else url.searchParams.delete("difficulty");
       url.searchParams.set("mode", mode);
     } else {
       url.searchParams.delete("mode");
@@ -108,7 +109,7 @@ export function GameLeaderboard({
       else url.searchParams.delete("difficulty");
     }
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
-  }, [selectedGame, meta.buckets, selectedBucketKey, compact, mode]);
+  }, [selectedGame, meta.buckets, meta.hasDifficultyTabs, selectedBucketKey, compact, mode]);
 
   if (games.length === 0) {
     return (
@@ -189,6 +190,7 @@ export function GameLeaderboard({
 
           {selectedSlug === "word-run" && <p className="eq-muted text-sm">Attrape une bonne lettre ou choisis une réponse juste pour entrer au classement.</p>}
           {selectedSlug === "brewmaster" && <p className="eq-muted text-sm">Sers au moins une commande pour entrer au classement de ton atelier et de ton niveau de départ.</p>}
+          {selectedSlug === "soundcaster" && <p className="eq-muted text-sm">Brise au moins un sceau pour inscrire ton score au classement du pouvoir choisi.</p>}
 
           {!loading && currentUserId && personalBest != null ? (
             <p className="eq-game-board-me">

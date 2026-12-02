@@ -20,14 +20,15 @@ const games = {
   "inkbound-arena": "Inkbound Arena",
   "word-run": "Word Run",
   brewmaster: "Brewmaster",
+  soundcaster: "Soundcaster",
 };
-const frames = { "word-run": "Word Run", "inkbound-arena": "Inkbound Arena", brewmaster: "Brewmaster" };
+const frames = { "word-run": "Word Run", "inkbound-arena": "Inkbound Arena", brewmaster: "Brewmaster", soundcaster: "Soundcaster" };
 const catalogueScopes = [
   ["Vocabulaire", "vocabulaire", ["brewmaster", "word-run", "space-lex", "wordfall", "flash-translation", "flashback"]],
   ["Grammaire et conjugaison", "grammaire", ["word-run", "speed-verb-challenge", "grammar-rush"]],
-  ["Compréhension orale", "comprehension-orale", ["echo-signal", "spell-strike"]],
+  ["Compréhension orale", "comprehension-orale", ["echo-signal", "spell-strike", "soundcaster"]],
   ["Compréhension écrite", "comprehension-ecrite", ["brewmaster", "word-run"]],
-  ["Orthographe et jeux de lettres", "orthographe", ["word-run", "enigma-scroll", "inkbound-arena", "spell-strike", "wordfall"]],
+  ["Orthographe et jeux de lettres", "orthographe", ["word-run", "enigma-scroll", "inkbound-arena", "spell-strike", "wordfall", "soundcaster"]],
 ];
 const devices = [
   { name: "ordinateur", width: 1280, height: 800, theme: "light", touch: false },
@@ -63,7 +64,7 @@ function surface(parent, slug) {
 
 function playScreen(parent, slug) {
   const game = surface(parent, slug);
-  if (slug === "brewmaster") return game.locator("#game-canvas");
+  if (slug === "brewmaster" || slug === "soundcaster") return game.locator("#game-canvas");
   if (slug === "word-run") return game.locator("#screen-play");
   if (slug === "inkbound-arena") return game.locator("#battle-controls");
   return game.locator(".eq-game-play");
@@ -92,12 +93,21 @@ async function catalogue(page, device) {
   const brewmaster = cards.filter({ has: page.getByRole("heading", { name: "Brewmaster", exact: true }) });
   await brewmaster.scrollIntoViewIfNeeded();
   assert.equal(await cover(brewmaster.locator("img")), "/art/bd/heros-jeu-brewmaster-pelage.webp");
+  const soundcaster = cards.filter({ has: page.getByRole("heading", { name: "Soundcaster", exact: true }) });
+  await soundcaster.scrollIntoViewIfNeeded();
+  assert.equal(await cover(soundcaster.locator("img")), "/art/collection/decor-studio.webp");
   if (shots) await arena.screenshot({ path: path.join(shots, device.name + "-carte-inkbound.png") });
   await arena.click();
   await page.getByRole("heading", { level: 1, name: "Inkbound Arena" }).waitFor();
   assert.equal(await cover(page.locator(".launch-cover img")), image);
   await page.locator(".eq-game-back").click();
   await checkCatalogueModes(page);
+  await page.goto(origin + "/tous-les-cours");
+  await page.getByRole("searchbox", { name: "Rechercher un cours" }).fill("lettres muettes");
+  const searchResults = page.getByRole("region", { name: "S’entraîner en jouant" });
+  const soundcasterResult = searchResults.getByRole("link", { name: /Soundcaster/ });
+  await soundcasterResult.waitFor();
+  assert.equal(await soundcasterResult.getAttribute("href"), "/play/soundcaster");
 }
 
 async function checkCatalogueModes(page) {
@@ -154,11 +164,14 @@ async function checkCatalogueModes(page) {
     ["word-run", "vocabulaire", "adventure"], ["word-run", "grammaire", "words"],
     ["word-run", "comprehension-ecrite", "riddles"], ["word-run", "orthographe", "letters"],
     ["brewmaster", "comprehension-ecrite", "cafe"], ["brewmaster", "vocabulaire", "lab"],
+    ["soundcaster", "comprehension-orale", "minimal-pairs"], ["soundcaster", "orthographe", "silent-snipe"],
     ["wordfall", "orthographe", "Mot libre"], ["wordfall", "vocabulaire", "Vocabulaire"],
   ]) {
     await openFromFilter(filter, slug);
     const game = surface(page, slug);
-    if (slug === "wordfall") {
+    if (slug === "soundcaster") {
+      await game.locator('button[data-track="' + mode + '"][aria-pressed="true"]').waitFor();
+    } else if (slug === "wordfall") {
       const option = game.getByRole("radiogroup", { name: "Mode", exact: true })
         .getByRole("radio", { name: new RegExp("^" + mode) });
       await option.check();
@@ -202,6 +215,7 @@ async function checkCatalogueFilters(page, device) {
       await grid.locator("#jeu-echo-signal").getByText("Comprendre un message", { exact: true }).waitFor();
       await grid.locator("#jeu-spell-strike").getByText("Dictée de mots", { exact: true }).waitFor();
       await grid.locator("#jeu-spell-strike").getByText(/mot dicté/).waitFor();
+      await grid.locator("#jeu-soundcaster").getByText("Distinguer deux sons", { exact: true }).waitFor();
     }
     assert.deepEqual(await slugs(), expectedOrder, label);
     assert.equal(await page.locator("#catalogue-title + [role=status]").innerText(), expected.length + (expected.length > 1 ? " jeux" : " jeu"));
@@ -325,6 +339,12 @@ async function checkLevelChoices(panel, slug) {
 }
 
 async function pickAlternative(game, settings, slug, device) {
+  if (slug === "soundcaster") {
+    const track = settings.locator('[data-track="stress-tap"]');
+    await track.press("Enter");
+    assert.equal(await track.getAttribute("aria-pressed"), "true");
+    return;
+  }
   if (slug === "brewmaster") {
     assert.deepEqual(await settings.locator("[data-hero]").evaluateAll(buttons => buttons.map(button => button.dataset.hero)), ["maya", "sam"]);
     for (const [mode, starts] of [["cafe", [1, 5, 9, 13]], ["lab", [1, 3, 5, 8]]]) {
@@ -717,7 +737,8 @@ async function classroom(page, slug) {
   await page.waitForFunction(() => window.ready, undefined, { timeout: 50000 });
   const classroomFrame = page.frameLocator('iframe[title="Activité"]');
   await classroomFrame.locator(".eq-live-preparing").waitFor();
-  assert.equal(await classroomFrame.locator(".eq-game-play,iframe[title='Word Run'],iframe[title='Inkbound Arena'],iframe[title='Brewmaster']").count(), 0);
+  const gameSurfaces = [".eq-game-play", ...Object.values(frames).map(title => 'iframe[title="' + title + '"]')];
+  assert.equal(await classroomFrame.locator(gameSurfaces.join(",")).count(), 0);
   await page.evaluate(() => window.activate());
   await playScreen(classroomFrame, slug).waitFor();
   assert.equal(await surface(classroomFrame, slug).locator(".launch-play:visible").count(), 0,

@@ -54,6 +54,7 @@ export const courseSearchGuides = [
 const arcadeTopics = [
   { slug: "speed-verb-challenge", terms: ["verbes irréguliers", "irréguliers", "irregular verbs", "conjugaison", "prétérit", "preterite", "past simple", "simple past", "participe passé", "past participle"] },
   { slug: "echo-signal", terms: ["écoute", "écouter", "compréhension orale", "listening", "demander son chemin", "asking for directions", "annonce en gare"] },
+  { slug: "soundcaster", terms: ["phonologie", "prononciation", "pronunciation", "écoute", "compréhension orale", "listening", "paires minimales", "minimal pairs", "accent tonique", "syllabe accentuée", "word stress", "lettres muettes", "silent letters", "terminaison -ed"] },
   { slug: "spell-strike", terms: ["dictée", "épeler", "spelling", "orthographe", "écrire un mot entendu"] },
   { slug: "flash-translation", terms: ["traduction", "traduire", "translation"] },
 ];

@@ -658,7 +658,9 @@ async function readyChoices(page) {
     assert.equal(await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Classements' }).isVisible(), true);
     await page.goto(base + '/play');
     const cards = page.locator('.eq-games-grid a[href^="/play/"]');
-    assert.equal(await cards.count(), 12, 'all 12 games listed on /play');
+    const catalogueSize = engine('config').games.length;
+    assert.equal(await cards.count(), catalogueSize, 'all games listed on /play');
+    await cards.filter({ has: page.getByRole('heading', { name: 'Soundcaster', exact: true }) }).waitFor();
     for (const [width, columns] of [[320, 1], [768, 2], [1024, 3], [1200, 4], [1440, 4]]) {
       await page.setViewportSize({ width, height: 900 });
       const rowSizes = await cards.evaluateAll(links => {
@@ -669,8 +671,8 @@ async function readyChoices(page) {
         }
         return [...rows.values()];
       });
-      const expected = Array(Math.floor(11 / columns)).fill(columns);
-      if (11 % columns) expected.push(11 % columns);
+      const expected = Array(Math.floor(catalogueSize / columns)).fill(columns);
+      if (catalogueSize % columns) expected.push(catalogueSize % columns);
       assert.deepEqual(rowSizes, expected, 'catalogue rows at ' + width);
     }
     assert.deepEqual(errors, [], 'browser errors on valid routes');

@@ -28,7 +28,7 @@ async function run() {
   assert.deepEqual(paths.filter(path => path.startsWith("/quest/atlas/")), ["/quest/atlas/1"]);
   assert.ok(paths.every(path => !/^\/(auth|teachers|dashboard|rejoindre|direct|profile|messages)(\/|$)/.test(path)));
 
-  const landmarks = ["/", "/play", "/tous-les-cours", "/cours/1", "/cours/11", "/cours/19", "/play/speed-verb-challenge", "/play/space-lex", "/play/inkbound-arena", "/play/word-run", "/play/brewmaster", "/quest/atlas", "/quest/atlas/1", "/test-de-niveau", "/profs"];
+  const landmarks = ["/", "/play", "/tous-les-cours", "/cours/1", "/cours/11", "/cours/19", "/play/speed-verb-challenge", "/play/space-lex", "/play/inkbound-arena", "/play/word-run", "/play/brewmaster", "/play/soundcaster", "/quest/atlas", "/quest/atlas/1", "/test-de-niveau", "/profs"];
   landmarks.forEach(path => assert.ok(paths.includes(path), path));
   const selected = sample ? landmarks : paths;
   const documents = new Map();

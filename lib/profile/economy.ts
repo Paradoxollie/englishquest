@@ -186,6 +186,10 @@ export const gamePerformance = {
   spellStrike(correctWords: number, totalRounds: number) {
     return totalRounds > 0 ? correctWords / totalRounds : 0;
   },
+  soundcaster(correctAnswers: number) {
+    // Thirty correct seals take about one minute on the musical grid.
+    return correctAnswers / 30;
+  },
   echoSignal(correctAnswers: number, totalQuestions: number) {
     return totalQuestions > 0 ? correctAnswers / totalQuestions : 0;
   },

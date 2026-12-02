@@ -150,6 +150,17 @@ const manualPresentations: Record<string, GamePresentation> = {
     artworkSrc: "/art/bd/heros-jeu-echo-signal-v3.jpg",
     imageAlt: "Sur un toit de Londres, Maya règle une radio ancienne pendant que Sam écoute au casque.",
   },
+  soundcaster: {
+    mark: "SC",
+    emblem: "bolt",
+    skill: "Phonologie",
+    hook: "Ship ou sheep ? Écoute le mot et touche la bonne piste en rythme. Essaie aussi les syllabes accentuées et les lettres muettes.",
+    duration: "A1 à B2",
+    primary: "#a78bfa",
+    secondary: "#efbd61",
+    artworkSrc: "/art/collection/decor-studio.webp",
+    imageAlt: "Un micro et un casque sur la console d’un studio de radio, face à la Tamise et à Big Ben.",
+  },
 };
 
 export function getGameMark(game: Pick<GameConfig, "slug" | "name">): string {
