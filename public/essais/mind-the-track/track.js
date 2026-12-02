@@ -1879,7 +1879,7 @@ function lobby() {
       <div class="eq-game-head-vignette"><img class="cover-world" src="${art.cover}" alt=""><div class="cover-crew">${chosen?portrait(chosen.id,true):""}</div></div>
     </div></header>
     <section class="setup launch-panel launch-layout" aria-label="Préparer la partie"><div class="launch-brief service">
-      ${embedded?'<div class="launch-intro"><h2>But du jeu</h2><p>Lis la question ou écoute l’annonce. Repère ta réponse sur un quai, puis actionne l’aiguillage avant le passage du train.</p></div>':""}
+      ${embedded?'<div class="launch-intro"><h2>But du jeu</h2><p>Lis ou écoute. Repère le quai de ta réponse et actionne l’aiguillage avant le passage du train.</p></div>':""}
       <fieldset class="launch-field"><legend class="launch-label">Que veux-tu travailler ?</legend><div class="mode-list">
       ${Object.entries(modeInfo).map(([m,[task]])=>`<button type="button" class="mode launch-choice" data-mode="${m}" aria-pressed="${m===selection.mode}">
         <img class="launch-choice-image" src="${art["mode-"+m]}" alt=""><span class="launch-choice-copy"><strong>${MODES[m]}</strong><small>${task}</small></span></button>`).join("")}</div></fieldset>

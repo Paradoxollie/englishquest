@@ -118,6 +118,7 @@ dialog.launch-dialog{background:var(--paper);border-color:var(--line);overscroll
 @media(max-width:500px){
  section.setup.launch-panel{padding:0;gap:8px}.setup.launch-layout>.launch-brief,.setup.launch-layout>.launch-ready{padding:10px;gap:7px}
  .launch-layout .launch-field .mode[aria-pressed=true] strong:before{display:none}
+ .mode[aria-pressed=true]::after{content:"✓";position:absolute;top:3px;right:3px;display:grid;place-items:center;width:20px;height:20px;border:1px solid #fff;border-radius:50%;background:#20354a;color:#fff;font:800 14px/1 var(--display)}
  .mode[aria-pressed=true] img{border-bottom:3px solid var(--launch-accent)}.mode .launch-choice-copy strong{font-size:13px;white-space:nowrap}
  .eq-game .launch-cover{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.eq-game[data-game] .launch-cover .eq-game-head-vignette{height:auto;min-height:108px}
  .launch-cover-copy{padding:10px!important}.eq-game-head .launch-cover .eq-game-title{font-size:clamp(24px,6.6vw,32px)!important}.eq-game-head .launch-cover .eq-game-sub{line-height:1.23;margin-top:6px;font-size:13px}.eq-game-sub span{margin-top:3px}
