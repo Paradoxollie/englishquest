@@ -602,19 +602,25 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     }
   }
 
-  function drawHeroSprite(entry, targetH, squashX = 1, squashY = 1) {
+  // Scale the large collection drawing once. Holographic colour is baked into its
+  // own small surface so a dash never applies a canvas filter to the whole frame.
+  function drawHeroSprite(entry, targetH, squashX = 1, squashY = 1, hologram = false) {
     if (!entry?.ready) return false;
-    const c = entry.crop;
-    if (c && c.sh > 0) {
-      const w = targetH * (c.sw / c.sh) * squashX;
-      const h = targetH * squashY;
-      ctx.drawImage(entry.img, c.sx, c.sy, c.sw, c.sh, -w / 2, -h, w, h);
-      return true;
+    const key = hologram ? "hologram" : "sprite";
+    if (!entry[key]) {
+      const { img } = entry;
+      const crop = entry.crop || { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
+      const sprite = document.createElement("canvas");
+      sprite.height = targetH * 2;
+      sprite.width = Math.max(1, Math.round(sprite.height * crop.sw / crop.sh));
+      const paint = sprite.getContext("2d");
+      if (hologram) paint.filter = "hue-rotate(155deg) saturate(240%) brightness(1.25)";
+      paint.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, sprite.width, sprite.height);
+      entry[key] = sprite;
     }
-    const { naturalWidth, naturalHeight } = entry.img;
-    const w = targetH * (naturalWidth / naturalHeight) * squashX;
-    const h = targetH * squashY;
-    ctx.drawImage(entry.img, -w / 2, -h, w, h);
+    const sprite = entry[key];
+    const h = targetH * squashY, w = targetH * sprite.width / sprite.height * squashX;
+    ctx.drawImage(sprite, -w / 2, -h, w, h);
     return true;
   }
 
@@ -805,10 +811,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     ctx.globalAlpha = 0.62;
     ctx.translate(clone.x, clone.y + 18);
     ctx.scale(clone.facingX < -0.1 ? -1 : 1, 1);
-    try {
-      ctx.filter = "hue-rotate(155deg) saturate(240%) brightness(1.25)";
-    } catch {}
-    drawHeroSprite(sprite, targetH);
+    drawHeroSprite(sprite, targetH, 1, 1, true);
     ctx.restore();
 
     // Crisp "DECOY" hologram badge
