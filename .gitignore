@@ -21,6 +21,11 @@
 /public/essais/beat-and-speak/audio/*.mp3
 /prototypes/mind-the-track/audio/*.mp3
 /public/essais/mind-the-track/audio/*.mp3
+/public/essais/word-survivor/audio/*.mp3
+/public/essais/word-survivor/art/
+/public/essais/word-survivor/index.html
+/public/essais/word-survivor/style.css
+/public/essais/word-survivor/word-survivor.js
 *.log
 npm-debug.log*
 yarn-debug.log*

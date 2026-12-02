@@ -560,6 +560,7 @@ async function main() {
       "word-run": /replayWordRun\(input\)/,
       "brewmaster": /replayBrewmaster\(input\)/,
       "soundcaster": /replaySoundcaster\(input\)/,
+      "hero-surge": /replaySurge\(input, surgeSessionSeed\(input.sessionId\)\)/,
       "mind-the-track": /replayTrack\(bank, input, trackSessionSeed\(input.sessionId\)\)/,
     }[slug] ?? /score-plausibility/;
     assert.match(source, scoreCheck, `${slug} submit action must validate the played result`);

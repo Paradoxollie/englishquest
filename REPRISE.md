@@ -1,7 +1,15 @@
 # Reprendre English Quest Omega
 
-**Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 13 jeux dont Soundcaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+**Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 15 jeux dont Soundcaster, Mind the Track! et Hero Surge. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+
+## Hero Surge · 2 décembre 2026
+
+La rubrique Vocabulaire ouvre Hero Surge. Ses cinq niveaux (A1, A2, A2+, B1 et B2) alternent traduction, familles de mots et intrus. Les 22 personnages sont jouables dans les trois arènes. Le premier lancement sur un compte reprend le héros équipé, puis le jeu mémorise le choix du joueur. Les 658 enregistrements propres au jeu complètent les 893 prononciations de la banque commune. [Jouer à Hero Surge](https://englishquest-omega.vercel.app/play/hero-surge)
+
+Une bonne cible ou une bonne réponse à un boss rend le score éligible au classement du niveau. Le serveur rejoue les commandes de la partie. Le versement de l’XP et de l’or suit les règles communes et renvoie le même reçu en cas de double envoi. En invité, le record reste sur l’appareil. Les réponses d’un groupe alimentent le suivi de la séance. [Classement Hero Surge](https://englishquest-omega.vercel.app/leaderboard?game=hero-surge)
+
+Les essais du 2 décembre couvrent 110 parties avec les 22 héros aux cinq niveaux, la sélection tactile à 320 et 390 pixels, les boss, les améliorations et les cinq classements avec versement unique. Le confort des commandes sur un téléphone physique en classe reste à observer.
 
 ## Soundcaster, intégration du 2 décembre 2026
 

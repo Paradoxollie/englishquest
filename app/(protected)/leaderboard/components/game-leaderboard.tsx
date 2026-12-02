@@ -42,7 +42,7 @@ export function GameLeaderboard({
   const [chosenMode, setMode] = useState<string>(initialBoard?.mode ?? "");
   const [selectedBucketKey, setSelectedBucketKey] = useState<string>(
     initialBoard?.bucket.key ??
-      meta.buckets.find((bucket) => bucket.difficulty === initialDifficulty)?.key ?? meta.buckets[0]?.key ?? "all"
+      meta.buckets.find((bucket) => (bucket.difficulty ?? bucket.key) === initialDifficulty)?.key ?? meta.buckets[0]?.key ?? "all"
   );
   const modeBoard = getModeLeaderboard(selectedSlug, selectedBucketKey, chosenMode);
   const mode = modeBoard?.mode;
@@ -106,6 +106,7 @@ export function GameLeaderboard({
     } else {
       url.searchParams.delete("mode");
       if (bucket?.difficulty) url.searchParams.set("difficulty", bucket.difficulty);
+      else if (bucket?.cefrLevel) url.searchParams.set("difficulty", bucket.key);
       else url.searchParams.delete("difficulty");
     }
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
@@ -189,6 +190,7 @@ export function GameLeaderboard({
           ) : null}
 
           {selectedSlug === "word-run" && <p className="eq-muted text-sm">Attrape une bonne lettre ou choisis une réponse juste pour entrer au classement.</p>}
+          {selectedSlug === "hero-surge" && <p className="eq-muted text-sm">Touche une bonne cible ou réponds juste à un boss pour entrer au classement de ton niveau.</p>}
           {selectedSlug === "mind-the-track" && <p className="eq-muted text-sm">Aiguille au moins un train vers le bon quai pour entrer au classement de ta compétence et de ton niveau.</p>}
           {selectedSlug === "brewmaster" && <p className="eq-muted text-sm">Sers au moins une commande pour entrer au classement de ton atelier et de ton niveau de départ.</p>}
           {selectedSlug === "soundcaster" && <p className="eq-muted text-sm">Brise au moins un sceau pour inscrire ton score au classement de cette salle.</p>}

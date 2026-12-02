@@ -26,6 +26,7 @@ type GameResult = {
   soundcasterPower?: SoundcasterPower;
   trackMode?: TrackMode;
   trackLevel?: number;
+  surgeLevel?: number;
   focus?: { course: number | null; correct: number };
 };
 
@@ -64,7 +65,7 @@ export async function saveGameScore(game: GameResult): Promise<
     const base = { playsToday, difficulty: game.difficulty, performance: game.performance };
     const standard = computeGameRewards({ ...base, isNewPersonalBest: false, isNewGlobalBest: false });
     // Players can earn a record in each category; rewards depend on the run itself.
-    if (game.slug === "inkbound-arena" || game.slug === "word-run" || game.slug === "brewmaster" || game.slug === "soundcaster" || game.slug === "mind-the-track") return { standard, personal: standard, global: standard };
+    if (game.slug === "inkbound-arena" || game.slug === "word-run" || game.slug === "brewmaster" || game.slug === "soundcaster" || game.slug === "mind-the-track" || game.slug === "hero-surge") return { standard, personal: standard, global: standard };
     return {
       standard,
       personal: computeGameRewards({ ...base, isNewPersonalBest: true, isNewGlobalBest: false }),
@@ -73,13 +74,15 @@ export async function saveGameScore(game: GameResult): Promise<
   }
   const interrupted = { ok: false, error: interruptedGameSave.error, retryable: true } as const;
   try {
-    const { data, error } = await createSupabaseAdminClient().rpc("finish_game_score", {
+    const procedure = game.slug === "hero-surge" ? "finish_hero_surge_score" : "finish_game_score";
+    const { data, error } = await createSupabaseAdminClient().rpc(procedure, {
       p_user_id: game.userId, p_session_id: game.sessionId, p_slug: game.slug,
       p_score: game.score, p_max_score: game.maxScore, p_duration: game.durationMs,
       p_difficulty: game.difficulty, p_record_eligible: game.recordEligible,
       p_reward_options: { full: variants(0), reduced: variants(FULL_REWARD_PLAYS_PER_DAY) },
       p_full_plays: FULL_REWARD_PLAYS_PER_DAY, p_xp_level: XP_PER_LEVEL,
       p_context: { performance: game.performance, focus: game.focus ?? null,
+        ...(game.slug === "hero-surge" ? { surgeLevel: game.surgeLevel } : {}),
         ...(game.slug === "soundcaster" ? { soundcasterPower: game.soundcasterPower } : {}),
         ...(game.slug === "mind-the-track" ? { trackLevel: game.trackLevel, trackMode: game.trackMode } : {}),
         ...(game.slug === "word-run" ? { wordRunLevel: game.wordRunLevel, wordRunMode: game.wordRunMode } : {}),

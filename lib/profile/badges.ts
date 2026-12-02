@@ -71,6 +71,7 @@ export const BADGE_GAMES = [
   { slug: "spell-strike", name: "Spell Strike", badgeName: "As de l'orthographe" },
   { slug: "echo-signal", name: "Echo Signal", badgeName: "Oreille d'aigle" },
   { slug: "soundcaster", name: "Soundcaster", badgeName: "Virtuose des sons" },
+  { slug: "hero-surge", name: "Hero Surge", badgeName: "As des drones" },
   { slug: "mind-the-track", name: "Mind the Track!", badgeName: "Chef de gare" },
   { slug: "inkbound-arena", name: "Inkbound Arena", badgeName: "Maître de l’arène" },
   { slug: "word-run", name: "Word Run", badgeName: "Foulée des mots" },

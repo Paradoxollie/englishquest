@@ -186,6 +186,9 @@ export const gamePerformance = {
   spellStrike(correctWords: number, totalRounds: number) {
     return totalRounds > 0 ? correctWords / totalRounds : 0;
   },
+  heroSurge(correctAnswers: number) {
+    return correctAnswers / 14;
+  },
   mindTheTrack(correctTrains: number) {
     return correctTrains / 10;
   },

@@ -150,6 +150,12 @@ const manualPresentations: Record<string, GamePresentation> = {
     artworkSrc: "/art/bd/heros-jeu-echo-signal-v3.jpg",
     imageAlt: "Sur un toit de Londres, Maya règle une radio ancienne pendant que Sam écoute au casque.",
   },
+  "hero-surge": {
+    mark: "HS", emblem: "crosshair", skill: "Vocabulaire en arène", duration: "A1 à B2",
+    hook: "Vise les drones qui portent la bonne réponse. À chaque vague, la consigne change. Les boss te défient en anglais.",
+    primary: "#117285", secondary: "#efb84d", artworkSrc: "/art/bd/hero-surge.webp",
+    imageAlt: "Maya et Ollie affrontent des drones sur les quais de Londres.",
+  },
   "mind-the-track": {
     mark: "MT", emblem: "arrows", skill: "Aiguillage Express", duration: "A1 à B2+",
     hook: "Lis ou écoute l’annonce, puis actionne les aiguillages pour envoyer le train au bon quai. Le trafic augmente à chaque arrivée.",

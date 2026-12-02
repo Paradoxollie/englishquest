@@ -37,10 +37,10 @@ const admin = {
       await db.query("select import_guest_quiz_results($1,$2::jsonb)", [args.p_user_id, JSON.stringify(args.p_results)]);
       return { error: null };
     }
-    assert.equal(name, "finish_game_score");
+    assert.equal(name, args.p_slug === "hero-surge" ? "finish_hero_surge_score" : "finish_game_score");
     const { p_user_id, p_session_id, p_slug, p_score, p_max_score, p_duration, p_difficulty, p_record_eligible,
       p_reward_options, p_full_plays, p_xp_level, p_context } = args;
-    const row = await first("select finish_game_score($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12::jsonb) receipt",
+    const row = await first(`select ${name}($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12::jsonb) receipt`,
       [p_user_id, p_session_id, p_slug, p_score, p_max_score, p_duration, p_difficulty, p_record_eligible,
         JSON.stringify(p_reward_options), p_full_plays, p_xp_level, JSON.stringify(p_context)]);
     return { data: row.receipt, error: null };
@@ -125,6 +125,10 @@ async function setup() {
   const trackMigration = read("supabase/migrations/20261202180000_mind_the_track.sql");
   await db.exec(trackMigration);
   await db.exec(trackMigration);
+  const surgeMigration = read("supabase/migrations/20261202200000_hero_surge.sql");
+  await db.exec(surgeMigration);
+  await db.exec(surgeMigration);
+  assert.equal((await first("select public_game_slug('hero-surge') as visible")).visible, true);
   assert.equal((await first("select public_game_slug('mind-the-track') as visible")).visible, true);
   await db.exec(read("supabase/migrations/20261119185629_retain_verified_placement.sql"));
   await db.exec("grant select,insert,update,delete on all tables in schema public to service_role");
@@ -368,6 +372,17 @@ async function trackBoardTests() {
   }
   const scores=await query("select distinct cefr_level,track_mode from game_scores join games on games.id=game_id where slug='mind-the-track'");
   assert.equal(scores.length,21);
+  for (const level of [1,2,3,4,6]) {
+    const run = { slug: "hero-surge", userId, sessionId: await start("hero-surge"), surgeLevel: level,
+      difficulty: level <= 2 ? "easy" : level <= 4 ? "medium" : "hard", score: 170, maxScore: null,
+      durationMs: 18000, recordEligible: true, performance: gamePerformance.heroSurge(14) };
+    const [saved, retried] = await Promise.all([saveGameScore(run), saveGameScore(run)]);
+    assert.ok(saved.ok && retried.ok && saved.receipt.rewards.goldEarned > 0);
+    assert.ok(saved.receipt.isNewPersonalBest && retried.receipt.isNewPersonalBest);
+    assert.notEqual(saved.receipt.replayed, retried.receipt.replayed);
+  }
+  const surgeScores = await query("select cefr_level,score from game_scores join games on games.id=game_id where slug='hero-surge' order by cefr_level");
+  assert.deepEqual(surgeScores.map(row => row.cefr_level), [1,2,3,4,6]);
 }
 
 async function soundcasterBoardTests() {

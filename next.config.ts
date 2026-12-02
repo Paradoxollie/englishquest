@@ -15,9 +15,11 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     "/play/mind-the-track": ["./public/essais/mind-the-track/art/cover.webp"],
+    "/play/hero-surge": ["./public/art/bd/hero-surge.webp"],
   },
   outputFileTracingExcludes: {
-    "/*": ["./public/audio/**/*.mp3", "./media/voice-packs/**", "./media/soundcaster-voices/**", "./media/mind-the-track-voices/**", "./prototypes/mind-the-track/audio/**", "./public/essais/mind-the-track/audio/**", "./prototypes/beat-and-speak/audio/**", "./public/essais/beat-and-speak/audio/**"],
+    "/*": ["./public/audio/**/*.mp3", "./media/voice-packs/**", "./media/soundcaster-voices/**", "./media/mind-the-track-voices/**", "./media/hero-surge-voices/**", "./public/essais/word-survivor/audio/**", "./prototypes/mind-the-track/audio/**", "./public/essais/mind-the-track/audio/**", "./prototypes/beat-and-speak/audio/**", "./public/essais/beat-and-speak/audio/**"],
+    "/play/hero-surge": ["./public/!(art)/**", "./public/art/!(bd)/**", "./public/art/bd/!(hero-surge.webp)"],
     "/play/mind-the-track": ["./public/!(essais)/**", "./public/essais/!(mind-the-track)/**", "./public/essais/mind-the-track/art/!(cover.webp)"],
     "/play/soundcaster": ["./prototypes/beat-and-speak/art/**", "./prototypes/beat-and-speak/studio-sfx/**", "./public/**"],
     "/play/brewmaster": ["./prototypes/brewmaster/art/**", "./public/**"],
@@ -30,6 +32,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/audio/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
+      { source: "/essais/word-survivor/audio/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/essais/mind-the-track/audio/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/game-ui/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },
       { source: "/inkbound-arena/art/:path*", headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE }] },

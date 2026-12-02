@@ -225,6 +225,17 @@ export const games: GameConfig[] = [
     iconColor: "text-cyan-400",
   },
   {
+    slug: "hero-surge",
+    name: "Hero Surge",
+    description: "Pilote ton héros dans l’arène. Vise la bonne traduction, retrouve les mots d’un même thème et débusque l’intrus.",
+    skills: [
+      { skill: "vocabulaire", focus: "Reconnaître et classer les mots", instruction: "Lis la consigne, puis vise le drone qui porte le bon mot en anglais." },
+    ],
+    difficulty: "medium", tags: ["Vocabulaire", "Traduction", "Survie"], icon: "HS",
+    gradient: "linear-gradient(135deg, rgba(14, 116, 144, .22), rgba(245, 158, 11, .22))",
+    iconBg: "bg-gradient-to-br from-cyan-700 to-amber-500", iconColor: "text-cyan-400",
+  },
+  {
     slug: "mind-the-track",
     skills: [
       { skill: "grammaire", focus: "Compléter une phrase", instruction: "Lis la phrase du train et aiguille-le vers le quai qui porte la bonne forme." },

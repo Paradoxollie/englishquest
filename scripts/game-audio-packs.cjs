@@ -130,8 +130,8 @@ function restore(shards, audio, packs) {
 }
 
 const options = process.argv.slice(2);
-if (options.some(arg => !["--pack", "--soundcaster", "--mind-the-track"].includes(arg))) {
-  throw Error("Usage: node scripts/game-audio-packs.cjs [--pack] [--soundcaster | --mind-the-track]");
+if (options.some(arg => !["--pack", "--soundcaster", "--mind-the-track", "--hero-surge"].includes(arg))) {
+  throw Error("Usage: node scripts/game-audio-packs.cjs [--pack] [--soundcaster | --mind-the-track | --hero-surge]");
 }
 const soundcasterSource = path.join(root, "prototypes", "beat-and-speak");
 const soundcasterWeb = path.join(root, "public", "essais", "beat-and-speak");
@@ -139,6 +139,8 @@ const publicAudio = path.join(root, "public", "audio");
 const sets = [
   { archives: "voice-packs", source: publicAudio, destinations: [publicAudio] },
   { archives: "soundcaster-voices", option: "--soundcaster", clipShards: 8, source: soundcasterSource, destinations: [soundcasterSource, soundcasterWeb] },
+  { archives: "hero-surge-voices", option: "--hero-surge", clipShards: 24,
+    source: path.join(root, "public/essais/word-survivor"), destinations: [path.join(root, "public/essais/word-survivor")] },
   { archives: "mind-the-track-voices", option: "--mind-the-track", clipShards: 24, source: path.join(root, "prototypes/mind-the-track"),
     destinations: [path.join(root, "prototypes/mind-the-track"), path.join(root, "public/essais/mind-the-track")] },
 ];

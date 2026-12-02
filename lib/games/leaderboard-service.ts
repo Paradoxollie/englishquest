@@ -121,7 +121,7 @@ async function computeBucketRanking<TKey extends string>({
       .order("id", { ascending: true })
       .range(offset, offset + pageSize - 1);
     if (bucket.difficulty) query = query.eq("difficulty", bucket.difficulty);
-    if (slug === "word-run" || slug === "brewmaster" || slug === "soundcaster" || slug === "mind-the-track") query = query.eq("record_eligible", true);
+    if (slug === "word-run" || slug === "brewmaster" || slug === "soundcaster" || (slug === "mind-the-track" || slug === "hero-surge")) query = query.eq("record_eligible", true);
     if (bucket.cefrLevel) query = query.eq("cefr_level", bucket.cefrLevel);
     if (bucket.wordRunMode) query = query.eq("word_run_mode", bucket.wordRunMode);
     if (bucket.brewmasterMode) query = query.eq("brewmaster_mode", bucket.brewmasterMode);
@@ -401,7 +401,7 @@ export async function getUserBestScoresBySlug(
     for (const row of data as Array<{ score: number; record_eligible: boolean | null; games: { slug: string } | Array<{ slug: string }> | null }>) {
       const game = Array.isArray(row.games) ? row.games[0] ?? null : row.games;
       const slug = game?.slug;
-      if (!slug || ((slug === "word-run" || slug === "brewmaster" || slug === "soundcaster" || slug === "mind-the-track") && !row.record_eligible)) continue;
+      if (!slug || ((slug === "word-run" || slug === "brewmaster" || slug === "soundcaster" || (slug === "mind-the-track" || slug === "hero-surge")) && !row.record_eligible)) continue;
       const order = scoreOrderBySlug[slug] ?? "desc";
       const existing = result[slug];
       if (existing === undefined || isBetterScore(row.score, existing, order)) {
@@ -446,7 +446,7 @@ export async function getPersonalBests<TKey extends string>({
       .eq("game_id", game.id).eq("user_id", userId)
       .order("score", { ascending: scoreOrder === "asc" }).limit(1);
     if (bucket.difficulty) query = query.eq("difficulty", bucket.difficulty);
-    if (slug === "word-run" || slug === "brewmaster" || slug === "soundcaster" || slug === "mind-the-track") query = query.eq("record_eligible", true);
+    if (slug === "word-run" || slug === "brewmaster" || slug === "soundcaster" || (slug === "mind-the-track" || slug === "hero-surge")) query = query.eq("record_eligible", true);
     if (bucket.cefrLevel) query = query.eq("cefr_level", bucket.cefrLevel);
     if (bucket.wordRunMode) query = query.eq("word_run_mode", bucket.wordRunMode);
     if (bucket.brewmasterMode) query = query.eq("brewmaster_mode", bucket.brewmasterMode);

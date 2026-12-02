@@ -86,6 +86,10 @@ export function getModeLeaderboard(slug: string, levelKey?: string, mode?: strin
 }
 
 const GAME_LEADERBOARD_META: Record<string, GameLeaderboardMeta> = {
+  "hero-surge": {
+    slug: "hero-surge", hasDifficultyTabs: true, scoreOrder: "desc", format: "points",
+    boardTitle: "Classement", buckets: WORD_RUN_LEVEL_BUCKETS.filter(bucket => [1, 2, 3, 4, 6].includes(bucket.cefrLevel)),
+  },
   "mind-the-track": {
     slug: "mind-the-track", hasDifficultyTabs: true, scoreOrder: "desc", format: "points",
     boardTitle: "Classement", buckets: WORD_RUN_LEVEL_BUCKETS,
