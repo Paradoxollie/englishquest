@@ -2,6 +2,14 @@
 
 **Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les cinquante missions guidées, et le catalogue compte 12 jeux dont Brewmaster. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Catalogue des douze jeux — 2 décembre 2026
+
+Chaque jour à minuit, heure de Paris, la première place passe au jeu suivant. En douze jours, chaque jeu ouvre une fois la sélection. Les trois premières cartes proposent trois compétences différentes. Le même ordre sert toute la classe pendant la journée. [Page Jeux](https://englishquest-omega.vercel.app/play)
+
+Les filtres donnent accès à six jeux de vocabulaire, trois de grammaire et conjugaison, un de compréhension orale, un de compréhension écrite et trois d’orthographe et jeux de lettres. Word Run travaille aussi la grammaire, Brewmaster travaille aussi le vocabulaire. Echo Signal demande de comprendre un message et Spell Strike de transcrire un mot. Chaque filtre a un lien partageable. Depuis un jeu, le lien de retour retrouve la carte dans la sélection de départ.
+
+Les douze jeux ont été lancés en invité sur ordinateur et téléphone, puis en classe directe simulée. La rotation a été vérifiée sur cinquante dates consécutives. Les essais ont couvert le retour à chaque carte, l’ouverture directe du lien de compétence, l’historique du navigateur, les six boutons à 320 pixels et la conservation de la mission et du record d’un élève connecté de test. L’évolution du nombre de jeux différents essayés par les élèves reste à observer en classe.
+
 ## Voix des jeux — 2 décembre 2026
 
 La bibliothèque de vocabulaire utilise la révision `63b7ecf2764e`. Spell Strike, Echo Signal et les dictées reprises dans l’Atlas utilisent la révision `31276292e1cc`. Les 23 archives du dépôt restituent les 6 685 MP3 avant la compilation. Les joueurs chargent chaque piste à la demande. Les 22 reprises apportées au lot de Claude comprennent huit prises retrouvées dans le travail du 1er décembre, les trois formes de plusieurs verbes irréguliers, une phrase de dictée et trois dialogues avec leurs nouveaux repères.

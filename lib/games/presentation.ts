@@ -21,7 +21,7 @@ const manualPresentations: Record<string, GamePresentation> = {
   brewmaster: {
     mark: "BM",
     emblem: "scroll",
-    skill: "Compréhension et vocabulaire",
+    skill: "Lecture de consignes",
     hook: "Lis les tickets en anglais, prépare les commandes de la Cuisine ou compose les formules de l’Alambic.",
     duration: "A1 à B2+",
     primary: "#aa6336",
@@ -43,7 +43,7 @@ const manualPresentations: Record<string, GamePresentation> = {
   "inkbound-arena": {
     mark: "IB",
     emblem: "tiles",
-    skill: "Vocabulaire",
+    skill: "Jeu de lettres",
     hook: "Forme des mots anglais avec huit lettres, repère le point faible du boss et mène la troupe jusqu’au dernier acte.",
     duration: "5 à 7 actes",
     primary: "#d79c46",
@@ -131,7 +131,7 @@ const manualPresentations: Record<string, GamePresentation> = {
   "spell-strike": {
     mark: "SS",
     emblem: "bolt",
-    skill: "Orthographe",
+    skill: "Dictée",
     hook: "Écoute un mot en anglais et tape-le comme dans une dictée. Un indice de contexte peut t’aider.",
     duration: "2 min",
     primary: "#facc15",
@@ -142,7 +142,7 @@ const manualPresentations: Record<string, GamePresentation> = {
   "echo-signal": {
     mark: "EC",
     emblem: "arrows",
-    skill: "Écoute",
+    skill: "Compréhension orale",
     hook: "Écoute une annonce ou un dialogue en anglais, puis retrouve les informations demandées.",
     duration: "3 min",
     primary: "#38bdf8",

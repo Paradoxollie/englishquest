@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { GamePoster } from "@/components/play/game-poster";
 import type { GameConfig } from "@/lib/games/config";
+import { catalogueQuery, type CatalogueFilter } from "@/lib/games/catalogue-skills";
 import { getGamePresentation } from "@/lib/games/presentation";
 
 type GameCardProps = {
   game: Pick<GameConfig, "slug" | "name">;
+  catalogueFilter?: CatalogueFilter;
   /** Carte compacte (sans image), pour les listes denses. */
   compact?: boolean;
   /** Texte de mission affiché sous le titre, par exemple un objectif de score. */
@@ -22,6 +24,7 @@ type GameCardProps = {
 
 export function GameCard({
   game,
+  catalogueFilter,
   compact = false,
   missionLabel = null,
   highlighted = false,
@@ -30,7 +33,7 @@ export function GameCard({
   personalBestLabel = null,
 }: GameCardProps) {
   const presentation = getGamePresentation(game);
-  const href = `/play/${game.slug}`;
+  const href = `/play/${game.slug}${catalogueFilter ? catalogueQuery(catalogueFilter) : ""}`;
 
   if (compact) {
     return (
@@ -53,6 +56,8 @@ export function GameCard({
 
   return (
     <Link
+      id={catalogueFilter ? `jeu-${game.slug}` : undefined}
+      prefetch={catalogueFilter ? false : undefined}
       href={href}
       className={`eq-game-card eq-card-link ${highlighted ? "is-highlighted" : ""}`}
       aria-label={`${game.name} : ${presentation.hook}`}

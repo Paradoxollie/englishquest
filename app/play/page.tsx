@@ -4,13 +4,16 @@ import Link from "next/link";
 import { PageHead } from "@/components/comic/page-head";
 import { GameCard } from "@/components/play/game-card";
 import { resolveArt } from "@/lib/art-server";
+import { parisDateString } from "@/lib/classes/classes";
 import { getCourseMissionPlan } from "@/lib/courses/campaign";
 import { getCachedUserCourseRoadmap } from "@/lib/courses/roadmap-cache";
 import { games } from "@/lib/games/config";
+import { dailyCatalogueOrder } from "@/lib/games/catalogue-order";
 import { formatLeaderboardScore, getGameLeaderboardMeta } from "@/lib/games/leaderboard-config";
 import { getUserBestScoresBySlug } from "@/lib/games/leaderboard-service";
 import { getGamePresentation } from "@/lib/games/presentation";
 import { getServerUser } from "@/lib/supabase/auth-cache";
+import { GameCatalogue } from "./game-catalogue";
 
 export const metadata = publicPageMetadata({
   path: "/play",
@@ -40,6 +43,18 @@ export default async function PlayPage() {
   }
 
   const missionGame = missionGameSlug ? games.find((game) => game.slug === missionGameSlug) ?? null : null;
+  const entries = dailyCatalogueOrder(games, parisDateString()).map(game => {
+    const rawBest = bestBySlug[game.slug];
+    return {
+      slug: game.slug,
+      name: game.name,
+      skills: game.skills,
+      artSrc: resolveArt(getGamePresentation(game).artworkSrc),
+      personalBestLabel: typeof rawBest === "number"
+        ? formatLeaderboardScore(getGameLeaderboardMeta(game.slug).format, rawBest)
+        : null,
+    };
+  });
 
   return (
     <div>
@@ -47,10 +62,7 @@ export default async function PlayPage() {
         caption="Salle d'entraînement"
         title="Jeux d’anglais gratuits en ligne"
       >
-        Choisis ce que tu veux travailler. Tu peux{" "}
-        <Link href="/play/speed-verb-challenge" className="eq-text-link">réviser les verbes irréguliers</Link>,{" "}
-        <Link href="/play/space-lex" className="eq-text-link">apprendre du vocabulaire par thème</Link>{" "}
-        ou <Link href="/play/brewmaster" className="eq-text-link">servir des commandes au café du port</Link>. Les {games.length} jeux se lancent sans inscription.
+        Les {games.length} jeux se lancent sans inscription. Chaque jour, un jeu différent ouvre la sélection.
         {" "}
         <Link href="/leaderboard" className="eq-text-link">
           Voir la ligue et les classements →
@@ -85,30 +97,7 @@ export default async function PlayPage() {
         </section>
       ) : null}
 
-      <section className="eq-container eq-section pb-14 md:pb-20">
-        {missionGame ? <h2 className="eq-h2">Tous les jeux</h2> : null}
-        <div className={`eq-games-grid ${missionGame ? "mt-6" : ""}`}>
-          {games.map((game, index) => {
-            const isMissionGame = game.slug === missionGame?.slug;
-            const rawBest = bestBySlug[game.slug];
-            const bestLabel =
-              typeof rawBest === "number"
-                ? formatLeaderboardScore(getGameLeaderboardMeta(game.slug).format, rawBest)
-                : null;
-            return (
-              <GameCard
-                key={game.slug}
-                game={game}
-                missionLabel={isMissionGame ? missionLabel : null}
-                personalBestLabel={bestLabel}
-                highlighted={isMissionGame}
-                artSrc={resolveArt(getGamePresentation(game).artworkSrc)}
-                priority={index === 0 && !missionGame}
-              />
-            );
-          })}
-        </div>
-      </section>
+      <GameCatalogue entries={entries} missionSlug={missionGameSlug} missionLabel={missionLabel} />
     </div>
   );
 }

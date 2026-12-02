@@ -1,0 +1,65 @@
+.catalogue {
+  padding-block: clamp(1.5rem, 3.5vw, 3rem) clamp(3rem, 6vw, 5rem);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .85rem;
+}
+
+.heading p {
+  color: var(--pro-muted);
+  font-size: .9rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: clamp(1.1rem, 2.5vw, 1.8rem);
+}
+
+.filters a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1.5px solid var(--pro-border);
+  border-radius: .65rem;
+  background: var(--pro-surface);
+  color: var(--pro-text);
+  font-size: .91rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.filters a:hover { border-color: var(--pro-border-strong); }
+.filters a:focus-visible { outline: 3px solid var(--pro-primary); outline-offset: 3px; }
+.filters a[aria-current] {
+  color: var(--pro-gold-ink);
+  background: var(--pro-gold-fill);
+  border-color: var(--pro-gold-edge);
+  font-weight: 750;
+}
+.check { margin-inline-start: .22em; }
+.shortLabel { display: none; }
+.catalogue :global(.eq-game-card) { scroll-margin-top: 6rem; }
+
+@media (max-width: 700px) {
+  .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .filters a { padding: .34rem .15rem; font-size: clamp(.76rem, 3.45vw, .93rem); }
+  .fullLabel { display: none; }
+  .shortLabel { display: inline; }
+}
+
+@media (max-width: 359px) {
+  .filters { margin-inline: -.6rem; }
+}

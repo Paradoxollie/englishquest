@@ -15,12 +15,15 @@
  */
 
 import type { GameDifficulty } from "./types";
+import type { CatalogueSkill } from "./catalogue-skills";
 
 export type GameConfig = {
   slug: string;
   name: string;
   description: string;
   difficulty: GameDifficulty;
+  /** L'objectif principal du jeu, puis les autres compétences réellement exercées. */
+  skills: readonly [CatalogueSkill, ...CatalogueSkill[]];
   tags: string[];
   icon: string;
   gradient: string;
@@ -40,6 +43,7 @@ export type GameConfig = {
 export const games: GameConfig[] = [
   {
     slug: "brewmaster",
+    skills: ["comprehension-ecrite", "vocabulaire"],
     name: "Brewmaster",
     description: "Lis les commandes en anglais, cuisine au café du port ou assemble des potions. Choisis ton atelier et ton niveau de départ.",
     difficulty: "medium",
@@ -51,6 +55,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "word-run",
+    skills: ["vocabulaire", "grammaire"],
     name: "Word Run",
     description: "Cours avec Ollie, attrape les lettres d’un mot anglais et choisis le bon passage pour répondre aux questions de ton niveau.",
     difficulty: "easy",
@@ -62,6 +67,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "enigma-scroll",
+    skills: ["orthographe"],
     name: "Enigma Scroll",
     description:
       "Choisis quatre, cinq ou six lettres, puis déduis le mot anglais en cinq à sept essais.",
@@ -74,6 +80,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "inkbound-arena",
+    skills: ["orthographe"],
     name: "Inkbound Arena",
     description: "Compose des mots anglais avec huit lettres. Affronte les créatures du théâtre dans un parcours de cinq à sept actes.",
     difficulty: "medium",
@@ -85,6 +92,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "space-lex",
+    skills: ["vocabulaire"],
     name: "Lexicon Blaster",
     description:
       "Pilote ton vaisseau, esquive les météores et intercepte les mots d’un même thème, les membres d’une famille de mots ou les connecteurs logiques.",
@@ -97,6 +105,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "speed-verb-challenge",
+    skills: ["grammaire"],
     name: "Speed Verb Challenge",
     description:
       "Conjugue les verbes irréguliers sous chrono. Vitesse, mémoire et automatismes.",
@@ -109,6 +118,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "wordfall",
+    skills: ["vocabulaire"],
     name: "Wordfall",
     description:
       "Traduis les blocs français en anglais avant qu’ils ne touchent le sol. En mode libre, trouve un mot pour chaque initiale.",
@@ -121,6 +131,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "flash-translation",
+    skills: ["vocabulaire"],
     name: "Flash Translation",
     description:
       "Trouve la bonne traduction le plus vite possible. Un duel de réflexes pour le vocabulaire courant.",
@@ -133,6 +144,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "grammar-rush",
+    skills: ["grammaire"],
     name: "Grammar Rush",
     description:
       "Les questions des cours, sous chrono. Soixante secondes et deux à quatre propositions par question.",
@@ -145,6 +157,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "flashback",
+    skills: ["vocabulaire"],
     name: "Flashback",
     description:
       "Repère les mots déjà vus et retrouve leur sens quand ils reviennent.",
@@ -157,6 +170,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "spell-strike",
+    skills: ["orthographe"],
     name: "Spell Strike",
     description:
       "Écoute chaque mot anglais, appuie sur le contexte et frappe l'orthographe exacte sans faute.",
@@ -169,6 +183,7 @@ export const games: GameConfig[] = [
   },
   {
     slug: "echo-signal",
+    skills: ["comprehension-orale"],
     name: "Echo Signal",
     description:
       "Capte les transmissions radio anglaises et relève les bonnes informations dans de courtes situations.",

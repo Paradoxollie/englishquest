@@ -22,6 +22,13 @@ const games = {
   brewmaster: "Brewmaster",
 };
 const frames = { "word-run": "Word Run", "inkbound-arena": "Inkbound Arena", brewmaster: "Brewmaster" };
+const catalogueScopes = [
+  ["Vocabulaire", "vocabulaire", ["brewmaster", "word-run", "space-lex", "wordfall", "flash-translation", "flashback"]],
+  ["Grammaire et conjugaison", "grammaire", ["speed-verb-challenge", "grammar-rush", "word-run"]],
+  ["Compréhension orale", "comprehension-orale", ["echo-signal"]],
+  ["Compréhension écrite", "comprehension-ecrite", ["brewmaster"]],
+  ["Orthographe et jeux de lettres", "orthographe", ["spell-strike", "enigma-scroll", "inkbound-arena"]],
+];
 const devices = [
   { name: "ordinateur", width: 1280, height: 800, theme: "light", touch: false },
   { name: "telephone", width: 390, height: 844, theme: "dark", touch: true },
@@ -64,6 +71,7 @@ function playScreen(parent, slug) {
 
 async function catalogue(page, device) {
   await page.goto(origin + "/play");
+  await checkCatalogueFilters(page, device);
   const cards = page.locator(".eq-games-grid a.eq-game-card");
   const paths = await cards.evaluateAll(links => links.map(link => new URL(link.href).pathname).sort());
   assert.deepEqual(paths, Object.keys(games).map(slug => "/play/" + slug).sort());
@@ -88,6 +96,69 @@ async function catalogue(page, device) {
   await arena.click();
   await page.getByRole("heading", { level: 1, name: "Inkbound Arena" }).waitFor();
   assert.equal(await cover(page.locator(".launch-cover img")), image);
+}
+
+async function checkCatalogueFilters(page, device) {
+  const nav = page.getByRole("navigation", { name: "Filtrer les jeux par compétence" });
+  const grid = page.locator("#jeux-affiches");
+  const cards = grid.locator("a.eq-game-card");
+  const slugs = () => cards.evaluateAll(links => links.map(link => new URL(link.href).pathname.split("/").pop()));
+  const all = await slugs();
+  assert.deepEqual([...all].sort(), Object.keys(games).sort());
+  if (shots) {
+    await page.evaluate(() => document.fonts.ready);
+    await cards.first().locator("img").evaluate(img => img.decode());
+    await page.screenshot({ path: path.join(shots, device.name + "-catalogue.png") });
+  }
+  const filterRequests = [];
+  const onRequest = request => {
+    const url = new URL(request.url());
+    if (url.pathname === "/play" && url.searchParams.has("competence")) filterRequests.push(url.search);
+  };
+  page.on("request", onRequest);
+  if (device.touch) await page.setViewportSize({ width: 320, height: 568 });
+  for (const [label, filter, expected] of catalogueScopes) {
+    const link = nav.getByRole("link", { name: label, exact: true });
+    await link.click();
+    await link.and(nav.locator("[aria-current=true]")).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("competence"), filter);
+    assert.deepEqual(await slugs(), all.filter(slug => expected.includes(slug)), label);
+    assert.equal(await page.locator("#catalogue-title + [role=status]").innerText(), expected.length + (expected.length > 1 ? " jeux" : " jeu"));
+    for (const href of await cards.evaluateAll(links => links.map(link => link.href))) {
+      assert.equal(new URL(href).searchParams.get("competence"), filter);
+    }
+    if (device.touch) {
+      const buttons = await nav.locator("a").evaluateAll(links => links.map(a => ({
+        y: Math.round(a.getBoundingClientRect().y), height: a.getBoundingClientRect().height,
+        fits: a.scrollWidth <= a.clientWidth + 1,
+      })));
+      assert.equal(new Set(buttons.map(b => b.y)).size, 2);
+      assert.ok(buttons.every(b => b.height >= 44 && b.fits), label);
+    }
+  }
+  page.off("request", onRequest);
+  if (device.touch) await page.setViewportSize({ width: device.width, height: device.height });
+  assert.deepEqual(filterRequests, [], "Switching skills filters the catalogue locally");
+  await page.goBack();
+  await grid.locator("#jeu-brewmaster").waitFor();
+  assert.deepEqual(await slugs(), ["brewmaster"]);
+  await page.goForward();
+  await grid.locator("#jeu-spell-strike").waitFor();
+  await page.reload();
+  const dictation = grid.locator("#jeu-spell-strike");
+  await dictation.getByText("Dictée", { exact: true }).waitFor();
+  await dictation.click();
+  await page.getByRole("heading", { name: "Spell Strike", level: 1 }).waitFor();
+  await page.locator(".eq-game-back").click();
+  await page.waitForURL("**/play?competence=orthographe#jeu-spell-strike");
+  await dictation.waitFor();
+  assert.deepEqual(await slugs(), all.filter(slug => catalogueScopes[4][2].includes(slug)));
+  if (shots) await page.screenshot({ path: path.join(shots, device.name + "-catalogue-filtre.png") });
+  const reset = nav.getByRole("link", { name: "Tous les jeux", exact: true });
+  await reset.click();
+  await reset.and(nav.locator("[aria-current=true]")).waitFor();
+  assert.deepEqual(await slugs(), all);
+  assert.equal(new URL(page.url()).search, "");
 }
 
 async function checkFit(root, panel) {
@@ -355,12 +426,27 @@ async function checkArenaTurn(page, game, device) {
 }
 
 async function launch(page, slug, device) {
-  const response = await page.goto(origin + "/play/" + slug);
+  const skill = catalogueScopes.find(([, , slugs]) => slugs.includes(slug))[1];
+  const query = device.touch ? "?competence=" + skill : "";
+  const response = await page.goto(origin + (device.touch ? "/play" + query : "/play/" + slug));
   assert.ok(response?.ok(), "Public game page is available");
+  const card = page.locator("#jeu-" + slug);
+  if (device.touch) await card.click();
   const title = page.getByRole("heading", { name: games[slug], level: 1, exact: true });
   await title.waitFor();
-  const catalogueLink = page.getByRole("link", { name: /Tous les jeux$/ });
-  assert.equal(await catalogueLink.getAttribute("href"), "/play");
+  const catalogueLink = page.locator(".eq-game-back");
+  const returnPath = "/play" + query + "#jeu-" + slug;
+  assert.equal(await catalogueLink.getAttribute("href"), returnPath);
+  if (device.touch) {
+    await catalogueLink.click();
+    await page.waitForURL(origin + returnPath);
+    await page.waitForFunction(id => {
+      const box = document.getElementById(id)?.getBoundingClientRect();
+      return box && box.bottom > 72 && box.top < innerHeight;
+    }, "jeu-" + slug);
+    await card.click();
+    await title.waitFor();
+  }
   assert.equal(await page.locator(".eq-game .eq-board-panel").count(), 0, "Rankings have their own page");
   assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1, "One visible page title");
   const game = surface(page, slug);

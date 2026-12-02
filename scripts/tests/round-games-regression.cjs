@@ -448,4 +448,24 @@ test("Speed Verb pools grow with the level and accept the common meanings", () =
   assert.ok(lie.hint && !lie.translations.some((t) => lie.hint.includes(t)));
 });
 
+test("Catalogue rotation gives every game the lead once and opens with three different skills", () => {
+  const { games } = loadEngine("config");
+  const { dailyCatalogueOrder } = loadEngine("catalogue-order");
+  const expected = games.map(game => game.slug);
+  const leaders = [];
+  for (let offset = 0; offset < 50; offset++) {
+    const date = new Date(Date.UTC(2026, 11, 5 + offset)).toISOString().slice(0, 10);
+    const order = dailyCatalogueOrder(games, date);
+    assert.deepEqual(order.map(game => game.slug).sort(), [...expected].sort());
+    assert.equal(new Set(order.slice(0, 3).map(game => game.skills[0])).size, 3);
+    assert.deepEqual(dailyCatalogueOrder(games, date), order);
+    leaders.push(order[0].slug);
+    if (leaders.length >= games.length) assert.equal(new Set(leaders.slice(-games.length)).size, games.length);
+  }
+  assert.deepEqual(games.map(game => game.slug), expected, "Other pages keep the original catalogue order");
+  const { readCatalogueFilter, catalogueSkills } = loadEngine("catalogue-skills");
+  for (const slug of Object.keys(catalogueSkills)) assert.equal(readCatalogueFilter(slug), slug);
+  for (const invalid of [null, "", "inconnu", "constructor", "__proto__"]) assert.equal(readCatalogueFilter(invalid), "tous");
+});
+
 console.log(`\n${cases} round-game regression cases passed.`);

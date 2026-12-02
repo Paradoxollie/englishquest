@@ -15,6 +15,7 @@ import {
 } from "@/lib/games/audio";
 import { buildGameRewardDetail, dispatchReward, type RewardBadge } from "@/lib/profile/reward-events";
 import { GameBackButton } from "./game-back-button";
+import { CatalogueReturnLink } from "./catalogue-return-link";
 import { LaunchDialog } from "./launch-dialog";
 
 /* Écrans partagés par les jeux : démarrage, fin de partie, HUD. */
@@ -639,9 +640,9 @@ export function GameEnd({
             Classement
           </Link>
         ) : null}
-        <Link href="/play" className="eq-btn eq-btn-ghost">
+        <CatalogueReturnLink className="eq-btn eq-btn-ghost">
           Autres jeux
-        </Link>
+        </CatalogueReturnLink>
       </div>
     </div>
   );
