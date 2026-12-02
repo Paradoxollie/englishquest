@@ -128,6 +128,7 @@ a:focus-visible {
 }
 
 .ws-shell-play {
+  max-width: none;
   padding-bottom: 12px;
 }
 
@@ -687,7 +688,7 @@ html[data-theme="dark"] .ws-level-choice[aria-pressed="true"] { background: #f3c
 .ws-canvas-frame {
   position: relative;
   width: 100%;
-  max-width: 880px;
+  max-width: max(620px, calc(160dvh - 352px));
   margin: 0 auto;
   border-radius: 14px;
   overflow: hidden;
@@ -696,10 +697,26 @@ html[data-theme="dark"] .ws-level-choice[aria-pressed="true"] { background: #f3c
   background: #101e31;
 }
 
-#game-canvas {
-  display: block;
+.ws-arena-surface {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ws-arena-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.ws-arena-backdrop canvas { position: absolute; display: block; }
+#game-canvas {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
   touch-action: none;
 }
 
@@ -1456,7 +1473,7 @@ html[data-theme="dark"] .ws-course-link-btn {
     font-size: 13px;
   }
 
-  #game-canvas {
+  .ws-arena-surface {
     aspect-ratio: 6 / 5;
   }
 
@@ -1497,10 +1514,10 @@ html[data-theme="dark"] .ws-course-link-btn {
   flex: 1 1 0; min-height: 0; max-width: none; width: 100%;
   display: grid; place-items: center; container-type: size;
 }
-.eq-embedded #game-canvas { width: min(100cqw, 160cqh); height: auto; }
+.eq-embedded .ws-arena-surface { width: min(100cqw, 160cqh); }
 .eq-embedded .ws-touch-pad { flex: 0 0 auto; align-self: center; width: min(100%, 880px); }
 @media (max-width: 620px) {
-  .eq-embedded #game-canvas { width: min(100cqw, 120cqh); }
+  .eq-embedded .ws-arena-surface { width: min(100cqw, 120cqh); }
   .eq-embedded .ws-shell-play .ws-hud { display: flex; gap: 3px; }
   .eq-embedded .ws-hud-item { flex: 1; min-height: 32px; padding: 3px; }
   .eq-embedded .ws-heart-row { flex-wrap: wrap; gap: 0; }

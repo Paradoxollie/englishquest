@@ -23,7 +23,8 @@ import {
 } from "./engine.mjs";
 
 const INK = "#141d2f";
-const SHARED_IMAGES = new Map();
+const SURFACE_PIXEL_LIMIT = 3840 * 2160;
+const BACKDROP_TILE_SIZE = 2048;
 
 function roundRect(ctx, x, y, w, h, r) {
   const rad = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
@@ -34,46 +35,6 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y + h, x, y, rad);
   ctx.arcTo(x, y, x + w, y, rad);
   ctx.closePath();
-}
-
-function computeOpaqueBounds(img) {
-  try {
-    const maxDim = 128;
-    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
-    const w = Math.max(1, Math.round(img.naturalWidth * scale));
-    const h = Math.max(1, Math.round(img.naturalHeight * scale));
-    const off = document.createElement("canvas");
-    off.width = w;
-    off.height = h;
-    const octx = off.getContext("2d", { willReadFrequently: true });
-    octx.drawImage(img, 0, 0, w, h);
-    const data = octx.getImageData(0, 0, w, h).data;
-    let minX = w;
-    let minY = h;
-    let maxX = 0;
-    let maxY = 0;
-    let found = false;
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        if (data[(y * w + x) * 4 + 3] > 24) {
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
-          found = true;
-        }
-      }
-    }
-    if (!found) return null;
-    return {
-      sx: Math.max(0, Math.floor(minX / scale)),
-      sy: Math.max(0, Math.floor(minY / scale)),
-      sw: Math.min(img.naturalWidth, Math.ceil((maxX - minX + 1) / scale)),
-      sh: Math.min(img.naturalHeight, Math.ceil((maxY - minY + 1) / scale)),
-    };
-  } catch {
-    return null;
-  }
 }
 
 // The score simulation advances at fixed intervals. These views only feed the canvas.
@@ -147,13 +108,75 @@ export function createMotionView() {
 }
 
 export function createSurvivorRenderer(canvas, artMap, ornament = null) {
-  const ctx = canvas.getContext("2d", { alpha: false });
+  const ctx = canvas.getContext("2d");
   const motion = createMotionView();
-  const backdrop = document.createElement("canvas");
-  backdrop.width = WORLD_W;
-  backdrop.height = WORLD_H;
-  const backgroundContext = backdrop.getContext("2d", { alpha: false });
+  const images = new Map();
+  const backdrop = canvas.parentElement.querySelector(".ws-arena-backdrop");
+  const tiles = [];
   let backdropKey = "";
+  let cameraLeft = NaN, cameraTop = NaN;
+  let scaleX = 1, scaleY = 1, artworkScale = 1;
+  let viewWidth = 0, viewHeight = 0, pixelRatio = 0;
+  let cssSize = canvas.getBoundingClientRect();
+  let sizeChanged = true;
+  const observer = new ResizeObserver(([entry]) => {
+    const next = entry.contentRect;
+    if (next.width > 0 && next.height > 0 && (next.width !== cssSize.width || next.height !== cssSize.height)) {
+      cssSize = next;
+      sizeChanged = true;
+    }
+  });
+  observer.observe(canvas);
+
+  function needsResize() {
+    return sizeChanged || pixelRatio !== (window.devicePixelRatio || 1);
+  }
+
+  function clearTiles() {
+    for (const tile of tiles) tile.canvas.width = 0;
+    tiles.length = 0;
+    backdrop.replaceChildren();
+    backdropKey = "";
+  }
+
+  function sizeSurface(vw, vh) {
+    pixelRatio = window.devicePixelRatio || 1;
+    viewWidth = vw;
+    viewHeight = vh;
+    sizeChanged = false;
+    const cssW = cssSize.width || vw, cssH = cssSize.height || vh;
+    const density = Math.min(pixelRatio, Math.sqrt(SURFACE_PIXEL_LIMIT / (cssW * cssH)));
+    const width = Math.max(1, Math.round(cssW * density)), height = Math.max(1, Math.round(cssH * density));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    scaleX = width / vw;
+    scaleY = height / vh;
+    artworkScale = Math.max(1, Math.ceil(Math.max(scaleX, scaleY) * 4) / 4);
+    ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+
+    // Keep the illustrated floor on its own composited layer. Camera movement only
+    // translates it; small, overlapping native-resolution tiles also fit mobile GPUs.
+    clearTiles();
+    const worldWidth = Math.ceil(WORLD_W * scaleX), worldHeight = Math.ceil(WORLD_H * scaleY);
+    const toCssX = cssW / width, toCssY = cssH / height;
+    backdrop.style.width = worldWidth * toCssX + "px";
+    backdrop.style.height = worldHeight * toCssY + "px";
+    for (let top = 0; top < worldHeight; top += BACKDROP_TILE_SIZE) {
+      for (let left = 0; left < worldWidth; left += BACKDROP_TILE_SIZE) {
+        const tile = document.createElement("canvas");
+        tile.width = Math.min(BACKDROP_TILE_SIZE + 1, worldWidth - left);
+        tile.height = Math.min(BACKDROP_TILE_SIZE + 1, worldHeight - top);
+        tile.style.left = left * toCssX + "px";
+        tile.style.top = top * toCssY + "px";
+        tile.style.width = tile.width * toCssX + "px";
+        tile.style.height = tile.height * toCssY + "px";
+        backdrop.append(tile);
+        const paint = tile.getContext("2d", { alpha: false });
+        paint.setTransform(scaleX, 0, 0, scaleY, -left, -top);
+        tiles.push(paint);
+      }
+    }
+  }
   const wordCards = new Map();
   let labelStyle = "";
   let displayedState = null;
@@ -162,10 +185,10 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
 
   function getImg(key) {
     if (!key) return null;
-    if (SHARED_IMAGES.has(key)) return SHARED_IMAGES.get(key);
+    if (images.has(key)) return images.get(key);
     const src = key === "ornament-" + ornament && ornament ? "/art/ornements/" + ornament + ".webp" : artMap?.[key];
     if (!src) {
-      SHARED_IMAGES.set(key, null);
+      images.set(key, null);
       return null;
     }
     const img = new Image();
@@ -178,22 +201,21 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
       loaded: img.decode().then(
         () => {
           entry.ready = true;
-          if (key.startsWith("hero-") || key.startsWith("sil-")) {
-            entry.crop = computeOpaqueBounds(img);
+          if (key.startsWith("hero-")) {
+            const frame = window.__WORD_SURVIVOR_FRAMES__?.["sil-" + key.slice(5)];
+            if (frame) entry.crop = { sx: frame[2], sy: frame[3], sw: frame[4], sh: frame[5] };
           }
         },
         () => {}
       ),
     };
-    SHARED_IMAGES.set(key, entry);
+    images.set(key, entry);
     return entry;
   }
 
   function preload(state) {
     const keys = [
       `hero-${state.heroId}`,
-      `sil-${state.heroId}`,
-      `face-${state.heroId}`,
       ornament ? "ornament-" + ornament : null,
       `world-${state.arenaId}`,
     ];
@@ -280,7 +302,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     ctx.restore();
   }
 
-  function drawParapetPillarsAndLights(ctx, arenaId, pal, dark) {
+  function drawParapetPillarsAndLights(ctx, arenaId, pal) {
     const lampXs = [230, 505, 775, 1050];
     for (const lx of lampXs) {
       // Warm atmospheric light cone cast onto upper arena floor
@@ -439,7 +461,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     roundRect(ctx, ARENA_MIN_X - 10, ARENA_MIN_Y - 19, floorW + 20, 22, 5);
     ctx.stroke();
 
-    drawParapetPillarsAndLights(ctx, state.arenaId, pal, dark);
+    drawParapetPillarsAndLights(ctx, state.arenaId, pal);
 
     // Outer stage frame ink outline
     ctx.strokeStyle = INK;
@@ -607,13 +629,16 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
   function drawHeroSprite(entry, targetH, squashX = 1, squashY = 1, hologram = false) {
     if (!entry?.ready) return false;
     const key = hologram ? "hologram" : "sprite";
-    if (!entry[key]) {
-      const { img } = entry;
-      const crop = entry.crop || { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
+    const { img } = entry;
+    const crop = entry.crop || { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
+    // Size the cached cel for this display, including the stretch during a stride.
+    const height = Math.min(crop.sh, Math.ceil(targetH * artworkScale * 1.06));
+    if (entry[key]?.height !== height) {
       const sprite = document.createElement("canvas");
-      sprite.height = targetH * 2;
+      sprite.height = height;
       sprite.width = Math.max(1, Math.round(sprite.height * crop.sw / crop.sh));
       const paint = sprite.getContext("2d");
+      paint.imageSmoothingQuality = "high";
       if (hologram) paint.filter = "hue-rotate(155deg) saturate(240%) brightness(1.25)";
       paint.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, sprite.width, sprite.height);
       entry[key] = sprite;
@@ -1173,10 +1198,10 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     const w = Math.ceil(Math.max(isCompact ? 68 : 62, ctx.measureText(word).width + (isCompact ? 24 : 22)));
     const h = isCompact ? 32 : 28;
     const image = document.createElement("canvas");
-    image.width = (w + 4) * 2;
-    image.height = (h + 7) * 2;
+    image.width = Math.ceil((w + 4) * artworkScale);
+    image.height = Math.ceil((h + 7) * artworkScale);
     const label = image.getContext("2d");
-    label.scale(2, 2);
+    label.scale(image.width / (w + 4), image.height / (h + 7));
     label.fillStyle = INK;
     roundRect(label, 2, 4.5, w, h, 9);
     label.fill();
@@ -1200,7 +1225,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
   function drawEnemyWordCards(state, theme) {
     const dark = theme === "dark", compact = state.isCompact;
     const font = compact ? "800 18px QuestDisplay, system-ui, sans-serif" : "800 16px QuestDisplay, system-ui, sans-serif";
-    const style = theme + font + document.fonts.status;
+    const style = theme + font + document.fonts.status + artworkScale;
     if (style !== labelStyle) { wordCards.clear(); labelStyle = style; }
     for (const e of state.enemies) {
       const card = wordCard(e.word, compact, dark, font);
@@ -1456,6 +1481,13 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
 
   return {
     preload,
+    needsResize,
+    dispose() {
+      observer.disconnect();
+      clearTiles();
+      images.clear();
+      wordCards.clear();
+    },
     capture: motion.capture,
     getDisplayedState: () => displayedState,
     draw(simulation, theme = "light", aimState = null, alpha = 1) {
@@ -1463,10 +1495,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
       displayedState = state;
       const vw = state.viewW || VIEW_W;
       const vh = state.viewH || VIEW_H;
-      if (canvas.width !== vw || canvas.height !== vh) {
-        canvas.width = vw;
-        canvas.height = vh;
-      }
+      if (needsResize() || vw !== viewWidth || vh !== viewHeight) sizeSurface(vw, vh);
 
       ctx.save();
       ctx.clearRect(0, 0, vw, vh);
@@ -1475,14 +1504,19 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
       const sx = shakeAmp ? (Math.random() - 0.5) * shakeAmp : 0;
       const sy = shakeAmp ? (Math.random() - 0.5) * shakeAmp : 0;
 
-      ctx.translate(-state.cameraX + sx, -state.cameraY + sy);
-      // The camera pans over the same painted floor and props throughout the round.
+      const dx = sx - state.cameraX, dy = sy - state.cameraY;
+      ctx.translate(dx, dy);
       const key = state.arenaId + theme + (state.cryoTimer > 0) + Boolean(getImg("world-" + state.arenaId)?.ready);
       if (key !== backdropKey) {
-        drawArena(backgroundContext, state, theme);
+        for (const paint of tiles) drawArena(paint, state, theme);
         backdropKey = key;
       }
-      ctx.drawImage(backdrop, 0, 0);
+      const left = dx * cssSize.width / vw, top = dy * cssSize.height / vh;
+      if (left !== cameraLeft || top !== cameraTop) {
+        backdrop.style.transform = "translate3d(" + left + "px," + top + "px,0)";
+        cameraLeft = left;
+        cameraTop = top;
+      }
       drawGems(state);
       drawHoloClone(state);
       drawBoss(state);

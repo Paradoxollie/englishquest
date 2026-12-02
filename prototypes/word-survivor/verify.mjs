@@ -23,15 +23,12 @@ import { VOCAB_FAMILIES, VOCAB_TOPICS } from "./content-bank.mjs";
 import { pickUpgradeChoices, UPGRADES, UPGRADES_BY_ID } from "./upgrades.mjs";
 import {
   answerBossQuestion,
-  applyDecoyScanner,
   ARENA_COVERS,
-  ARENA_COVERS_BY_ID,
   chooseUpgrade,
   createGameState,
   endEndlessRun,
   findEnemyAtWorldPoint,
   fireWeapon,
-  getArenaCovers,
   getCycleForElapsed,
   getEndlessSpeedScale,
   getHeroOrbitalPositions,
@@ -47,7 +44,6 @@ import {
   stepGame,
   triggerBossChallenge,
   triggerDash,
-  triggerSuper,
 } from "./engine.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -126,17 +122,11 @@ for (const key of SURVIVOR_ART_KEYS) {
 for (const h of HEROES) {
   for (const prefix of ["sil-", "hero-"]) {
     const rel = SURVIVOR_SHARED_ART[`${prefix}${h.id}`];
-    const { data, info } = await sharp(path.join(root, rel)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    let bottomEdgeOpaque = 0;
-    for (let x = 0; x < info.width; x++) {
-      const alpha = data[((info.height - 1) * info.width + x) * 4 + 3];
-      if (alpha > 24) bottomEdgeOpaque++;
-    }
-    assert.equal(
-      bottomEdgeOpaque,
-      0,
-      `Hero ${h.id} (${prefix}${h.id} -> ${rel}) has ${bottomEdgeOpaque} chopped bottom-edge pixels (missing legs)!`
-    );
+    const { data: alpha, info } = await sharp(path.join(root, rel)).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+    const first = alpha.findIndex(value => value > 24), last = alpha.findLastIndex(value => value > 24);
+    const inkHeight = Math.floor(last / info.width) - Math.floor(first / info.width) + 1;
+    assert.ok(inkHeight >= 400, `${h.id} has only ${inkHeight}px of visible full-body artwork`);
+    assert.ok(!alpha.subarray(-info.width).some(value => value > 24), `Bottom edge cuts the artwork for ${prefix}${h.id}`);
   }
 }
 console.log(`   OK: Zero emojis, valid JS, ${SURVIVOR_ART_KEYS.length} artworks, and ${HEROES.length} full-body heroes verified.`);

@@ -130,6 +130,16 @@ async function waitForArena(page) {
   await page.waitForSelector("#game-canvas");
   await page.waitForSelector("#ws-art-loading", { state: "hidden" });
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await checkCanvasDensity(page);
+}
+
+async function checkCanvasDensity(page) {
+  await page.waitForFunction(() => {
+    const canvas = document.getElementById("game-canvas");
+    const rect = canvas.getBoundingClientRect();
+    const density = Math.min(devicePixelRatio, Math.sqrt(3840 * 2160 / (rect.width * rect.height)));
+    return canvas.width === Math.round(rect.width * density) && canvas.height === Math.round(rect.height * density);
+  }, null, { timeout: 5000 });
 }
 
 async function run() {
@@ -287,7 +297,7 @@ async function run() {
 
     // 2. Mobile 390x844 & 320x680
     for (const vp of [{ width: 390, height: 844, tag: "390" }, { width: 320, height: 680, tag: "320" }]) {
-      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, hasTouch: true, isMobile: true });
+      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 3, hasTouch: true, isMobile: true });
       const page = await ctx.newPage();
       const errors = [];
       page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
@@ -315,6 +325,10 @@ async function run() {
       assert.ok(ex < sx - 4, `Mobile ${vp.tag} joystick must move hero left`);
 
       if (vp.tag === "390") await snap(page, "ws-mobile-390-play");
+      await page.click("#btn-pause");
+      await page.setViewportSize({ width: vp.height, height: vp.width });
+      await checkCanvasDensity(page);
+      await page.click("#btn-resume");
       assert.deepEqual(errors, [], `Mobile ${vp.tag} errors: ${errors.join(" | ")}`);
       await ctx.close();
     }

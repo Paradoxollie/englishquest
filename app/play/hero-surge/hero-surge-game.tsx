@@ -127,7 +127,7 @@ export function HeroSurgeGame({ userId, classroom = false, collection = null }: 
       <button onClick={() => { if (frame.current) frame.current.src = frame.current.src; }}>Recharger</button></p>}
     <GameFrame playing={playing} onBack={classroom ? undefined : () => post("return-to-setup")}>
       <iframe ref={frame} title="Hero Surge" className="eq-surge-frame" data-playing={playing || undefined}
-        src="/essais/word-survivor/index.html?embed=1&v=2"
+        src="/essais/word-survivor/index.html?embed=1&v=3"
         allow="autoplay; fullscreen" allowFullScreen onLoad={configure} style={{ height: playing ? undefined : height }} />
     </GameFrame>
   </>;

@@ -1,15 +1,14 @@
-# Visuels de Word Survivor
+# Visuels de Hero Surge
 
-Word Survivor réutilise directement les vrais héros BD illustrés d'English Quest (`public/art/personnages/*-silhouette.webp`, `*-visage.webp` et les poses de course `public/essais/word-run/art/heroes/*-run.webp`), ainsi que les 3 décors de mondes (`quays.webp`, `studio.webp`, `observatory.webp`) pour la bande d'horizon des arènes.
+Les 22 illustrations en pied servent à la sélection du héros et au combat. Le jeu charge le personnage et le panorama choisis pour la partie.
 
-## Assets actuellement partagés (manifeste `art-manifest.mjs`)
-
-| Clé | Source | Usage |
+| Élément | Fichier | Usage |
 | --- | --- | --- |
-| `world-quays`, `world-studio`, `world-observatory` | `public/essais/word-run/art/worlds/*.webp` | Panoramas d'arène et carte de sélection |
-| `face-{id}` | `public/art/personnages/*-visage.webp` | Portraits des 12 héros (lobby, bilan) |
-| `sil-{id}` | `public/art/personnages/*-silhouette.webp` | Silhouettes BD en accueil et au repos pour Ollie / Saison 2 |
-| `hero-{id}` | `*-run.webp` (S1 + Ollie) / `*-silhouette.webp` (S2) | Sprite BD principal animé à 60 FPS en arène |
+| Héros | `public/art/hero-surge/{id}.webp` | Dessin complet sur fond transparent, du sommet de la tête aux pieds |
+| Portraits | `public/art/personnages/{id}-visage.webp` et `public/art/hero-surge/ollie-visage.webp` | Galerie et bilan |
+| Trois panoramas | `public/art/hero-surge/world-{quays,studio,observatory}.webp` | Illustrations de 1 672 × 941 pixels pour l'accueil et l'horizon des arènes |
+
+Le 2 décembre 2026, la sélection et la partie ont été contrôlées dans Chromium sur ordinateur et en émulation mobile. Les personnages, le décor et les mots suivent la densité de pixels de l'écran, dans la limite de 8,3 millions de pixels pour la surface de jeu. Un essai sur téléphone physique reste à faire.
 
 ## Pistes d'enrichissement optionnelles avec ChatGPT (si souhaité plus tard)
 

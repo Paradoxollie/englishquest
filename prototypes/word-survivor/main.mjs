@@ -242,6 +242,7 @@ function mountApp(rootEl) {
     runId = pending = receipt = null;
     stopLoop();
     stopEnglishAudio();
+    releaseArena();
     state = null;
     renderLobby();
   }
@@ -937,7 +938,13 @@ function mountApp(rootEl) {
     }
   }
 
+  function releaseArena() {
+    renderer?.dispose();
+    renderer = null;
+  }
+
   function finishToSummary() {
+    releaseArena();
     if (embedded && runId) {
       receipt = { state: "pending" };
       post("finish", { ...recorder.result(), score: state.score });
@@ -1050,6 +1057,7 @@ function mountApp(rootEl) {
 
   function openGame(overrides = {}) {
     stopLoop();
+    releaseArena();
     stopEnglishAudio();
     const cfg = {
       cefr: overrides.cefr ?? profile.cefr,
@@ -1111,7 +1119,10 @@ function mountApp(rootEl) {
 
         <div class="ws-stage-wrap">
           <div class="ws-canvas-frame">
-            <canvas id="game-canvas" width="${state.viewW}" height="${state.viewH}"></canvas>
+            <div class="ws-arena-surface">
+              <div class="ws-arena-backdrop" aria-hidden="true"></div>
+              <canvas id="game-canvas" width="${state.viewW}" height="${state.viewH}"></canvas>
+            </div>
             <div class="ws-art-loading" id="ws-art-loading">Chargement de l'arène...</div>
             <div class="ws-canvas-toast" id="ws-toast" hidden></div>
             <div class="ws-boss-overlay" id="ws-boss-overlay" hidden></div>
@@ -1443,7 +1454,7 @@ function mountApp(rootEl) {
           }
           if (screen === "play" && state) {
             if (advanced || state.phase !== syncedPhase) syncPlayDom();
-            if (screen === "play" && wasPlaying) {
+            if (screen === "play" && (wasPlaying || renderer.needsResize())) {
               const alpha = state.phase === "playing" ? remainder * SURGE_HZ : 1;
               renderer.draw(state, profile.theme, getAimState(), alpha);
             }
