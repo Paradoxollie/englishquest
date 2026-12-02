@@ -283,7 +283,7 @@
   },
   "45": {
     "title": "Qui a ouvert la salle ?",
-    "prompt": "Quelle explication l’enregistrement écarte-t-il ? Propose aussi une déduction plausible à partir de la livraison, en indiquant ton degré de certitude.",
+    "prompt": "Quel scénario les deux témoignages permettent-ils d’écarter ? Propose aussi une déduction plausible à partir de la livraison, en indiquant ton degré de certitude.",
     "model": "Sam can’t have opened the room because he was on the coach with Maya. The caretaker might have opened it, but a delivery alone does not establish who opened the door.",
     "lines": [
       {
@@ -355,8 +355,8 @@
   },
   "52": {
     "title": "La photo de la galerie vide",
-    "prompt": "Distingue ce que montre la photo, ce qu’affirme le gardien et ce que l’on peut raisonnablement en déduire sur la fréquentation.",
-    "model": "The photo shows an empty gallery at eight. The caretaker says it opened at nine. The picture cannot establish how many visitors came after opening time.",
+    "prompt": "Distingue ce que montre la photo, ce que Maya rapporte d’après la direction de la galerie et ce que l’on peut en déduire sur la fréquentation.",
+    "model": "The photo shows an empty gallery at eight. According to the gallery manager, it opened at nine. The picture cannot establish how many visitors came after opening time.",
     "lines": [
       {
         "speaker": "Sam",
@@ -364,7 +364,7 @@
       },
       {
         "speaker": "Maya",
-        "text": "The caretaker told me the doors opened at nine that day. Have we got a picture from after the opening?"
+        "text": "The manager told me the doors opened at nine that day. Have we got a picture from after the opening?"
       }
     ]
   },

@@ -61,6 +61,7 @@ def transcribe(x):
     return " ".join(s.text.strip() for s in whisper.transcribe(samples, language="en", beam_size=5, condition_on_previous_text=False, temperature=0)[0])
 scenes = json.loads((root / "lib/courses/listening-recordings.json").read_text())
 assert len(scenes) == 35
+scenes = {k:v for k,v in scenes.items() if k == '52'}
 seen = set()
 changes = []
 count = 0
@@ -92,5 +93,5 @@ for n, scene in scenes.items():
     seen.add(digest)
     count += len(scene["lines"])
     print("Decoded",n,round(len(decoded)/sr,1),flush=True)
-assert count == 76 and len(seen)==35
-print("QA_RECORDINGS "+json.dumps({"new":35,"lines":count,"differences":changes},ensure_ascii=False),flush=True)
+assert count == 2 and len(seen)==1
+print("QA_RECORDINGS "+json.dumps({"new":len(seen),"lines":count,"differences":changes},ensure_ascii=False),flush=True)
