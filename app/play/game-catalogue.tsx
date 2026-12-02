@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import type { MouseEvent } from "react";
 import { GameCard } from "@/components/play/game-card";
 import type { GameConfig } from "@/lib/games/config";
-import { catalogueSkills, readCatalogueFilter, type CatalogueActivity, type CatalogueFilter, type CatalogueSkill } from "@/lib/games/catalogue-skills";
+import { catalogueSkills, readCatalogueFilter, type CatalogueFilter, type CatalogueSkill } from "@/lib/games/catalogue-skills";
 import styles from "./game-catalogue.module.css";
 
 type CatalogueEntry = Pick<GameConfig, "slug" | "name" | "skills"> & {
@@ -13,10 +13,6 @@ type CatalogueEntry = Pick<GameConfig, "slug" | "name" | "skills"> & {
 };
 
 const filters: CatalogueFilter[] = ["tous", ...Object.keys(catalogueSkills) as CatalogueSkill[]];
-
-function activityLabel(activity: CatalogueActivity) {
-  return activity.optionalAudio ? "Écoute en option" : catalogueSkills[activity.skill].card;
-}
 
 function chooseFilter(event: MouseEvent<HTMLAnchorElement>) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -36,10 +32,6 @@ export function GameCatalogue({ entries, missionSlug, missionLabel }: {
     game,
     activity: game.skills.find(item => item.skill === active),
   })).filter(item => active === "tous" || item.activity);
-  if (active === "comprehension-orale") {
-    // Garder l'ordre du jour dans chaque groupe, avec les épreuves d'écoute en tête.
-    visible.sort((a, b) => Number(!!a.activity?.optionalAudio) - Number(!!b.activity?.optionalAudio));
-  }
 
   function filterHref(filter: CatalogueFilter) {
     const next = new URLSearchParams(params.toString());
@@ -76,7 +68,7 @@ export function GameCatalogue({ entries, missionSlug, missionLabel }: {
         {visible.map(({ game, activity }, index) => (
           <GameCard key={game.slug} game={game} catalogue={{
             filter: active,
-            label: activity ? activityLabel(activity) : game.skills.map(activityLabel).join(" · "),
+            label: activity?.focus ?? game.skills.map(item => catalogueSkills[item.skill].card).join(" · "),
             instruction: activity?.instruction,
           }}
             artSrc={game.artSrc} personalBestLabel={game.personalBestLabel}

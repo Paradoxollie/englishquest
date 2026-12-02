@@ -120,7 +120,7 @@ const manualPresentations: Record<string, GamePresentation> = {
   flashback: {
     mark: "FB",
     emblem: "memory",
-    skill: "Mémoire",
+    skill: "Vocabulaire et mémoire",
     hook: "Repère les mots anglais qui reviennent et retrouve leur traduction pour exercer ta mémoire.",
     duration: "3 min",
     primary: "#a78bfa",
@@ -132,7 +132,7 @@ const manualPresentations: Record<string, GamePresentation> = {
     mark: "SS",
     emblem: "bolt",
     skill: "Dictée et orthographe",
-    hook: "Écoute le mot dicté et écris-le en anglais. En mode écrit, retrouve-le grâce à la phrase et aux indices.",
+    hook: "Écoute le mot anglais, reconnais-le à l’oreille et écris-le sous la dictée.",
     duration: "2 min",
     primary: "#facc15",
     secondary: "#fde68a",
@@ -142,8 +142,8 @@ const manualPresentations: Record<string, GamePresentation> = {
   "echo-signal": {
     mark: "EC",
     emblem: "arrows",
-    skill: "Écoute ou lecture",
-    hook: "Écoute une annonce ou un dialogue en anglais et retrouve les informations demandées. En mode lecture, le message s’affiche.",
+    skill: "Compréhension orale",
+    hook: "Écoute une annonce ou un dialogue en anglais, puis réponds à deux questions sur le message.",
     duration: "3 min",
     primary: "#38bdf8",
     secondary: "#bae6fd",

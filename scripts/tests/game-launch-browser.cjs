@@ -23,11 +23,11 @@ const games = {
 };
 const frames = { "word-run": "Word Run", "inkbound-arena": "Inkbound Arena", brewmaster: "Brewmaster" };
 const catalogueScopes = [
-  ["Vocabulaire", "vocabulaire", ["brewmaster", "word-run", "enigma-scroll", "inkbound-arena", "space-lex", "speed-verb-challenge", "wordfall", "flash-translation", "flashback", "spell-strike"]],
-  ["Grammaire et conjugaison", "grammaire", ["brewmaster", "word-run", "space-lex", "speed-verb-challenge", "grammar-rush"]],
-  ["Compréhension orale", "comprehension-orale", ["echo-signal", "spell-strike", "flashback", "speed-verb-challenge"]],
-  ["Compréhension écrite", "comprehension-ecrite", ["brewmaster", "word-run", "space-lex", "spell-strike", "echo-signal"]],
-  ["Orthographe et jeux de lettres", "orthographe", ["word-run", "enigma-scroll", "inkbound-arena", "speed-verb-challenge", "spell-strike", "wordfall"]],
+  ["Vocabulaire", "vocabulaire", ["brewmaster", "word-run", "space-lex", "wordfall", "flash-translation", "flashback"]],
+  ["Grammaire et conjugaison", "grammaire", ["word-run", "speed-verb-challenge", "grammar-rush"]],
+  ["Compréhension orale", "comprehension-orale", ["echo-signal", "spell-strike"]],
+  ["Compréhension écrite", "comprehension-ecrite", ["brewmaster", "word-run"]],
+  ["Orthographe et jeux de lettres", "orthographe", ["word-run", "enigma-scroll", "inkbound-arena", "spell-strike", "wordfall"]],
 ];
 const devices = [
   { name: "ordinateur", width: 1280, height: 800, theme: "light", touch: false },
@@ -96,29 +96,37 @@ async function catalogue(page, device) {
   await arena.click();
   await page.getByRole("heading", { level: 1, name: "Inkbound Arena" }).waitFor();
   assert.equal(await cover(page.locator(".launch-cover img")), image);
+  await page.locator(".eq-game-back").click();
   await checkCatalogueModes(page);
 }
 
 async function checkCatalogueModes(page) {
-  for (const [slug, filter, written] of [
-    ["echo-signal", "comprehension-orale", false], ["echo-signal", "comprehension-ecrite", true],
-    ["spell-strike", "comprehension-orale", false], ["spell-strike", "orthographe", false],
-    ["spell-strike", "comprehension-ecrite", true], ["spell-strike", "vocabulaire", true],
+  const filters = page.getByRole("navigation", { name: "Filtrer les jeux par compétence" });
+  async function openFromFilter(filter, slug) {
+    const link = filters.locator('a[href="/play?competence=' + filter + '"]');
+    await link.click();
+    await link.and(filters.locator("[aria-current=true]")).waitFor();
+    await page.locator("#jeu-" + slug).click();
+  }
+  for (const [slug, filter] of [
+    ["echo-signal", "comprehension-orale"], ["spell-strike", "comprehension-orale"],
+    ["spell-strike", "orthographe"],
   ]) {
     const cataloguePath = "/play?competence=" + filter;
-    await page.goto(origin + cataloguePath);
-    await page.locator("#jeu-" + slug).click();
+    await openFromFilter(filter, slug);
     const option = page.getByRole("checkbox", { name: /Mode (lecture|écrit)/ });
     await option.waitFor();
-    assert.equal(await option.isChecked(), written, slug + " " + filter);
-    await option.click();
-    assert.equal(await option.isChecked(), !written, "The learner can change the suggested mode");
-    await option.click();
-    if (written) {
+    assert.equal(await option.isChecked(), false, slug + " opens with audio");
+    if (filter === "comprehension-orale") {
+      await option.check();
       await page.getByRole("button", { name: "Jouer", exact: true }).click();
       if (slug === "echo-signal") {
         await page.locator(".eq-echo-transcript[lang=en]").waitFor();
-        assert.ok(await page.locator(".eq-game-choice").first().isEnabled());
+        const answer = page.getByTestId("game-choice").first();
+        await answer.click();
+        await page.getByTestId("echo-continue").click();
+        await answer.click();
+        await page.getByTestId("echo-continue").waitFor();
       } else {
         await page.getByText(/Phonétique ·/).waitFor();
         await page.getByTestId("game-prompt").waitFor();
@@ -127,6 +135,41 @@ async function checkCatalogueModes(page) {
     }
     await page.locator(".eq-game-back").click();
     await page.waitForURL(origin + cataloguePath + "#jeu-" + slug);
+  }
+
+  for (const [slug, oldFilter] of [
+    ["echo-signal", "comprehension-ecrite"], ["spell-strike", "vocabulaire"],
+    ["flashback", "comprehension-orale"], ["speed-verb-challenge", "comprehension-orale"],
+  ]) {
+    await page.waitForLoadState("networkidle");
+    await page.goto(origin + "/play/" + slug + "?competence=" + oldFilter);
+    const back = page.locator(".eq-game-back");
+    const destination = "/play#jeu-" + slug;
+    assert.equal(await back.getAttribute("href"), destination);
+    await back.click();
+    await page.waitForURL(origin + destination);
+  }
+
+  for (const [slug, filter, mode] of [
+    ["word-run", "vocabulaire", "adventure"], ["word-run", "grammaire", "words"],
+    ["word-run", "comprehension-ecrite", "riddles"], ["word-run", "orthographe", "letters"],
+    ["brewmaster", "comprehension-ecrite", "cafe"], ["brewmaster", "vocabulaire", "lab"],
+    ["wordfall", "orthographe", "Mot libre"], ["wordfall", "vocabulaire", "Vocabulaire"],
+  ]) {
+    await openFromFilter(filter, slug);
+    const game = surface(page, slug);
+    if (slug === "wordfall") {
+      const option = game.getByRole("radiogroup", { name: "Mode", exact: true })
+        .getByRole("radio", { name: new RegExp("^" + mode) });
+      await option.check();
+      assert.ok(await option.isChecked());
+    } else {
+      const option = game.locator('button[data-mode="' + mode + '"]');
+      await option.click();
+      await option.and(game.locator('[aria-pressed="true"]')).waitFor();
+    }
+    await page.locator(".eq-game-back").click();
+    await page.waitForURL(origin + "/play?competence=" + filter + "#jeu-" + slug);
   }
 }
 
@@ -156,9 +199,8 @@ async function checkCatalogueFilters(page, device) {
     assert.equal(new URL(page.url()).searchParams.get("competence"), filter);
     const expectedOrder = all.filter(slug => expected.includes(slug));
     if (filter === "comprehension-orale") {
-      const withSupport = ["flashback", "speed-verb-challenge"];
-      expectedOrder.sort((a, b) => Number(withSupport.includes(a)) - Number(withSupport.includes(b)));
-      for (const slug of withSupport) await grid.locator("#jeu-" + slug).getByText("Écoute en option", { exact: true }).waitFor();
+      await grid.locator("#jeu-echo-signal").getByText("Comprendre un message", { exact: true }).waitFor();
+      await grid.locator("#jeu-spell-strike").getByText("Dictée de mots", { exact: true }).waitFor();
       await grid.locator("#jeu-spell-strike").getByText(/mot dicté/).waitFor();
     }
     assert.deepEqual(await slugs(), expectedOrder, label);

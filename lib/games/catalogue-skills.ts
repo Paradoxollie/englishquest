@@ -11,9 +11,9 @@ export type CatalogueFilter = "tous" | CatalogueSkill;
 
 export type CatalogueActivity = {
   skill: CatalogueSkill;
+  /** Tâche demandée pour réussir une partie ou un mode proposé dès l’accueil. */
+  focus: string;
   instruction: string;
-  /** Le mot reste affiché pendant que l'élève peut le faire prononcer avant sa réponse. */
-  optionalAudio?: true;
 };
 
 export function readCatalogueFilter(value: string | string[] | null | undefined): CatalogueFilter {

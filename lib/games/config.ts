@@ -22,7 +22,7 @@ export type GameConfig = {
   name: string;
   description: string;
   difficulty: GameDifficulty;
-  /** L'objectif principal du jeu, puis les autres compétences réellement exercées. */
+  /** Objectif principal du jeu, puis compétences au cœur d’un mode jouable. */
   skills: readonly [CatalogueActivity, ...CatalogueActivity[]];
   tags: string[];
   icon: string;
@@ -44,9 +44,8 @@ export const games: GameConfig[] = [
   {
     slug: "brewmaster",
     skills: [
-      { skill: "comprehension-ecrite", instruction: "Dans la Cuisine, lis le ticket en anglais pour servir le bon plat. Surveille les ingrédients à ajouter ou à éviter et l’ordre des actions." },
-      { skill: "vocabulaire", instruction: "Dans la Cuisine, retrouve les ingrédients demandés. Dans l’Alambic, associe des mots anglais pour former une expression." },
-      { skill: "grammaire", instruction: "Dans l’Alambic, le palier 3 travaille les accords avec be, have et do. Au palier 4, forme des questions avec how et les mots en wh-." },
+      { skill: "comprehension-ecrite", focus: "Lire une commande", instruction: "Dans la Cuisine des héros, lis le ticket en anglais. Repère les ingrédients demandés et ceux à éviter pour servir le bon plat." },
+      { skill: "vocabulaire", focus: "Ingrédients et expressions", instruction: "Dans la Cuisine, retrouve les ingrédients demandés. Dans l’Alambic, associe des mots anglais pour former une expression." },
     ],
     name: "Brewmaster",
     description: "Lis les commandes en anglais, cuisine au café du port ou assemble des potions. Choisis ton atelier et ton niveau de départ.",
@@ -60,10 +59,10 @@ export const games: GameConfig[] = [
   {
     slug: "word-run",
     skills: [
-      { skill: "vocabulaire", instruction: "En mode Aventure, apprends le mot du lieu avec Ollie, puis retrouve-le dans une phrase pendant la course." },
-      { skill: "grammaire", instruction: "Choisis « Mots et grammaire ». Lis la phrase à trou et traverse le passage portant la forme qui la complète." },
-      { skill: "comprehension-ecrite", instruction: "Choisis « Énigmes ». Lis les indices en anglais, devine de quoi ils parlent et prends le bon passage." },
-      { skill: "orthographe", instruction: "Choisis « Lettres ». Attrape dans l’ordre les lettres qui composent le mot anglais." },
+      { skill: "vocabulaire", focus: "Mots en contexte", instruction: "En mode Aventure, apprends le mot du lieu avec Ollie, puis retrouve-le dans une phrase pendant la course." },
+      { skill: "grammaire", focus: "Compléter une phrase", instruction: "Choisis « Mots et grammaire ». Lis la phrase à trou et traverse le passage portant la forme qui la complète." },
+      { skill: "comprehension-ecrite", focus: "Résoudre une énigme", instruction: "Choisis « Énigmes ». Lis les indices en anglais, devine de quoi ils parlent et prends le bon passage." },
+      { skill: "orthographe", focus: "Ordonner les lettres", instruction: "Choisis « Lettres ». Attrape dans l’ordre les lettres qui composent le mot anglais." },
     ],
     name: "Word Run",
     description: "Cours avec Ollie, attrape les lettres d’un mot anglais et choisis le bon passage pour répondre aux questions de ton niveau.",
@@ -77,8 +76,7 @@ export const games: GameConfig[] = [
   {
     slug: "enigma-scroll",
     skills: [
-      { skill: "orthographe", instruction: "Propose un mot anglais de quatre à six lettres. Les indices te disent quelles lettres garder et où les placer." },
-      { skill: "vocabulaire", instruction: "Utilise « Indice FR » pour retrouver le mot anglais à partir de sa traduction et des lettres déjà découvertes." },
+      { skill: "orthographe", focus: "Déduire le mot caché", instruction: "Propose un mot anglais de quatre à six lettres. À chaque essai, les indices te disent quelles lettres garder et où les placer." },
     ],
     name: "Enigma Scroll",
     description:
@@ -93,8 +91,7 @@ export const games: GameConfig[] = [
   {
     slug: "inkbound-arena",
     skills: [
-      { skill: "orthographe", instruction: "Compose un mot anglais avec les huit lettres de ton tirage. Tu peux modifier un mot refusé avant de relancer ton attaque." },
-      { skill: "vocabulaire", instruction: "Retrouve des mots anglais avec ton tirage. Quand le boss donne un indice en français, trouve la traduction pour parer son attaque." },
+      { skill: "orthographe", focus: "Former des mots", instruction: "Pioche dans les lettres de ton tirage pour former un mot anglais. Chaque mot accepté te permet d’attaquer le boss." },
     ],
     name: "Inkbound Arena",
     description: "Compose des mots anglais avec huit lettres. Affronte les créatures du théâtre dans un parcours de cinq à sept actes.",
@@ -108,9 +105,7 @@ export const games: GameConfig[] = [
   {
     slug: "space-lex",
     skills: [
-      { skill: "vocabulaire", instruction: "Intercepte les mots du thème demandé. En Patrouille orbitale, tu peux aussi choisir une famille de mots dans « Groupes de mots »." },
-      { skill: "grammaire", instruction: "En Patrouille orbitale, choisis « Liens logiques ». Repère les connecteurs qui expriment le lien demandé, par exemple la cause ou la condition." },
-      { skill: "comprehension-ecrite", instruction: "En Patrouille orbitale, choisis « Liens logiques ». Lis les expressions en vol et repère celles qui donnent une raison, un exemple ou un contraste." },
+      { skill: "vocabulaire", focus: "Classer les mots par sens", instruction: "Intercepte les mots du thème demandé. Par exemple, pour les transports, vise bus et train." },
     ],
     name: "Lexicon Blaster",
     description:
@@ -125,10 +120,7 @@ export const games: GameConfig[] = [
   {
     slug: "speed-verb-challenge",
     skills: [
-      { skill: "grammaire", instruction: "À partir de la base verbale, retrouve le prétérit. En difficulté moyenne ou difficile, donne aussi le participe passé." },
-      { skill: "vocabulaire", instruction: "Choisis la difficulté « Difficile ». En plus des formes irrégulières, donne la traduction française du verbe." },
-      { skill: "orthographe", instruction: "Écris les formes irrégulières de mémoire, par exemple went et gone pour go. Le bilan te permet de reprendre les formes manquées." },
-      { skill: "comprehension-orale", optionalAudio: true, instruction: "Le verbe est affiché. Tu peux le faire prononcer avant de le conjuguer. En difficulté « Difficile », retrouve aussi son sens en français." },
+      { skill: "grammaire", focus: "Verbes irréguliers", instruction: "À partir de la base verbale, retrouve le prétérit. En difficulté moyenne ou difficile, donne aussi le participe passé." },
     ],
     name: "Speed Verb Challenge",
     description:
@@ -143,8 +135,8 @@ export const games: GameConfig[] = [
   {
     slug: "wordfall",
     skills: [
-      { skill: "vocabulaire", instruction: "Un mot français descend. Retrouve sa traduction anglaise et écris-la avant que le bloc atteigne la ligne rouge." },
-      { skill: "orthographe", instruction: "En mode « Mot libre », une lettre tombe. Écris un mot anglais correctement orthographié qui commence par cette lettre." },
+      { skill: "vocabulaire", focus: "Traduire un mot", instruction: "Un mot français descend. Retrouve sa traduction anglaise et écris-la avant que le bloc atteigne la ligne rouge." },
+      { skill: "orthographe", focus: "Écrire à partir d’une initiale", instruction: "En mode « Mot libre », une lettre tombe. Écris un mot anglais correctement orthographié qui commence par cette lettre." },
     ],
     name: "Wordfall",
     description:
@@ -159,7 +151,7 @@ export const games: GameConfig[] = [
   {
     slug: "flash-translation",
     skills: [
-      { skill: "vocabulaire", instruction: "Lis le mot français et choisis sa traduction anglaise parmi quatre propositions." },
+      { skill: "vocabulaire", focus: "Reconnaître une traduction", instruction: "Lis le mot français et choisis sa traduction anglaise parmi quatre propositions." },
     ],
     name: "Flash Translation",
     description:
@@ -174,7 +166,7 @@ export const games: GameConfig[] = [
   {
     slug: "grammar-rush",
     skills: [
-      { skill: "grammaire", instruction: "Complète les phrases en choisissant la forme qui convient au sujet, au temps ou à la construction." },
+      { skill: "grammaire", focus: "Choisir la bonne forme", instruction: "Complète les phrases en choisissant la forme qui convient au sujet, au temps ou à la construction." },
     ],
     name: "Grammar Rush",
     description:
@@ -189,8 +181,7 @@ export const games: GameConfig[] = [
   {
     slug: "flashback",
     skills: [
-      { skill: "vocabulaire", instruction: "Mémorise le sens des mots anglais. Quand un mot revient, retrouve sa traduction française." },
-      { skill: "comprehension-orale", optionalAudio: true, instruction: "Le mot est affiché. Appuie sur « Prononcer » pour l’écouter avant de le reconnaître ou de choisir sa traduction." },
+      { skill: "vocabulaire", focus: "Mémoriser le sens des mots", instruction: "Repère les mots anglais que tu as déjà vus dans la partie. Quand un mot revient, retrouve sa traduction française." },
     ],
     name: "Flashback",
     description:
@@ -205,10 +196,8 @@ export const games: GameConfig[] = [
   {
     slug: "spell-strike",
     skills: [
-      { skill: "orthographe", instruction: "Fais la dictée de mots anglais. Écris chaque mot sans faute, puis retrouve la règle dans la correction." },
-      { skill: "comprehension-orale", instruction: "Écoute le mot dicté, seul ou dans sa phrase. Identifie le mot que tu entends, puis écris-le." },
-      { skill: "comprehension-ecrite", instruction: "En mode écrit, lis la phrase à trou. Utilise son sens et l’indice phonétique pour retrouver le mot manquant." },
-      { skill: "vocabulaire", instruction: "En mode écrit, retrouve le mot anglais à partir de sa phrase et des indices de sens ou de prononciation." },
+      { skill: "orthographe", focus: "Orthographier sous la dictée", instruction: "Fais la dictée de mots anglais. Écris chaque mot, puis compare les lettres de ta réponse avec la correction." },
+      { skill: "comprehension-orale", focus: "Dictée de mots", instruction: "Écoute le mot dicté, seul ou dans sa phrase. Identifie le mot que tu entends, puis écris-le." },
     ],
     name: "Spell Strike",
     description:
@@ -223,8 +212,7 @@ export const games: GameConfig[] = [
   {
     slug: "echo-signal",
     skills: [
-      { skill: "comprehension-orale", instruction: "Écoute une annonce ou un dialogue en anglais. Repère les deux informations demandées, par exemple un horaire et un lieu." },
-      { skill: "comprehension-ecrite", instruction: "En mode lecture, lis le dialogue ou l’annonce en anglais, puis réponds aux deux questions sur le message." },
+      { skill: "comprehension-orale", focus: "Comprendre un message", instruction: "Écoute une annonce ou un dialogue en anglais. Repère les deux informations demandées, par exemple un horaire et un lieu." },
     ],
     name: "Echo Signal",
     description:

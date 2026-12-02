@@ -14,11 +14,19 @@ Les contrôles couvrent les variantes admises, les scores en solo et en classe, 
 
 Chaque jour à minuit, heure de Paris, la première place passe au jeu suivant. En douze jours, chaque jeu ouvre une fois la sélection. Les trois premières cartes proposent trois compétences différentes. Le même ordre sert toute la classe pendant la journée. [Page Jeux](https://englishquest-omega.vercel.app/play)
 
-Les douze jeux ont été reclassés à partir des activités proposées dans leurs différents modes. Le catalogue comporte dix jeux de vocabulaire, cinq de grammaire et conjugaison, cinq de compréhension écrite et six d’orthographe et jeux de lettres. Une même carte peut relever de plusieurs filtres. La consigne sur la carte précise quelle activité ou quel atelier choisir. Chaque filtre a un lien partageable et le retour depuis un jeu retrouve sa carte.
+Une carte entre dans un filtre quand la compétence sert à réussir le jeu ou un mode entier que l’élève peut choisir dès l’accueil. Les douze jeux donnent dix-huit associations. Chaque carte filtrée nomme la tâche et précise le mode à choisir quand il y en a plusieurs.
 
-En compréhension orale, Echo Signal demande de comprendre un message et Spell Strike d’identifier puis d’écrire un mot dicté. Ils sont présentés avant Flashback et Speed Verb Challenge, où l’élève peut écouter le mot affiché avant sa réponse. Ces deux cartes portent la mention « Écoute en option ». La prononciation disponible uniquement lors d’une correction ou d’un bilan ne suffit pas pour figurer dans cette sélection. Depuis le filtre de compréhension écrite, Echo Signal et Spell Strike s’ouvrent avec le texte. L’élève peut changer ce réglage avant de jouer. [Jeux de compréhension orale](https://englishquest-omega.vercel.app/play?competence=comprehension-orale)
+| Filtre | Jeux et activités |
+| --- | --- |
+| Vocabulaire (6) | Brewmaster, Word Run (Aventure), Lexicon Blaster, Wordfall (Vocabulaire), Flash Translation, Flashback |
+| Grammaire et conjugaison (3) | Speed Verb Challenge (verbes irréguliers), Grammar Rush, Word Run (Mots et grammaire) |
+| Compréhension orale (2) | Echo Signal (comprendre une annonce ou un dialogue), Spell Strike (reconnaître un mot dicté) |
+| Compréhension écrite (2) | Brewmaster (lire les commandes de la Cuisine des héros), Word Run (résoudre les Énigmes) |
+| Orthographe et jeux de lettres (5) | Spell Strike (écrire le mot dicté), Enigma Scroll, Inkbound Arena, Word Run (Lettres), Wordfall (Mot libre) |
 
-Les 30 associations entre un jeu et une compétence ont été vérifiées sur la compilation de production, y compris les consignes et les liens de retour. Chromium et WebKit ont lancé les douze jeux sur ordinateur, en format mobile et en classe directe simulée. Les essais ont couvert la rotation sur cinquante jours, les filtres à 320 pixels, les modes d’écoute et de lecture et les réponses en mode écrit. Un compte élève de test a conservé sa mission et son record. La diversité des jeux réellement essayés reste à observer en classe.
+Dans Echo Signal, le mode sans écouteurs affiche la transcription anglaise et pose les mêmes questions sur le message. Dans Spell Strike, l’élève peut aussi choisir le mode écrit avant de jouer. Flashback et Speed Verb Challenge gardent leur bouton de prononciation pour le mot déjà affiché. [Filtre de compréhension orale](https://englishquest-omega.vercel.app/play?competence=comprehension-orale)
+
+Les contrôles du 2 décembre ont porté sur les 18 cartes filtrées, les liens de retour, les anciens liens partagés, les choix de mode et la rotation sur cinquante jours. Les parcours couverts comprennent les filtres sur petit écran, la lecture sans écouteurs avec réponse aux deux questions, les parties invitées, le compte élève de test avec mission et record, et le démarrage en classe directe simulée. La diversité des jeux effectivement choisis par les élèves reste à observer en classe.
 
 ## Voix des jeux — 2 décembre 2026
 

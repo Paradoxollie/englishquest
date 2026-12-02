@@ -2,7 +2,6 @@ import { gameMetadata } from "@/lib/site/metadata";
 import { GameShell } from "@/components/play/game-shell";
 import { getMissionForGame } from "@/lib/courses/mission-for-game";
 import { resolveAudioMap } from "@/lib/games/audio-manifest-server";
-import { readCatalogueFilter } from "@/lib/games/catalogue-skills";
 import { getGameBySlug } from "@/lib/games/config";
 import { getPlayerGameLevel } from "@/lib/games/player-level-server";
 import { SPELL_STRIKE_WORDS } from "@/lib/games/spellStrike";
@@ -19,15 +18,13 @@ export const metadata = gameMetadata(
 
 export const dynamic = "force-dynamic";
 
-export default async function SpellStrikePage({ searchParams }: PageProps<"/play/spell-strike">) {
+export default async function SpellStrikePage() {
   const game = getGameBySlug(SLUG);
   if (!game) {
     return null;
   }
 
-  const [user, query] = await Promise.all([getServerUser(), searchParams]);
-  const filter = readCatalogueFilter(query.competence);
-  const startWithText = filter === "comprehension-ecrite" || filter === "vocabulaire";
+  const user = await getServerUser();
   const userId = user?.id ?? null;
   const [mission, suggestedLevel] = await Promise.all([
     getMissionForGame(userId, SLUG),
@@ -45,8 +42,6 @@ export default async function SpellStrikePage({ searchParams }: PageProps<"/play
       isLoggedIn={Boolean(user)}
     >
       <SpellStrikeGame
-        key={startWithText ? "ecrit" : "dictee"}
-        startWithText={startWithText}
         isLoggedIn={Boolean(user)}
         missionTarget={mission && mission.quizPassed && !mission.alreadyReached ? mission.scoreTarget : null}
         suggestedLevel={suggestedLevel}

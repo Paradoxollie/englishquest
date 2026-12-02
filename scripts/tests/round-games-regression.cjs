@@ -456,8 +456,7 @@ test("Catalogue rotation gives every game the lead once and opens with three dif
   for (const game of games) {
     assert.equal(new Set(game.skills.map(activity => activity.skill)).size, game.skills.length, game.slug);
     for (const activity of game.skills) {
-      assert.ok(Object.hasOwn(catalogueSkills, activity.skill) && activity.instruction.trim(), game.slug);
-      if (activity.optionalAudio) assert.equal(activity.skill, "comprehension-orale");
+      assert.ok(Object.hasOwn(catalogueSkills, activity.skill) && activity.focus.trim() && activity.instruction.trim(), game.slug);
     }
   }
   const leaders = [];
