@@ -1,5 +1,7 @@
 import { getGuestRoadmap } from "@/lib/courses/guest-progress-server";
 import { createHash } from "node:crypto";
+import schoolNews from "@/lib/courses/school-news.json";
+import { EditorialReading } from "@/components/courses/editorial-reading";
 import { LessonPractice } from "@/components/courses/lesson-practice";
 import { LessonListening } from "@/components/courses/lesson-listening";
 import { getCoursePracticeHref } from "@/lib/courses/practice";
@@ -119,8 +121,10 @@ export default async function CoursePage({ params }: CoursePageProps) {
 
   const chapterLabel = `Chapitre ${chapter.id} · ${chapter.name}`;
   const prompt = lessonPrompts[courseId];
+  const article = schoolNews[String(courseId) as keyof typeof schoolNews];
+  const articleSection = { id: "section-le-journal-du-lycee", title: "Le journal du lycée" };
   const contents = sectionAnchors.flatMap(section => /^quiz\b/i.test(section.title)
-    ? [{ id: "ecoute", title: "À l’écoute" }, ...(prompt ? [{ id: "entrainement", title: "À toi de jouer" }] : []), section]
+    ? [...(article ? [articleSection] : []), { id: "ecoute", title: "À l’écoute ou à l’écrit" }, ...(prompt ? [{ id: "entrainement", title: "À toi de jouer" }] : []), section]
     : [section]);
   const mission = roadmapEntry ? missionPlan ?? getCourseMissionPlan(roadmapEntry) : null;
   const practiceHref = mission?.primaryGameSlug && (!user || roadmapEntry?.status !== "locked") ? getCoursePracticeHref(courseId) : null;
@@ -165,6 +169,9 @@ export default async function CoursePage({ params }: CoursePageProps) {
           return <div key={sectionAnchors[index].id}>
             {index === 0 && <h2 className="eq-course-part" id="lecon"><small>Partie 1</small> Le cours</h2>}
             {quiz && <>
+              {article && <LessonSection id={articleSection.id} title={articleSection.title} sectionIndex={index}>
+                <EditorialReading {...article} />
+              </LessonSection>}
               <LessonListening course={courseId} />
               {prompt && <LessonPractice key={`${reader}-${courseId}`} course={courseId} prompt={prompt} gameHref={practiceHref} reader={reader} />}
               <h2 className="eq-course-part" id="validation"><small>Partie 3</small> Le quiz</h2>

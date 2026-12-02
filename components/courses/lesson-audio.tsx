@@ -36,6 +36,6 @@ export function LessonAudio({ src, label }: { src: string; label: string }) {
       onError={() => setState(blobUrl.current ? "unavailable" : "failed")} />
     {state === "failed" && <button type="button" className="eq-btn eq-btn-ghost eq-btn-sm" onClick={reload}>Recharger cet enregistrement</button>}
     {state === "loading" && <p role="status">Chargement de l’enregistrement…</p>}
-    {state === "unavailable" && <p role="status">La lecture a échoué. Les mots de l’enregistrement sont disponibles ci-dessous.</p>}
+    {state === "unavailable" && <p role="status">La lecture a échoué. Choisis « Lire sans son » ou ouvre la transcription pour continuer.</p>}
   </>;
 }

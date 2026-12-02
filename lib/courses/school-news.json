@@ -1,0 +1,302 @@
+{
+  "1": {
+    "title": "Meet the new helpers",
+    "text": "Maya and Tom are at the welcome desk. Maya has a green badge. Tom has a yellow badge. The new pupil is Alex. Alex has a map, but no badge.",
+    "question": "Tu dois apporter un badge à quelqu’un. À qui ? Quel indice te permet de reconnaître Maya ?",
+    "feedback": "Alex a déjà un plan et attend un badge. Celui de Maya est vert. « Maya is at the desk » indique où elle se trouve et « Maya has a green badge » indique ce qu’elle possède."
+  },
+  "2": {
+    "title": "Live from the hall",
+    "text": "The school show is starting. Jo is carrying a red guitar. Ben is moving a chair. The singer is waiting by the door. She is smiling at the audience.",
+    "question": "Le photographe veut prendre la chanteuse en photo. Où doit-il regarder et que fait-elle ?",
+    "feedback": "Elle attend près de la porte et sourit au public. La personne qui porte la guitare est Jo. « Is waiting » et « is smiling » décrivent ce que le photographe peut voir maintenant."
+  },
+  "3": {
+    "title": "A club before school",
+    "text": "Our drawing club meets on Fridays. We open the art room at eight. Mia brings the paper. Ben brings the pencils. New members come in through the blue door.",
+    "question": "Tu rejoins le club pour la première fois. Quand et par où entres-tu ? Qui apporte le papier ?",
+    "feedback": "Le vendredi à huit heures, par la porte bleue. Mia apporte le papier. « Meets » indique le rendez-vous habituel."
+  },
+  "4": {
+    "title": "A different lunch today",
+    "text": "On most days, Leo eats lunch in the hall. Today the hall is closed. Leo is eating in the garden with Kim. Kim usually goes home for lunch.",
+    "question": "Quelle habitude change pour chacun des deux élèves aujourd’hui ?",
+    "feedback": "D’habitude, Leo mange dans la salle et Kim rentre déjeuner à la maison. Aujourd’hui, ils mangent ensemble dans le jardin. « Today » situe la scène et « usually » signale l’habitude."
+  },
+  "5": {
+    "title": "Who helps at the gate?",
+    "text": "Nora helps a new pupil at the gate every morning. After lunch, a teacher helps Nora in the library. Our reporter wants to meet the morning helper.",
+    "question": "Réponds aux deux questions du reporter. « Who helps the new pupil? » et « Who does the teacher help? »",
+    "feedback": "Nora dans les deux cas. Dans la première question, Nora fait l’action. Dans la seconde, elle reçoit l’aide du professeur. C’est le rôle de Nora dans la phrase qui change."
+  },
+  "6": {
+    "title": "A quiet corner",
+    "text": "The reading room is open at lunch. It doesn't open before school. Pupils don't need a card. They can sit by the window and read a comic.",
+    "question": "Sam arrive avant les cours avec sa carte. Quel conseil lui donner pour qu’il puisse lire ?",
+    "feedback": "Il peut revenir à la pause déjeuner. La carte est facultative. « It doesn’t open before school » porte sur l’horaire et « pupils don’t need a card » sur la carte."
+  },
+  "7": {
+    "title": "Two caps by the door",
+    "text": "Ella has a blue cap. Her name is inside it. The red cap is Tom's. His cap is on a chair. Ella puts hers in her bag.",
+    "question": "Il reste une casquette sur la chaise. De quelle couleur est-elle, à qui est-elle et où est l’autre ?",
+    "feedback": "La rouge appartient à Tom. Ella a mis sa casquette bleue dans son sac. « Hers » reprend toute l’expression « her cap »."
+  },
+  "8": {
+    "title": "A home for the seedlings",
+    "text": "There are six small plants in the classroom. There is one big window. There are two empty pots by the door. There isn't a plant in the hall yet.",
+    "question": "Où sont les six plantes ? Pourquoi ne faut-il pas compter les deux pots comme deux plantes supplémentaires ?",
+    "feedback": "Les six plantes sont dans la salle de classe. Les deux pots près de la porte sont vides. « There are two empty pots » compte les pots."
+  },
+  "9": {
+    "title": "Picnic on the grass",
+    "text": "We have some cups and some apples for the picnic. We don't have any spoons. May asks, “Are there any spoons in the kitchen?” The kitchen door is closed.",
+    "question": "Qu’est-ce qu’on peut déjà distribuer ? Que sait-on exactement des cuillères dans la cuisine ?",
+    "feedback": "Les gobelets et les pommes sont disponibles. Le groupe n’a aucune cuillère avec lui. May pose une question sur la cuisine et le texte ne donne pas encore la réponse."
+  },
+  "10": {
+    "title": "A visitor on the shelf",
+    "text": "There is a bird on a shelf in our art room. The bird is made of paper. An art teacher shows us the wings. We draw birds on Wednesdays.",
+    "question": "S’agit-il de deux oiseaux quand le texte dit « a bird », puis « the bird » ? À quoi renvoie « birds » à la fin ?",
+    "feedback": "Le premier « a bird » présente un oiseau en papier. « The bird » reprend le même. Dans la dernière phrase, « birds » désigne les oiseaux qu’on dessine en général."
+  },
+  "11": {
+    "title": "The bell rang twice",
+    "text": "The school bell rang early on Monday. We left our classroom and waited in the yard. A teacher checked the building. Five minutes later, the bell rang again and we went back inside. Our maths lesson began at ten.",
+    "question": "Reconstitue les trois premières actions dans l’ordre. À quel moment les élèves sont-ils rentrés ?",
+    "feedback": "La sonnerie a retenti, les élèves sont sortis, puis ils ont attendu dans la cour. Ils sont rentrés après la deuxième sonnerie. « Rang », « left » et « went » racontent des actions terminées."
+  },
+  "12": {
+    "title": "A photo with a surprise",
+    "text": "The photography club was taking pictures in the garden when a small fox crossed the path. Liam pressed the button too late. In his photo, the gardeners are easy to see. The fox is already behind a tree.",
+    "question": "Pourquoi l’article parle-t-il du renard alors qu’il n’est pas visible sur la photo ? Cite deux indices.",
+    "feedback": "Le club prenait des photos quand le renard a traversé. Liam a déclenché trop tard et le renard était déjà derrière un arbre. La phrase en « was taking » installe l’activité en cours."
+  },
+  "13": {
+    "title": "From old shed to music room",
+    "text": "Our little music room used to be a garden shed. We kept tools on the shelves. There didn't use to be any chairs. Today twelve pupils practise there after school, and the tools are in a box by the greenhouse.",
+    "question": "Quels détails prouvent que le lieu a changé d’usage ? Donne un exemple avec « used to ».",
+    "feedback": "Les outils ont quitté les étagères pour une boîte près de la serre et des élèves font de la musique dans la pièce. Par exemple, « The music room used to be a garden shed. »"
+  },
+  "14": {
+    "title": "A sale before the rain",
+    "text": "The craft club is going to sell its postcards in the yard on Friday. The tables are ready. Look at those dark clouds above the yard! The club leader is bringing a large cover for the postcards.",
+    "question": "Qu’est-ce qui a été préparé à l’avance ? Quelle prévision explique le geste du responsable ?",
+    "feedback": "La vente de cartes est organisée et les tables sont prêtes. Les nuages font prévoir la pluie. On peut écrire « It’s going to rain. » La bâche doit protéger les cartes."
+  },
+  "15": {
+    "title": "A swimmer reaches the wall",
+    "text": "Last spring, Robin could swim, but only with short breaks. On Saturday, Robin swam the whole length of the pool for the first time without stopping. The coach wrote the date on the club board. The next goal is two lengths.",
+    "question": "Qu’est-ce que Robin savait déjà faire ? Quel résultat précis mérite une date sur le tableau ?",
+    "feedback": "Robin savait déjà nager avec des pauses. Samedi, Robin a réussi une longueur entière sans s’arrêter. « Robin was able to swim a whole length without stopping. » Les deux longueurs sont un objectif futur."
+  },
+  "16": {
+    "title": "The school museum opens",
+    "text": "Visitors must leave wet coats at the entrance. They don't have to take a guidebook. A guidebook costs one pound, and the visit itself is free. Please keep the passage by the stairs clear for other visitors.",
+    "question": "Un élève pense devoir payer une livre pour entrer. Explique la règle et ce qu’il doit faire de son manteau mouillé.",
+    "feedback": "La visite est gratuite. Le guide à une livre est facultatif, ce qu’indique « don’t have to ». Le dépôt des manteaux mouillés est obligatoire."
+  },
+  "17": {
+    "title": "Advice from the drama club",
+    "text": "The first rehearsal is on Thursday. Our youngest actors often speak very fast, so the director has a tip. “You should look up and breathe between lines,” she says. Pupils can join the next rehearsal even if they make a mistake.",
+    "question": "Quel conseil la directrice donne-t-elle et à quel problème répond-il ? Une erreur empêche-t-elle de revenir ?",
+    "feedback": "Elle conseille de lever les yeux et de respirer entre les répliques pour ralentir le débit. Les élèves peuvent revenir même après une erreur. « Should » introduit ici un conseil."
+  },
+  "18": {
+    "title": "The nearest field is full",
+    "text": "The field by the station is nearer to school than Willow Park. It is also smaller. Both football teams are practising there on Tuesday. Willow Park is farther away, but it has enough space for the running club that day.",
+    "question": "Pour mardi, quel terrain proposerais-tu aux coureurs ? Compare distance et place disponible.",
+    "feedback": "Willow Park est plus loin, mais offre assez de place. Le terrain de la gare est plus proche et plus petit. Les deux équipes de football y seront déjà mardi."
+  },
+  "19": {
+    "title": "What is left after lunch?",
+    "text": "At the soup stall there are three clean bowls and a little soup. Nine pupils are waiting. Nobody has measured the soup yet. “How many bowls can we fill?” asks the cook. A helper goes to look for more bowls.",
+    "question": "Qu’est-ce qu’on peut compter tout de suite ? Pourquoi ne peut-on pas encore annoncer le nombre de portions ?",
+    "feedback": "On peut compter trois bols propres et neuf élèves. Il faudrait mesurer la soupe ou remplir les bols pour connaître le nombre de portions. « How much soup? » porte sur la quantité de soupe."
+  },
+  "20": {
+    "title": "A late bus, a good seat",
+    "text": "The bus was late because a tree blocked the road. Our class reached the theatre after the doors opened. However, the play had a late start that day, so we saw every scene. The programme was already on our seats.",
+    "question": "L’arrivée après l’ouverture des portes a-t-elle fait manquer le début de la pièce ? Relie deux faits pour justifier.",
+    "feedback": "La classe a bien pris du retard à cause de l’arbre. La pièce a aussi commencé plus tard. Les élèves ont donc vu toutes les scènes. « However » introduit la surprise et « so » la conséquence."
+  },
+  "21": {
+    "title": "The key is back",
+    "text": "At morning break, the radio room is shut and nobody can find the key. At noon, the caretaker pins a note to the door: “I have found the key. The club can come in now.” She found it in the sports hall at eleven. The first broadcast starts after lunch.",
+    "question": "Quelle information intéresse le club maintenant ? Quelle phrase de l’article situe la découverte à un moment précis ?",
+    "feedback": "Le club peut entrer parce que la clé a été retrouvée. La note présente ce résultat avec « I have found the key ». La phrase « She found it in the sports hall at eleven » date l’action."
+  },
+  "22": {
+    "title": "A first trip behind the curtain",
+    "text": "Our reporter asks the drama club about life backstage. Nina has seen several school plays, but she has never been behind the curtain. Ben helped with the lights at last year's show. Tomorrow he is taking Nina to meet the lighting team. She plans to ask how they change the colour of the stage.",
+    "question": "Qui découvre les coulisses pour la première fois ? Quelle expérience peut déjà raconter l’autre élève ?",
+    "feedback": "Nina a vu plusieurs spectacles, mais n’est jamais allée en coulisses. Ben peut raconter son travail sur l’éclairage l’an dernier. « Has seen » fait un bilan et « at last year’s show » situe l’expérience de Ben."
+  },
+  "23": {
+    "title": "One garden, two anniversaries",
+    "text": "The gardening club has worked on the same patch for four years. A small apple tree stands in the middle. It has been there since last spring. This week the club is making two signs because the garden and the tree have different starting dates. The first apples are still green.",
+    "question": "Quelle inscription associer au jardin et laquelle à l’arbre ? Explique pourquoi il faut deux pancartes.",
+    "feedback": "Le jardin est cultivé « for four years », une durée. L’arbre est là « since last spring », un point de départ. Le club existait avant la plantation de l’arbre."
+  },
+  "24": {
+    "title": "Red hands at the printing table",
+    "text": "A reporter finds ink on Joel's hands and several wet posters on the rack. “I've been printing since lunch,” Joel says. “I've finished six posters, and I still need to print the last two.” The club needs eight dry posters for the concert. The caretaker has put a fan by the rack.",
+    "question": "Quels mots situent le début de l’activité ? Quel résultat peut-on annoncer avec certitude, et que reste-t-il à faire ?",
+    "feedback": "Joel imprime depuis le déjeuner. Il a fini d’imprimer six affiches, mais il doit encore en finir deux pour atteindre huit. Les affiches déjà imprimées doivent sécher. Le continu et le bilan chiffré donnent deux renseignements différents."
+  },
+  "25": {
+    "title": "How long has the club been here?",
+    "text": "The chess club is celebrating ten years at school. Its coach began coaching the team three years ago. Its youngest member, Sam, has been coming since September. The reporter first writes “Our coach has been here for ten years.” The captain crosses out the sentence and shows the reporter the three dates on the wall.",
+    "question": "Quelle confusion a faite le reporter ? Écris la question qui permettrait de vérifier l’ancienneté du coach.",
+    "feedback": "Les dix ans concernent le club. Le coach a commencé à entraîner l’équipe il y a trois ans. On peut lui demander « How long have you been coaching the club? » et attendre une réponse avec « for three years »."
+  },
+  "26": {
+    "title": "The novelist comes back",
+    "text": "A novelist has visited our school three times. Her first visit was in March last year. During that visit, she read the opening of a mystery novel. Today's audience wants to know how the story ends. She smiles and puts the finished book on the table. The library now has a copy.",
+    "question": "Laquelle de ces informations répond à « When? » et laquelle à « How many times so far? » ? Réponds en anglais.",
+    "feedback": "« Her first visit was in March last year » situe la première visite. « She has visited our school three times » donne le bilan jusqu’à aujourd’hui. Les deux affirmations peuvent donc figurer dans le même article."
+  },
+  "27": {
+    "title": "A chair for the guest",
+    "text": "The interview with a local artist is already in the timetable for Thursday. Maya is going to ask the questions. On the morning of the interview, Sam sees that the guest has nowhere to sit. “I'll fetch a chair,” he says. The caretaker opens the hall so he can get one.",
+    "question": "Qu’est-ce que l’équipe avait organisé ? Que décide Sam sur le moment ? Justifie avec un détail du récit.",
+    "feedback": "L’interview était programmée et Maya devait poser les questions. Sam décide d’aller chercher une chaise quand il voit que la personne invitée n’a pas de siège. « I’ll fetch a chair » est sa réaction immédiate."
+  },
+  "28": {
+    "title": "Two forecasts at the fair",
+    "text": "A row of empty stalls stands beside the playing field. One has a loose roof. It is moving in the wind and the rope is coming off. “That roof is going to fall,” calls the caretaker. Meanwhile a pupil tells the reporter, “I think our fair will become a yearly event.” Nobody has made a decision about next year.",
+    "question": "Quelle prévision repose sur des indices visibles ? Pourquoi l’autre ne permet-elle pas d’annoncer une nouvelle édition ?",
+    "feedback": "La corde se détache et le toit bouge, deux indices pour « is going to fall ». Le retour de la fête est l’avis d’un élève. Aucune décision sur l’année suivante n’est annoncée."
+  },
+  "29": {
+    "title": "A bird no one has named",
+    "text": "At dawn, a pupil photographs a small bird near the greenhouse. The science teacher says it might be a robin, but the bright light hides its chest. Another pupil has a picture from the side. The club is waiting for that photograph before putting a name under the first one.",
+    "question": "Propose une légende provisoire en anglais. Quel indice manque pour publier une identification plus ferme ?",
+    "feedback": "« This might be a robin near the greenhouse. » La lumière empêche de bien voir la poitrine de l’oiseau. Une autre vue pourrait aider à l’identifier. Une légende qui affirme déjà « This is a robin » dépasse le témoignage."
+  },
+  "30": {
+    "title": "The banner at the gate",
+    "text": "The art club has made a banner for the school gate. It is just long enough to reach both posts, but it is too heavy for the thin string in the cupboard. A parent brings a stronger rope. The pupils can use the same banner after all. They do not need to cut it shorter.",
+    "question": "Un élève propose de raccourcir la banderole. Quel nouveau problème cela créerait-il ? Pourquoi le club choisit-il la corde plus solide ?",
+    "feedback": "La banderole atteint tout juste les deux poteaux. Si on la raccourcit, on ne pourra plus l’y attacher des deux côtés. Une corde plus solide peut supporter son poids actuel. « Just long enough » porte sur la longueur et « too heavy » sur le poids."
+  },
+  "31": {
+    "title": "Three plans for one sports day",
+    "text": "For Friday's sports day, the captain has booked the field and the hall. If the grass is dry, the races will take place outside. If it rains, pupils will play team games in the hall. The notice asks everyone to bring indoor shoes. It also says the afternoon picnic will go ahead under the roof by the canteen in either case.",
+    "question": "Un parent pense que tout est annulé en cas de pluie. Quelles parties du programme dépendent du temps ? Laquelle peut-il déjà noter avec certitude ?",
+    "feedback": "La météo détermine si les élèves courent dehors ou jouent dans la salle. Le pique-nique de l’après-midi est maintenu dans les deux cas. Avec « If it rains », la pluie reste une possibilité au moment de publier."
+  },
+  "32": {
+    "title": "The room behind the stage",
+    "text": "The room behind the stage is empty. A sign on the door says it belongs to the town and the school has no key. “If we had the key, we could turn it into a costume room,” says the drama captain. The council has agreed to discuss the idea next month. For this week's show, the actors are still changing in the hall.",
+    "question": "Peut-on écrire que le local à costumes ouvrira la semaine prochaine ? Donne deux indices et propose un titre fidèle.",
+    "feedback": "Le club imagine un usage avec « If we had the key ». L’école n’a pas la clé et seul un débat est prévu le mois prochain. « Drama club imagines a new costume room » respecterait ces limites."
+  },
+  "33": {
+    "title": "A postcard travels home",
+    "text": "Every autumn, postcards are collected from former pupils for our school archive. One card was posted from a fishing village in 1986. It was found behind a kitchen drawer last week and delivered yesterday. The handwriting is clear, but there is no name at the bottom. The archive is asking for help from anyone who recognises the drawing on the front.",
+    "question": "Que fait l’école chaque automne et que sait-on de cette carte en particulier ? Peut-on donner le nom de la personne qui l’a trouvée ?",
+    "feedback": "« Are collected » décrit la collecte régulière. « Was posted » et « was found » situent des événements précis. La phrase passive ne nomme pas la personne qui a découvert la carte. La signature manque aussi."
+  },
+  "34": {
+    "title": "The clock has hands again",
+    "text": "The clock above the old gym has not told the right time for months. A new face has now been fitted, and the hands are being tested this week. A pupil took a photo at noon on Tuesday. The hands point to three. “Please keep using the hall clock until Friday,” the caretaker tells the teams before practice.",
+    "question": "La photo prouve-t-elle qu’il était trois heures ? Identifie ce qui est terminé et ce qui est encore en cours.",
+    "feedback": "Le cadran a été posé, comme l’indique « has now been fitted ». Les aiguilles sont en cours de test, « are being tested ». La photo a été prise à midi. Pour l’instant, les équipes utilisent l’horloge du hall."
+  },
+  "35": {
+    "title": "What did the captain promise?",
+    "text": "On Monday, the captain told our reporter, “I’ll bring six spare helmets tomorrow.” The reporter wrote a short note but forgot to send it. On Wednesday, the editor found the note and asked whether it was still news. There were six helmets by the gate on Tuesday morning, but nobody kept a record of who brought them.",
+    "question": "Mercredi, comment rapporter précisément les paroles du lundi ? Le constat de mardi prouve-t-il que le capitaine a tenu sa promesse ?",
+    "feedback": "On peut écrire « On Monday, the captain said they would bring six spare helmets the next day. » Leur présence mardi est compatible avec cette annonce. Personne n’a toutefois relevé le nom de la personne qui les a déposés."
+  },
+  "36": {
+    "title": "A question from the front row",
+    "text": "After a talk about bats, someone in the front row asked the guide where the animals slept during the day. A second pupil asked whether the old tower was open to visitors. The guide answered only the first question before the bell rang. The newspaper is preparing an email because several readers would like an answer to the other question.",
+    "question": "Quelle question le journal doit-il encore poser ? Rédige-la d’abord directement, puis rapporte-la comme le ferait l’article.",
+    "feedback": "La question en suspens concerne l’accès à la tour. « Is the old tower open to visitors? » devient « A pupil asked whether the old tower was open to visitors. » L’ordre du sujet et du verbe change dans la proposition rapportée."
+  },
+  "37": {
+    "title": "A badge for the right volunteer",
+    "text": "Two volunteers are waiting at reception. The guide who speaks Spanish is taking the visitors to the garden. The guide who designed the posters is staying in the hall. Both are wearing blue. The reporter first writes “Follow the guide in blue.” A parent reads the draft and points out that the instruction could send people to the wrong place.",
+    "question": "Quelle information la phrase relative apporte-t-elle au visiteur ? Remplace la consigne du reporter par une phrase qui désigne la bonne personne pour le jardin.",
+    "feedback": "La couleur convient aux deux personnes. Pour le jardin, il faut préciser la compétence en espagnol. « Follow the guide who speaks Spanish. » La relative distingue cette personne de l’autre guide."
+  },
+  "38": {
+    "title": "The coat on the wrong hook",
+    "text": "At the end of the concert, Alex found two black coats by the stage. The coat Mia borrowed had a silver button. The coat that fell off its hook had a torn pocket. Mia recognised the silver button and left the other coat at reception. A helper put a photograph of the torn pocket in the school newsletter.",
+    "question": "Dans quelle description peut-on ajouter « that » ? Dans laquelle faut-il garder un pronom relatif ? Explique en regardant qui fait l’action.",
+    "feedback": "On peut écrire « the coat that Mia borrowed » ou « the coat Mia borrowed » car Mia est le sujet de « borrowed ». Dans « the coat that fell », c’est le manteau qui est tombé. Le pronom relatif sujet doit rester. On peut aussi employer « which fell »."
+  },
+  "39": {
+    "title": "The beginners keep singing",
+    "text": "The singers who joined in September enjoy performing in small groups. For weeks, though, they avoided singing in front of the whole school. At yesterday's rehearsal the conductor suggested starting with a familiar chorus. The singers agreed and finished practising it together. They have not yet decided whether to perform at assembly. The next rehearsal will be open to their friends.",
+    "question": "Une annonce affirme que la chorale vient de chanter devant toute l’école. Que s’est-il réellement passé ? Cite deux verbes suivis de -ing pour justifier.",
+    "feedback": "Ils aimaient chanter en petits groupes et évitaient de se produire devant toute l’école. Ils ont répété un refrain familier. « Avoided singing » et « finished practising » distinguent ce qu’ils évitaient de ce qu’ils ont fait."
+  },
+  "40": {
+    "title": "A promise beside the greenhouse",
+    "text": "On Tuesday the gardening club offered to grow flowers for the summer play. The actors agreed to collect the pots in June. A first draft of our story said the flowers had already arrived in the theatre. The director put the draft aside. She is pleased with the offer, but the seeds are still in their packet and a space must be found in the greenhouse.",
+    "question": "Quel engagement revient à chaque groupe ? Pourquoi le premier article était-il prématuré ?",
+    "feedback": "Le club a proposé de faire pousser les fleurs, « offered to grow ». Les acteurs ont accepté de venir chercher les pots, « agreed to collect ». Les graines sont encore dans leur sachet. Les engagements concernent la suite."
+  },
+  "41": {
+    "title": "The race that started without us",
+    "text": "The cycling team missed its ferry to the island race. At the station, the riders showed us their timetable: they had copied the winter crossing, although the summer timetable had started the week before. The captain checked the ticket machine later. Their train had reached the port before the summer ferry left, and the gangway was still open when they arrived. They had simply waited at the wrong gate.",
+    "question": "À quelle condition l’équipe aurait-elle pu embarquer ? Explique pourquoi attribuer l’échec au train donnerait une version trompeuse.",
+    "feedback": "« If the riders had checked the summer timetable and gone to the right gate, they could have boarded. » Leur train était arrivé à temps et la passerelle était encore ouverte. Le conditionnel porte sur leur choix passé."
+  },
+  "42": {
+    "title": "The caption under the photograph",
+    "text": "Mina's portrait of the caretaker won the readers' prize. The printed caption calls him a visitor, although he has worked at school for twenty years. “I wish the caption were accurate,” Mina says as she looks at the page. “I wish I had checked the proof yesterday.” The editor has corrected the online version. Copies printed this morning are already in the classrooms.",
+    "question": "À quoi correspondent les deux souhaits de Mina ? Lequel concerne une action qu’elle aurait pu faire hier ?",
+    "feedback": "« I wish the caption were accurate » concerne l’état actuel de la légende imprimée. « I wish I had checked the proof » exprime un regret sur la vérification d’hier. La correction en ligne ne modifie pas les exemplaires déjà distribués."
+  },
+  "43": {
+    "title": "Two promises for the night walk",
+    "text": "A night walk is due to leave at nine. During the walk, one group will be counting bats while another records the sounds of the river. By midnight both groups will have handed their notebooks to the science teacher. The teacher will read them the following day. At half past nine, parents can watch a live map, but the notebooks will still be with the pupils.",
+    "question": "Que pourra-t-on annoncer à 21 h 30 et que prévoit-on d’avoir terminé à minuit ? Utilise deux formes différentes du futur.",
+    "feedback": "À 21 h 30, on peut décrire une activité en cours : « One group will be counting bats. » Pour l’échéance, « By midnight, both groups will have handed in their notebooks. » Leur lecture par le professeur est prévue le lendemain."
+  },
+  "44": {
+    "title": "The caretaker's second visit",
+    "text": "When the caretaker returned to the library at four, a shelf had already fallen. One witness had heard a noise at ten to four. Another remembered carrying a box past the shelf at half past three, when it was still standing. Nobody saw the shelf actually fall. Our editor asked us to draw a timeline before choosing a headline about the afternoon.",
+    "question": "Quel intervalle peut-on établir pour la chute ? Le bruit de 15 h 50 suffit-il à dater l’événement avec certitude ?",
+    "feedback": "L’étagère était debout à 15 h 30 et déjà tombée au retour du gardien à 16 h. Le bruit à 15 h 50 est un indice. Aucun témoin n’a établi qu’il venait de l’étagère. « Had already fallen » place la chute avant le retour."
+  },
+  "45": {
+    "title": "Who moved the display?",
+    "text": "The display case was in the hall at lunch. By two it was in the studio. A photo shows two porters beside an empty trolley in the studio at a quarter to two. The caretaker was with the reporter across town from noon until half past two. A notice in the corridor says the case has to be moved by two people. The reporter has no picture of anyone actually moving it.",
+    "question": "Que peut-on exclure au sujet du gardien ? Que peut-on seulement avancer au sujet des porteurs ? Emploie deux modaux au passé.",
+    "feedback": "« The caretaker can’t have moved the case » est étayé par son absence pendant tout l’intervalle. « The porters might have moved it » reste une hypothèse. Leur présence avec un chariot ne prouve pas qu’ils ont déplacé la vitrine."
+  },
+  "46": {
+    "title": "A new sleeve for an old costume",
+    "text": "The costume club had the lead actor's jacket altered before the final rehearsal. A tailor shortened the sleeves, while the pupils replaced the buttons themselves. Later, the publicity team wrote that the pupils had made the whole jacket. The costume manager asked them to check the programme from last year: the same jacket appears in a photograph, with longer sleeves and different buttons.",
+    "question": "Comment distinguer les travaux confiés à un professionnel de ceux réalisés par les élèves ? Que montre la photo de l’an dernier ?",
+    "feedback": "« The pupils had the sleeves shortened » indique qu’ils ont confié cette retouche au tailleur. Ils ont remplacé les boutons eux-mêmes. La photo montre que la veste existait déjà. La photo et les retouches ne permettent pas d’attribuer la confection de la veste aux élèves."
+  },
+  "47": {
+    "title": "The crowd stayed for the ending",
+    "text": "Rain rattled on the tent throughout the outdoor reading. Despite the noise, most listeners stayed until the last page. Although several pupils near the entrance could not hear every line, they said the reader's gestures helped them follow the story. A draft headline claims everyone heard every word. Our editor wants to keep the good news and still recognise what happened near the door.",
+    "question": "Propose deux versions fidèles du bilan. Commence la première par « Despite » suivi d’un groupe nominal et la seconde par « Although » suivi d’une proposition.",
+    "feedback": "« Despite the noise, most listeners stayed until the end. » Autre possibilité : « Although some pupils missed a few lines, the reader’s gestures helped them follow the story. » Les deux phrases respectent les témoignages et la portée de « most »."
+  },
+  "48": {
+    "title": "A letter before the exchange",
+    "text": "The pupils chosen for the exchange are excited about meeting their hosts. Several are nervous about speaking English at breakfast. One group has found a small way to prepare: its members finish each practice session by asking one another a new question. They thank the language assistant for suggesting the idea. The questions go in their notebooks, ready for the trip next month.",
+    "question": "À quoi les élèves ont-ils hâte de participer et qu’est-ce qui les inquiète ? Reprends deux structures avec une préposition et un verbe en -ing.",
+    "feedback": "« They are excited about meeting their hosts and nervous about speaking English at breakfast. » Le texte donne aussi « by asking » pour le moyen choisi et « for suggesting » pour la raison du remerciement."
+  },
+  "49": {
+    "title": "The lamp that would not go out",
+    "text": "The reading club borrowed a desk lamp for its evening event. At closing time, the librarian asked a helper to turn it off and look after it until the owner returned. The helper unplugged the lamp, put it on a safe shelf and left a note with reception. The owner later thanked the helper for both jobs. The newsletter wants to explain why simply switching off the light was only half the task.",
+    "question": "Quelles étaient les deux responsabilités ? Réécris la demande en remplaçant « the lamp » par « it » dans chaque groupe verbal.",
+    "feedback": "Il fallait éteindre la lampe, puis la garder en sécurité jusqu’au retour de la personne qui l’avait prêtée. « Please turn it off and look after it. » Le pronom se place entre « turn » et « off », puis après « look after »."
+  },
+  "50": {
+    "title": "Why the trip went ahead",
+    "text": "The engine of the coach broke down before it reached the school. A parent heard the news and assumed the museum trip had been called off. The trip leader had already found out that a local bus could take the group, though it would arrive later. The museum agreed to put back the tour by half an hour. At lunch the pupils sent a photograph from inside the exhibition.",
+    "question": "Quels changements ont permis à la sortie d’avoir lieu ? Rédige une mise au point pour le parent en réutilisant trois verbes à particule de l’article.",
+    "feedback": "« The coach broke down, but the leader found out there was a local bus. The museum put back the tour, so the trip went ahead. » C’est l’horaire qui a été repoussé. La photo indique que les élèves ont bien atteint l’exposition."
+  }
+}

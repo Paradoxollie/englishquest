@@ -1,11 +1,11 @@
 import { ECHO_SIGNAL_SCENARIOS } from "@/lib/games/echoSignal";
-import { LessonAudio } from "./lesson-audio";
+import { ListeningActivity } from "./listening-activity";
 import { resolveAudioAsset } from "@/lib/games/audio-manifest-server";
 import words from "@/public/audio/mots/index.json";
 
 const activities: Record<number, [clip: string, instruction: string, model: string]> = {
   1: ["l1-lost-bag", "Au bureau des objets trouvés, relève une caractéristique du sac et un objet que possède Sam. Réponds avec be et have.", "The bag is dark blue. Sam has keys in it."],
-  2: ["l1-cafe-order", "Tu entends un client et la personne au comptoir. Imagine que tu commentes la scène en direct. Que commande le client à cet instant ?", "The customer is ordering a cheese sandwich and a small orange juice."],
+  2: ["l1-cafe-order", "Un client s’adresse à la personne au comptoir. Imagine que tu commentes la scène en direct. Que commande le client à cet instant ?", "The customer is ordering a cheese sandwich and a small orange juice."],
   3: ["l1-school-club", "Note le lieu et l’habitude du club, puis pose une question sur le jour.", "The chess club meets in room twelve after school. Does it meet on Wednesdays?"],
   4: ["l1-school-club", "Retiens le jour et le lieu habituels du club. Imagine qu’aujourd’hui, exceptionnellement, les élèves jouent dans la bibliothèque. Annonce les deux informations.", "We usually meet in room twelve on Wednesdays. Today we’re playing in the library."],
   5: ["l1-museum-ticket", "Retrouve la question du visiteur. Remplace museum par gift shop et demande l’heure de fermeture.", "What time does the gift shop close today?"],
@@ -15,7 +15,7 @@ const activities: Record<number, [clip: string, instruction: string, model: stri
   9: ["l2-cinema-booking", "La première question suppose-t-elle que des places sont garanties ? Indique ce qui reste à 19 h 30.", "Maya checks whether there are any seats left. There are two in row C."],
   10: ["l1-cafe-order", "À partir de la commande, présente d’abord le sandwich comme un nouvel objet. Dans la phrase suivante, reprends ce même sandwich pour le donner au client.", "The customer wants a cheese sandwich. Here’s the sandwich."],
   12: ["l2-cooking-recipe", "Repère deux gestes à effectuer en même temps. Imagine que le téléphone a sonné pendant que tu versais le lait. Raconte l’interruption.", "I was stirring the mixture and pouring in the milk when the phone rang."],
-  13: ["l1-school-club", "Écoute le jour actuel du club d’échecs. Imagine que l’an dernier il se réunissait le lundi. Explique à un ancien membre ce qui a changé.", "The club used to meet on Mondays. Now it meets on Wednesdays after school."],
+  13: ["l1-school-club", "Relève le jour actuel du club d’échecs. Imagine que l’an dernier il se réunissait le lundi. Explique à un ancien membre ce qui a changé.", "The club used to meet on Mondays. Now it meets on Wednesdays after school."],
   14: ["l1-weekend-weather", "Imagine que, juste après la météo, tu décides d’emporter quelque chose pour ce soir. Annonce ton intention et explique-la.", "I’m going to take an umbrella. There’ll be light rain in York tonight."],
   15: ["l2-cinema-booking", "Quelles possibilités l’employé offre-t-il pour les deux séances ? Emploie can pour expliquer tes options à un ami.", "We can take the two seats in row C for the seven thirty film, or we can wait for the nine o’clock show."],
   16: ["l3-library-deadline", "Transmets une obligation de format et la règle concernant la remise sur papier.", "We must email the story as a PDF before midnight on Friday. We cannot hand it in on paper."],
@@ -25,8 +25,8 @@ const activities: Record<number, [clip: string, instruction: string, model: stri
   20: ["l2-sport-rain", "Relie la cause et le changement de lieu, une fois avec because, une fois avec so.", "We’re playing indoors because the outdoor court is flooded. The outdoor court is flooded, so we’re moving to the sports hall."],
   21: ["l3-lost-parcel", "Le destinataire veut savoir où est son colis maintenant. Résume le résultat de la livraison puis indique l’heure de la tentative avec un second temps.", "The courier has left your parcel with the neighbour at number forty-two. The courier tried your door at two."],
   22: ["l3-science-project", "Quelle tâche a déjà été faite ? Laquelle reste à terminer ? Pose ensuite à ton partenaire une question sur une expérience semblable.", "The diagrams have already been drawn. The slides haven’t been finished yet. Have you ever made slides about wind power?"],
-  23: ["l3-podcast-intro", "Écoute la durée de la réduction des déchets. Puis imagine que l’expérience a commencé en janvier et se poursuit aujourd’hui. Distingue la durée du résultat et le point de départ.", "The canteen cut food waste by half in six months. In our example, the project has been running since January."],
-  24: ["l3-science-project", "Repère ce qui est terminé. Imagine ensuite que tu travailles sur les diapositives depuis une heure et qu’il t’en reste deux. Fais entendre la différence.", "My partner has already drawn the diagrams. I’ve been working on the slides for an hour, and I still have two to finish."],
+  23: ["l3-podcast-intro", "Repère la durée de la réduction des déchets. Puis imagine que l’expérience a commencé en janvier et se poursuit aujourd’hui. Distingue la durée du résultat et le point de départ.", "The canteen cut food waste by half in six months. In our example, the project has been running since January."],
+  24: ["l3-science-project", "Repère ce qui est terminé. Imagine ensuite que tu travailles sur les diapositives depuis une heure et qu’il t’en reste deux. Formule les deux idées.", "My partner has already drawn the diagrams. I’ve been working on the slides for an hour, and I still have two to finish."],
   25: ["l2-airport-gate", "Relève la durée du retard annoncé. Deux passagers étaient déjà là avant l’annonce. Pose-leur une question sur leur temps d’attente réel.", "Boarding is delayed by twenty minutes. How long have you been waiting? The announcement doesn’t tell us when they arrived."],
   26: ["l3-lost-parcel", "Tu transmets le message au destinataire. Commence par le résultat qui l’intéresse maintenant, puis date l’action du livreur.", "Your parcel has arrived. The courier tried to deliver it at two and left it at number forty-two."],
   27: ["l2-cinema-booking", "Quelle décision Maya prend-elle au guichet ? Reprends sa réponse puis propose ton aide à un ami pour acheter les billets.", "We’ll take row C. I’ll get the tickets for us."],
@@ -61,7 +61,7 @@ const activities: Record<number, [clip: string, instruction: string, model: stri
   57: ["l5-dialogue-misunderstanding", "Tu écris le compte rendu du malentendu. Relève ce que les élèves supposaient, l’incident plus ancien et le moyen de vérifier le lieu réel.", "They expected the presentation in room 204. The projector had broken down an hour earlier, so the session had been moved. The notice directed them to the language lab."],
   58: ["l4-volunteer-briefing", "Un visiteur a une bouteille en verre. Donne-lui la consigne et dis pourquoi le choix du contenant compte.", "Put the glass bottle in a blue crate. This helps the recycling crew handle it safely."],
   59: ["l5-startup-pitch", "De quel public la fondatrice attendait-elle de l’aide ? Quel autre public l’a surprise ? Pose une relance qui tient compte de cet écart.", "You expected retired engineers, but teenagers became your keenest learners. What first drew those teenagers to the repair café?"],
-  60: ["l4-book-club", "Le comité doit trancher entre deux romans. Recommande un titre en citant deux éléments entendus. Réponds au camarade qui pense que personne n’aime la science-fiction.", "I’d choose the mystery because it is half as long and several members struggled with last month’s book. That tells us about one book, not everyone’s taste in science fiction."],
+  60: ["l4-book-club", "Le comité doit trancher entre deux romans. Recommande un titre en citant deux éléments du dialogue. Réponds au camarade qui pense que personne n’aime la science-fiction.", "I’d choose the mystery because it is half as long and several members struggled with last month’s book. That tells us about one book, not everyone’s taste in science fiction."],
   61: ["l5-sleep-study", "Le compte rendu compare deux groupes. Repère deux différences entre leurs révisions et formule une limite à l’interprétation du résultat.", "Both time of day and length of revision differed. The recording alone does not establish which difference explains the result."],
   62: ["l5-podcast-debate", "Explique pourquoi le résultat de l’essai et l’observation des enseignants peuvent être vrais ensemble.", "The pilot concerned breaks. The teachers’ comment concerned supervised research during lessons."],
   63: ["l3-lost-parcel", "Le message donne l’heure de la tentative et l’adresse du voisin. Transmets les mêmes faits dans un texto à un ami puis dans un courriel au service de livraison.", "Text: “They tried at two and left it next door at number 42.” Email: “Your courier called at 2 p.m. and left the parcel with my neighbour at number 42. Thank you for the update.”"],
@@ -69,48 +69,41 @@ const activities: Record<number, [clip: string, instruction: string, model: stri
   65: ["l4-ferry-delay", "Écris une brève. Distingue la traversée qui a été annulée de celle sur laquelle les passagers à pied sont transférés.", "The 4 p.m. crossing to Calais has been cancelled because of rough seas. Foot passengers have been transferred to the 6.15 vessel."],
   66: ["l4-interview-feedback", "L’entretien a-t-il débouché sur une embauche ? Appuie ta réponse sur la différence entre une impression et une offre.", "Maya says the interviewers seemed impressed by her languages. The recording gives no decision about the job."],
   67: ["l4-volunteer-briefing", "Retrouve la contrainte de sécurité qui vaut pour le verre. Imagine qu’il n’y ait qu’une caisse bleue pour deux équipes. Propose un accord qui garde cette contrainte et prévois ce qu’il faut faire si la caisse est pleine.", "We could share the blue crate, provided both teams keep glass out of the black bags. If it fills up, let’s pause glass collection until another crate arrives."],
-  68: ["l5-news-urban-trees", "Reformule les trois éléments qui limitent la portée du chiffre entendu. Quelles données faudrait-il pour parler de toute la ville ?", "The report mentions three sites, the heatwave last summer and a fall of up to three degrees. Citywide claims would require measurements elsewhere as well."],
+  68: ["l5-news-urban-trees", "Reformule les trois éléments qui limitent la portée du chiffre annoncé. Quelles données faudrait-il pour parler de toute la ville ?", "The report mentions three sites, the heatwave last summer and a fall of up to three degrees. Citywide claims would require measurements elsewhere as well."],
   69: ["l5-sleep-study", "Un rédacteur propose « Everyone should study twice as long at night ». Réécris le titre en respectant les groupes, le moment et le résultat réellement rapportés.", "In this study, participants who reviewed words for ten minutes before bed recalled more the next morning than those who studied for twenty minutes at noon."],
   70: ["l5-rail-policy", "Le conseil souhaite rembourser des déplacements. Rédige une condition à vérifier avant de promettre le tarif le plus bas.", "Before we set a reimbursement limit, we should check departure times and whether advance singles are still available."],
 };
 
-const soundTasks: Record<number, { prompt: string; clips: [string, string][]; feedback: string }> = {
+const soundTasks: Record<number, { title: string; spokenPrompt: string; prompt: string; clips: [string, string][]; feedback: string }> = {
   11: {
-    prompt: "Écoute les trois extraits avant d’ouvrir les mots. Dans lequel la terminaison du verbe ajoute-t-elle une syllabe ? Rejoue l’extrait et répète-le.",
+    title: "Les trois terminaisons de -ed",
+    spokenPrompt: "Écoute les trois extraits avant d’ouvrir les mots. Dans lequel la terminaison du verbe ajoute-t-elle une syllabe ? Rejoue l’extrait pour vérifier.",
+    prompt: "Lis les trois extraits. Dans helped, rained et started, souligne le verbe dont la base se termine par le son /t/ ou /d/. La terminaison -ed lui ajoute une syllabe. Classe ensuite watched, played et waited selon la même règle.",
     clips: [["although-i-helped", "although I helped"], ["although-it-rained", "although it rained"], ["before-i-started-speaking", "before I started speaking"]],
-    feedback: "Dans l’extrait C, started a deux syllabes, avec /ɪd/ après /t/. Helped finit par /t/ après /p/ et rained par /d/ après /n/. Essaie ensuite watched, played et started avec les mêmes trois terminaisons.",
+    feedback: "Dans l’extrait C, started a deux syllabes, avec /ɪd/ après /t/. Helped finit par /t/ après /p/ et rained par /d/ après /n/. De même, watched finit par /t/, played par /d/ et waited par /ɪd/.",
   },
   49: {
-    prompt: "Écoute les deux verbes. Donne une consigne pour éteindre une lampe puis une autre pour s’occuper d’un animal. Remplace chaque nom par it.",
+    title: "Où placer it ?",
+    spokenPrompt: "Écoute les deux verbes. Donne une consigne pour éteindre une lampe puis une autre pour s’occuper d’un animal. Remplace chaque nom par it.",
+    prompt: "Lis les deux verbes. Écris une consigne pour éteindre la lampe, puis une autre pour s’occuper du chat. Réécris chaque phrase en remplaçant le nom par it.",
     clips: [["turn-off", "turn off"], ["look-after", "look after"]],
-    feedback: "Turn it off et look after it. Avec turn off, le pronom se place entre le verbe et la particule. Avec look after, il reste après after. Dans un dictionnaire, compare turn something off et look after somebody/something.",
+    feedback: "Turn off the lamp devient Turn it off. Look after the cat devient Look after it. Avec turn off, le pronom se place entre le verbe et la particule. Avec look after, il reste après after.",
   },
 };
 
 export function LessonListening({ course }: { course: number }) {
   const sounds = soundTasks[course];
+  if (sounds) {
+    const names = sounds.clips.map((_, i) => `Extrait ${String.fromCharCode(65 + i)}`);
+    return <ListeningActivity title={sounds.title} prompt={sounds.prompt} spokenPrompt={sounds.spokenPrompt}
+      tracks={sounds.clips.map(([clip], i) => ({ src: `/audio/mots/${clip}.mp3?v=${words.revision}`, label: names[i] }))}
+      lines={sounds.clips.map(([, text], i) => ({ speaker: names[i], text }))}
+      answer={sounds.feedback} answerLanguage="fr" />;
+  }
   const activity = activities[course];
-  const scenario = activity && ECHO_SIGNAL_SCENARIOS.find(clip => clip.id === activity[0]);
-  const source = scenario && resolveAudioAsset(`/audio/echo-signal/${scenario.id}.mp3`);
-  if (!sounds && (!scenario || !source)) return null;
-  return <section className="eq-lesson-practice" id="ecoute" aria-labelledby="titre-ecoute">
-    <h2 id="titre-ecoute">À l’écoute</h2>
-    {sounds ? <>
-      <p>{sounds.prompt}</p>
-      {sounds.clips.map(([clip], i) => <div key={clip} className="my-2">
-        <p>Extrait {String.fromCharCode(65 + i)}</p>
-        <LessonAudio label={`Extrait ${String.fromCharCode(65 + i)}`} src={`/audio/mots/${clip}.mp3?v=${words.revision}`} />
-      </div>)}
-      <details><summary>Voir les mots et vérifier</summary>
-        <ol>{sounds.clips.map(([clip, label]) => <li key={clip} lang="en">{label}</li>)}</ol><p>{sounds.feedback}</p>
-      </details>
-    </> : scenario && source && <>
-      <p>{activity[1]}</p>
-      <LessonAudio label={scenario.title} src={source} />
-      <details><summary>Lire la transcription anglaise</summary>
-        {scenario.lines.map((line, index) => <p key={index}><b>{line.speaker}</b> · <span lang="en">{line.text}</span></p>)}
-      </details>
-      <details><summary>Comparer ma réponse</summary><p lang="en">{activity[2]}</p></details>
-    </>}
-  </section>;
+  const scene = activity && ECHO_SIGNAL_SCENARIOS.find(clip => clip.id === activity[0]);
+  if (!scene) return null;
+  const src = resolveAudioAsset(`/audio/echo-signal/${scene.id}.mp3`);
+  return <ListeningActivity title={scene.title} prompt={activity[1]} lines={scene.lines}
+    tracks={src ? [{ src, label: scene.title }] : []} answer={activity[2]} />;
 }

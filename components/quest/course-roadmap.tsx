@@ -29,13 +29,14 @@ import { getMissionStars, STARS_PER_MISSION, sumStars } from "@/lib/courses/star
 import { getChapterExamReward, getLevelProgress } from "@/lib/profile/economy";
 import { EXAM_QUESTION_COUNT, examStatus, getUserChapterExams } from "@/lib/exams/exams";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { getEquippedPortraitUrl } from "@/lib/shop/equipped-portrait";
+import { getEquippedOrnament, getEquippedPortraitUrl, type EquippedOrnamentBadge } from "@/lib/shop/equipped-portrait";
 import { DEFAULT_CHARACTER_FACE } from "@/lib/shop/characters";
 import { getServerUser } from "@/lib/supabase/auth-cache";
 
 type PlayerSummary = {
   username: string;
   avatarUrl: string;
+  ornament: EquippedOrnamentBadge | null;
   xp: number;
   gold: number;
 };
@@ -44,19 +45,21 @@ async function getPlayerSummary(userId: string, fallbackName: string | undefined
   const name = fallbackName ?? "Joueur";
   try {
     const adminClient = createSupabaseAdminClient();
-    const [{ data: profile }, avatarUrl] = await Promise.all([
+    const [{ data: profile }, avatarUrl, ornament] = await Promise.all([
       adminClient.from("profiles").select("username, xp, gold").eq("id", userId).maybeSingle(),
       getEquippedPortraitUrl(adminClient, userId),
+      getEquippedOrnament(adminClient, userId),
     ]);
     const username = profile?.username ?? name;
     return {
       username,
       avatarUrl,
+      ornament,
       xp: profile?.xp ?? 0,
       gold: profile?.gold ?? 0,
     };
   } catch {
-    return { username: name, avatarUrl: DEFAULT_CHARACTER_FACE, xp: 0, gold: 0 };
+    return { username: name, avatarUrl: DEFAULT_CHARACTER_FACE, ornament: null, xp: 0, gold: 0 };
   }
 }
 
@@ -284,6 +287,7 @@ export async function CourseRoadmap() {
           chapters={mapChapters}
           mission={mission}
           playerFaceUrl={player?.avatarUrl ?? DEFAULT_CHARACTER_FACE}
+          playerOrnament={player?.ornament ?? null}
           isLoggedIn={isLoggedIn}
         />
       </div>

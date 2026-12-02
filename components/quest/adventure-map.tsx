@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MissionStarsLegend, MissionStarsRow } from "@/components/rewards/mission-stars";
 import { CharacterFace } from "@/components/rewards/character-face";
+import { OrnamentArt } from "@/components/rewards/ornament-art";
+import type { EquippedOrnamentBadge } from "@/lib/shop/equipped-portrait";
+import styles from "./guided-map.module.css";
 import type { MissionSummary } from "@/lib/courses/mission-summary";
 import type { CourseStatus } from "@/lib/courses/progress";
 import { describeMissionStars, PRACTICE_STAR_TARGET, type MissionStars } from "@/lib/courses/stars";
@@ -49,6 +52,7 @@ type AdventureMapProps = {
   chapters: MapChapter[];
   mission: MapMission | null;
   playerFaceUrl: string;
+  playerOrnament: EquippedOrnamentBadge | null;
   isLoggedIn: boolean;
 };
 
@@ -85,11 +89,13 @@ function statusLabel(node: MapNode) {
   return "À venir";
 }
 
-export function AdventureMap({ chapters, mission, playerFaceUrl, isLoggedIn }: AdventureMapProps) {
+export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament, isLoggedIn }: AdventureMapProps) {
   const currentNode = useMemo(
     () => chapters.flatMap((chapter) => chapter.nodes).find((node) => node.isCurrent) ?? null,
     [chapters]
   );
+  const lastNode = chapters.at(-1)?.nodes.at(-1);
+  const playerCourseId = currentNode?.courseId ?? (lastNode?.status === "completed" ? lastNode.courseId : null);
   const mapRef = useRef<HTMLDivElement>(null);
   const [selectedId, setSelectedId] = useState<number | null>(currentNode?.courseId ?? null);
   const selected = chapters.flatMap((chapter) => chapter.nodes).find((node) => node.courseId === selectedId) ?? null;
@@ -223,9 +229,10 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, isLoggedIn }: A
                         showStars && node.stars ? `, ${describeMissionStars(node.stars)}` : ""
                       }`}
                     >
-                      {node.isCurrent ? (
-                        <span className="eq-node-player" aria-hidden="true">
-                          <CharacterFace src={playerFaceUrl} size={40} />
+                      {node.courseId === playerCourseId ? (
+                        <span className={`eq-node-player ${styles.player}`} aria-hidden="true">
+                          <OrnamentArt item={playerOrnament} variant="leaderboard" />
+                          <span className={styles.portrait}><CharacterFace src={playerFaceUrl} size={40} /></span>
                         </span>
                       ) : null}
                       <span className="eq-node-face">{node.status === "completed" ? "✓" : node.courseId}</span>
