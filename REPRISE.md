@@ -55,6 +55,15 @@ Dans Echo Signal, le mode sans écouteurs affiche la transcription anglaise et p
 
 Les contrôles du 2 décembre ont porté sur les 18 cartes filtrées, les liens de retour, les anciens liens partagés, les choix de mode et la rotation sur cinquante jours. Les parcours couverts comprennent les filtres sur petit écran, la lecture sans écouteurs avec réponse aux deux questions, les parties invitées, le compte élève de test avec mission et record, et le démarrage en classe directe simulée. La diversité des jeux effectivement choisis par les élèves reste à observer en classe.
 
+## Accents de la banque et de Speed Verb Challenge — 2 décembre 2026, soir
+
+Pierre a écouté les prises douteuses en trois séries sur la page d’écoute privée. 24 fichiers de la banque sont remplacés.
+- *undertake* à vitesse naturelle et lente. La prise publiée à 16 h 15 était refusée.
+- Dix prises lentes posées faute de mieux et accentuées sur la mauvaise syllabe : *blueprint*, *encore*, *eyelash*, *homage*, *internship*, *invoice*, *microphone*, *roundabout*, *subtitle* et *toolbar*.
+- Douze clips « base, prétérit, participe » de Speed Verb Challenge, dont l’accent n’avait jamais été contrôlé : *begin*, *forbid*, *foresee*, *forget*, *forgo*, *overcome*, *overtake*, *undergo*, *understand*, *undertake*, *upset* et *withdraw*.
+
+Chaque fichier est la piste exacte que Pierre a validée à l’oreille. Pour les prises lentes de deux ou trois syllabes, le détecteur d’accent n’est pas fiable, et l’oreille a tranché. *envoy* lent garde la prise d’avant, à la demande de Pierre. La révision des mots passe à `c3a068912fe8`. Celle des jeux reste `d22409aa7bf0`. Les voix de Hero Surge publiées dans `024c7b5` contiennent déjà les prises validées par Pierre. Sur cette copie, la restauration produit 8 335 enregistrements et `audit-audio-coverage.cjs --check` passe. Une écoute dans Safari sur iPhone reste à faire.
+
 ## Prononciation des voix de Soundcaster et de la banque — 2 décembre 2026, après-midi
 
 Les 700 voix de Soundcaster ont été contrôlées sur l’accent tonique, les terminaisons -ed, les lettres muettes et les paires minimales. 55 prises ont été remplacées, dont la prise B de *doze* et la prise A de *sandwich* choisies à l’oreille par Pierre. La transcription comprend les 700 mots. Chaque paire minimale se distingue avec deux modèles indépendants. L’accent tonique est vérifié par un détecteur appris sur les voix du site, juste à 95 % en validation croisée. La plus longue piste dure 1,54 s.
