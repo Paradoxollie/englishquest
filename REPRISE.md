@@ -39,6 +39,14 @@ Dans Echo Signal, le mode sans écouteurs affiche la transcription anglaise et p
 
 Les contrôles du 2 décembre ont porté sur les 18 cartes filtrées, les liens de retour, les anciens liens partagés, les choix de mode et la rotation sur cinquante jours. Les parcours couverts comprennent les filtres sur petit écran, la lecture sans écouteurs avec réponse aux deux questions, les parties invitées, le compte élève de test avec mission et record, et le démarrage en classe directe simulée. La diversité des jeux effectivement choisis par les élèves reste à observer en classe.
 
+## Prononciation des voix de Soundcaster et de la banque — 2 décembre 2026, après-midi
+
+Les 700 voix de Soundcaster ont été contrôlées sur l’accent tonique, les terminaisons -ed, les lettres muettes et les paires minimales. 55 prises ont été remplacées, dont la prise B de *doze* et la prise A de *sandwich* choisies à l’oreille par Pierre. La transcription comprend les 700 mots. Chaque paire minimale se distingue avec deux modèles indépendants. L’accent tonique est vérifié par un détecteur appris sur les voix du site, juste à 95 % en validation croisée. La plus longue piste dure 1,54 s.
+
+Dans la banque, 237 fichiers ont été remplacés : 96 mots à vitesse naturelle, 135 prises lentes et 6 mots de Spell Strike. Il s’agit surtout d’accents mal placés, notamment *undertake* et *overlook*. Les révisions passent à `b9b73970813a` pour les mots et à `d22409aa7bf0` pour les jeux. Les voix de Mind the Track! et les messages d’Echo Signal sont inchangés.
+
+Sur une copie neuve de `main`, la restauration a produit 7 677 enregistrements. Chaque MP3 de la banque et de Soundcaster est identique à l’octet près à la version contrôlée sur le poste de préparation. `audit-audio-coverage.cjs --check` et `game-audio-regression.cjs` passent. Dans Chromium, Flash Translation, Spell Strike, Echo Signal et l’essai ont joué les nouvelles révisions, et les 700 voix de Soundcaster se décodent dans le jeu. Une écoute dans Safari sur iPhone reste à faire.
+
 ## Voix des jeux — 2 décembre 2026
 
 La bibliothèque de vocabulaire utilise la révision `63b7ecf2764e`. Spell Strike, Echo Signal et les dictées reprises dans l’Atlas utilisent la révision `31276292e1cc`. Les 23 archives du dépôt restituent les 6 685 MP3 avant la compilation. Les joueurs chargent chaque piste à la demande. Les 22 reprises apportées au lot de Claude comprennent huit prises retrouvées dans le travail du 1er décembre, les trois formes de plusieurs verbes irréguliers, une phrase de dictée et trois dialogues avec leurs nouveaux repères.

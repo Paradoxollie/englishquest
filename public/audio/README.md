@@ -12,9 +12,9 @@ Les 6 685 MP3 de la version du 2 décembre 2026 occupent 59,79 Mo. Le navigateur
 | Spell Strike, même mot dans sa phrase à vitesse naturelle | `spell-strike/<id>-sentence.mp3` | 150 |
 | Echo Signal, message ou dialogue complet | `echo-signal/<id>.mp3` | 40 |
 
-La bibliothèque dessert Flash Translation, Flashback, Speed Verb Challenge, Enigma Scroll, Lexicon Blaster et Wordfall. Les boutons « Écouter » et « Audio » utilisent les prises à vitesse naturelle. Les boutons « Prononcer » utilisent la version lente du mot demandé. `mots/index.json` énumère les deux séries. Leur révision `63b7ecf2764e` dépend du contenu des MP3. La lecture libre d’un passage sélectionné dans un cours utilise une voix de l’appareil.
+La bibliothèque dessert Flash Translation, Flashback, Speed Verb Challenge, Enigma Scroll, Lexicon Blaster et Wordfall. Les boutons « Écouter » et « Audio » utilisent les prises à vitesse naturelle. Les boutons « Prononcer » utilisent la version lente du mot demandé. `mots/index.json` énumère les deux séries. Leur révision `b9b73970813a` dépend du contenu des MP3. La lecture libre d’un passage sélectionné dans un cours utilise une voix de l’appareil.
 
-Dans Spell Strike, la dictée et l’exemple utilisent la voix américaine choisie pour la commerçante. Dans Echo Signal, les voix suivent les rôles. `recordings.json` associe chaque message aux instants, en secondes, où commence chaque réplique. Sa révision est `31276292e1cc`. En cas de problème audio, le joueur dispose de la phonétique et de la phrase à compléter dans Spell Strike, ou de la transcription dans Echo Signal. Une lecture complète consomme une écoute.
+Dans Spell Strike, la dictée et l’exemple utilisent la voix américaine choisie pour la commerçante. Dans Echo Signal, les voix suivent les rôles. `recordings.json` associe chaque message aux instants, en secondes, où commence chaque réplique. Sa révision est `d22409aa7bf0`. En cas de problème audio, le joueur dispose de la phonétique et de la phrase à compléter dans Spell Strike, ou de la transcription dans Echo Signal. Une lecture complète consomme une écoute.
 
 Les extraits propres aux escales de l’Atlas sont dans `passage/`. Certaines activités réutilisent aussi le mot dicté de Spell Strike. [Découvrir l’Atlas](https://englishquest-omega.vercel.app/quest/atlas)
 
