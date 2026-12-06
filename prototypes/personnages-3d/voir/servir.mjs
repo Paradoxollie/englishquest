@@ -13,7 +13,14 @@ const TYPES = {
   ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".mp4": "video/mp4",
 };
 // Seuls ces dossiers sont lisibles : le moteur 3D, les sources de l'atelier et ses sorties.
-const OUVERTS = ["prototypes/personnages-3d/", "output/personnages-3d/", "public/essais/word-run/vendor/", "public/art/personnages/"];
+const OUVERTS = [
+  "prototypes/personnages-3d/",
+  "output/personnages-3d/",
+  "public/essais/word-run/vendor/",
+  "public/art/personnages/",
+  "public/art/heros-3d/",
+  "public/art/ornements/",
+];
 
 createServer((demande, reponse) => {
   let chemin = decodeURIComponent(new URL(demande.url, "http://local").pathname);

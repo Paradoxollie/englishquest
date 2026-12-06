@@ -34,29 +34,47 @@ export function CharacterFigure({ face, ornament = null, inCard = false, eager =
       onError={silhouette ? () => setFailed(silhouette) : undefined} draggable={false} />
   ) : fallback;
 
-  const visual = hero3dId ? (
-    <Hero3D heroId={hero3dId} animation="repos" interactive showControls={showControls} fallback={img} />
-  ) : img;
+  const fallback2d = anchor && activeOrnament ? (
+    <span className={styles.anchorBox} style={{ "--char-ratio": anchor.ratio } as CSSProperties}>
+      <OrnamentArt item={activeOrnament} variant="anchored" anchor={anchor} eager={eager} />
+      {img}
+    </span>
+  ) : (
+    <>
+      {activeOrnament && <OrnamentArt item={activeOrnament} variant="portrait" eager={eager} />}
+      {img}
+    </>
+  );
+
+  // Pour les héros 3D HD, les ailes / le halo / l'aura sont ancrés directement en 3D sur le squelette du dos !
+  if (hero3dId) {
+    return (
+      <span
+        className={`${styles.figure} ${styles.sceneFigure} ${silhouette ? styles.silhouette : styles.portrait}`}
+        data-character-art="3d"
+        data-has-ornament={activeOrnament ? "true" : undefined}
+        style={{ pointerEvents: "auto" }}
+      >
+        <Hero3D
+          heroId={hero3dId}
+          animation="repos"
+          ornament={activeOrnament}
+          interactive
+          showControls={showControls}
+          fallback={fallback2d}
+        />
+      </span>
+    );
+  }
 
   return (
     <span
       className={`${styles.figure} ${inCard ? styles.cardFigure : styles.sceneFigure} ${silhouette ? styles.silhouette : styles.portrait}`}
-      aria-hidden={hero3dId ? undefined : "true"}
-      data-character-art={hero3dId ? "3d" : silhouette ? "silhouette" : "portrait"}
+      aria-hidden="true"
+      data-character-art={silhouette ? "silhouette" : "portrait"}
       data-has-ornament={activeOrnament ? "true" : undefined}
-      style={hero3dId ? { pointerEvents: "auto" } : undefined}
     >
-      {anchor && activeOrnament ? (
-        <span className={styles.anchorBox} style={{ "--char-ratio": anchor.ratio } as CSSProperties}>
-          <OrnamentArt item={activeOrnament} variant="anchored" anchor={anchor} eager={eager} />
-          {visual}
-        </span>
-      ) : (
-        <>
-          {activeOrnament && <OrnamentArt item={activeOrnament} variant="portrait" eager={eager} />}
-          {visual}
-        </>
-      )}
+      {fallback2d}
     </span>
   );
 }

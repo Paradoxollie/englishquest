@@ -662,7 +662,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
 
   function drawHero(state, aimState) {
     if (typeof window !== "undefined" && window.Heros3D && window.Heros3D.surge) {
-      window.Heros3D.surge(state, aimState);
+      window.Heros3D.surge(state, aimState, ornament);
     }
     const p = state.player;
     const hero = HEROES_BY_ID[state.heroId] || HEROES_BY_ID[DEFAULT_HERO_ID];
@@ -769,7 +769,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
       ctx.rotate(lean);
       ctx.scale(lastFacingSign, 1);
     }
-    const decoration = ornament && getImg("ornament-" + ornament);
+    const decoration = ornament && !heros360() && getImg("ornament-" + ornament);
     if (decoration?.ready) {
       const width = targetH * 1.27;
       const height = width * decoration.img.naturalHeight / decoration.img.naturalWidth;

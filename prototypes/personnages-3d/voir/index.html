@@ -37,7 +37,10 @@
 <body>
 <canvas id="scene" aria-label="Le héros en 3D : glisser pour le faire tourner, molette pour s'approcher"></canvas>
 <header>
-  <h1><select id="perso" aria-label="Choisir le héros"></select></h1>
+  <h1 style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <select id="perso" aria-label="Choisir le héros"></select>
+    <select id="ornement" aria-label="Choisir un ornement 3D" style="font-size:15px"></select>
+  </h1>
   <p>Glisser pour le tourner · molette pour s'approcher</p>
 </header>
 <figure class="reference">
@@ -67,6 +70,7 @@
 <script type="module">
 import * as T from "/public/essais/word-run/vendor/three.module.js";
 import { lirePersonnage, LUMIERE } from "./lire-glb.mjs";
+import { attacherOrnement3D, ORNEMENTS_CATALOGUE } from "/public/art/heros-3d/ornements-3d.mjs";
 
 const HEROS = { alma: "Alma", atlas: "Atlas", "atlas-v3": "Atlas v3", basile: "Basile", brune: "Brune", griff: "Griff", iona: "Iona", juno: "Juno",
   k7: "K7", leo: "Leo", maya: "Maya", "maya-v3": "Maya v3", milo: "Milo", nora: "Nora", ollie: "Ollie", "ollie-v3": "Ollie v3", "ollie-chef": "Ollie chef", rowan: "Rowan",
@@ -90,6 +94,10 @@ choix.addEventListener("change", () => {
   else demande.set("perso", choix.value);
   location.search = demande.toString();
 });
+const choixOrnement = document.getElementById("ornement");
+const ORN_INIT = demande.get("ornement") || "";
+choixOrnement.add(new Option("Sans ailes / aura", "", false, ORN_INIT === ""));
+for (const orn of ORNEMENTS_CATALOGUE) choixOrnement.add(new Option(orn.label, orn.key, false, ORN_INIT === orn.key));
 document.title = `${HEROS[PERSO]} en 3D · atelier des personnages`;
 toile.setAttribute("aria-label", `${HEROS[PERSO]} en 3D : glisser pour le faire tourner, molette pour s'approcher`);
 const dessin = document.getElementById("dessin");
@@ -136,7 +144,13 @@ ombre.renderOrder = 1;
 plateau.add(socle, ombre);
 
 // `butee` : un héros dessiné n'a pas de dos, on ne le tourne que d'un tiers de tour de chaque côté.
-const vue = { angle: -0.55, hauteur: 0.10, distance: 7.4, recul: 7.4, tourne: false, jeu: false, repos: -0.55, butee: Infinity, temps: 0 };
+const ANGLE_INIT = demande.has("angle") ? Number(demande.get("angle")) : -0.55;
+const HAUTEUR_INIT = demande.has("hauteur") ? Number(demande.get("hauteur")) : 0.10;
+const vue = {
+  angle: Number.isFinite(ANGLE_INIT) ? ANGLE_INIT : -0.55,
+  hauteur: Number.isFinite(HAUTEUR_INIT) ? HAUTEUR_INIT : 0.10,
+  distance: 7.4, recul: 7.4, tourne: false, jeu: false, repos: -0.55, butee: Infinity, temps: 0,
+};
 // La cible est sous le milieu du corps : le héros se place au-dessus des boutons.
 const CIBLE = new T.Vector3(0, 0.74, 0);
 function placerCamera() {
@@ -223,13 +237,42 @@ bascule("vue-jeu", (actif) => {
 });
 
 const horloge = new T.Clock();
+let ornementActif = null, ornSeq = 0;
+async function changerOrnement(cle) {
+  const seq = ++ornSeq;
+  if (ornementActif) { ornementActif.dispose(); ornementActif = null; }
+  if (!cle) return;
+  try {
+    const h = await attacherOrnement3D(T, sam.personnage, cle, {
+      prefixUrl: "/public",
+      estAnnule: () => seq !== ornSeq,
+    });
+    if (seq === ornSeq && h) {
+      ornementActif = h;
+      ornementActif.update(0, courant || "repos", false);
+    } else {
+      h?.dispose();
+    }
+  } catch (err) {
+    console.error("Ornement 3D :", err);
+  }
+}
+choixOrnement.addEventListener("change", () => {
+  if (choixOrnement.value) demande.set("ornement", choixOrnement.value);
+  else demande.delete("ornement");
+  history.replaceState(null, "", `?${demande.toString()}`);
+  void changerOrnement(choixOrnement.value);
+});
+if (ORN_INIT) await changerOrnement(ORN_INIT);
+
 jouer(new URLSearchParams(location.search).get("mouvement") || "repos");
-window.atelier = { vue, jouer, sam, get courant() { return courant; }, avancer(dt) { sam.melangeur.update(dt); placerCamera(); rendu.render(scene, camera); } };
+window.atelier = { vue, jouer, sam, changerOrnement, get courant() { return courant; }, avancer(dt) { sam.melangeur.update(dt); ornementActif?.update(dt, courant || "repos", false); placerCamera(); rendu.render(scene, camera); } };
 rendu.setAnimationLoop(() => {
   const dt = Math.min(horloge.getDelta(), 0.1);
   vue.temps += dt;
   if (vue.tourne && !prise) vue.angle = sam.dessin ? 0.75 * Math.sin(vue.temps * 0.9) : vue.angle + dt * 0.9;
   sam.melangeur.update(dt * vitesse);
+  ornementActif?.update(dt * vitesse, courant || "repos", false);
   placerCamera();
   rendu.render(scene, camera);
 });

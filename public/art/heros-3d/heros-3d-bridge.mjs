@@ -1,7 +1,9 @@
 // Pont 3D HD officiel d'English Quest Omega pour Word Run et Hero Surge 360°.
-// Charge à la demande les héros 3D validés (`/art/heros-3d/<id>.glb`) et laisse proprement
+// Charge à la demande les héros 3D validés (`/art/heros-3d/<id>.glb`), attache les ornements 3D
+// (ailes, halo astral, aura électrique) directement sur le squelette du dos, et laisse proprement
 // l'illustration du site pour les héros pas encore sculptés en 3D.
 import { lirePersonnage } from "/art/heros-3d/lire-glb.mjs";
+import { attacherOrnement3D } from "/art/heros-3d/ornements-3d.mjs";
 
 const MOTEUR = "/essais/word-run/vendor/three.module.js";
 const HEROS_DISPOS = new Set(["atlas", "maya", "ollie", "sam", "sora", "toby"]);
@@ -111,32 +113,59 @@ function wordRun(T, id, accessoires, papier, lirePapier) {
   const porte = new T.Group();
   porte.rotation.y = TROIS_QUARTS;
   objet.body.add(porte);
-  let heros = null, jete = false, avant = performance.now();
-  creer(T, id).then((h) => {
+  let heros = null, ornement3d = null, jete = false, avant = performance.now();
+  const ornSpec = accessoires && [...accessoires].find((k) => /^(ailes-|aura-)/.test(k))
+    || (accessoires && accessoires.has && accessoires.has("wings") ? "ailes-plume-encre" : null);
+
+  creer(T, id).then(async (h) => {
     if (!h) return;
     if (jete) return h.liberer();
     heros = h;
     porte.add(h.racine);
+    if (ornSpec) {
+      // Cache les ailes cubes 2D par défaut si des ailes 3D réelles sont attachées au squelette.
+      if (objet.wingsL) objet.wingsL.visible = false;
+      if (objet.wingsR) objet.wingsR.visible = false;
+      try {
+        const orn = await attacherOrnement3D(T, h.racine, ornSpec, { estAnnule: () => jete });
+        if (!jete && orn) ornement3d = orn;
+        else orn?.dispose();
+      } catch {}
+    }
   }).catch(() => {});
 
   objet.setPose = (pose, cycle, visibilite, joueur) => {
     poserPapier(pose, cycle, visibilite);
     if (!heros) return;
     planche.visible = false;
+    if (ornement3d) {
+      if (objet.wingsL) objet.wingsL.visible = false;
+      if (objet.wingsR) objet.wingsR.visible = false;
+    }
     const maintenant = performance.now();
     const dt = Math.min(0.1, (maintenant - avant) / 1000);
     avant = maintenant;
     const cadre = lirePapier ? lirePapier(id).stride0 : null;
     const taille = (cadre && cadre.ready ? cadre.height : 0.86) * HAUT_PAPIER;
     porte.scale.setScalar(borne(taille / heros.hauteur, 0.5, 2.6));
-    if (pose === "jump") heros.poser("saut", borne(0.5 + (joueur ? joueur.vy : 0) / 1120, 0.02, 0.98), dt);
-    else if (pose === "slide") heros.poser("glissade", (maintenant / 1000 / heros.durees.glissade) % 1, dt);
-    else heros.poser("course", ((cycle % 1) + 1) % 1, dt);
+    let anim = "course";
+    if (pose === "jump") {
+      anim = "saut";
+      heros.poser("saut", borne(0.5 + (joueur ? joueur.vy : 0) / 1120, 0.02, 0.98), dt);
+    } else if (pose === "slide") {
+      anim = "glissade";
+      heros.poser("glissade", (maintenant / 1000 / heros.durees.glissade) % 1, dt);
+    } else {
+      heros.poser("course", ((cycle % 1) + 1) % 1, dt);
+    }
+    ornement3d?.update(dt, anim, false);
     heros.racine.visible = visibilite > 0.84;
   };
   objet.disposeTextures = () => {
     jete = true;
     jeterPapier();
+    ornement3d?.dispose();
+    ornement3d = null;
     if (heros) heros.liberer();
     heros = null;
   };
@@ -154,11 +183,56 @@ function ecartAngle(a, b) {
   return d;
 }
 
+function recadrerArene(e) {
+  if (!e || !e.heros || !e.camera) return;
+  const cote = 420, pente = 0.44;
+  const avecAiles = Boolean(e.ornementSpec);
+  const champ = avecAiles
+    ? Math.max(e.heros.hauteur * 2.30, e.heros.largeur * 2.15)
+    : Math.max(e.heros.hauteur * 1.62, e.heros.largeur * 1.48);
+  e.camera.left = -champ / 2;
+  e.camera.right = champ / 2;
+  e.camera.top = champ / 2;
+  e.camera.bottom = -champ / 2;
+  e.camera.updateProjectionMatrix();
+  const centre = champ * (avecAiles ? 0.30 : 0.34);
+  e.camera.position.set(0, centre + 20 * Math.sin(pente), 20 * Math.cos(pente));
+  e.camera.lookAt(0, centre, 0);
+  vignette.hauteur = e.heros.hauteur * Math.cos(pente) / champ * cote;
+  vignette.axe = cote / 2;
+  vignette.sol = (0.5 + centre * Math.cos(pente) / champ) * cote;
+}
+
+async function synchroniserOrnementArene(e, spec) {
+  const normalise = spec || null;
+  if (e.ornementSpec === normalise && (e.ornement3d || !normalise)) return;
+  e.ornementSpec = normalise;
+  e.ornementSeq = (e.ornementSeq || 0) + 1;
+  const seq = e.ornementSeq;
+  if (e.ornement3d) {
+    e.ornement3d.dispose();
+    e.ornement3d = null;
+  }
+  recadrerArene(e);
+  if (!normalise || !e.heros || !e.T) return;
+  try {
+    const orn = await attacherOrnement3D(e.T, e.heros.racine, normalise, {
+      estAnnule: () => arene !== e || e.ornementSeq !== seq,
+    });
+    if (arene === e && e.ornementSeq === seq) {
+      e.ornement3d = orn;
+      recadrerArene(e);
+    } else {
+      orn?.dispose();
+    }
+  } catch {}
+}
+
 async function ouvrirArene(e) {
   const T = await import(MOTEUR);
   const heros = await creer(T, e.id);
   if (!heros || arene !== e) return;
-  const cote = 420, pente = 0.44;
+  const cote = 420;
   const toile = document.createElement("canvas");
   toile.width = toile.height = cote;
   const rendu = new T.WebGLRenderer({ canvas: toile, antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -166,11 +240,7 @@ async function ouvrirArene(e) {
   rendu.setSize(cote, cote, false);
   rendu.setClearColor(0x000000, 0);
   rendu.outputColorSpace = T.SRGBColorSpace;
-  const champ = Math.max(heros.hauteur * 1.62, heros.largeur * 1.48);
-  const camera = new T.OrthographicCamera(-champ / 2, champ / 2, champ / 2, -champ / 2, 0.1, 60);
-  const centre = champ * 0.34;
-  camera.position.set(0, centre + 20 * Math.sin(pente), 20 * Math.cos(pente));
-  camera.lookAt(0, centre, 0);
+  const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 60);
   const scene = new T.Scene();
   const porte = new T.Group();
   porte.rotation.order = "YXZ";
@@ -179,32 +249,41 @@ async function ouvrirArene(e) {
   porte.add(heros.racine);
   scene.add(porte);
   Object.assign(e, {
-    heros, rendu, scene, camera, porte,
+    T, heros, rendu, scene, camera, porte,
     yaw: angleInit, bank: 0, dashPhase: 0, atkTimer: 0, lastShots: 0,
+    ornement3d: null, ornementSeq: 0,
     avant: performance.now(),
   });
   vignette.orientation360 = true;
   vignette.toile = toile;
-  vignette.hauteur = heros.hauteur * Math.cos(pente) / champ * cote;
-  vignette.axe = cote / 2;
-  vignette.sol = (0.5 + centre * Math.cos(pente) / champ) * cote;
+  recadrerArene(e);
+  if (e.ornementDemande) {
+    void synchroniserOrnementArene(e, e.ornementDemande);
+  }
 }
 
-function surge(etat, aimState) {
+function surge(etat, aimState, ornament = null) {
   if (!HEROS_DISPOS.has(etat.heroId)) {
     vignette.prete = false;
     vignette.orientation360 = false;
     return;
   }
   if (!arene || arene.id !== etat.heroId) {
-    if (arene && arene.heros) { arene.heros.liberer(); arene.rendu.dispose(); }
+    if (arene) {
+      arene.ornement3d?.dispose();
+      if (arene.heros) { arene.heros.liberer(); arene.rendu.dispose(); }
+    }
     vignette.prete = false;
     vignette.orientation360 = false;
-    arene = { id: etat.heroId };
+    arene = { id: etat.heroId, ornementDemande: ornament || null, ornementSpec: null };
     ouvrirArene(arene).catch(() => {});
   }
   const e = arene;
+  e.ornementDemande = ornament || null;
   if (!e.heros) return;
+  if (e.ornementSpec !== e.ornementDemande) {
+    void synchroniserOrnementArene(e, e.ornementDemande);
+  }
   const maintenant = performance.now();
   const dt = Math.min(0.1, (maintenant - e.avant) / 1000);
   e.avant = maintenant;
@@ -237,19 +316,24 @@ function surge(etat, aimState) {
   }
   e.porte.rotation.set(0, e.yaw, e.bank);
 
+  let anim = "repos";
   if (enDash && e.heros.actions.esquive) {
+    anim = "esquive";
     e.dashPhase = (e.dashPhase + dt * 3.8) % 1;
     e.heros.poser("esquive", e.dashPhase, dt);
   } else if (vitesse > 22) {
+    anim = "course";
     e.dashPhase = 0;
     const pas = (j.walkCycle / (2 * Math.PI)) * (e.heros.quadrupede ? 1.55 : 1.0);
     e.heros.poser("course", ((pas % 1) + 1) % 1, dt);
   } else if (e.atkTimer > 0 && e.heros.actions.attaque) {
+    anim = "attaque";
     e.heros.poser("attaque", borne(1 - e.atkTimer / 0.28, 0, 0.99), dt);
   } else {
     e.dashPhase = 0;
     e.heros.poser("repos", (maintenant / 1000 / e.heros.durees.repos) % 1, dt);
   }
+  e.ornement3d?.update(dt, anim, false);
   e.rendu.render(e.scene, e.camera);
   vignette.prete = true;
 }

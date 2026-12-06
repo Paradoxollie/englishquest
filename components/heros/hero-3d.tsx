@@ -7,6 +7,11 @@ export const HEROES_3D = new Set(["atlas", "maya", "ollie", "sam", "sora", "toby
 
 export type Hero3DAnim = "repos" | "course" | "saut" | "glissade" | "victoire" | "attaque" | "esquive" | "marche" | "trot";
 
+export type Hero3DOrnament = {
+  item_key?: string | null;
+  image_url?: string | null;
+} | null;
+
 export function heroIdFromFaceUrl(imageUrl?: string | null): string | null {
   const id = imageUrl?.match(/^\/art\/personnages\/([a-z0-9-]+)-visage\.webp$/)?.[1] ?? null;
   return id && HEROES_3D.has(id) ? id : null;
@@ -26,7 +31,15 @@ function fetchHeroGlb(heroId: string): Promise<Uint8Array | null> {
   return p;
 }
 
-// Charge dynamiquement Three.js et `lire-glb.mjs` depuis `public/` (zéro surpoids dans le bundle JS Next.js).
+type OrnamentHandle = {
+  kind: string;
+  url: string;
+  quadrupede: boolean;
+  update: (dt: number, animName?: string, reduced?: boolean) => void;
+  dispose: () => void;
+};
+
+// Charge dynamiquement Three.js, `lire-glb.mjs` et `ornements-3d.mjs` depuis `public/` (zéro surpoids dans le bundle JS Next.js).
 type RuntimeModules = {
   T: Record<string, unknown>;
   lirePersonnage: (T: unknown, octets: Uint8Array) => Promise<{
@@ -42,7 +55,14 @@ type RuntimeModules = {
       getClip: () => { duration: number };
     }>;
   }>;
+  attacherOrnement3D: (
+    T: unknown,
+    personnage: unknown,
+    spec: Hero3DOrnament,
+    options?: { estAnnule?: () => boolean },
+  ) => Promise<OrnamentHandle | null>;
 };
+
 let runtimePromise: Promise<RuntimeModules> | null = null;
 function loadRuntime(): Promise<RuntimeModules> {
   if (!runtimePromise) {
@@ -50,9 +70,11 @@ function loadRuntime(): Promise<RuntimeModules> {
     runtimePromise = Promise.all([
       dynImport("/essais/word-run/vendor/three.module.js"),
       dynImport("/art/heros-3d/lire-glb.mjs"),
-    ]).then(([T, mod]) => ({
+      dynImport("/art/heros-3d/ornements-3d.mjs"),
+    ]).then(([T, mod, ornMod]) => ({
       T: T as Record<string, unknown>,
       lirePersonnage: (mod as { lirePersonnage: RuntimeModules["lirePersonnage"] }).lirePersonnage,
+      attacherOrnement3D: (ornMod as { attacherOrnement3D: RuntimeModules["attacherOrnement3D"] }).attacherOrnement3D,
     }));
   }
   return runtimePromise;
@@ -61,6 +83,7 @@ function loadRuntime(): Promise<RuntimeModules> {
 export function Hero3D({
   heroId,
   animation = "repos",
+  ornament = null,
   interactive = false,
   showControls = false,
   angle = -0.34,
@@ -70,6 +93,7 @@ export function Hero3D({
 }: {
   heroId: string;
   animation?: Hero3DAnim;
+  ornament?: Hero3DOrnament;
   interactive?: boolean;
   showControls?: boolean;
   angle?: number;
@@ -82,14 +106,25 @@ export function Hero3D({
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [activeAnim, setActiveAnim] = useState<Hero3DAnim>(animation);
+  const activeAnimRef = useRef<Hero3DAnim>(animation);
   const playRef = useRef<((name: Hero3DAnim) => void) | null>(null);
+  const applyOrnamentRef = useRef<((spec: Hero3DOrnament) => void) | null>(null);
+  const ornamentPropRef = useRef<Hero3DOrnament>(ornament);
   const dragRef = useRef<{ x: number; moved: boolean } | null>(null);
   const yawRef = useRef(angle);
 
+  ornamentPropRef.current = ornament;
+  const ornamentKey = `${ornament?.item_key ?? ""}|${ornament?.image_url ?? ""}`;
+
   useEffect(() => {
+    activeAnimRef.current = animation;
     setActiveAnim(animation);
     playRef.current?.(animation);
   }, [animation]);
+
+  useEffect(() => {
+    applyOrnamentRef.current?.(ornamentPropRef.current);
+  }, [ornamentKey]);
 
   useEffect(() => {
     if (!HEROES_3D.has(heroId)) {
@@ -143,10 +178,39 @@ export function Hero3D({
         const box = new T.Box3().setFromObject(model.personnage);
         const height = Math.max(box.max.y - box.min.y, 0.5);
         const width = Math.max(box.max.x - box.min.x, box.max.z - box.min.z, 0.4);
-        const centerY = box.min.y + height * 0.48;
-        const dist = Math.max(height * 3.15, width * 3.0, 2.5);
-        camera.position.set(0, centerY + dist * 0.09, dist);
-        camera.lookAt(0, centerY, 0);
+        const baseCenterY = box.min.y + height * 0.48;
+        const baseDist = Math.max(height * 3.15, width * 3.0, 2.5);
+
+        const ornamentState: { current: OrnamentHandle | null } = { current: null };
+        let ornamentSeq = 0;
+
+        const frameCamera = (orn: OrnamentHandle | null) => {
+          const aspect = Math.max(camera.aspect || 1, 0.45);
+          // Recul légèrement augmenté lorsqu'un ornement (ailes, halo, aura) est porté pour ne rien couper.
+          let distFactor = showControls ? 1.08 : 1.0;
+          let yShift = showControls ? height * 0.08 : 0;
+          if (orn) {
+            distFactor = orn.quadrupede ? 1.32 : 1.24;
+            if (orn.kind === "astral") {
+              distFactor = Math.max(distFactor, orn.quadrupede ? 1.38 : 1.32);
+              yShift = height * (showControls ? 0.14 : 0.06);
+            } else if (orn.kind === "electric") {
+              distFactor = Math.max(distFactor, 1.28);
+              yShift = height * (showControls ? 0.09 : 0.02);
+            } else if (orn.quadrupede) {
+              yShift = height * (showControls ? 0.11 : 0.05);
+            } else {
+              yShift = height * (showControls ? 0.10 : 0.02);
+            }
+            if (aspect < 0.85) {
+              distFactor *= Math.min(1.22, 0.85 / aspect);
+            }
+          }
+          const dist = baseDist * distFactor;
+          const cy = baseCenterY + yShift;
+          camera.position.set(0, cy + dist * 0.09, dist);
+          camera.lookAt(0, cy, 0);
+        };
 
         const resize = () => {
           const w = Math.max(host.clientWidth, 96);
@@ -154,10 +218,40 @@ export function Hero3D({
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
+          frameCamera(ornamentState.current);
         };
         resize();
         const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
         ro?.observe(host);
+
+        const applyOrnament = async (spec: Hero3DOrnament) => {
+          const seq = ++ornamentSeq;
+          if (ornamentState.current) {
+            ornamentState.current.dispose();
+            ornamentState.current = null;
+          }
+          if (!spec || (!spec.image_url && !spec.item_key)) {
+            frameCamera(null);
+            return;
+          }
+          try {
+            const next = await rt.attacherOrnement3D(T, model.personnage, spec, {
+              estAnnule: () => cancelled || seq !== ornamentSeq,
+            });
+            if (cancelled || seq !== ornamentSeq) {
+              next?.dispose();
+              return;
+            }
+            ornamentState.current = next;
+            ornamentState.current?.update(0, activeAnimRef.current, reduced);
+            frameCamera(ornamentState.current);
+          } catch {
+            if (!cancelled && seq === ornamentSeq) frameCamera(null);
+          }
+        };
+        applyOrnamentRef.current = (spec) => { void applyOrnament(spec); };
+        await applyOrnament(ornamentPropRef.current);
+        if (cancelled) return;
 
         let currentAction: ReturnType<typeof Object.values>[number] | null = null;
         const play = (name: Hero3DAnim) => {
@@ -172,11 +266,12 @@ export function Hero3D({
           currentAction = next;
         };
         playRef.current = play;
-        play(activeAnim);
+        play(activeAnimRef.current);
 
         let last = performance.now();
         // Rend 1 première image immédiate avant d'afficher le canvas.
         model.melangeur.update(0.016);
+        ornamentState.current?.update(0.016, activeAnimRef.current, reduced);
         renderer.render(scene, camera);
         if (!cancelled) setReady(true);
 
@@ -191,6 +286,7 @@ export function Hero3D({
           last = now;
           if (!reduced) {
             model.melangeur.update(dt);
+            ornamentState.current?.update(dt, activeAnimRef.current, false);
             if (!dragRef.current && interactive) {
               // Douce respiration d'angle autour de la pose 3/4 pour faire vivre la 3D
               stage.rotation.y = yawRef.current + Math.sin(now * 0.0007) * 0.14;
@@ -198,6 +294,7 @@ export function Hero3D({
               stage.rotation.y = yawRef.current;
             }
           } else {
+            ornamentState.current?.update(0, activeAnimRef.current, true);
             stage.rotation.y = yawRef.current;
           }
           renderer.render(scene, camera);
@@ -208,6 +305,9 @@ export function Hero3D({
           cancelAnimationFrame(raf);
           ro?.disconnect();
           playRef.current = null;
+          applyOrnamentRef.current = null;
+          ornamentState.current?.dispose();
+          ornamentState.current = null;
           model.melangeur.stopAllAction();
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           (model.personnage as any).traverse((o: any) => {
@@ -241,6 +341,7 @@ export function Hero3D({
   ];
 
   const triggerAnim = (next: Hero3DAnim) => {
+    activeAnimRef.current = next;
     setActiveAnim(next);
     playRef.current?.(next);
   };
@@ -305,15 +406,14 @@ export function Hero3D({
           onPointerDown={(e) => e.stopPropagation()}
           style={{
             position: "absolute",
-            left: 4,
-            right: 4,
-            top: 6,
+            left: 5,
+            top: 5,
             display: "flex",
-            flexWrap: "wrap",
+            flexWrap: "nowrap",
             justifyContent: "center",
-            gap: 3,
-            padding: "3px 4px",
-            borderRadius: 12,
+            gap: 2,
+            padding: "2px 4px",
+            borderRadius: 999,
             background: "rgba(255, 250, 240, 0.92)",
             border: "1.5px solid rgba(23, 19, 31, 0.25)",
             boxShadow: "0 4px 12px rgba(23, 19, 31, 0.14)",
@@ -329,9 +429,10 @@ export function Hero3D({
               style={{
                 border: 0,
                 borderRadius: 999,
-                padding: "2px 6px",
-                fontSize: 10,
+                padding: "2px 5.5px",
+                fontSize: 9.5,
                 fontWeight: 700,
+                whiteSpace: "nowrap",
                 cursor: "pointer",
                 background: activeAnim === choice.id ? "#2463be" : "transparent",
                 color: activeAnim === choice.id ? "#fff" : "#17131f",

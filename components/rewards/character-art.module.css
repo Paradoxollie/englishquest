@@ -34,6 +34,18 @@
   container-type: size;
   overflow: visible;
 }
+.sceneFigure[data-character-art="3d"] {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 58%;
+}
+.sceneFigure[data-character-art="3d"][data-has-ornament="true"] {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 62%;
+}
 .anchorBox {
   position: absolute;
   bottom: 0;
