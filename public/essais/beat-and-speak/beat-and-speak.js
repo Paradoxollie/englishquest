@@ -318,8 +318,7 @@ function getCharacterOrnamentAnchor(face) {
 
 
 /* === rooms.mjs === */
-// The IDs also identify existing game records and classroom links.
-const ROOMS = {
+// The IDs also identify existing game records and classroom links.const ROOMS = {
   "ed-beatbox": { name: "Studio des finales", art: "salle-finales", task: "La terminaison -ed", example: "worked", answer: "/t/" },
   "stress-tap": { name: "Salle des accents", art: "salle-accents", task: "La syllabe accentuée", example: "banana", answer: "ba·NA·na" },
   "silent-snipe": { name: "Cabine du silence", art: "salle-silence", task: "La lettre muette", example: "knight", answer: "k" },
@@ -335,8 +334,7 @@ const ROOMS = {
  * - Heroes NEVER wear wings or shop auras by default!
  * - Wings & Auras (`SHOP_ORNAMENTS`) are strictly displayed ONLY when the player owns them
  *   in their English Quest collection AND has chosen to equip one (`equippedOrnamentId`).
- */
-const SHOP_ORNAMENTS = [
+ */const SHOP_ORNAMENTS = [
   {
     id: "ailes-plume-encre",
     artKey: "power-plume",
@@ -373,8 +371,7 @@ const SHOP_ORNAMENTS = [
     nameFr: "Ailes et Halo Astral",
     kind: "wings-halo",
   },
-];
-const SHOP_ORNAMENTS_BY_ID = Object.fromEntries(SHOP_ORNAMENTS.map((o) => [o.id, o]));
+];const SHOP_ORNAMENTS_BY_ID = Object.fromEntries(SHOP_ORNAMENTS.map((o) => [o.id, o]));
 
 const ORIGINAL_HEROES = [
   {
@@ -591,14 +588,11 @@ const originals = Object.fromEntries(ORIGINAL_HEROES.map(hero => [hero.id, hero]
 const sharedBonus = {
   basile: "k7", alma: "sam", brune: "griff", rowan: "sora", iona: "yuki",
   silex: "vega", leo: "juno", toby: "sam", "ollie-chef": "ollie", milo: "atlas",
-};
-const HEROES = COLLECTION_HEROES.map(({ id, name, roleFr, accent, ring }) => {
+};const HEROES = COLLECTION_HEROES.map(({ id, name, roleFr, accent, ring }) => {
   if (Object.hasOwn(originals, id)) return originals[id];
   const bonus = originals[sharedBonus[id] ?? "k7"];
   return { ...bonus, id, name, roleFr, saberLeft: accent, saberRight: ring, aura: accent };
-});
-const HEROES_BY_ID = Object.fromEntries(HEROES.map(hero => [hero.id, hero]));
-const DEFAULT_HERO_ID = "maya";
+});const HEROES_BY_ID = Object.fromEntries(HEROES.map(hero => [hero.id, hero]));const DEFAULT_HERO_ID = "maya";
 
 
 /* === phonology-bank.mjs === */
@@ -609,8 +603,7 @@ const DEFAULT_HERO_ID = "maya";
  *   2. Stress Tap          : 204 multi-syllable words (2, 3, and 4 syllables, unambiguous stress)
  *   3. Silent Letter Snipe : 120 silent-letter words (unambiguous pronounced decoys)
  *   4. Minimal Pairs Clash : 105 contrastive couples (210 target words)
- */
-const TRACKS = [
+ */const TRACKS = [
   {
     id: "ed-beatbox",
     nameFr: ROOMS["ed-beatbox"].name,
@@ -671,9 +664,7 @@ const TRACKS = [
     silentPlayable: false,
     accent: "#10b981",
   },
-];
-const TRACKS_BY_ID = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
-const DEFAULT_TRACK_ID = "ed-beatbox";
+];const TRACKS_BY_ID = Object.fromEntries(TRACKS.map((t) => [t.id, t]));const DEFAULT_TRACK_ID = "ed-beatbox";
 
 const TIER_TO_CEFR = { 1: "A1", 2: "A2", 3: "A2+", 4: "B1", 5: "B1+", 6: "B2" };
 
@@ -693,8 +684,7 @@ function ed(tier, base, past, sound, ipa, fr, ruleFr) {
 
 // ============================================================================
 // 1. -ED BEATBOX : 180 Regular Verbs (60 /t/, 60 /d/, 60 /id/)
-// ============================================================================
-const ED_VERBS = [
+// ============================================================================const ED_VERBS = [
   // --- /t/ (60 verbs: voiceless stem ending /p, k, f, s, sh, ch, ks/) ---
   ed(1, "work", "worked", "t", "/wɜːrkt/", "travaillé", "Après /k/ sourd, -ed sonne /t/."),
   ed(1, "look", "looked", "t", "/lʊkt/", "regardé", "Après /k/ sourd, -ed sonne /t/."),
@@ -914,8 +904,7 @@ function stress(tier, syllables, stressIndex, ipa, fr, ruleFr) {
 
 // ============================================================================
 // 2. STRESS TAP : 204 Multi-Syllable Words (2, 3, and 4 syllables)
-// ============================================================================
-const STRESS_WORDS = [
+// ============================================================================const STRESS_WORDS = [
   // --- TIER 1 (34 words: accessible A1/A2 2 & 3 syllables) ---
   stress(1, ["pa", "per"], 0, "/ˈpeɪpər/", "papier", "Nom de 2 syllabes : accent sur PA-per."),
   stress(1, ["mu", "sic"], 0, "/ˈmjuːzɪk/", "musique", "Piège francophone : accent sur MU-sic."),
@@ -1151,8 +1140,7 @@ function silent(tier, word, silentIndex, candidates, ipa, fr, ruleFr) {
 
 // ============================================================================
 // 3. SILENT LETTER SNIPE : 120 Verified Silent-Letter Words
-// ============================================================================
-const SILENT_WORDS = [
+// ============================================================================const SILENT_WORDS = [
   // --- TIER 1 (20 words) ---
   silent(1, "knife", 0, ["k", "n", "i", "f"], "/naɪf/", "couteau", "Dans kn-, le k initial est muet."),
   silent(1, "knee", 0, ["k", "n", "e"], "/niː/", "genou", "Dans kn-, le k ne se prononce pas."),
@@ -1300,8 +1288,7 @@ function pair(tier, categoryFr, leftWord, leftIpa, leftFr, rightWord, rightIpa, 
 
 // ============================================================================
 // 4. MINIMAL PAIRS CLASH : 105 Contrastive Couples (210 Target Words)
-// ============================================================================
-const MINIMAL_PAIRS = [
+// ============================================================================const MINIMAL_PAIRS = [
   // --- TIER 1 (18 pairs) ---
   pair(1, "Voyelle /ɪ/ vs /iː/", "ship", "/ʃɪp/", "navire", "sheep", "/ʃiːp/", "mouton", "Bref /ɪ/ vs long /iː/"),
   pair(1, "Voyelle /ɪ/ vs /iː/", "live", "/lɪv/", "vivre", "leave", "/liːv/", "partir", "Bref /ɪ/ vs long /iː/"),
@@ -1418,15 +1405,13 @@ const MINIMAL_PAIRS = [
   pair(6, "Consonnes /tʃ/ vs /dʒ/", "choke", "/tʃoʊk/", "s'étouffer", "joke", "/dʒoʊk/", "blague", "Sourd /tʃ/ vs voisé /dʒ/"),
   pair(6, "Consonnes /l/ vs /r/", "loyal", "/ˈlɔɪəl/", "loyal", "royal", "/ˈrɔɪəl/", "royal", "L latéral vs R anglais"),
   pair(6, "Consonnes /n/ vs /ŋ/", "thin", "/θɪn/", "mince", "thing", "/θɪŋ/", "chose", "Alvéolaire /n/ vs vélaire /ŋ/"),
-];
-function clipIdForWord(word) {
+];function clipIdForWord(word) {
   return String(word || "")
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-}
-function buildKokoroAudioManifest() {
+}function buildKokoroAudioManifest() {
   const seen = new Map();
   const addWord = (word, track, cefr, ipa, fr, stressInfo = null) => {
     const id = clipIdForWord(word);
@@ -1488,19 +1473,15 @@ function buildKokoroAudioManifest() {
  * Four edited recordings, played at their original speed. Automatic mode draws
  * one track per run. Gameplay and the equalizer read the same selection.
  */
-
-const MUTE_KEY = "eq-sound-muted";
-const DEFAULT_MUSIC_VOLUME = 52; // Balanced rhythm-game default (clearly audible + crisp voice headroom, ZERO pumping!)
+const MUTE_KEY = "eq-sound-muted";const DEFAULT_MUSIC_VOLUME = 52; // Balanced rhythm-game default (clearly audible + crisp voice headroom, ZERO pumping!)
 const MAX_SONG_GAIN_AT_100 = 0.88;      // Full concert headroom when player pushes slider to 100%
-const MEDIA_STALL_MS = 3500;
-const SONG_META = {
-  "song-rock": { title: "Cool Rock", genre: "Rock", artist: "Kevin MacLeod", bpm: 129, bars: 48, url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100279" },
-  "song-electro": { title: "Ethernight Club", genre: "Électro", artist: "Kevin MacLeod", bpm: 117, bars: 40, url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100002" },
-  "song-rap": { title: "Basic Implosion", genre: "Hip-hop", artist: "Kevin MacLeod", bpm: 95, bars: 40, url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600032" },
-  "song-funk": { title: "Funky Chunk", genre: "Funk", artist: "Kevin MacLeod", bpm: 115, bars: 44, url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500054" },
+const MEDIA_STALL_MS = 3500;const SONG_META = {
+  "song-rock": { title: "Neon Riff", genre: "Rock", artist: "English Quest Studio", bpm: 135, bars: 48 },
+  "song-electro": { title: "Pulse Arcade", genre: "Électro", artist: "English Quest Studio", bpm: 123, bars: 44 },
+  "song-rap": { title: "Street Beat", genre: "Hip-hop", artist: "English Quest Studio", bpm: 94, bars: 36 },
+  "song-funk": { title: "Groove Spark", genre: "Funk", artist: "English Quest Studio", bpm: 120, bars: 44 },
 };
-const SONG_IDS = Object.keys(SONG_META);
-const MUSIC_MODES = [
+const SONG_IDS = Object.keys(SONG_META);const MUSIC_MODES = [
   { id: "auto", labelFr: "Aléatoire" },
   ...Object.entries(SONG_META).map(([id, song]) => ({ id: id.slice(5), labelFr: song.genre })),
   { id: "minimal", labelFr: "Voix seule" },
@@ -1554,27 +1535,22 @@ const clockState = {
 function computeBaseSongGain() {
   const norm = Math.max(0, Math.min(100, musicVolumePct)) / 100;
   return norm * MAX_SONG_GAIN_AT_100;
-}
-function getMusicVolume() {
+}function getMusicVolume() {
   return musicVolumePct;
-}
-function setMusicVolume(pct) {
+}function setMusicVolume(pct) {
   const num = Number(pct);
   musicVolumePct = Number.isFinite(num) ? Math.max(0, Math.min(100, Math.round(num))) : DEFAULT_MUSIC_VOLUME;
   if (activeSongEl) updateSongVolume();
   return musicVolumePct;
-}
-function drawOpeningSong(previousId, random = Math.random) {
+}function drawOpeningSong(previousId, random = Math.random) {
   const choices = SONG_IDS.filter((id) => id !== previousId);
   autoSongId = choices[Math.floor(random() * choices.length)];
   return autoSongId;
-}
-function getSelectedSongId() {
+}function getSelectedSongId() {
   if (musicStyle === "minimal") return null;
   if (musicStyle === "auto") return autoSongId || drawOpeningSong(null);
   return `song-${musicStyle}`;
-}
-function getActiveSongBpm() {
+}function getActiveSongBpm() {
   return SONG_META[getSelectedSongId()]?.bpm || 0;
 }
 
@@ -1621,8 +1597,7 @@ function loadStudioSfxBuffers() {
         .catch(() => {});
     }
   }
-}
-function preloadSelectedSong() {
+}function preloadSelectedSong() {
   const id = getSelectedSongId();
   if (!id || typeof Audio === "undefined") return null;
   if (!preloadedSongs.has(id)) {
@@ -1694,8 +1669,7 @@ function ensureAudioGraph() {
     ctx.resume().catch(() => {});
   }
   return ctx;
-}
-function unlockAudio() {
+}function unlockAudio() {
   const c = ensureAudioGraph();
   if (c && c.state === "suspended") {
     c.resume().catch(() => {});
@@ -1707,11 +1681,9 @@ function unlockAudio() {
     switchSong(getSongTimeSec());
   }
   return c;
-}
-function isMuted() {
+}function isMuted() {
   return muted;
-}
-function setMuted(next) {
+}function setMuted(next) {
   muted = Boolean(next);
   try {
     if (typeof window !== "undefined") {
@@ -1726,8 +1698,7 @@ function setMuted(next) {
   }
   if (muted) stopWordSpeech();
   return muted;
-}
-function getMusicStyle() {
+}function getMusicStyle() {
   return musicStyle;
 }
 
@@ -1776,31 +1747,26 @@ function switchSong(position) {
   el.playbackRate = 1.0;
   updateSongVolume();
   playCurrentSong();
-}
-function setMusicStyle(style) {
+}function setMusicStyle(style) {
   const previous = activeSongId;
   musicStyle = MUSIC_MODES.some((mode) => mode.id === style) ? style : "auto";
   if (clockState.active && previous !== getSelectedSongId()) switchSong(getSongTimeSec());
   return musicStyle;
-}
-function startBeatClock() {
+}function startBeatClock() {
   stopBeatClock();
   clockState.active = true;
   switchSong(0);
-}
-function pauseBeatClock() {
+}function pauseBeatClock() {
   if (!clockState.active || clockState.paused) return;
   clockState.position = getSongTimeSec();
   clockState.paused = true;
   ++playRequest;
   activeSongEl?.pause();
-}
-function resumeBeatClock() {
+}function resumeBeatClock() {
   if (!clockState.active || !clockState.paused) return;
   clockState.paused = false;
   switchSong(clockState.position);
-}
-function stopBeatClock() {
+}function stopBeatClock() {
   ++playRequest;
   clockState.active = false;
   clockState.paused = false;
@@ -1808,8 +1774,7 @@ function stopBeatClock() {
   activeSongEl = null;
   activeSongId = null;
   setFallbackClock(0);
-}
-function getSongTimeSec(nowMs = performance.now()) {
+}function getSongTimeSec(nowMs = performance.now()) {
   if (!clockState.active) return 0;
   if (clockState.paused) return clockState.position;
   if (!clockState.mediaClock) {
@@ -1832,8 +1797,7 @@ function getSongTimeSec(nowMs = performance.now()) {
   clockState.lastMediaSec = local;
   clockState.position = Math.max(clockState.position, clockState.cycleStart + local);
   return clockState.position;
-}
-function getEqBands(songTimeSec, bpm, combo, overdrive) {
+}function getEqBands(songTimeSec, bpm, combo, overdrive) {
   const naturalBpm = (activeSongId && SONG_META[activeSongId]?.bpm) || bpm || 115;
   const beat = (songTimeSec * naturalBpm) / 60;
   const kickPulse = Math.pow(Math.max(0, 1 - (beat % 1) * 2.2), 2);
@@ -1886,8 +1850,7 @@ function sfxSoftChime(freq, dur = 0.12, gainVal = 0.09) {
   osc.stop(c.currentTime + dur + 0.01);
 }
 
-const HARMONIC_LIFTS = [1.0, 1.0, 1.06, 1.122, 1.189, 1.26];
-function playSfx(kind, combo = 0) {
+const HARMONIC_LIFTS = [1.0, 1.0, 1.06, 1.122, 1.189, 1.26];function playSfx(kind, combo = 0) {
   if (muted) return;
   const c = ensureAudioGraph();
   if (!c || !sfxBus || c.state !== "running") return;
@@ -1957,8 +1920,7 @@ function resolveClipUrl(clipId) {
     return `./audio/${clipId}.mp3`;
   }
   return null;
-}
-function preloadWordAudio(word) {
+}function preloadWordAudio(word) {
   const clipId = clipIdForWord(word);
   if (!clipId || decodedBufferCache.has(clipId) || preloadAudioMap.has(clipId)) return;
   const url = resolveClipUrl(clipId);
@@ -2017,8 +1979,7 @@ function pickBestEnglishVoice() {
     return s;
   };
   return [...pool].sort((a, b) => score(b) - score(a))[0];
-}
-function getVoiceEngineStatus() {
+}function getVoiceEngineStatus() {
   if (typeof window !== "undefined") {
     const inlineMap = window.__BEAT_AND_SPEAK_VOICE_DATA__;
     if (inlineMap && Object.keys(inlineMap).length > 0) {
@@ -2034,8 +1995,7 @@ function getVoiceEngineStatus() {
     return { mode: "tts", labelFr: `Voix navigateur (${enVoices[0].name})` };
   }
   return { mode: "visual", labelFr: "Grimoire phonétique IPA" };
-}
-function stopWordSpeech() {
+}function stopWordSpeech() {
   speechToken += 1;
   if (activeBufferSource) {
     try {
@@ -2055,8 +2015,7 @@ function stopWordSpeech() {
       window.speechSynthesis.cancel();
     } catch {}
   }
-}
-function speakWord(word, { rate = 1.0, force = false } = {}) {
+}function speakWord(word, { rate = 1.0, force = false } = {}) {
   if (!word || (muted && !force)) return false;
   const clean = String(word).trim();
   const clipId = clipIdForWord(clean);
@@ -2180,22 +2139,14 @@ if (typeof window !== "undefined" && window.speechSynthesis) {
  *      compress from 4.0 beats down to 1.85 beats apart so runs always build to an electric climax!
  * 3. 100% English Quest Lore: Heroes cast Ink-Power Bolts across the 5 Worlds of the Atlas and
  *    unfurl evolving Magical Wings & Auras in Surpuissance x2!
- */
-const START_BPM = 92;
-const MAX_BPM = 168;
-const BASE_HEARTS = 5;
-const PERFECT_WINDOW_SEC = 0.115; // +/- 115 ms
-const GOOD_WINDOW_SEC = 0.230;    // +/- 230 ms
-const MISS_PAST_SEC = 0.270;      // Past Invocation Circle -> missed
-const SPEED_STAGES = [
+ */const START_BPM = 92;const MAX_BPM = 168;const BASE_HEARTS = 5;const PERFECT_WINDOW_SEC = 0.115; // +/- 115 msconst GOOD_WINDOW_SEC = 0.230;    // +/- 230 msconst MISS_PAST_SEC = 0.270;      // Past Invocation Circle -> missedconst SPEED_STAGES = [
   { id: 1, name: "OUVERTURE", primary: "#38bdf8", secondary: "#f59e0b", bgTint: "#131c36" },
   { id: 2, name: "EN CADENCE", primary: "#c084fc", secondary: "#38bdf8", bgTint: "#1e1538" },
   { id: 3, name: "CRESCENDO", primary: "#f59e0b", secondary: "#ec4899", bgTint: "#1c1836" },
   { id: 4, name: "VIVACE", primary: "#10b981", secondary: "#38bdf8", bgTint: "#0e2634" },
   { id: 5, name: "FORTISSIMO", primary: "#fb923c", secondary: "#facc15", bgTint: "#2b1624" },
   { id: 6, name: "GRAND FINAL", primary: "#f43f5e", secondary: "#fde047", bgTint: "#2d1024" },
-];
-function createSeededRng(seed = Date.now()) {
+];function createSeededRng(seed = Date.now()) {
   let s = (Number(seed) >>> 0) || 987654321;
   return () => {
     s = (s * 1664525 + 1013904223) >>> 0;
@@ -2226,14 +2177,11 @@ function buildTierDecks(trackId, rng) {
     decks[t] = shuffle(bank.filter((item) => item.tier === t), rng);
   }
   return decks;
-}
-function getWordsCleared(state) {
+}function getWordsCleared(state) {
   return state.perfects + state.goods + state.earlies;
-}
-function getWavesEncountered(state) {
+}function getWavesEncountered(state) {
   return state.perfects + state.goods + state.earlies + state.bads + state.misses;
-}
-function computePalierFromProgress(encountered) {
+}function computePalierFromProgress(encountered) {
   if (encountered < 12) return 1;
   if (encountered < 27) return 2;
   if (encountered < 44) return 3;
@@ -2246,15 +2194,13 @@ function computePalierFromProgress(encountered) {
  * Strictly monotonic BPM escalation:
  * Driven by total waves encountered (including errors/misses!) + continuous time pressure.
  * NEVER decreases when combo breaks!
- */
-function computeTargetBpm(state) {
+ */function computeTargetBpm(state) {
   const encountered = getWavesEncountered(state);
   const waveClimb = Math.min(encountered, 40) * 0.88 + Math.max(0, encountered - 40) * 0.65;
   const timePressure = Math.max(0, state.songTimeSec - 6) * 0.055;
   const raw = Math.round(Math.min(MAX_BPM, START_BPM + waveClimb + timePressure));
   return Math.max(state.bpm || START_BPM, raw);
-}
-function getStageForPalier(palier) {
+}function getStageForPalier(palier) {
   const idx = Math.min(SPEED_STAGES.length - 1, Math.max(0, palier - 1));
   return SPEED_STAGES[idx];
 }
@@ -2479,8 +2425,7 @@ function buildWaveObject(state, waveNumber, targetTimeSec, spawnTimeSec, variant
     spokenOnSpawn: false,
     outcome: null,
   };
-}
-function createGameState({
+}function createGameState({
   trackId = DEFAULT_TRACK_ID,
   heroId = DEFAULT_HERO_ID,
   equippedOrnamentId = null,
@@ -2561,8 +2506,7 @@ function createGameState({
 
   spawnNextWave(state);
   return state;
-}
-function setGameSongBpm(state, nextSongBpm) {
+}function setGameSongBpm(state, nextSongBpm) {
   if (!state) return;
   const bpm = Number(nextSongBpm) > 0 ? Number(nextSongBpm) : 0;
   if (state.songBpm === bpm) return;
@@ -2608,8 +2552,7 @@ function spawnNextWave(state) {
   state.waves.push(wave);
   state.waveIndex += 1;
   return wave;
-}
-function getActiveWave(state) {
+}function getActiveWave(state) {
   return state.waves.find((w) => !w.resolved) || null;
 }
 
@@ -2797,15 +2740,13 @@ function recordError(state, wave, givenLane, kind) {
     state.endReason = "hearts";
     state.pendingEvents.push({ type: "ended", victory: state.victory });
   }
-}
-function endRunVoluntarily(state) {
+}function endRunVoluntarily(state) {
   if (state.phase === "ended") return;
   state.phase = "ended";
   state.victory = getWordsCleared(state) >= 12;
   state.endReason = "cashout";
   state.pendingEvents.push({ type: "ended", victory: state.victory });
-}
-function triggerLaneSlash(state, laneIdx, nowSongTime = state.songTimeSec) {
+}function triggerLaneSlash(state, laneIdx, nowSongTime = state.songTimeSec) {
   if (state.phase !== "playing") return { hit: false, verdict: "inactive" };
 
   const hero = HEROES_BY_ID[state.heroId] || HEROES_BY_ID[DEFAULT_HERO_ID];
@@ -2956,8 +2897,7 @@ function triggerLaneSlash(state, laneIdx, nowSongTime = state.songTimeSec) {
   }
 
   return { hit: true, ok: true, verdict, points, dtMs: Math.round(dt * 1000), wave };
-}
-function stepGame(state, dt, songTimeSec) {
+}function stepGame(state, dt, songTimeSec) {
   if (state.phase !== "playing") return;
   const safeDt = Math.max(0, Math.min(0.1, dt));
   state.songTimeSec = Math.max(state.songTimeSec, songTimeSec);
@@ -3072,14 +3012,12 @@ function stepGame(state, dt, songTimeSec) {
   if (state.waves.length > 26) {
     state.waves = state.waves.filter((w) => !w.resolved || judgeTime - w.targetTimeSec < 2.0);
   }
-}
-function getAccuracyPct(state) {
+}function getAccuracyPct(state) {
   const total = state.perfects + state.goods + state.earlies + state.bads + state.misses;
   if (total === 0) return 0;
   const weighted = state.perfects * 1.0 + state.goods * 0.88 + state.earlies * 0.72;
   return Math.round((weighted / total) * 100);
-}
-function getRunGrade(state) {
+}function getRunGrade(state) {
   const cleared = getWordsCleared(state);
   const acc = getAccuracyPct(state);
   if (cleared >= 45 && acc >= 88) return "S";
@@ -3090,9 +3028,6 @@ function getRunGrade(state) {
 
 
 /* === replay.mjs === */
-
-
-
 
 /** @typedef {"song-rock" | "song-electro" | "song-rap" | "song-funk" | null} SoundcasterSong */
 /** @typedef {[number, "tap", number] | [number, "song", SoundcasterSong] | [number, "offset", number]} SoundcasterEvent */
@@ -3112,10 +3047,8 @@ function getRunGrade(state) {
 
 const TICKS_PER_SECOND = 60;
 const MAX_SESSION_MS = 2 * 60 * 60 * 1000;
-const CLOCK_TOLERANCE_MS = 3000;
-const MAX_SOUNDCASTER_EVENTS = 30000;
-const SESSION_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-function seedFromSession(id) {
+const CLOCK_TOLERANCE_MS = 3000;const MAX_SOUNDCASTER_EVENTS = 30000;
+const SESSION_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;function seedFromSession(id) {
   return typeof id === "string" && SESSION_UUID.test(id) ? Number.parseInt(id.slice(0, 8), 16) || 1 : null;
 }
 
@@ -3127,8 +3060,7 @@ function isSoundcasterOffset(value) {
   return Number.isInteger(value) && value >= -120 && value <= 120;
 }
 
-/** Drive the same simulation from irregular media frames on a phone or from recorded inputs on the server. */
-function advanceSoundcaster(state, seconds) {
+/** Drive the same simulation from irregular media frames on a phone or from recorded inputs on the server. */function advanceSoundcaster(state, seconds) {
   const previousMs = state.playedMs || 0;
   if (state.phase !== "playing" || !Number.isFinite(seconds)) return previousMs;
   const ms = Math.max(previousMs, Math.round(seconds * 1000));
@@ -3146,8 +3078,7 @@ function advanceSoundcaster(state, seconds) {
 /**
  * Advance to atMs first. Taps return the engine's hit result. A settings change returns true.
  * A tap in empty space or too early does not alter any later outcome and can be omitted from the log.
- */
-function applySoundcasterCommand(state, type, value, atMs) {
+ */function applySoundcasterCommand(state, type, value, atMs) {
   if (state.phase === "ended") return null;
   if (type === "song" && isSoundcasterSong(value)) {
     setGameSongBpm(state, value === null ? 0 : SONG_META[value].bpm);
@@ -3162,8 +3093,7 @@ function applySoundcasterCommand(state, type, value, atMs) {
   return triggerLaneSlash(state, value, atMs / 1000);
 }
 
-/** @param {SoundcasterSubmission} input */
-function replaySoundcaster(input) {
+/** @param {SoundcasterSubmission} input */function replaySoundcaster(input) {
   if (!input || typeof input !== "object") return null;
   const seed = seedFromSession(input.sessionId);
   if (seed === null || typeof input.trackId !== "string" || !Object.hasOwn(TRACKS_BY_ID, input.trackId) ||
@@ -3210,12 +3140,6 @@ function replaySoundcaster(input) {
  *   - Astral Ink Bridge & Runic Invocation Circle ("Le Cercle d'Incantation")
  *   - Comic-Ink Runic Medallions / Grimoire Seals shattered by Superhero Ink-Power Bolts!
  */
-
-
-
-
-
-
 const INK = "#0b1020";
 const SHARED_IMAGES = new Map();
 const MAX_SURFACE_PIXELS = 16_000_000;
@@ -3281,8 +3205,7 @@ function computeOpaqueBounds(img) {
   } catch {
     return null;
   }
-}
-function createBeatRenderer(canvas, scenery, artMap) {
+}function createBeatRenderer(canvas, scenery, artMap) {
   const ctx = canvas.getContext("2d");
   const sceneryCtx = scenery.getContext("2d", { alpha: false });
   const reduceMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
@@ -4197,14 +4120,6 @@ function createBeatRenderer(canvas, scenery, artMap) {
  * - Relentless Monotonic Survival (never slows down on error; builds to Palier 5+ Citadel Tempest!)
  * - Zero emojis, Light & Dark themes, responsive from 320px to 1280px+
  */
-
-
-
-
-
-
-
-
 const PROFILE_KEY = "eq-soundcaster-profile-v7";
 const BRIDGE_CHANNEL = "englishquest-soundcaster-v1";
 const frameParams = new URLSearchParams(location.search);

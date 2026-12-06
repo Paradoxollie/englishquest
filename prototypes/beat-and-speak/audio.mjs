@@ -15,10 +15,10 @@ const MAX_SONG_GAIN_AT_100 = 0.88;      // Full concert headroom when player pus
 const MEDIA_STALL_MS = 3500;
 
 export const SONG_META = {
-  "song-rock": { title: "Cool Rock", genre: "Rock", artist: "Kevin MacLeod", bpm: 129, bars: 48, url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100279" },
-  "song-electro": { title: "Ethernight Club", genre: "Électro", artist: "Kevin MacLeod", bpm: 117, bars: 40, url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100002" },
-  "song-rap": { title: "Basic Implosion", genre: "Hip-hop", artist: "Kevin MacLeod", bpm: 95, bars: 40, url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600032" },
-  "song-funk": { title: "Funky Chunk", genre: "Funk", artist: "Kevin MacLeod", bpm: 115, bars: 44, url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500054" },
+  "song-rock": { title: "Neon Riff", genre: "Rock", artist: "English Quest Studio", bpm: 135, bars: 48 },
+  "song-electro": { title: "Pulse Arcade", genre: "Électro", artist: "English Quest Studio", bpm: 123, bars: 44 },
+  "song-rap": { title: "Street Beat", genre: "Hip-hop", artist: "English Quest Studio", bpm: 94, bars: 36 },
+  "song-funk": { title: "Groove Spark", genre: "Funk", artist: "English Quest Studio", bpm: 120, bars: 44 },
 };
 const SONG_IDS = Object.keys(SONG_META);
 
