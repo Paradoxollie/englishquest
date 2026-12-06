@@ -61,7 +61,7 @@ export function PlayerPortrait({ outfit }: { outfit: Outfit }) {
   );
 }
 
-export function PlayerCard({ outfit, username }: { outfit: Outfit; username: string }) {
+export function PlayerCard({ outfit, username, showControls = false }: { outfit: Outfit; username: string; showControls?: boolean }) {
   return (
     <div className="wardrobe-pass">
       <Scene background={outfit.background} defaultPrint />
@@ -69,6 +69,7 @@ export function PlayerCard({ outfit, username }: { outfit: Outfit; username: str
         face={outfit.avatar ? outfit.avatar.image_url : DEFAULT_CHARACTER_FACE}
         ornament={outfit.ornament}
         eager
+        showControls={showControls}
         fallback={outfit.avatar ? <ItemArt item={outfit.avatar} eager /> : undefined}
       />
       <div className="wardrobe-pass-signature">

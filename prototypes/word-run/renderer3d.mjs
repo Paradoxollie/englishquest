@@ -7,6 +7,13 @@ import { getGroundTile, visibleTrackFloor, jumpCameraOffset } from "./scenery.mj
 let THREE;
 
 function buildHeroMesh3D(charId, cosmeticsSet) {
+  if (typeof window !== "undefined" && window.Heros3D && window.Heros3D.wordRun) {
+    return window.Heros3D.wordRun(THREE, charId, cosmeticsSet, buildPaperHeroMesh3D, getPaperHero);
+  }
+  return buildPaperHeroMesh3D(charId, cosmeticsSet);
+}
+
+function buildPaperHeroMesh3D(charId, cosmeticsSet) {
   const root = new THREE.Group();
   const body = new THREE.Group();
   root.add(body);
@@ -988,7 +995,7 @@ export async function createRenderer3D(glCanvas, fxCanvas, context) {
       }
 
       const pose = paperPose(p);
-      heroObj.setPose(pose, p.strideCycle, hitVisibility(p, state.t));
+      heroObj.setPose(pose, p.strideCycle, hitVisibility(p, state.t), p);
       heroObj.body.rotation.z = pose === "jump" ? Math.max(-0.1, Math.min(0.1, p.vy * 0.00016)) : 0;
 
       if (heroObj.wingsL && heroObj.wingsR) {

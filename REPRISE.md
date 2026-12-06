@@ -1,7 +1,20 @@
 # Reprendre English Quest Omega
 
-**Mise à jour du mercredi 2 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 15 jeux dont Soundcaster, Mind the Track! et Hero Surge. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
+**Mise à jour du dimanche 6 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 15 jeux dont Soundcaster, Mind the Track! et Hero Surge. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
+## Héros 3D HD v3 partout sur le site & animations personnalisées · 6 décembre 2026
+
+Six premiers héros (**Sam, Ollie, Maya, Sora, Atlas, Toby**) sont publiés en **3D HD v3** (maillages TRELLIS 2 licence MIT, coque d’encre 1:1 sans pixel noir en rotation, textures `2048×2048` WebP optimisées dans `public/art/heros-3d/`, chargées à la demande). Chacun dispose de **8 animations dont des styles propres de course, saut, glissade et victoire** :
+- **Sam (`heros`)** : sprint super-héros, saut poing au ciel, glissade baseball.
+- **Maya (`acrobate`)** : course bondissante genoux hauts, saut étoile en V, glissade surf de côté (`0 clipping` cape).
+- **Sora (`aviatrice`)** : sprint fusée bras en ailes arrière, saut plané ailes grand ouvertes, glissade basse deux genoux bras en V.
+- **Atlas (`colosse`)** : charge lourde d’ours polaire, grand bond rugissant, glissade luge brise-glace deux bottes devant.
+- **Ollie (`chiot`)** : grand galop aérien canin, saut en arche joyeuse, glissade « super-chiot » à plat ventre.
+- **Toby (`renard`)** : course rasante de renard éclaireur, saut « mulotage » en plongeon, glissade dérapée de côté en chasse-neige.
+
+**Où ils apparaissent dès maintenant :**
+- **Word Run** (`/play/word-run`) et **Hero Surge 360°** (`/play/hero-surge`) : intégration 3D native via [heros-3d-bridge.mjs](public/art/heros-3d/heros-3d-bridge.mjs) et [lire-glb.mjs](public/art/heros-3d/lire-glb.mjs), avec repli automatique propre sur les dessins du site pour les 16 autres héros en attendant leur tour.
+- **Partout sur le site :** composant partagé [Hero3D](components/heros/hero-3d.tsx) branché sur [Mascot](components/comic/mascot.tsx) (écrans de fin des jeux + quiz des 70 cours) et sur [CharacterFigure](components/rewards/character-art.tsx) / [ItemDetails](app/(protected)/profile/shop/item-details.tsx) (Profil et Récompenses/Collection, avec rotation 360° et boutons d’animation `Repos · Course · Saut · Glissade · Joie`).
 
 ## Affiches de Soundcaster, Mind the Track! et Brewmaster du 2 décembre 2026
 

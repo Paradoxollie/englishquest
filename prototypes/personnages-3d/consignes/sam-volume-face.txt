@@ -1,0 +1,14 @@
+Use your built-in image generation tool to create exactly ONE image from the brief below, using the attached images as the character reference (first image: the hero SAM as drawn in the game, second image: his face). Do not ask questions, do not write code to draw it.
+When the image is generated, copy the resulting PNG (stored under ~/.codex/generated_images/) into the current working directory as sam-volume-face.png, then reply with only the word DONE.
+
+IMAGE BRIEF:
+A 3D character model reference render, the kind a studio uses as input for sculpting a game character. It shows the comic hero SAM from the attached drawings translated into a stylised 3D figurine, like a character from a high-quality animated film or a collectible vinyl figure: smooth clean sculpted volumes, soft even studio lighting, matte materials, gentle ambient shading so that every volume reads clearly. It must be unmistakably the same boy: cheerful friendly face with a few freckles, big bright eyes, open smile, a small button nose that clearly sticks out, a rounded chin and soft cheeks, messy curly ginger hair sculpted as a few big chunky curls (no thin strands), a small blue domino mask around the eyes, a blue long-sleeved bodysuit, red gloves, red boots, a red belt with a square buckle, and a short red cape.
+
+PROPORTIONS (important): a young teenage hero in Franco-Belgian comic proportions, about FIVE heads tall: big head, slim narrow shoulders, slim body, thin arms and legs, NO bodybuilder muscles, small hands with short fingers (the gloves are not oversized), normal-sized boots.
+
+DETAILS FOR THE SCULPTOR: the white open-book emblem on the chest is only PRINTED flat on the fabric, like a T-shirt print, it has no thickness and no relief at all. The belt is a thin band. The cape is one simple thin piece of cloth attached at the shoulders, hanging straight down behind the back to the top of the thighs, clearly separated from the arms and not wrapped around the neck or the shoulders (no big collar, no hood).
+
+POSE: full body, standing straight in a relaxed A-pose. Arms straight and held away from the body at about 45 degrees, clearly separated from the torso, hands open and relaxed with fingers together. Legs straight and clearly separated, feet slightly apart, toes pointing forward. Nothing in his hands.
+VIEW: strict front view, perfectly symmetrical, head facing the viewer.
+
+FRAMING: portrait format 2:3. The whole figure is visible from the top of the hair to the soles of the boots, centred, with a margin all around. Orthographic-looking view with no perspective distortion. Soft even lighting, no cast shadow on the ground, no rim light, no glow. Perfectly plain flat light grey background (#D0D0D0), no scenery, no floor line, no frame. Absolutely NO text, letters, numbers or logos.

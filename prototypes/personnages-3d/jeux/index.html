@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essai local · les héros animés dans les jeux</title>
+  <style>
+    body { margin: 0; font: 17px/1.5 system-ui, sans-serif; color: #17131f; background: #f6efe0; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    p { margin: 0 0 14px; }
+    .jeux { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 24px 0; }
+    .jeu { background: #fffaee; border: 3px solid #17131f; border-radius: 16px; padding: 18px; box-shadow: 5px 5px 0 #17131f; }
+    .jeu h2 { margin: 0 0 6px; font-size: 22px; }
+    .jeu a { display: inline-block; margin: 8px 8px 0 0; padding: 8px 14px; border: 2px solid #17131f; border-radius: 999px;
+      background: #f6c332; color: inherit; font-weight: 700; text-decoration: none; }
+    .jeu a.discret { background: transparent; font-weight: 600; }
+    small { color: #5a5266; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Les héros animés dans les jeux</h1>
+  <p>Essai local : cette page et ces parties ne tournent que sur cet ordinateur. Le site publié n’est pas modifié.</p>
+  <p><strong>Nouveau sélecteur joueur <code>2D HD / 3D</code> :</strong> chaque jeu propose en bas à gauche un
+    interrupteur <strong>Héros : 2D HD · 3D</strong> mémorisé dans le navigateur (plus un tiroir discret
+    <em>Atelier ▾</em> pour comparer avec les anciens essais). En <strong>2D HD</strong>, Word Run et Hero Surge
+    animent les 8 vraies poses clés (Ollie avec sourire, Sam, Maya, Atlas) ; en <strong>3D</strong>, Sam v3 et
+    Ollie v3 tournent en vrai 360° (6 mouvements : repos, course, saut, glissade, esquive, attaque).</p>
+  <div class="jeux">
+    <section class="jeu">
+      <h2 lang="en">Word Run</h2>
+      <p><strong>Nouveau :</strong> mode <strong>2D animé HD</strong> (8 vraies poses clés complètes, 0 flou fantôme) pour <strong>Ollie (avec son sourire !), Sam, Maya et Atlas l’ours</strong> — ou 3D peint v3.</p>
+      <a href="/essais/word-run/index.html?heros=2d-hd">Jouer en 2D animé HD</a>
+      <a class="discret" href="/animation-2d/">Galerie 2D animée HD</a>
+      <a class="discret" href="/essais/word-run/index.html?heros=peint-v3">3D peint v3</a>
+      <a class="discret" href="/essais/word-run/index.html?heros=peint">Sam v2</a>
+      <a class="discret" href="/essais/word-run/index.html?heros=2d">Dessins du site</a>
+    </section>
+    <section class="jeu">
+      <h2 lang="en">Hero Surge</h2>
+      <p>Vrai 360° fluide dans l’arène en <strong>3D peint v3 Ultra-HD</strong> (zéro bavure, rotation continue, dash et attaque).</p>
+      <a href="/essais/word-survivor/index.html?heros=peint-v3&amp;hero=sam">Jouer Sam v3 (360°)</a>
+      <a href="/essais/word-survivor/index.html?heros=peint-v3&amp;hero=ollie">Jouer Ollie v3 (360°)</a>
+      <a class="discret" href="/essais/word-survivor/index.html?heros=peint&amp;hero=sam">Sam v2</a>
+      <a class="discret" href="/essais/word-survivor/index.html?heros=2d&amp;hero=sam">Dessins du site</a>
+    </section>
+  </div>
+  <p><small>Le héros en 3D peint vient de <code>output/personnages-3d/generes</code>
+    (<code>fabriquer_genere.py -- sam</code>), les héros dessinés et animés de <code>output/personnages-3d/marionnettes</code>
+    (<code>fabriquer_marionnette.py -- sam</code>), les 22 modèles 3D de <code>output/personnages-3d</code>
+    (<code>fabriquer.py -- &lt;nom&gt; glb</code>). Après en avoir refait un, recharger la page du jeu.
+    Les parties ne sont pas enregistrées sur le site.</small></p>
+</main>
+</body>
+</html>

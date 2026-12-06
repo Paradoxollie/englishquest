@@ -1,0 +1,14 @@
+Use your built-in image generation tool to create exactly ONE image from the brief below, using the attached images. Do not ask questions, do not write code to draw it.
+When the image is generated, copy the resulting PNG (stored under ~/.codex/generated_images/) into the current working directory as sam-face.png, then reply with only the word DONE.
+
+IMAGE BRIEF:
+The first two attached images are finished drawings of the hero SAM: the first one is the original drawing from the game (his face, his colours, the drawing style to copy), the second one shows his whole costume from the front. The third attached image is a plain grey 3D sculpt of the same character, seen exactly from the FRONT.
+Colour and ink the third image so that it becomes the same character as in the drawings, in exactly the same drawing style.
+
+WHAT TO DRAW: his face exactly where the sculpt's face is, with the same cheerful friendly open smile, the same freckles, the same small blue domino mask around the eyes, big lively eyes looking at the viewer, eyebrows, the nose and the chin drawn with a few ink lines; messy curly ginger hair following the sculpt's curls; blue long-sleeved bodysuit; the cream-white open-book emblem printed on the chest, about as wide as half of the chest; red gloves, a red belt with its square buckle at the waist, red boots; the red cape visible behind the shoulders and on each side of the body.
+
+COLOURING: flat local colours only, exactly the same red, blue, ginger orange, skin tone and cream white as in the reference drawings. NO lighting effects at all: no highlights, no cream or white rim light along the edges of the limbs, no glow, no cast shadows, no gradients. Shading is limited to black ink lines and a few Ben-Day halftone dots. Bold black ink outlines with varied line weight, vintage Franco-Belgian comic-book art, hand-drawn 2D look, no 3D render, no photorealism.
+
+KEEP THE GREY SCULPT'S SHAPE EXACTLY: same silhouette, same pose, same size and same position in the frame, pixel for pixel. Do not move, resize, crop or re-pose the figure. Every part of the sculpt must be coloured, nothing left grey. Portrait format 2:3.
+
+BACKGROUND: perfectly plain flat pure green (#00FF00), no scenery, no ground shadow, no frame, no border. Absolutely NO text, letters, numbers or logos.

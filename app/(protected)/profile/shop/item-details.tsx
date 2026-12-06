@@ -104,7 +104,7 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
           {item.item_type === "ship_skin" ? (
             <div className="wardrobe-flight"><ItemArt item={item} eager /></div>
           ) : (
-            <PlayerCard outfit={preview} username={state.username} />
+            <PlayerCard outfit={preview} username={state.username} showControls />
           )}
         </div>
         <div className="wardrobe-detail-body">

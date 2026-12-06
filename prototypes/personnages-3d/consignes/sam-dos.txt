@@ -1,0 +1,14 @@
+Use your built-in image generation tool to create exactly ONE image from the brief below, using the attached images. Do not ask questions, do not write code to draw it.
+When the image is generated, copy the resulting PNG (stored under ~/.codex/generated_images/) into the current working directory as sam-dos.png, then reply with only the word DONE.
+
+IMAGE BRIEF:
+The first attached image is a finished drawing of the hero SAM seen from the front. The second attached image is a plain grey 3D sculpt of the same character seen exactly from BEHIND (back view).
+Colour and ink the second image so that it becomes the BACK VIEW of that same character, in the same drawing style as the first image.
+
+WHAT TO DRAW: the back of his messy curly ginger hair following the sculpt's curls (no face, no mask visible), the back of the ears and of the neck in skin tone; the back of the red cape hanging from the shoulders, with a few simple straight folds; the back of the blue bodysuit on the arms and legs; the red gloves; the red belt where the sculpt shows it; the red boots seen from behind. The bodysuit is smooth and plain over the seat and the legs: a child-friendly cartoon, NO anatomical lines, no muscle lines and no shading on the seat, just the flat blue. No emblem on the back.
+
+COLOURING: flat local colours only, exactly the same red, blue, ginger orange, skin tone and cream white as in the reference drawing. NO lighting effects at all: no highlights, no cream or white rim light along the edges of the limbs, no glow, no cast shadows, no gradients. Shading is limited to black ink lines and a few Ben-Day halftone dots. Bold black ink outlines with varied line weight, vintage Franco-Belgian comic-book art, hand-drawn 2D look, no 3D render, no photorealism.
+
+KEEP THE GREY SCULPT'S SHAPE EXACTLY: same silhouette, same pose, same size and same position in the frame, pixel for pixel. Do not move, resize, crop or re-pose the figure. Every part of the sculpt must be coloured, nothing left grey. Portrait format 2:3.
+
+BACKGROUND: perfectly plain flat pure green (#00FF00), no scenery, no ground shadow, no frame, no border. Absolutely NO text, letters, numbers or logos.

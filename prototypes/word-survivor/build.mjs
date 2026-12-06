@@ -234,6 +234,7 @@ async function build() {
   <div id="word-survivor-root"></div>
   <script>window.__WORD_SURVIVOR_ART__ = ${JSON.stringify(webMap)};</script>
   <script>window.__WORD_SURVIVOR_AUDIO__ = ${JSON.stringify(webAudioMap)};</script>
+  <script type="module" src="/art/heros-3d/heros-3d-bridge.mjs?v=3"></script>
   <script src="./word-survivor.js?v=${version}"></script>
 </body>
 </html>

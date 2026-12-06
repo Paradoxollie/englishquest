@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { Hero3D, heroIdFromFaceUrl } from "@/components/heros/hero-3d";
 import { characterPortraitSrc, characterSilhouetteUrl } from "@/lib/shop/characters";
 import { COLLECTION_ALBUMS } from "@/lib/shop/collection";
 import { getCharacterOrnamentAnchor } from "@/lib/shop/ornament-anchors";
@@ -14,11 +15,13 @@ type FigureProps = {
   ornament?: Pick<ShopItem, "item_key" | "image_url"> | null;
   inCard?: boolean;
   eager?: boolean;
+  showControls?: boolean;
   fallback?: ReactNode;
 };
 
-export function CharacterFigure({ face, ornament = null, inCard = false, eager = false, fallback }: FigureProps) {
+export function CharacterFigure({ face, ornament = null, inCard = false, eager = false, showControls = false, fallback }: FigureProps) {
   const full = characterSilhouetteUrl(face);
+  const hero3dId = !inCard ? heroIdFromFaceUrl(face) : null;
   const [failed, setFailed] = useState<string | null>(null);
   const silhouette = full && failed !== full ? full : null;
   const src = silhouette ?? (face && characterPortraitSrc(face));
@@ -31,22 +34,27 @@ export function CharacterFigure({ face, ornament = null, inCard = false, eager =
       onError={silhouette ? () => setFailed(silhouette) : undefined} draggable={false} />
   ) : fallback;
 
+  const visual = hero3dId ? (
+    <Hero3D heroId={hero3dId} animation="repos" interactive showControls={showControls} fallback={img} />
+  ) : img;
+
   return (
     <span
       className={`${styles.figure} ${inCard ? styles.cardFigure : styles.sceneFigure} ${silhouette ? styles.silhouette : styles.portrait}`}
-      aria-hidden="true"
-      data-character-art={silhouette ? "silhouette" : "portrait"}
+      aria-hidden={hero3dId ? undefined : "true"}
+      data-character-art={hero3dId ? "3d" : silhouette ? "silhouette" : "portrait"}
       data-has-ornament={activeOrnament ? "true" : undefined}
+      style={hero3dId ? { pointerEvents: "auto" } : undefined}
     >
       {anchor && activeOrnament ? (
         <span className={styles.anchorBox} style={{ "--char-ratio": anchor.ratio } as CSSProperties}>
           <OrnamentArt item={activeOrnament} variant="anchored" anchor={anchor} eager={eager} />
-          {img}
+          {visual}
         </span>
       ) : (
         <>
           {activeOrnament && <OrnamentArt item={activeOrnament} variant="portrait" eager={eager} />}
-          {img}
+          {visual}
         </>
       )}
     </span>

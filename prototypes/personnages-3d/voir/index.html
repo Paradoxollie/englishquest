@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les héros en 3D · atelier des personnages</title>
+<style>
+  :root { --papier: #f6efe0; --encre: #17131f; --bleu: #2463be; --rouge: #e8452b; --bord: rgba(23, 19, 31, .16); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 15px/1.4 system-ui, "Segoe UI", sans-serif; color: var(--encre); overflow: hidden;
+         background: radial-gradient(120% 90% at 50% 38%, #fffaf0 0%, var(--papier) 55%, #e9dfc8 100%); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  header { position: fixed; left: 20px; top: 16px; pointer-events: none; }
+  select { pointer-events: auto; font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -.01em; color: inherit;
+           padding: 4px 10px; border-radius: 12px; border: 1px solid var(--bord); background: rgba(255, 252, 244, .9); cursor: pointer; }
+  select:focus-visible { outline: 2px solid var(--bleu); outline-offset: 1px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  header p { margin: 2px 0 0; opacity: .7; font-size: 13px; }
+  .barre { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; flex-wrap: wrap;
+           justify-content: center; max-width: calc(100% - 24px); }
+  .groupe { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255, 252, 244, .86);
+            border: 1px solid var(--bord); box-shadow: 0 6px 18px rgba(23, 19, 31, .10); }
+  button { font: inherit; font-weight: 600; color: inherit; border: 0; background: transparent; padding: 7px 11px; border-radius: 10px;
+           cursor: pointer; white-space: nowrap; }
+  button:hover { background: rgba(23, 19, 31, .07); }
+  button:focus-visible { outline: 2px solid var(--bleu); outline-offset: 1px; }
+  button[aria-pressed="true"] { background: var(--bleu); color: #fff; }
+  .reference { position: fixed; right: 18px; top: 16px; width: 150px; margin: 0; padding: 8px 8px 6px; border-radius: 14px;
+               background: rgba(255, 252, 244, .86); border: 1px solid var(--bord); font-size: 12px; text-align: center; }
+  .reference img { width: 100%; display: block; border-radius: 8px; margin-bottom: 4px; }
+  #etat { position: fixed; left: 20px; top: 84px; font-size: 12px; opacity: .65; max-width: 230px; }
+  @media (max-width: 760px) { .reference, #etat { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Le héros en 3D : glisser pour le faire tourner, molette pour s'approcher"></canvas>
+<header>
+  <h1><select id="perso" aria-label="Choisir le héros"></select></h1>
+  <p>Glisser pour le tourner · molette pour s'approcher</p>
+</header>
+<figure class="reference">
+  <img id="dessin" alt="">
+  Le dessin du site
+</figure>
+<div id="etat">Chargement…</div>
+<div class="barre">
+  <div class="groupe" id="mouvements">
+    <button data-mouvement="repos">Repos</button>
+    <button data-mouvement="marche">Marche</button>
+    <button data-mouvement="trot">Trot</button>
+    <button data-mouvement="course">Course</button>
+    <button data-mouvement="saut">Saut</button>
+    <button data-mouvement="glissade">Glissade</button>
+    <button data-mouvement="esquive">Esquive</button>
+    <button data-mouvement="attaque">Attaque</button>
+    <button data-mouvement="victoire">Victoire</button>
+  </div>
+  <div class="groupe">
+    <button id="vue-jeu" aria-pressed="false">Vue du jeu</button>
+    <button id="tourner" aria-pressed="false">Tourner</button>
+    <button id="ralenti" aria-pressed="false">Ralenti</button>
+    <button id="contour" aria-pressed="true">Contour</button>
+  </div>
+</div>
+<script type="module">
+import * as T from "/public/essais/word-run/vendor/three.module.js";
+import { lirePersonnage, LUMIERE } from "./lire-glb.mjs";
+
+const HEROS = { alma: "Alma", atlas: "Atlas", "atlas-v3": "Atlas v3", basile: "Basile", brune: "Brune", griff: "Griff", iona: "Iona", juno: "Juno",
+  k7: "K7", leo: "Leo", maya: "Maya", "maya-v3": "Maya v3", milo: "Milo", nora: "Nora", ollie: "Ollie", "ollie-v3": "Ollie v3", "ollie-chef": "Ollie chef", rowan: "Rowan",
+  sam: "Sam", "sam-v3": "Sam v3", silex: "Silex", sora: "Sora", "sora-v3": "Sora v3", toby: "Toby", "toby-v3": "Toby v3", vega: "Vega", yuki: "Yuki", zenith: "Zenith" };
+const demande = new URLSearchParams(location.search);
+// `?marionnette=sam` montre le héros dessiné et animé (marionnette.py) au lieu du modèle 3D.
+const MARIONNETTE = HEROS[demande.get("marionnette")] ? demande.get("marionnette") : null;
+// `?genere=sam` ou `?genere=sam-v3` montre le héros tiré d'une statuette générée et peint avec ses dessins.
+const GENERE = HEROS[demande.get("genere")] ? demande.get("genere") : null;
+const PERSO = MARIONNETTE || GENERE || (HEROS[demande.get("perso")] ? demande.get("perso") : "sam");
+const REF_ID = PERSO.replace(/-v\d+$/, "");
+const MODELE = demande.get("modele") || (MARIONNETTE ? `/output/personnages-3d/marionnettes/${PERSO}/${PERSO}.glb`
+  : GENERE ? `/output/personnages-3d/generes/${PERSO}/${PERSO}.glb` : `/output/personnages-3d/${PERSO}/${PERSO}.glb`);
+const toile = document.getElementById("scene");
+const etat = document.getElementById("etat");
+const choix = document.getElementById("perso");
+for (const [cle, nom] of Object.entries(HEROS)) choix.add(new Option(nom, cle, false, cle === PERSO));
+choix.addEventListener("change", () => {
+  demande.delete("modele"); demande.delete("marionnette"); demande.delete("genere"); demande.delete("perso");
+  if (choix.value.endsWith("-v3")) demande.set("genere", choix.value);
+  else demande.set("perso", choix.value);
+  location.search = demande.toString();
+});
+document.title = `${HEROS[PERSO]} en 3D · atelier des personnages`;
+toile.setAttribute("aria-label", `${HEROS[PERSO]} en 3D : glisser pour le faire tourner, molette pour s'approcher`);
+const dessin = document.getElementById("dessin");
+dessin.src = `/public/art/personnages/${REF_ID}-silhouette.webp`;
+dessin.alt = `Le dessin de ${HEROS[PERSO]} utilisé sur le site`;
+const rendu = new T.WebGLRenderer({ canvas: toile, antialias: true, alpha: true });
+rendu.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+const scene = new T.Scene();
+const camera = new T.PerspectiveCamera(22, 1, 0.1, 80);
+scene.add(camera);
+// La lumière suit la caméra : l'ombre reste du même côté quand on tourne Sam, comme sur un dessin.
+const lumiere = new T.DirectionalLight(0xffffff, Math.PI);
+lumiere.position.fromArray(LUMIERE);
+camera.add(lumiere, lumiere.target);
+
+// Un socle et une ombre de contact, pour lire le volume et la hauteur du saut.
+const plateau = new T.Group();
+scene.add(plateau);
+function disque(rayon, peindre) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  peindre(c.getContext("2d"));
+  const carte = new T.CanvasTexture(c);
+  carte.colorSpace = T.SRGBColorSpace;
+  const m = new T.Mesh(new T.CircleGeometry(rayon, 64), new T.MeshBasicMaterial({ map: carte, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2;
+  return m;
+}
+const socle = disque(1.25, (g) => {
+  g.fillStyle = "rgba(255,250,238,.9)"; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
+  g.strokeStyle = "rgba(23,19,31,.22)"; g.lineWidth = 3; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.stroke();
+  g.strokeStyle = "rgba(23,19,31,.10)"; g.lineWidth = 2;
+  for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; g.beginPath(); g.moveTo(128 + 104 * Math.cos(a), 128 + 104 * Math.sin(a)); g.lineTo(128 + 120 * Math.cos(a), 128 + 120 * Math.sin(a)); g.stroke(); }
+});
+socle.position.y = -0.004;
+const ombre = disque(0.42, (g) => {
+  const d = g.createRadialGradient(128, 128, 10, 128, 128, 126);
+  d.addColorStop(0, "rgba(23,19,31,.34)"); d.addColorStop(1, "rgba(23,19,31,0)");
+  g.fillStyle = d; g.fillRect(0, 0, 256, 256);
+});
+ombre.position.y = -0.002;
+ombre.renderOrder = 1;
+plateau.add(socle, ombre);
+
+// `butee` : un héros dessiné n'a pas de dos, on ne le tourne que d'un tiers de tour de chaque côté.
+const vue = { angle: -0.55, hauteur: 0.10, distance: 7.4, recul: 7.4, tourne: false, jeu: false, repos: -0.55, butee: Infinity, temps: 0 };
+// La cible est sous le milieu du corps : le héros se place au-dessus des boutons.
+const CIBLE = new T.Vector3(0, 0.74, 0);
+function placerCamera() {
+  const d = vue.distance;
+  camera.position.set(0, CIBLE.y + d * Math.sin(vue.hauteur), d * Math.cos(vue.hauteur));
+  camera.lookAt(CIBLE);
+  plateau.rotation.y = vue.angle;
+}
+function ajuster() {
+  const l = toile.clientWidth, h = toile.clientHeight;
+  rendu.setSize(l, h, false);
+  camera.aspect = l / h;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", ajuster);
+ajuster();
+
+let prise = null;
+toile.addEventListener("pointerdown", (e) => { prise = { x: e.clientX, y: e.clientY }; toile.setPointerCapture(e.pointerId); });
+toile.addEventListener("pointermove", (e) => {
+  if (!prise) return;
+  vue.angle = Math.min(vue.butee, Math.max(-vue.butee, vue.angle + (e.clientX - prise.x) * 0.01));
+  vue.hauteur = Math.min(0.9, Math.max(-0.12, vue.hauteur + (e.clientY - prise.y) * 0.006));
+  prise = { x: e.clientX, y: e.clientY };
+});
+toile.addEventListener("pointerup", () => { prise = null; });
+toile.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  vue.distance = Math.min(40, Math.max(2.2, vue.distance * Math.exp(e.deltaY * 0.001)));
+}, { passive: false });
+
+const reponse = await fetch(MODELE);
+if (!reponse.ok) {
+  etat.textContent = `${HEROS[PERSO]} n'a pas encore de fichier 3D : lancer « fabriquer.py -- ${PERSO} glb ».`;
+  throw new Error("Fichier absent : " + MODELE);
+}
+const sam = await lirePersonnage(T, new Uint8Array(await reponse.arrayBuffer()));
+plateau.add(sam.personnage);
+// Le cadrage suit la taille du héros : un chien tient dans l'image comme un grand costaud.
+const boite = new T.Box3().setFromObject(sam.personnage);
+const haut = Math.max(boite.max.y, 0.6), large = Math.max(boite.max.x - boite.min.x, boite.max.z - boite.min.z);
+CIBLE.y = haut * 0.44;
+vue.recul = vue.distance = 7.4 * Math.max(haut / 1.72, large / 1.5, 0.6);
+etat.textContent = `${Math.round(sam.triangles).toLocaleString("fr-FR")} triangles${sam.dessin ? "" : " contour compris"}, ${sam.os} articulations, ${Object.keys(sam.mouvements).length} mouvements. Fichier de ${(await (await fetch(MODELE, { method: "HEAD" })).headers.get("content-length") / 1048576).toFixed(1)} Mo.`;
+if (sam.dessin) {
+  vue.angle = vue.repos = -0.32;
+  vue.hauteur = 0.03;
+  vue.butee = 1.05;
+  document.getElementById("contour").hidden = true;
+  document.title = `${HEROS[PERSO]} dessiné et animé · atelier des personnages`;
+  etat.textContent = "Le dessin du site, découpé en pièces étagées en profondeur. " + etat.textContent;
+}
+
+let courant = null, vitesse = 1;
+const boutons = [...document.querySelectorAll("[data-mouvement]")];
+boutons.forEach((b) => { b.hidden = !sam.mouvements[b.dataset.mouvement]; });
+function jouer(nom) {
+  const suivant = sam.mouvements[nom];
+  if (!suivant) return;
+  const ancien = courant && sam.mouvements[courant];
+  suivant.reset();
+  suivant.setLoop(nom === "saut" || nom === "esquive" || nom === "attaque" ? T.LoopOnce : T.LoopRepeat, Infinity);
+  suivant.clampWhenFinished = true;
+  suivant.play();
+  if (ancien && ancien !== suivant) ancien.crossFadeTo(suivant, 0.12, false);
+  courant = nom;
+  boutons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mouvement === nom)));
+}
+sam.melangeur.addEventListener("finished", () => jouer(courant === "attaque" ? "repos" : "course"));
+boutons.forEach((b) => b.addEventListener("click", () => jouer(b.dataset.mouvement)));
+
+function bascule(id, action) {
+  const b = document.getElementById(id);
+  b.addEventListener("click", () => { const actif = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(actif)); action(actif); });
+}
+bascule("tourner", (actif) => { vue.tourne = actif; });
+bascule("ralenti", (actif) => { vitesse = actif ? 0.25 : 1; });
+bascule("contour", (actif) => { sam.contours.forEach((c) => { c.visible = actif; }); });
+// Vue du jeu : en course vers la droite, visage visible, à la taille du héros dans Word Run (environ 70 points de haut).
+bascule("vue-jeu", (actif) => {
+  vue.jeu = actif;
+  if (actif) { vue.angle = sam.dessin ? -0.2 : 1.0; vue.hauteur = 0.08; vue.distance = 1.72 * toile.clientHeight / (70 * 2 * Math.tan(T.MathUtils.degToRad(11))); if (courant === "repos") jouer("course"); }
+  else { vue.angle = vue.repos; vue.hauteur = sam.dessin ? 0.03 : 0.10; vue.distance = vue.recul; }
+});
+
+const horloge = new T.Clock();
+jouer(new URLSearchParams(location.search).get("mouvement") || "repos");
+window.atelier = { vue, jouer, sam, get courant() { return courant; }, avancer(dt) { sam.melangeur.update(dt); placerCamera(); rendu.render(scene, camera); } };
+rendu.setAnimationLoop(() => {
+  const dt = Math.min(horloge.getDelta(), 0.1);
+  vue.temps += dt;
+  if (vue.tourne && !prise) vue.angle = sam.dessin ? 0.75 * Math.sin(vue.temps * 0.9) : vue.angle + dt * 0.9;
+  sam.melangeur.update(dt * vitesse);
+  placerCamera();
+  rendu.render(scene, camera);
+});
+</script>
+</body>
+</html>

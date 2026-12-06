@@ -627,6 +627,14 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
   // Scale the large collection drawing once. Holographic colour is baked into its
   // own small surface so a dash never applies a canvas filter to the whole frame.
   function drawHeroSprite(entry, targetH, squashX = 1, squashY = 1, hologram = false) {
+    if (!hologram) {
+      const h3 = typeof window !== "undefined" && window.Heros3D && window.Heros3D.vignette;
+      if (h3 && h3.prete) {
+        const s = targetH / h3.hauteur;
+        ctx.drawImage(h3.toile, -h3.axe * s * squashX, -h3.sol * s * squashY, h3.toile.width * s * squashX, h3.toile.height * s * squashY);
+        return true;
+      }
+    }
     if (!entry?.ready) return false;
     const key = hologram ? "hologram" : "sprite";
     const { img } = entry;
@@ -649,7 +657,13 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     return true;
   }
 
+  const herosAnime = () => Boolean(typeof window !== "undefined" && window.Heros3D && window.Heros3D.vignette && window.Heros3D.vignette.prete);
+  const heros360 = () => Boolean(typeof window !== "undefined" && window.Heros3D && window.Heros3D.vignette && window.Heros3D.vignette.prete && window.Heros3D.vignette.orientation360);
+
   function drawHero(state, aimState) {
+    if (typeof window !== "undefined" && window.Heros3D && window.Heros3D.surge) {
+      window.Heros3D.surge(state, aimState);
+    }
     const p = state.player;
     const hero = HEROES_BY_ID[state.heroId] || HEROES_BY_ID[DEFAULT_HERO_ID];
     const moving = Math.hypot(p.vx, p.vy) > 22;
@@ -660,9 +674,9 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
 
     const targetH =
       hero.id === "ollie" ? 54 : hero.id === "atlas" || hero.id === "griff" ? 80 : 74;
-    const bounce = moving && !reduceMotion ? Math.abs(Math.sin(p.walkCycle)) * 5.5 : 0;
-    const squashX = moving && !reduceMotion ? 1 + Math.cos(p.walkCycle * 2) * 0.032 : 1;
-    const squashY = moving && !reduceMotion ? 1 - Math.cos(p.walkCycle * 2) * 0.032 : 1;
+    const bounce = moving && !reduceMotion && !herosAnime() ? Math.abs(Math.sin(p.walkCycle)) * 5.5 : 0;
+    const squashX = moving && !reduceMotion && !herosAnime() ? 1 + Math.cos(p.walkCycle * 2) * 0.032 : 1;
+    const squashY = moving && !reduceMotion && !herosAnime() ? 1 - Math.cos(p.walkCycle * 2) * 0.032 : 1;
     let lean = 0;
     if (!reduceMotion) {
       if (p.dashTimer > 0) lean = lastFacingSign * 0.22;
@@ -674,7 +688,7 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
         ctx.save();
         ctx.globalAlpha = 0.24 * (ghost.life / ghost.maxLife);
         ctx.translate(ghost.x, ghost.y + 18);
-        ctx.scale(ghost.facingX < -0.1 ? -1 : 1, 1);
+        if (!heros360()) ctx.scale(ghost.facingX < -0.1 ? -1 : 1, 1);
         drawHeroSprite(sprite, targetH);
         ctx.restore();
       }
@@ -751,8 +765,10 @@ export function createSurvivorRenderer(canvas, artMap, ornament = null) {
     ctx.save();
     if (hurtPulse) ctx.globalAlpha = 0.52;
     ctx.translate(p.x, p.y + 18 - bounce);
-    ctx.rotate(lean);
-    ctx.scale(lastFacingSign, 1);
+    if (!heros360()) {
+      ctx.rotate(lean);
+      ctx.scale(lastFacingSign, 1);
+    }
     const decoration = ornament && getImg("ornament-" + ornament);
     if (decoration?.ready) {
       const width = targetH * 1.27;
