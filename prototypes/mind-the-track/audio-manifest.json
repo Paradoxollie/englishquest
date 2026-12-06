@@ -2,343 +2,3218 @@
   "language": "en",
   "sampleRate": 24000,
   "groups": [
-    {"id":"policy","theme":"Les petites lignes d’un accord","title":"Qu’est-ce qui conditionne l’engagement annoncé ?","min":7,"max":7,"targets":["un vote","un financement","un contrôle indépendant","une autorisation écrite"]},
-    {"id":"inference","theme":"Au-delà du compte rendu","title":"Quelle conclusion les éléments permettent-ils de tirer ?","min":7,"max":7,"targets":["un effet à court terme","un lien sans causalité","des effets contrastés","des données insuffisantes"]},
-    {"id":"platform-numbers","title":"Quel numéro de quai est annoncé ?","theme":"Les numéros de quai","min":1,"max":3,"targets":["13","30","14","40","15","50","16","60","17","70","18","80","19","90"]},
-    {"id":"clock","title":"À quelle heure part le train ?","min":1,"max":3,"targets":["08:15","08:45","08:30","09:15"],"theme":"Les horaires"},
-    {"id":"walk-work","title":"Quel mot entends-tu ?","min":1,"max":3,"targets":["walk","work"],"theme":"Les sons proches"},
-    {"id":"ship-sheep","title":"Quel mot entends-tu ?","min":1,"max":3,"targets":["ship","sheep"],"theme":"Les sons proches"},
-    {"id":"live-leave","title":"Quel mot entends-tu ?","min":1,"max":3,"targets":["live","leave"],"theme":"Les sons proches"},
-    {"id":"three-tree","title":"Quel mot entends-tu ?","min":1,"max":3,"targets":["three","tree"],"theme":"Les sons proches"},
-    {"id":"can","title":"Entends-tu « can » ou « can’t » ?","min":2,"max":4,"targets":["CAN","CAN'T"],"theme":"Dire ce qui est possible"},
-    {"id":"hes","title":"Quelle forme se cache dans he’s ?","min":3,"max":5,"targets":["HE IS","HE HAS"],"theme":"Les formes contractées"},
-    {"id":"there","title":"Quelle orthographe convient ?","min":3,"max":5,"targets":["THERE","THEIR","THEY'RE"],"theme":"Les mots qui se prononcent pareil"},
-    {"id":"your","title":"Quelle orthographe convient ?","min":3,"max":5,"targets":["YOUR","YOU'RE"],"theme":"Les mots qui se prononcent pareil"},
-    {"id":"its","title":"Quelle orthographe convient ?","min":3,"max":5,"targets":["ITS","IT'S"],"theme":"Les mots qui se prononcent pareil"},
-    {"id":"hear","title":"Quelle orthographe convient ?","min":3,"max":5,"targets":["HEAR","HERE"],"theme":"Les mots qui se prononcent pareil"},
-    {"id":"wear","title":"Quelle orthographe convient ?","min":3,"max":5,"targets":["WEAR","WHERE"],"theme":"Les mots qui se prononcent pareil"},
-    {"id":"service","title":"Quelle information donne l’annonce ?","min":5,"max":7,"targets":["RETARD","ANNULATION","DÉVIATION","TERMINUS"],"theme":"Les annonces en gare"},
-    {"id":"bulletin","title":"Quel est le statut de cette information ?","min":6,"max":7,"targets":["CONFIRMÉ","ENVISAGÉ","EXCLU","À VÉRIFIER"],"theme":"Un bulletin d’information"},
-    {"id":"bag","theme":"Dans le cartable","title":"Quel objet faut-il prendre ?","min":1,"max":2,"targets":["le livre","le stylo","la règle","la gomme"]},
-    {"id":"cafe","theme":"Au café","title":"Quelle boisson commande la personne ?","min":1,"max":2,"targets":["de l’eau","du lait","du jus de pomme","un chocolat chaud"]},
-    {"id":"weather","theme":"La météo du jour","title":"Quel temps fait-il là où parle la personne ?","min":1,"max":2,"targets":["il pleut","il neige","il fait soleil","il y a du vent"]},
-    {"id":"family","theme":"À la sortie de l’école","title":"Qui vient chercher l’enfant ?","min":1,"max":2,"targets":["sa mère","son père","sa sœur","son grand-père"]},
-    {"id":"classroom","theme":"La salle de classe","title":"Que demande la professeure ou le professeur ?","min":1,"max":2,"targets":["s’asseoir","se lever","ouvrir le livre","fermer la porte"]},
-    {"id":"outing","theme":"En ville","title":"Où va la personne ?","min":1,"max":3,"targets":["au parc","à la piscine","à la bibliothèque","à l’école"]},
-    {"id":"pets","theme":"Les animaux de la maison","title":"De quel animal parle la personne ?","min":1,"max":2,"targets":["un chat","un chien","un poisson","un lapin"]},
-    {"id":"quay","theme":"Les numéros de quai","title":"Quel numéro de quai est annoncé ?","min":1,"max":3,"targets":["4","7","12","20"]},
-    {"id":"errands","theme":"Les courses du jour","title":"Dans quel magasin faut-il aller ?","min":2,"max":3,"targets":["à la boulangerie","à la pharmacie","à la librairie","chez le fleuriste"]},
-    {"id":"directions","theme":"Trouver son chemin","title":"Quelle action faut-il faire en premier ?","min":2,"max":4,"targets":["tourner à gauche","tourner à droite","traverser","aller tout droit"]},
-    {"id":"meet","theme":"Le lieu de rendez-vous","title":"Où les amis vont-ils finalement se retrouver ?","min":2,"max":4,"targets":["à la gare","devant le cinéma","à l’arrêt de bus","au café"]},
-    {"id":"days","theme":"Changer de jour","title":"Quel jour est finalement retenu ?","min":2,"max":4,"targets":["lundi","mercredi","vendredi","dimanche"]},
-    {"id":"packing","theme":"Préparer une sortie","title":"Quel objet faut-il ajouter au sac ?","min":2,"max":4,"targets":["un parapluie","une serviette","une gourde","une lampe"]},
-    {"id":"travel","theme":"Le trajet du matin","title":"Comment la personne va-t-elle voyager cette fois ?","min":2,"max":3,"targets":["à pied","à vélo","en bus","en train"]},
-    {"id":"change","theme":"Un changement de programme","title":"Pourquoi le programme a-t-il changé ?","min":3,"max":5,"targets":["la météo","une panne","une absence","un lieu complet"]},
-    {"id":"lost","theme":"Au bureau des objets trouvés","title":"Quel détail permet de reconnaître l’objet ?","min":3,"max":5,"targets":["des initiales","une rayure","un autocollant","un ruban"]},
-    {"id":"voicemail","theme":"Un message vocal","title":"Qu’attend la personne de son interlocuteur ?","min":4,"max":5,"targets":["confirmer sa venue","rapporter un objet","transmettre un message","envoyer une photo"]},
-    {"id":"choice","theme":"Choisir un trajet","title":"Quel critère motive le choix du trajet ?","min":4,"max":6,"targets":["le prix","le confort","l’heure d’arrivée","l’accès sans escalier"]},
-    {"id":"sequence","theme":"Le récit d’une sortie","title":"Quel événement a eu lieu en premier ?","min":4,"max":5,"targets":["acheter le billet","appeler un ami","trouver une place","lire le panneau"]},
-    {"id":"condition","theme":"Le plan de secours","title":"Dans quel cas faut-il changer de plan ?","min":4,"max":6,"targets":["si le dernier bus part","si le lieu ferme","si la pluie commence","si le groupe est complet"]},
-    {"id":"evidence","theme":"Au journal local","title":"Sur quoi repose cette affirmation ?","min":5,"max":7,"targets":["un témoignage direct","une mesure","une estimation","une rumeur"]},
-    {"id":"intention","theme":"Ce que suggère la personne","title":"Quelle est son intention ?","min":5,"max":7,"targets":["proposer un essai","demander une précision","offrir son aide","reporter la décision"]},
-    {"id":"stance","theme":"Autour de la table","title":"Quelle position la personne adopte-t-elle ?","min":6,"max":7,"targets":["un accord conditionnel","un désaccord poli","un soutien sans réserve","un avis en suspens"]},
-    {"id":"scope","theme":"Lire entre les lignes","title":"Où se situe la limite de la conclusion ?","min":6,"max":7,"targets":["le public étudié","la période étudiée","le lieu étudié","la cause du changement"]},
-    {"id":"compromise","theme":"Négocier un compromis","title":"Qu’est-ce que les deux parties ont finalement accepté ?","min":6,"max":7,"targets":["un essai limité","un partage des frais","une ouverture décalée","un accès prioritaire"]},
-    {"id":"revision","theme":"Mise au point à l’antenne","title":"Que corrige la journaliste ou le journaliste ?","min":6,"max":7,"targets":["la cause annoncée","le nombre annoncé","l’auteur de la décision","la portée de la mesure"]},
-    {"id":"implication","theme":"Ce qu’il faut en déduire","title":"Quelle réserve la personne fait-elle comprendre ?","min":6,"max":7,"targets":["un coût oublié","un délai trop court","un échantillon biaisé","une promesse fragile"]}
+    {
+      "id": "policy",
+      "theme": "Les petites lignes d’un accord",
+      "title": "Qu’est-ce qui conditionne l’engagement annoncé ?",
+      "min": 7,
+      "max": 7,
+      "targets": [
+        "un vote",
+        "un financement",
+        "un contrôle indépendant",
+        "une autorisation écrite"
+      ]
+    },
+    {
+      "id": "inference",
+      "theme": "Au-delà du compte rendu",
+      "title": "Quelle conclusion les éléments permettent-ils de tirer ?",
+      "min": 7,
+      "max": 7,
+      "targets": [
+        "un effet à court terme",
+        "un lien sans causalité",
+        "des effets contrastés",
+        "des données insuffisantes"
+      ]
+    },
+    {
+      "id": "platform-numbers",
+      "title": "Quel numéro de quai est annoncé ?",
+      "theme": "Les numéros de quai",
+      "min": 1,
+      "max": 3,
+      "targets": [
+        "13",
+        "30",
+        "14",
+        "40",
+        "15",
+        "50",
+        "16",
+        "60",
+        "17",
+        "70",
+        "18",
+        "80",
+        "19",
+        "90"
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "À quelle heure part le train ?",
+      "min": 1,
+      "max": 3,
+      "targets": [
+        "08:15",
+        "08:45",
+        "08:30",
+        "09:15"
+      ],
+      "theme": "Les horaires"
+    },
+    {
+      "id": "walk-work",
+      "title": "Quel mot entends-tu ?",
+      "min": 1,
+      "max": 3,
+      "targets": [
+        "walk",
+        "work"
+      ],
+      "theme": "Les sons proches"
+    },
+    {
+      "id": "ship-sheep",
+      "title": "Quel mot entends-tu ?",
+      "min": 1,
+      "max": 3,
+      "targets": [
+        "ship",
+        "sheep"
+      ],
+      "theme": "Les sons proches"
+    },
+    {
+      "id": "live-leave",
+      "title": "Quel mot entends-tu ?",
+      "min": 1,
+      "max": 3,
+      "targets": [
+        "live",
+        "leave"
+      ],
+      "theme": "Les sons proches"
+    },
+    {
+      "id": "three-tree",
+      "title": "Quel mot entends-tu ?",
+      "min": 1,
+      "max": 3,
+      "targets": [
+        "three",
+        "tree"
+      ],
+      "theme": "Les sons proches"
+    },
+    {
+      "id": "can",
+      "title": "Entends-tu « can » ou « can’t » ?",
+      "min": 2,
+      "max": 4,
+      "targets": [
+        "CAN",
+        "CAN'T"
+      ],
+      "theme": "Dire ce qui est possible"
+    },
+    {
+      "id": "hes",
+      "title": "Quelle forme se cache dans he’s ?",
+      "min": 3,
+      "max": 5,
+      "targets": [
+        "HE IS",
+        "HE HAS"
+      ],
+      "theme": "Les formes contractées"
+    },
+    {
+      "id": "there",
+      "title": "Quelle orthographe convient ?",
+      "min": 3,
+      "max": 5,
+      "targets": [
+        "THERE",
+        "THEIR",
+        "THEY'RE"
+      ],
+      "theme": "Les mots qui se prononcent pareil"
+    },
+    {
+      "id": "your",
+      "title": "Quelle orthographe convient ?",
+      "min": 3,
+      "max": 5,
+      "targets": [
+        "YOUR",
+        "YOU'RE"
+      ],
+      "theme": "Les mots qui se prononcent pareil"
+    },
+    {
+      "id": "its",
+      "title": "Quelle orthographe convient ?",
+      "min": 3,
+      "max": 5,
+      "targets": [
+        "ITS",
+        "IT'S"
+      ],
+      "theme": "Les mots qui se prononcent pareil"
+    },
+    {
+      "id": "hear",
+      "title": "Quelle orthographe convient ?",
+      "min": 3,
+      "max": 5,
+      "targets": [
+        "HEAR",
+        "HERE"
+      ],
+      "theme": "Les mots qui se prononcent pareil"
+    },
+    {
+      "id": "wear",
+      "title": "Quelle orthographe convient ?",
+      "min": 3,
+      "max": 5,
+      "targets": [
+        "WEAR",
+        "WHERE"
+      ],
+      "theme": "Les mots qui se prononcent pareil"
+    },
+    {
+      "id": "service",
+      "title": "Quelle information donne l’annonce ?",
+      "min": 5,
+      "max": 7,
+      "targets": [
+        "RETARD",
+        "ANNULATION",
+        "DÉVIATION",
+        "TERMINUS"
+      ],
+      "theme": "Les annonces en gare"
+    },
+    {
+      "id": "bulletin",
+      "title": "Quel est le statut de cette information ?",
+      "min": 6,
+      "max": 7,
+      "targets": [
+        "CONFIRMÉ",
+        "ENVISAGÉ",
+        "EXCLU",
+        "À VÉRIFIER"
+      ],
+      "theme": "Un bulletin d’information"
+    },
+    {
+      "id": "bag",
+      "theme": "Dans le cartable",
+      "title": "Quel objet faut-il prendre ?",
+      "min": 1,
+      "max": 2,
+      "targets": [
+        "le livre",
+        "le stylo",
+        "la règle",
+        "la gomme"
+      ]
+    },
+    {
+      "id": "cafe",
+      "theme": "Au café",
+      "title": "Quelle boisson commande la personne ?",
+      "min": 1,
+      "max": 2,
+      "targets": [
+        "de l’eau",
+        "du lait",
+        "du jus de pomme",
+        "un chocolat chaud"
+      ]
+    },
+    {
+      "id": "weather",
+      "theme": "La météo du jour",
+      "title": "Quel temps fait-il là où parle la personne ?",
+      "min": 1,
+      "max": 2,
+      "targets": [
+        "il pleut",
+        "il neige",
+        "il fait soleil",
+        "il y a du vent"
+      ]
+    },
+    {
+      "id": "family",
+      "theme": "À la sortie de l’école",
+      "title": "Qui vient chercher l’enfant ?",
+      "min": 1,
+      "max": 2,
+      "targets": [
+        "sa mère",
+        "son père",
+        "sa sœur",
+        "son grand-père"
+      ]
+    },
+    {
+      "id": "classroom",
+      "theme": "La salle de classe",
+      "title": "Que demande la professeure ou le professeur ?",
+      "min": 1,
+      "max": 2,
+      "targets": [
+        "s’asseoir",
+        "se lever",
+        "ouvrir le livre",
+        "fermer la porte"
+      ]
+    },
+    {
+      "id": "outing",
+      "theme": "En ville",
+      "title": "Où va la personne ?",
+      "min": 1,
+      "max": 3,
+      "targets": [
+        "au parc",
+        "à la piscine",
+        "à la bibliothèque",
+        "à l’école"
+      ]
+    },
+    {
+      "id": "pets",
+      "theme": "Les animaux de la maison",
+      "title": "De quel animal parle la personne ?",
+      "min": 1,
+      "max": 2,
+      "targets": [
+        "un chat",
+        "un chien",
+        "un poisson",
+        "un lapin"
+      ]
+    },
+    {
+      "id": "quay",
+      "theme": "Les numéros de quai",
+      "title": "Quel numéro de quai est annoncé ?",
+      "min": 1,
+      "max": 3,
+      "targets": [
+        "4",
+        "7",
+        "12",
+        "20"
+      ]
+    },
+    {
+      "id": "errands",
+      "theme": "Les courses du jour",
+      "title": "Dans quel magasin faut-il aller ?",
+      "min": 2,
+      "max": 3,
+      "targets": [
+        "à la boulangerie",
+        "à la pharmacie",
+        "à la librairie",
+        "chez le fleuriste"
+      ]
+    },
+    {
+      "id": "directions",
+      "theme": "Trouver son chemin",
+      "title": "Quelle action faut-il faire en premier ?",
+      "min": 2,
+      "max": 4,
+      "targets": [
+        "tourner à gauche",
+        "tourner à droite",
+        "traverser",
+        "aller tout droit"
+      ]
+    },
+    {
+      "id": "meet",
+      "theme": "Le lieu de rendez-vous",
+      "title": "Où les amis vont-ils finalement se retrouver ?",
+      "min": 2,
+      "max": 4,
+      "targets": [
+        "à la gare",
+        "devant le cinéma",
+        "à l’arrêt de bus",
+        "au café"
+      ]
+    },
+    {
+      "id": "days",
+      "theme": "Changer de jour",
+      "title": "Quel jour est finalement retenu ?",
+      "min": 2,
+      "max": 4,
+      "targets": [
+        "lundi",
+        "mercredi",
+        "vendredi",
+        "dimanche"
+      ]
+    },
+    {
+      "id": "packing",
+      "theme": "Préparer une sortie",
+      "title": "Quel objet faut-il ajouter au sac ?",
+      "min": 2,
+      "max": 4,
+      "targets": [
+        "un parapluie",
+        "une serviette",
+        "une gourde",
+        "une lampe"
+      ]
+    },
+    {
+      "id": "travel",
+      "theme": "Le trajet du matin",
+      "title": "Comment la personne va-t-elle voyager cette fois ?",
+      "min": 2,
+      "max": 3,
+      "targets": [
+        "à pied",
+        "à vélo",
+        "en bus",
+        "en train"
+      ]
+    },
+    {
+      "id": "change",
+      "theme": "Un changement de programme",
+      "title": "Pourquoi le programme a-t-il changé ?",
+      "min": 3,
+      "max": 5,
+      "targets": [
+        "la météo",
+        "une panne",
+        "une absence",
+        "un lieu complet"
+      ]
+    },
+    {
+      "id": "lost",
+      "theme": "Au bureau des objets trouvés",
+      "title": "Quel détail permet de reconnaître l’objet ?",
+      "min": 3,
+      "max": 5,
+      "targets": [
+        "des initiales",
+        "une rayure",
+        "un autocollant",
+        "un ruban"
+      ]
+    },
+    {
+      "id": "voicemail",
+      "theme": "Un message vocal",
+      "title": "Qu’attend la personne de son interlocuteur ?",
+      "min": 4,
+      "max": 5,
+      "targets": [
+        "confirmer sa venue",
+        "rapporter un objet",
+        "transmettre un message",
+        "envoyer une photo"
+      ]
+    },
+    {
+      "id": "choice",
+      "theme": "Choisir un trajet",
+      "title": "Quel critère motive le choix du trajet ?",
+      "min": 4,
+      "max": 6,
+      "targets": [
+        "le prix",
+        "le confort",
+        "l’heure d’arrivée",
+        "l’accès sans escalier"
+      ]
+    },
+    {
+      "id": "sequence",
+      "theme": "Le récit d’une sortie",
+      "title": "Quel événement a eu lieu en premier ?",
+      "min": 4,
+      "max": 5,
+      "targets": [
+        "acheter le billet",
+        "appeler un ami",
+        "trouver une place",
+        "lire le panneau"
+      ]
+    },
+    {
+      "id": "condition",
+      "theme": "Le plan de secours",
+      "title": "Dans quel cas faut-il changer de plan ?",
+      "min": 4,
+      "max": 6,
+      "targets": [
+        "si le dernier bus part",
+        "si le lieu ferme",
+        "si la pluie commence",
+        "si le groupe est complet"
+      ]
+    },
+    {
+      "id": "evidence",
+      "theme": "Au journal local",
+      "title": "Sur quoi repose cette affirmation ?",
+      "min": 5,
+      "max": 7,
+      "targets": [
+        "un témoignage direct",
+        "une mesure",
+        "une estimation",
+        "une rumeur"
+      ]
+    },
+    {
+      "id": "intention",
+      "theme": "Ce que suggère la personne",
+      "title": "Quelle est son intention ?",
+      "min": 5,
+      "max": 7,
+      "targets": [
+        "proposer un essai",
+        "demander une précision",
+        "offrir son aide",
+        "reporter la décision"
+      ]
+    },
+    {
+      "id": "stance",
+      "theme": "Autour de la table",
+      "title": "Quelle position la personne adopte-t-elle ?",
+      "min": 6,
+      "max": 7,
+      "targets": [
+        "un accord conditionnel",
+        "un désaccord poli",
+        "un soutien sans réserve",
+        "un avis en suspens"
+      ]
+    },
+    {
+      "id": "scope",
+      "theme": "Lire entre les lignes",
+      "title": "Où se situe la limite de la conclusion ?",
+      "min": 6,
+      "max": 7,
+      "targets": [
+        "le public étudié",
+        "la période étudiée",
+        "le lieu étudié",
+        "la cause du changement"
+      ]
+    },
+    {
+      "id": "compromise",
+      "theme": "Négocier un compromis",
+      "title": "Qu’est-ce que les deux parties ont finalement accepté ?",
+      "min": 6,
+      "max": 7,
+      "targets": [
+        "un essai limité",
+        "un partage des frais",
+        "une ouverture décalée",
+        "un accès prioritaire"
+      ]
+    },
+    {
+      "id": "revision",
+      "theme": "Mise au point à l’antenne",
+      "title": "Que corrige la journaliste ou le journaliste ?",
+      "min": 6,
+      "max": 7,
+      "targets": [
+        "la cause annoncée",
+        "le nombre annoncé",
+        "l’auteur de la décision",
+        "la portée de la mesure"
+      ]
+    },
+    {
+      "id": "implication",
+      "theme": "Ce qu’il faut en déduire",
+      "title": "Quelle réserve la personne fait-elle comprendre ?",
+      "min": 6,
+      "max": 7,
+      "targets": [
+        "un coût oublié",
+        "un délai trop court",
+        "un échantillon biaisé",
+        "une promesse fragile"
+      ]
+    }
   ],
   "clips": [
-    {"id":"policy-1a","group":"policy","target":"un vote","text":"The board has endorsed the idea in principle, subject to a ballot of the full membership.","transcript":"The board has endorsed the idea in principle, subject to a ballot of the full membership.","why":"La mise en œuvre exige encore l’approbation par vote.","voice":"af_heart"},
-    {"id":"policy-1b","group":"policy","target":"un vote","text":"The agreement takes effect only once a majority of members have voted in favour.","transcript":"The agreement takes effect only once a majority of members have voted in favour.","why":"La mise en œuvre exige encore l’approbation par vote.","voice":"bm_george"},
-    {"id":"policy-2a","group":"policy","target":"un financement","text":"The organisers have pencilled in a date, on the understanding that the grant comes through.","transcript":"The organisers have pencilled in a date, on the understanding that the grant comes through.","why":"Le feu vert dépend du versement ou de l’obtention des fonds.","voice":"am_michael"},
-    {"id":"policy-2b","group":"policy","target":"un financement","text":"They can guarantee the service only if the sponsor releases the second instalment.","transcript":"They can guarantee the service only if the sponsor releases the second instalment.","why":"Le feu vert dépend du versement ou de l’obtention des fonds.","voice":"af_heart"},
-    {"id":"policy-3a","group":"policy","target":"un contrôle indépendant","text":"The supplier has been provisionally accepted, pending an inspection by a team with no ties to the company.","transcript":"The supplier has been provisionally accepted, pending an inspection by a team with no ties to the company.","why":"Une vérification extérieure doit avoir lieu avant l’engagement définitif.","voice":"af_heart"},
-    {"id":"policy-3b","group":"policy","target":"un contrôle indépendant","text":"The offer stands, provided an outside auditor can verify the figures.","transcript":"The offer stands, provided an outside auditor can verify the figures.","why":"Une vérification extérieure doit avoir lieu avant l’engagement définitif.","voice":"bm_george"},
-    {"id":"policy-4a","group":"policy","target":"une autorisation écrite","text":"Verbal assurances won't do. The venue needs written permission before it can release the tickets.","transcript":"Verbal assurances won't do. The venue needs written permission before it can release the tickets.","why":"Une autorisation explicite par écrit est requise.","voice":"am_michael"},
-    {"id":"policy-4b","group":"policy","target":"une autorisation écrite","text":"They may reproduce the archive, on condition that the owner gives consent in writing.","transcript":"They may reproduce the archive, on condition that the owner gives consent in writing.","why":"Une autorisation explicite par écrit est requise.","voice":"af_heart"},
-    {"id":"inference-1a","group":"inference","target":"un effet à court terme","text":"Complaints dipped during the pilot. With follow-up still pending, we can only describe the initial effect.","transcript":"Complaints dipped during the pilot. With follow-up still pending, we can only describe the initial effect.","why":"La période d’observation permet seulement de constater un effet initial.","voice":"bm_george"},
-    {"id":"inference-1b","group":"inference","target":"un effet à court terme","text":"The first week was quieter. Whether that improvement lasted beyond the launch is an open question.","transcript":"The first week was quieter. Whether that improvement lasted beyond the launch is an open question.","why":"La période d’observation permet seulement de constater un effet initial.","voice":"bf_emma"},
-    {"id":"inference-2a","group":"inference","target":"un lien sans causalité","text":"Both districts gained passengers as fares fell, though the study couldn't isolate the influence of price.","transcript":"Both districts gained passengers as fares fell, though the study couldn't isolate the influence of price.","why":"Deux phénomènes varient ensemble, sans preuve que l’un provoque l’autre.","voice":"af_heart"},
-    {"id":"inference-2b","group":"inference","target":"un lien sans causalité","text":"Satisfaction rose alongside attendance. The figures don't establish which, if either, drove the other.","transcript":"Satisfaction rose alongside attendance. The figures don't establish which, if either, drove the other.","why":"Deux phénomènes varient ensemble, sans preuve que l’un provoque l’autre.","voice":"bm_george"},
-    {"id":"inference-3a","group":"inference","target":"des effets contrastés","text":"The overall figure barely shifted, masking gains for commuters and losses for occasional travellers.","transcript":"The overall figure barely shifted, masking gains for commuters and losses for occasional travellers.","why":"Des sous-groupes ont connu des effets différents qu’une moyenne masquerait.","voice":"bm_george"},
-    {"id":"inference-3b","group":"inference","target":"des effets contrastés","text":"Morning passengers benefited while evening users faced longer waits, leaving the average much as before.","transcript":"Morning passengers benefited while evening users faced longer waits, leaving the average much as before.","why":"Des sous-groupes ont connu des effets différents qu’une moyenne masquerait.","voice":"bf_emma"},
-    {"id":"inference-4a","group":"inference","target":"des données insuffisantes","text":"With half the returns missing, we can't yet tell whether participation rose or fell.","transcript":"With half the returns missing, we can't yet tell whether participation rose or fell.","why":"Les données disponibles ne permettent même pas de déterminer le sens de l’évolution.","voice":"af_heart"},
-    {"id":"inference-4b","group":"inference","target":"des données insuffisantes","text":"Too few comparable records survived to tell us which way the trend was heading.","transcript":"Too few comparable records survived to tell us which way the trend was heading.","why":"Les données disponibles ne permettent même pas de déterminer le sens de l’évolution.","voice":"bm_george"},
-    {"id":"number-13-01","group":"platform-numbers","target":"13","text":"thirteen","transcript":"thirteen","why":"La terminaison -teen se termine par le son /n/.","ipa":"θɝˈtiːn","voice":"af_heart"},
-    {"id":"number-13-02","group":"platform-numbers","target":"30","text":"thirty","transcript":"thirty","why":"La dizaine finit en -ty, sans /n/ final.","ipa":"ˈθɝti","master":"public/audio/mots/thirty.mp3"},
-    {"id":"number-14-01","group":"platform-numbers","target":"14","text":"fourteen","transcript":"fourteen","why":"La terminaison -teen se termine par le son /n/.","ipa":"fɔrˈtiːn","voice":"af_heart"},
-    {"id":"number-14-02","group":"platform-numbers","target":"40","text":"forty","transcript":"forty","why":"La dizaine finit en -ty, sans /n/ final.","ipa":"ˈfɔrti","voice":"af_heart"},
-    {"id":"number-15-01","group":"platform-numbers","target":"15","text":"fifteen","transcript":"fifteen","why":"La terminaison -teen se termine par le son /n/.","ipa":"fɪfˈtiːn","voice":"af_heart"},
-    {"id":"number-15-02","group":"platform-numbers","target":"50","text":"fifty","transcript":"fifty","why":"La dizaine finit en -ty, sans /n/ final.","ipa":"ˈfɪfti","voice":"af_heart"},
-    {"id":"number-16-01","group":"platform-numbers","target":"16","text":"sixteen","transcript":"sixteen","why":"La terminaison -teen se termine par le son /n/.","ipa":"sɪksˈtiːn","voice":"af_heart"},
-    {"id":"number-16-02","group":"platform-numbers","target":"60","text":"sixty","transcript":"sixty","why":"La dizaine finit en -ty, sans /n/ final.","ipa":"ˈsɪksti","voice":"af_heart"},
-    {"id":"number-17-01","group":"platform-numbers","target":"17","text":"seventeen","transcript":"seventeen","why":"La terminaison -teen se termine par le son /n/.","ipa":"sɛvənˈtiːn","voice":"af_heart"},
-    {"id":"number-17-02","group":"platform-numbers","target":"70","text":"seventy","transcript":"seventy","why":"La dizaine finit en -ty, sans /n/ final.","ipa":"ˈsɛvənti","voice":"af_heart"},
-    {"id":"number-18-01","group":"platform-numbers","target":"18","text":"eighteen","transcript":"eighteen","why":"La terminaison -teen se termine par le son /n/.","ipa":"eɪˈtiːn","voice":"af_heart"},
-    {"id":"number-18-02","group":"platform-numbers","target":"80","text":"eighty","transcript":"eighty","why":"La dizaine finit en -ty, sans /n/ final.","ipa":"ˈeɪti","voice":"af_heart"},
-    {"id":"number-19-01","group":"platform-numbers","target":"19","text":"nineteen","transcript":"nineteen","why":"La terminaison -teen se termine par le son /n/.","ipa":"naɪnˈtiːn","voice":"af_heart"},
-    {"id":"number-19-02","group":"platform-numbers","target":"90","text":"ninety","transcript":"ninety","why":"La dizaine finit en -ty, sans /n/ final.","ipa":"ˈnaɪnti","voice":"af_heart"},
-    {"id":"clock-01","group":"clock","target":"08:15","text":"Quarter past eight.","transcript":"Quarter past eight.","why":"A quarter past eight correspond à huit heures et quart.","voice":"bf_emma"},
-    {"id":"clock-02","group":"clock","target":"08:45","text":"Quarter to nine.","transcript":"Quarter to nine.","why":"Il manque un quart d’heure pour arriver à neuf heures.","voice":"bm_george"},
-    {"id":"clock-03","group":"clock","target":"08:30","text":"Half past eight.","transcript":"Half past eight.","why":"Half past indique trente minutes après l’heure.","voice":"bf_emma"},
-    {"id":"clock-04","group":"clock","target":"09:15","text":"Quarter past nine.","transcript":"Quarter past nine.","why":"Le quart d’heure se compte après neuf heures.","voice":"bm_george"},
-    {"id":"walk-work-01","group":"walk-work","target":"walk","text":"walk","transcript":"/wɔk/","why":"Walk contient la voyelle de talk.","ipa":"wɔk","master":"public/essais/beat-and-speak/audio/walk.mp3"},
-    {"id":"walk-work-02","group":"walk-work","target":"work","text":"work","transcript":"/wɝk/","why":"Work contient la voyelle de bird en anglais américain.","ipa":"wɝk","master":"public/essais/beat-and-speak/audio/work.mp3"},
-    {"id":"ship-sheep-01","group":"ship-sheep","target":"ship","text":"ship","transcript":"/ʃɪp/","why":"Ship contient la voyelle de sit.","ipa":"ʃɪp","master":"public/essais/beat-and-speak/audio/ship.mp3"},
-    {"id":"ship-sheep-02","group":"ship-sheep","target":"sheep","text":"sheep","transcript":"/ʃiːp/","why":"Sheep contient la voyelle de seat.","ipa":"ʃiːp","master":"public/essais/beat-and-speak/audio/sheep.mp3"},
-    {"id":"live-leave-01","group":"live-leave","target":"live","text":"live","transcript":"/lɪv/","why":"Le verbe live contient la voyelle de sit.","ipa":"lɪv","master":"public/essais/beat-and-speak/audio/live.mp3"},
-    {"id":"live-leave-02","group":"live-leave","target":"leave","text":"leave","transcript":"/liːv/","why":"Leave contient la voyelle de seat.","ipa":"liːv","master":"public/essais/beat-and-speak/audio/leave.mp3"},
-    {"id":"three-tree-01","group":"three-tree","target":"three","text":"three","transcript":"/θriː/","why":"Three commence par /θ/, langue contre les dents.","ipa":"θriː","master":"public/essais/beat-and-speak/audio/three.mp3"},
-    {"id":"three-tree-02","group":"three-tree","target":"tree","text":"tree","transcript":"/triː/","why":"Tree commence par /t/.","ipa":"triː","master":"public/essais/beat-and-speak/audio/tree.mp3"},
-    {"id":"can-01","group":"can","target":"CAN","text":"Yes, I can.","transcript":"Yes, I /kæn/.","why":"La réponse affirmative contient la forme forte de can.","voice":"af_heart"},
-    {"id":"can-02","group":"can","target":"CAN","text":"We can get there. It is possible.","transcript":"We … get there. It is possible.","why":"It is possible confirme que le trajet est possible.","voice":"am_michael"},
-    {"id":"can-03","group":"can","target":"CAN'T","text":"No, I can't.","transcript":"No, I /kænt/.","why":"La réponse négative contient la contraction de cannot.","voice":"af_heart"},
-    {"id":"can-04","group":"can","target":"CAN'T","text":"We can't get there. The line is closed.","transcript":"We … get there. The line is closed.","why":"La fermeture de la ligne rend le trajet impossible.","voice":"am_michael"},
-    {"id":"hes-01","group":"hes","target":"HE IS","text":"He's waiting on the platform.","transcript":"He's waiting on the platform.","why":"Devant waiting, ’s signifie is dans le présent continu.","voice":"af_heart"},
-    {"id":"hes-02","group":"hes","target":"HE IS","text":"He's ready to board.","transcript":"He's ready to board.","why":"Devant l’adjectif ready, ’s signifie is.","voice":"am_michael"},
-    {"id":"hes-03","group":"hes","target":"HE HAS","text":"He's already found the tickets.","transcript":"He's already found the tickets.","why":"Already found forme le present perfect avec has.","voice":"af_heart"},
-    {"id":"hes-04","group":"hes","target":"HE HAS","text":"He's been here all day.","transcript":"He's been here all day.","why":"Been est le participe passé employé après has.","voice":"am_michael"},
-    {"id":"there-01","group":"there","target":"THERE","text":"Put your bag over there.","transcript":"Put your bag over ___.","why":"Over there désigne un endroit.","voice":"af_heart"},
-    {"id":"there-02","group":"there","target":"THERE","text":"There are two seats left.","transcript":"___ are two seats left.","why":"There are annonce l’existence de deux places.","voice":"am_michael"},
-    {"id":"there-03","group":"there","target":"THEIR","text":"Their tickets are on the table.","transcript":"___ tickets are on the table.","why":"Le déterminant possessif their précède tickets.","voice":"af_heart"},
-    {"id":"there-04","group":"there","target":"THEIR","text":"We have their bags.","transcript":"We have ___ bags.","why":"Their précise à qui appartiennent les sacs.","voice":"am_michael"},
-    {"id":"there-05","group":"there","target":"THEY'RE","text":"They're waiting for the express.","transcript":"___ waiting for the express.","why":"They’re waiting se développe en they are waiting.","voice":"af_heart"},
-    {"id":"there-06","group":"there","target":"THEY'RE","text":"They're both on the train.","transcript":"___ both on the train.","why":"They are donne une phrase complète.","voice":"am_michael"},
-    {"id":"your-01","group":"your","target":"YOUR","text":"Show your ticket at the gate.","transcript":"Show ___ ticket at the gate.","why":"Your est un déterminant possessif devant ticket.","voice":"af_heart"},
-    {"id":"your-02","group":"your","target":"YOU'RE","text":"You're in the right carriage.","transcript":"___ in the right carriage.","why":"You’re correspond à you are.","voice":"am_michael"},
-    {"id":"its-01","group":"its","target":"ITS","text":"The train has lost its number plate.","transcript":"The train has lost ___ number plate.","why":"Le possessif its indique à quoi appartient la plaque.","voice":"af_heart"},
-    {"id":"its-02","group":"its","target":"IT'S","text":"It's time to change trains.","transcript":"___ time to change trains.","why":"It’s time se développe en it is time.","voice":"am_michael"},
-    {"id":"hear-01","group":"hear","target":"HEAR","text":"Can you hear the bell?","transcript":"Can you ___ the bell?","why":"Hear est le verbe qui signifie « entendre ».","voice":"af_heart"},
-    {"id":"hear-02","group":"hear","target":"HERE","text":"Please wait here by the door.","transcript":"Please wait ___ by the door.","why":"Here désigne le lieu où attendre.","voice":"am_michael"},
-    {"id":"wear-01","group":"wear","target":"WEAR","text":"Wear a warm coat today.","transcript":"___ a warm coat today.","why":"Wear à l’impératif invite à porter un vêtement.","voice":"af_heart"},
-    {"id":"wear-02","group":"wear","target":"WHERE","text":"Where does this line end?","transcript":"___ does this line end?","why":"Where introduit une question sur un lieu.","voice":"am_michael"},
-    {"id":"service-01","group":"service","target":"RETARD","text":"The service is running twelve minutes behind schedule.","transcript":"The service is running twelve minutes behind schedule.","why":"Behind schedule indique un retard.","voice":"bf_emma"},
-    {"id":"service-02","group":"service","target":"ANNULATION","text":"Today's last service will not run.","transcript":"Today's last service will not run.","why":"Will not run signifie que le train est supprimé.","voice":"bm_george"},
-    {"id":"service-03","group":"service","target":"DÉVIATION","text":"The express will travel via York instead of Leeds.","transcript":"The express will travel via York instead of Leeds.","why":"Via York instead of Leeds annonce une modification de trajet.","voice":"bf_emma"},
-    {"id":"service-04","group":"service","target":"TERMINUS","text":"This train ends its journey at the next stop.","transcript":"This train ends its journey at the next stop.","why":"Ends its journey désigne le dernier arrêt.","voice":"bm_george"},
-    {"id":"bulletin-01","group":"bulletin","target":"CONFIRMÉ","text":"The revised timetable has been approved. It takes effect on Monday.","transcript":"The revised timetable has been approved. It takes effect on Monday.","why":"Has been approved indique que la décision est prise.","voice":"bf_emma"},
-    {"id":"bulletin-02","group":"bulletin","target":"ENVISAGÉ","text":"A later departure is under consideration. A decision is due this evening.","transcript":"A later departure is under consideration. A decision is due this evening.","why":"Under consideration indique qu’une décision reste à prendre.","voice":"bm_george"},
-    {"id":"bulletin-03","group":"bulletin","target":"EXCLU","text":"The operator has ruled out closing the platform.","transcript":"The operator has ruled out closing the platform.","why":"Rule out signifie qu’on écarte explicitement cette possibilité.","voice":"bf_emma"},
-    {"id":"bulletin-04","group":"bulletin","target":"À VÉRIFIER","text":"The report of a signalling fault has yet to be verified.","transcript":"The report of a signalling fault has yet to be verified.","why":"Has yet to be verified indique qu’une information reçue reste à confirmer.","voice":"bm_george"},
-    {"id":"bulletin-05","group":"bulletin","target":"CONFIRMÉ","text":"Both operators have signed the agreement. The extra service will run.","transcript":"Both operators have signed the agreement. The extra service will run.","why":"L’accord signé et will run confirment la mise en service.","voice":"bf_emma"},
-    {"id":"bulletin-06","group":"bulletin","target":"ENVISAGÉ","text":"One proposal would move the stop to York. The board will vote tomorrow.","transcript":"One proposal would move the stop to York. The board will vote tomorrow.","why":"Proposal et le vote à venir indiquent une option à l’étude.","voice":"bm_george"},
-    {"id":"bulletin-07","group":"bulletin","target":"EXCLU","text":"A night service was suggested, but the board has rejected it.","transcript":"A night service was suggested, but the board has rejected it.","why":"Has rejected it indique que la proposition a été écartée.","voice":"bf_emma"},
-    {"id":"bulletin-08","group":"bulletin","target":"À VÉRIFIER","text":"A passenger reports a loose cable. Staff are checking the report.","transcript":"A passenger reports a loose cable. Staff are checking the report.","why":"Le signalement fait encore l’objet d’une vérification.","voice":"bm_george"},
-    {"id":"bag-1a","group":"bag","target":"le livre","text":"Please bring your book.","transcript":"Please bring your book.","why":"Le mot « book » désigne le livre demandé.","voice":"bm_george"},
-    {"id":"bag-1b","group":"bag","target":"le livre","text":"I need my English book.","transcript":"I need my English book.","why":"Le mot « book » désigne le livre demandé.","voice":"am_michael"},
-    {"id":"bag-2a","group":"bag","target":"le stylo","text":"Can I have my pen, please?","transcript":"Can I have my pen, please?","why":"« Pen » est l’objet qui sert à écrire à l’encre.","voice":"am_michael"},
-    {"id":"bag-2b","group":"bag","target":"le stylo","text":"Bring a pen to class.","transcript":"Bring a pen to class.","why":"« Pen » est l’objet qui sert à écrire à l’encre.","voice":"bm_george"},
-    {"id":"bag-3a","group":"bag","target":"la règle","text":"I need a ruler, please.","transcript":"I need a ruler, please.","why":"La personne demande une règle, « ruler ».","voice":"bm_george"},
-    {"id":"bag-3b","group":"bag","target":"la règle","text":"Put your ruler in your bag.","transcript":"Put your ruler in your bag.","why":"La personne demande une règle, « ruler ».","voice":"am_michael"},
-    {"id":"bag-4a","group":"bag","target":"la gomme","text":"Please bring me an eraser.","transcript":"Please bring me an eraser.","why":"« Eraser » désigne une gomme.","voice":"am_michael"},
-    {"id":"bag-4b","group":"bag","target":"la gomme","text":"Put the eraser on my desk.","transcript":"Put the eraser on my desk.","why":"« Eraser » désigne une gomme.","voice":"bm_george"},
-    {"id":"cafe-1a","group":"cafe","target":"de l’eau","text":"Water, please.","transcript":"Water, please.","why":"La commande contient le mot « water ».","voice":"af_heart"},
-    {"id":"cafe-1b","group":"cafe","target":"de l’eau","text":"Can I have some water?","transcript":"Can I have some water?","why":"La commande contient le mot « water ».","voice":"bf_emma"},
-    {"id":"cafe-2a","group":"cafe","target":"du lait","text":"A glass of milk, please.","transcript":"A glass of milk, please.","why":"« Milk » est la boisson demandée.","voice":"af_heart"},
-    {"id":"cafe-2b","group":"cafe","target":"du lait","text":"I'd like some cold milk.","transcript":"I'd like some cold milk.","why":"« Milk » est la boisson demandée.","voice":"bf_emma"},
-    {"id":"cafe-3a","group":"cafe","target":"du jus de pomme","text":"Apple juice for me, please.","transcript":"Apple juice for me, please.","why":"La personne demande du jus de pomme, « apple juice ».","voice":"bf_emma"},
-    {"id":"cafe-3b","group":"cafe","target":"du jus de pomme","text":"Can I have some apple juice?","transcript":"Can I have some apple juice?","why":"La personne demande du jus de pomme, « apple juice ».","voice":"af_heart"},
-    {"id":"cafe-4a","group":"cafe","target":"un chocolat chaud","text":"I'd like a hot chocolate.","transcript":"I'd like a hot chocolate.","why":"« Hot chocolate » désigne le chocolat chaud.","voice":"af_heart"},
-    {"id":"cafe-4b","group":"cafe","target":"un chocolat chaud","text":"One hot chocolate, please.","transcript":"One hot chocolate, please.","why":"« Hot chocolate » désigne le chocolat chaud.","voice":"bf_emma"},
-    {"id":"weather-1a","group":"weather","target":"il pleut","text":"It's raining here.","transcript":"It's raining here.","why":"« Rain » ou « raining » signale la pluie.","voice":"am_michael"},
-    {"id":"weather-1b","group":"weather","target":"il pleut","text":"Look at all that rain!","transcript":"Look at all that rain!","why":"« Rain » ou « raining » signale la pluie.","voice":"bm_george"},
-    {"id":"weather-2a","group":"weather","target":"il neige","text":"It's snowing outside.","transcript":"It's snowing outside.","why":"La neige se dit « snow ».","voice":"bm_george"},
-    {"id":"weather-2b","group":"weather","target":"il neige","text":"Look! Snow in the garden!","transcript":"Look! Snow in the garden!","why":"La neige se dit « snow ».","voice":"am_michael"},
-    {"id":"weather-3a","group":"weather","target":"il fait soleil","text":"It's sunny today.","transcript":"It's sunny today.","why":"Les mots « sunny » et « sun » renvoient au soleil.","voice":"am_michael"},
-    {"id":"weather-3b","group":"weather","target":"il fait soleil","text":"Look! The sun is out.","transcript":"Look! The sun is out.","why":"Les mots « sunny » et « sun » renvoient au soleil.","voice":"bm_george"},
-    {"id":"weather-4a","group":"weather","target":"il y a du vent","text":"It's very windy outside.","transcript":"It's very windy outside.","why":"« Wind » et « windy » signalent le vent.","voice":"bm_george"},
-    {"id":"weather-4b","group":"weather","target":"il y a du vent","text":"Listen to the wind!","transcript":"Listen to the wind!","why":"« Wind » et « windy » signalent le vent.","voice":"am_michael"},
-    {"id":"family-1a","group":"family","target":"sa mère","text":"My mum is coming for me.","transcript":"My mum is coming for me.","why":"L’enfant parle de sa mère, « mum » ou « mother ».","voice":"af_heart"},
-    {"id":"family-1b","group":"family","target":"sa mère","text":"My mother is here to get me.","transcript":"My mother is here to get me.","why":"L’enfant parle de sa mère, « mum » ou « mother ».","voice":"bf_emma"},
-    {"id":"family-2a","group":"family","target":"son père","text":"My dad is here for me.","transcript":"My dad is here for me.","why":"« Dad » ou « father » désigne son père.","voice":"bf_emma"},
-    {"id":"family-2b","group":"family","target":"son père","text":"My father is coming to get me.","transcript":"My father is coming to get me.","why":"« Dad » ou « father » désigne son père.","voice":"af_heart"},
-    {"id":"family-3a","group":"family","target":"sa sœur","text":"My sister is coming for me.","transcript":"My sister is coming for me.","why":"« My sister » désigne sa sœur.","voice":"af_heart"},
-    {"id":"family-3b","group":"family","target":"sa sœur","text":"My big sister is here to get me.","transcript":"My big sister is here to get me.","why":"« My sister » désigne sa sœur.","voice":"bf_emma"},
-    {"id":"family-4a","group":"family","target":"son grand-père","text":"My grandpa is here for me.","transcript":"My grandpa is here for me.","why":"« Grandpa » et « grandfather » désignent son grand-père.","voice":"bf_emma"},
-    {"id":"family-4b","group":"family","target":"son grand-père","text":"My grandfather is coming to get me.","transcript":"My grandfather is coming to get me.","why":"« Grandpa » et « grandfather » désignent son grand-père.","voice":"af_heart"},
-    {"id":"classroom-1a","group":"classroom","target":"s’asseoir","text":"Sit down, please.","transcript":"Sit down, please.","why":"« Sit down » et « take a seat » invitent à s’asseoir.","voice":"bm_george"},
-    {"id":"classroom-1b","group":"classroom","target":"s’asseoir","text":"Please take a seat.","transcript":"Please take a seat.","why":"« Sit down » et « take a seat » invitent à s’asseoir.","voice":"am_michael"},
-    {"id":"classroom-2a","group":"classroom","target":"se lever","text":"Stand up, everyone.","transcript":"Stand up, everyone.","why":"« Stand up » demande de se mettre debout.","voice":"am_michael"},
-    {"id":"classroom-2b","group":"classroom","target":"se lever","text":"Please stand up now.","transcript":"Please stand up now.","why":"« Stand up » demande de se mettre debout.","voice":"bm_george"},
-    {"id":"classroom-3a","group":"classroom","target":"ouvrir le livre","text":"Open your books, please.","transcript":"Open your books, please.","why":"Le verbe « open » porte sur le livre.","voice":"bm_george"},
-    {"id":"classroom-3b","group":"classroom","target":"ouvrir le livre","text":"Please open your English book.","transcript":"Please open your English book.","why":"Le verbe « open » porte sur le livre.","voice":"am_michael"},
-    {"id":"classroom-4a","group":"classroom","target":"fermer la porte","text":"Close the door, please.","transcript":"Close the door, please.","why":"« Close » et « shut » invitent à fermer la porte.","voice":"am_michael"},
-    {"id":"classroom-4b","group":"classroom","target":"fermer la porte","text":"Please shut the door.","transcript":"Please shut the door.","why":"« Close » et « shut » invitent à fermer la porte.","voice":"bm_george"},
-    {"id":"outing-1a","group":"outing","target":"au parc","text":"I'm going to the park.","transcript":"I'm going to the park.","why":"« To the park » indique la destination.","voice":"bf_emma"},
-    {"id":"outing-1b","group":"outing","target":"au parc","text":"Let's go to the park.","transcript":"Let's go to the park.","why":"« To the park » indique la destination.","voice":"af_heart"},
-    {"id":"outing-2a","group":"outing","target":"à la piscine","text":"I'm going to the swimming pool.","transcript":"I'm going to the swimming pool.","why":"« Pool » désigne ici la piscine.","voice":"af_heart"},
-    {"id":"outing-2b","group":"outing","target":"à la piscine","text":"Let's go to the pool.","transcript":"Let's go to the pool.","why":"« Pool » désigne ici la piscine.","voice":"bf_emma"},
-    {"id":"outing-3a","group":"outing","target":"à la bibliothèque","text":"Let's go to the library.","transcript":"Let's go to the library.","why":"« Library » désigne la bibliothèque.","voice":"bf_emma"},
-    {"id":"outing-3b","group":"outing","target":"à la bibliothèque","text":"I'm going to the library now.","transcript":"I'm going to the library now.","why":"« Library » désigne la bibliothèque.","voice":"af_heart"},
-    {"id":"outing-4a","group":"outing","target":"à l’école","text":"I'm going to school.","transcript":"I'm going to school.","why":"« To school » indique que la personne va à l’école.","voice":"af_heart"},
-    {"id":"outing-4b","group":"outing","target":"à l’école","text":"Let's walk to school.","transcript":"Let's walk to school.","why":"« To school » indique que la personne va à l’école.","voice":"bf_emma"},
-    {"id":"pets-1a","group":"pets","target":"un chat","text":"My cat is on the bed.","transcript":"My cat is on the bed.","why":"« Cat » et « kitten » désignent le chat ou le chaton.","voice":"am_michael"},
-    {"id":"pets-1b","group":"pets","target":"un chat","text":"I've got a little kitten.","transcript":"I've got a little kitten.","why":"« Cat » et « kitten » désignent le chat ou le chaton.","voice":"bm_george"},
-    {"id":"pets-2a","group":"pets","target":"un chien","text":"I walk my dog every day.","transcript":"I walk my dog every day.","why":"« Dog » et « puppy » désignent le chien ou le chiot.","voice":"bm_george"},
-    {"id":"pets-2b","group":"pets","target":"un chien","text":"My puppy is very small.","transcript":"My puppy is very small.","why":"« Dog » et « puppy » désignent le chien ou le chiot.","voice":"am_michael"},
-    {"id":"pets-3a","group":"pets","target":"un poisson","text":"I've got a goldfish.","transcript":"I've got a goldfish.","why":"L’animal nommé est « fish » ou « goldfish ».","voice":"am_michael"},
-    {"id":"pets-3b","group":"pets","target":"un poisson","text":"My fish is orange.","transcript":"My fish is orange.","why":"L’animal nommé est « fish » ou « goldfish ».","voice":"bm_george"},
-    {"id":"pets-4a","group":"pets","target":"un lapin","text":"My rabbit has long ears.","transcript":"My rabbit has long ears.","why":"« Rabbit » désigne un lapin.","voice":"bm_george"},
-    {"id":"pets-4b","group":"pets","target":"un lapin","text":"I have a white rabbit.","transcript":"I have a white rabbit.","why":"« Rabbit » désigne un lapin.","voice":"am_michael"},
-    {"id":"quay-1a","group":"quay","target":"4","text":"Your train is on platform four.","transcript":"Your train is on platform four.","why":"« Four » désigne le quai 4.","voice":"af_heart"},
-    {"id":"quay-1b","group":"quay","target":"4","text":"Please go to platform four.","transcript":"Please go to platform four.","why":"« Four » désigne le quai 4.","voice":"bf_emma"},
-    {"id":"quay-2a","group":"quay","target":"7","text":"Platform seven for the next train.","transcript":"Platform seven for the next train.","why":"« Seven » désigne le quai 7.","voice":"bf_emma"},
-    {"id":"quay-2b","group":"quay","target":"7","text":"The train leaves from platform seven.","transcript":"The train leaves from platform seven.","why":"« Seven » désigne le quai 7.","voice":"af_heart"},
-    {"id":"quay-3a","group":"quay","target":"12","text":"Go to platform twelve, please.","transcript":"Go to platform twelve, please.","why":"« Twelve » désigne le quai 12.","voice":"af_heart"},
-    {"id":"quay-3b","group":"quay","target":"12","text":"Platform twelve for your train.","transcript":"Platform twelve for your train.","why":"« Twelve » désigne le quai 12.","voice":"bf_emma"},
-    {"id":"quay-4a","group":"quay","target":"20","text":"Your train leaves from platform twenty.","transcript":"Your train leaves from platform twenty.","why":"« Twenty » désigne le quai 20.","voice":"bf_emma"},
-    {"id":"quay-4b","group":"quay","target":"20","text":"Please wait on platform twenty.","transcript":"Please wait on platform twenty.","why":"« Twenty » désigne le quai 20.","voice":"af_heart"},
-    {"id":"errands-1a","group":"errands","target":"à la boulangerie","text":"We need fresh bread for lunch. Can you get some?","transcript":"We need fresh bread for lunch. Can you get some?","why":"Il faut du pain frais ou des petits pains.","voice":"bm_george"},
-    {"id":"errands-1b","group":"errands","target":"à la boulangerie","text":"Please pick up six bread rolls on your way home.","transcript":"Please pick up six bread rolls on your way home.","why":"Il faut du pain frais ou des petits pains.","voice":"am_michael"},
-    {"id":"errands-2a","group":"errands","target":"à la pharmacie","text":"Please collect my medicine from the pharmacy.","transcript":"Please collect my medicine from the pharmacy.","why":"Le médicament ou le sirop se trouve à la pharmacie.","voice":"am_michael"},
-    {"id":"errands-2b","group":"errands","target":"à la pharmacie","text":"The doctor said to get some cough syrup.","transcript":"The doctor said to get some cough syrup.","why":"Le médicament ou le sirop se trouve à la pharmacie.","voice":"bm_george"},
-    {"id":"errands-3a","group":"errands","target":"à la librairie","text":"I want to buy a book for my brother.","transcript":"I want to buy a book for my brother.","why":"Il s’agit d’acheter un livre, sans l’emprunter.","voice":"bm_george"},
-    {"id":"errands-3b","group":"errands","target":"à la librairie","text":"Let's go to the bookshop for that new story.","transcript":"Let's go to the bookshop for that new story.","why":"Il s’agit d’acheter un livre, sans l’emprunter.","voice":"am_michael"},
-    {"id":"errands-4a","group":"errands","target":"chez le fleuriste","text":"Could you buy some flowers for Mum?","transcript":"Could you buy some flowers for Mum?","why":"La demande porte sur un bouquet de fleurs.","voice":"am_michael"},
-    {"id":"errands-4b","group":"errands","target":"chez le fleuriste","text":"Please bring me a bunch of yellow roses.","transcript":"Please bring me a bunch of yellow roses.","why":"La demande porte sur un bouquet de fleurs.","voice":"bm_george"},
-    {"id":"directions-1a","group":"directions","target":"tourner à gauche","text":"Turn left here, then look for the bank.","transcript":"Turn left here, then look for the bank.","why":"Le premier mouvement demandé est un virage à gauche.","voice":"bf_emma"},
-    {"id":"directions-1b","group":"directions","target":"tourner à gauche","text":"First take the road on your left.","transcript":"First take the road on your left.","why":"Le premier mouvement demandé est un virage à gauche.","voice":"af_heart"},
-    {"id":"directions-2a","group":"directions","target":"tourner à droite","text":"Take the first street on your right.","transcript":"Take the first street on your right.","why":"Le message donne d’abord un virage à droite.","voice":"af_heart"},
-    {"id":"directions-2b","group":"directions","target":"tourner à droite","text":"Turn right now. The park is on the left after that.","transcript":"Turn right now. The park is on the left after that.","why":"Le message donne d’abord un virage à droite.","voice":"bf_emma"},
-    {"id":"directions-3a","group":"directions","target":"traverser","text":"Cross the road, then turn left.","transcript":"Cross the road, then turn left.","why":"La première étape consiste à traverser la route.","voice":"bf_emma"},
-    {"id":"directions-3b","group":"directions","target":"traverser","text":"First cross the street in front of you.","transcript":"First cross the street in front of you.","why":"La première étape consiste à traverser la route.","voice":"af_heart"},
-    {"id":"directions-4a","group":"directions","target":"aller tout droit","text":"Go straight ahead until you reach the bridge.","transcript":"Go straight ahead until you reach the bridge.","why":"La personne demande de continuer en face avant tout virage.","voice":"af_heart"},
-    {"id":"directions-4b","group":"directions","target":"aller tout droit","text":"Walk straight on. Turn right only after the café.","transcript":"Walk straight on. Turn right only after the café.","why":"La personne demande de continuer en face avant tout virage.","voice":"bf_emma"},
-    {"id":"meet-1a","group":"meet","target":"à la gare","text":"The park is too far. Let's meet at the station.","transcript":"The park is too far. Let's meet at the station.","why":"Le lieu retenu est la gare, « station ».","voice":"am_michael"},
-    {"id":"meet-1b","group":"meet","target":"à la gare","text":"Meet me at the station, near the ticket office.","transcript":"Meet me at the station, near the ticket office.","why":"Le lieu retenu est la gare, « station ».","voice":"bm_george"},
-    {"id":"meet-2a","group":"meet","target":"devant le cinéma","text":"The café is full. Meet me outside the cinema.","transcript":"The café is full. Meet me outside the cinema.","why":"Le rendez-vous est devant le cinéma.","voice":"bm_george"},
-    {"id":"meet-2b","group":"meet","target":"devant le cinéma","text":"I'll wait for you in front of the cinema.","transcript":"I'll wait for you in front of the cinema.","why":"Le rendez-vous est devant le cinéma.","voice":"am_michael"},
-    {"id":"meet-3a","group":"meet","target":"à l’arrêt de bus","text":"Meet me at the bus stop by the park.","transcript":"Meet me at the bus stop by the park.","why":"Le rendez-vous se fait à l’arrêt de bus.","voice":"am_michael"},
-    {"id":"meet-3b","group":"meet","target":"à l’arrêt de bus","text":"Let's meet at the bus stop, then walk to school.","transcript":"Let's meet at the bus stop, then walk to school.","why":"Le rendez-vous se fait à l’arrêt de bus.","voice":"bm_george"},
-    {"id":"meet-4a","group":"meet","target":"au café","text":"It's raining. Let's meet inside the café.","transcript":"It's raining. Let's meet inside the café.","why":"Les amis se retrouvent au café.","voice":"bm_george"},
-    {"id":"meet-4b","group":"meet","target":"au café","text":"I'll wait at the café across from the station.","transcript":"I'll wait at the café across from the station.","why":"Les amis se retrouvent au café.","voice":"am_michael"},
-    {"id":"days-1a","group":"days","target":"lundi","text":"Sunday is no good. Let's go on Monday.","transcript":"Sunday is no good. Let's go on Monday.","why":"Le dernier jour retenu est « Monday ».","voice":"af_heart"},
-    {"id":"days-1b","group":"days","target":"lundi","text":"We'll meet on Monday, after school.","transcript":"We'll meet on Monday, after school.","why":"Le dernier jour retenu est « Monday ».","voice":"bf_emma"},
-    {"id":"days-2a","group":"days","target":"mercredi","text":"Tuesday is full. Wednesday is fine.","transcript":"Tuesday is full. Wednesday is fine.","why":"La date retenue est « Wednesday ».","voice":"bf_emma"},
-    {"id":"days-2b","group":"days","target":"mercredi","text":"Let's make it Wednesday instead of Thursday.","transcript":"Let's make it Wednesday instead of Thursday.","why":"La date retenue est « Wednesday ».","voice":"af_heart"},
-    {"id":"days-3a","group":"days","target":"vendredi","text":"Can we change Saturday to Friday? Friday is better.","transcript":"Can we change Saturday to Friday? Friday is better.","why":"« Friday » est le jour qui convient finalement.","voice":"af_heart"},
-    {"id":"days-3b","group":"days","target":"vendredi","text":"We've moved the match to Friday.","transcript":"We've moved the match to Friday.","why":"« Friday » est le jour qui convient finalement.","voice":"bf_emma"},
-    {"id":"days-4a","group":"days","target":"dimanche","text":"I work on Saturday. Let's go on Sunday.","transcript":"I work on Saturday. Let's go on Sunday.","why":"La proposition finale est « Sunday ».","voice":"bf_emma"},
-    {"id":"days-4b","group":"days","target":"dimanche","text":"Sunday is the only day we can all come.","transcript":"Sunday is the only day we can all come.","why":"La proposition finale est « Sunday ».","voice":"af_heart"},
-    {"id":"packing-1a","group":"packing","target":"un parapluie","text":"Take an umbrella. It might rain this afternoon.","transcript":"Take an umbrella. It might rain this afternoon.","why":"La pluie annoncée explique le besoin d’un parapluie.","voice":"bm_george"},
-    {"id":"packing-1b","group":"packing","target":"un parapluie","text":"Don't forget your umbrella when you go out.","transcript":"Don't forget your umbrella when you go out.","why":"La pluie annoncée explique le besoin d’un parapluie.","voice":"am_michael"},
-    {"id":"packing-2a","group":"packing","target":"une serviette","text":"We're going swimming. Put a towel in your bag.","transcript":"We're going swimming. Put a towel in your bag.","why":"La personne demande une serviette pour se sécher.","voice":"am_michael"},
-    {"id":"packing-2b","group":"packing","target":"une serviette","text":"Take a towel so you can get dry.","transcript":"Take a towel so you can get dry.","why":"La personne demande une serviette pour se sécher.","voice":"bm_george"},
-    {"id":"packing-3a","group":"packing","target":"une gourde","text":"Bring a water bottle. The walk is quite long.","transcript":"Bring a water bottle. The walk is quite long.","why":"Le message demande une bouteille pour emporter de l’eau.","voice":"bm_george"},
-    {"id":"packing-3b","group":"packing","target":"une gourde","text":"Fill your water bottle and put it in your bag.","transcript":"Fill your water bottle and put it in your bag.","why":"Le message demande une bouteille pour emporter de l’eau.","voice":"am_michael"},
-    {"id":"packing-4a","group":"packing","target":"une lampe","text":"Take a torch. The path is dark.","transcript":"Take a torch. The path is dark.","why":"« Torch » et « flashlight » désignent une lampe de poche.","voice":"am_michael"},
-    {"id":"packing-4b","group":"packing","target":"une lampe","text":"Put a flashlight in your bag for tonight.","transcript":"Put a flashlight in your bag for tonight.","why":"« Torch » et « flashlight » désignent une lampe de poche.","voice":"bm_george"},
-    {"id":"travel-1a","group":"travel","target":"à pied","text":"My bike is broken. I'll walk to school.","transcript":"My bike is broken. I'll walk to school.","why":"Le trajet retenu se fait à pied, « walk ».","voice":"bf_emma"},
-    {"id":"travel-1b","group":"travel","target":"à pied","text":"It's a short trip, so I'm walking today.","transcript":"It's a short trip, so I'm walking today.","why":"Le trajet retenu se fait à pied, « walk ».","voice":"af_heart"},
-    {"id":"travel-2a","group":"travel","target":"à vélo","text":"The bus is late. I'll ride my bike instead.","transcript":"The bus is late. I'll ride my bike instead.","why":"La personne a choisi le vélo.","voice":"af_heart"},
-    {"id":"travel-2b","group":"travel","target":"à vélo","text":"It's sunny, so I'm cycling to the station.","transcript":"It's sunny, so I'm cycling to the station.","why":"La personne a choisi le vélo.","voice":"bf_emma"},
-    {"id":"travel-3a","group":"travel","target":"en bus","text":"I usually walk, but today I'm taking the bus.","transcript":"I usually walk, but today I'm taking the bus.","why":"Le trajet retenu se fait en bus.","voice":"bf_emma"},
-    {"id":"travel-3b","group":"travel","target":"en bus","text":"My bike is at home. I'll catch the bus.","transcript":"My bike is at home. I'll catch the bus.","why":"Le trajet retenu se fait en bus.","voice":"af_heart"},
-    {"id":"travel-4a","group":"travel","target":"en train","text":"The bus takes too long. I'll take the train.","transcript":"The bus takes too long. I'll take the train.","why":"La personne prend le train pour ce trajet.","voice":"af_heart"},
-    {"id":"travel-4b","group":"travel","target":"en train","text":"I'm catching the train this morning.","transcript":"I'm catching the train this morning.","why":"La personne prend le train pour ce trajet.","voice":"bf_emma"},
-    {"id":"change-1a","group":"change","target":"la météo","text":"We've moved the picnic indoors because of the storm.","transcript":"We've moved the picnic indoors because of the storm.","why":"C’est le mauvais temps qui empêche l’activité prévue.","voice":"am_michael"},
-    {"id":"change-1b","group":"change","target":"la météo","text":"The outdoor match is off. The wind is too strong.","transcript":"The outdoor match is off. The wind is too strong.","why":"C’est le mauvais temps qui empêche l’activité prévue.","voice":"bm_george"},
-    {"id":"change-2a","group":"change","target":"une panne","text":"Our coach broke down, so we'll leave later.","transcript":"Our coach broke down, so we'll leave later.","why":"Un équipement ou un véhicule a cessé de fonctionner.","voice":"bm_george"},
-    {"id":"change-2b","group":"change","target":"une panne","text":"The projector stopped working. The film will have to wait.","transcript":"The projector stopped working. The film will have to wait.","why":"Un équipement ou un véhicule a cessé de fonctionner.","voice":"am_michael"},
-    {"id":"change-3a","group":"change","target":"une absence","text":"The guide is ill, so the tour is tomorrow.","transcript":"The guide is ill, so the tour is tomorrow.","why":"La personne nécessaire à l’activité ne peut pas venir.","voice":"am_michael"},
-    {"id":"change-3b","group":"change","target":"une absence","text":"Our coach can't come today. Training is cancelled.","transcript":"Our coach can't come today. Training is cancelled.","why":"La personne nécessaire à l’activité ne peut pas venir.","voice":"bm_george"},
-    {"id":"change-4a","group":"change","target":"un lieu complet","text":"The hall is fully booked, so we're meeting elsewhere.","transcript":"The hall is fully booked, so we're meeting elsewhere.","why":"Il n’y a plus de place dans le lieu prévu.","voice":"bm_george"},
-    {"id":"change-4b","group":"change","target":"un lieu complet","text":"Every seat was taken. We had to choose another show.","transcript":"Every seat was taken. We had to choose another show.","why":"Il n’y a plus de place dans le lieu prévu.","voice":"am_michael"},
-    {"id":"lost-1a","group":"lost","target":"des initiales","text":"Mine looks just like that, but it has my initials inside.","transcript":"Mine looks just like that, but it has my initials inside.","why":"Les lettres du nom permettent d’identifier l’objet.","voice":"af_heart"},
-    {"id":"lost-1b","group":"lost","target":"des initiales","text":"You'll find the first letters of my name on the label.","transcript":"You'll find the first letters of my name on the label.","why":"Les lettres du nom permettent d’identifier l’objet.","voice":"bf_emma"},
-    {"id":"lost-2a","group":"lost","target":"une rayure","text":"Mine has a long scratch across the front.","transcript":"Mine has a long scratch across the front.","why":"La marque distinctive est une rayure.","voice":"bf_emma"},
-    {"id":"lost-2b","group":"lost","target":"une rayure","text":"Look for a scratch near the handle. That's how I know it's mine.","transcript":"Look for a scratch near the handle. That's how I know it's mine.","why":"La marque distinctive est une rayure.","voice":"af_heart"},
-    {"id":"lost-3a","group":"lost","target":"un autocollant","text":"There's a little star sticker on the back of mine.","transcript":"There's a little star sticker on the back of mine.","why":"Un autocollant permet de distinguer l’objet.","voice":"af_heart"},
-    {"id":"lost-3b","group":"lost","target":"un autocollant","text":"Look for the football sticker beside the handle.","transcript":"Look for the football sticker beside the handle.","why":"Un autocollant permet de distinguer l’objet.","voice":"bf_emma"},
-    {"id":"lost-4a","group":"lost","target":"un ruban","text":"I tied a green ribbon around the handle.","transcript":"I tied a green ribbon around the handle.","why":"Un ruban est attaché à l’objet recherché.","voice":"bf_emma"},
-    {"id":"lost-4b","group":"lost","target":"un ruban","text":"Mine has a small ribbon on the side. The others don't.","transcript":"Mine has a small ribbon on the side. The others don't.","why":"Un ruban est attaché à l’objet recherché.","voice":"af_heart"},
-    {"id":"voicemail-1a","group":"voicemail","target":"confirmer sa venue","text":"I'm booking the table tonight. Could you let me know if you're coming?","transcript":"I'm booking the table tonight. Could you let me know if you're coming?","why":"Elle demande de dire si l’on sera présent.","voice":"bm_george"},
-    {"id":"voicemail-1b","group":"voicemail","target":"confirmer sa venue","text":"Before I buy the tickets, please tell me whether you can join us.","transcript":"Before I buy the tickets, please tell me whether you can join us.","why":"Elle demande de dire si l’on sera présent.","voice":"am_michael"},
-    {"id":"voicemail-2a","group":"voicemail","target":"rapporter un objet","text":"Could you bring my camera back before the trip tomorrow?","transcript":"Could you bring my camera back before the trip tomorrow?","why":"Elle demande que l’objet emprunté lui soit rendu.","voice":"am_michael"},
-    {"id":"voicemail-2b","group":"voicemail","target":"rapporter un objet","text":"I need the book I lent you. Could you drop it off?","transcript":"I need the book I lent you. Could you drop it off?","why":"Elle demande que l’objet emprunté lui soit rendu.","voice":"bm_george"},
-    {"id":"voicemail-3a","group":"voicemail","target":"transmettre un message","text":"I can't reach Mia. Could you tell her the rehearsal has moved?","transcript":"I can't reach Mia. Could you tell her the rehearsal has moved?","why":"Elle demande de faire passer une information à quelqu’un d’autre.","voice":"bm_george"},
-    {"id":"voicemail-3b","group":"voicemail","target":"transmettre un message","text":"Please pass the new meeting time on to the rest of the team.","transcript":"Please pass the new meeting time on to the rest of the team.","why":"Elle demande de faire passer une information à quelqu’un d’autre.","voice":"am_michael"},
-    {"id":"voicemail-4a","group":"voicemail","target":"envoyer une photo","text":"I missed the board in class. Could you send me a picture of it?","transcript":"I missed the board in class. Could you send me a picture of it?","why":"La personne demande une image de ce qu’elle décrit.","voice":"am_michael"},
-    {"id":"voicemail-4b","group":"voicemail","target":"envoyer une photo","text":"Take a photo of the timetable and send it to me, please.","transcript":"Take a photo of the timetable and send it to me, please.","why":"La personne demande une image de ce qu’elle décrit.","voice":"bm_george"},
-    {"id":"choice-1a","group":"choice","target":"le prix","text":"The coach takes longer, but the fare is half the price. I'll book it.","transcript":"The coach takes longer, but the fare is half the price. I'll book it.","why":"La personne préfère dépenser moins, même avec un autre inconvénient.","voice":"bf_emma"},
-    {"id":"choice-1b","group":"choice","target":"le prix","text":"I'll put up with the extra stop if it saves me that much money.","transcript":"I'll put up with the extra stop if it saves me that much money.","why":"La personne préfère dépenser moins, même avec un autre inconvénient.","voice":"af_heart"},
-    {"id":"choice-2a","group":"choice","target":"le confort","text":"I'll take the later train. Those seats are much more comfortable.","transcript":"I'll take the later train. Those seats are much more comfortable.","why":"C’est le confort du siège ou la place pour les jambes qui décide.","voice":"af_heart"},
-    {"id":"choice-2b","group":"choice","target":"le confort","text":"The fare is higher, but I want the extra legroom on a long trip.","transcript":"The fare is higher, but I want the extra legroom on a long trip.","why":"C’est le confort du siège ou la place pour les jambes qui décide.","voice":"bf_emma"},
-    {"id":"choice-3a","group":"choice","target":"l’heure d’arrivée","text":"I'll catch the early train so I can be there before the meeting starts.","transcript":"I'll catch the early train so I can be there before the meeting starts.","why":"Le choix dépend de l’heure à laquelle on arrive.","voice":"bf_emma"},
-    {"id":"choice-3b","group":"choice","target":"l’heure d’arrivée","text":"The bus is cheaper, but it gets in after my appointment.","transcript":"The bus is cheaper, but it gets in after my appointment.","why":"Le choix dépend de l’heure à laquelle on arrive.","voice":"af_heart"},
-    {"id":"choice-4a","group":"choice","target":"l’accès sans escalier","text":"Let's use the other station. It has a lift to every platform.","transcript":"Let's use the other station. It has a lift to every platform.","why":"La personne choisit un parcours accessible sans marches.","voice":"af_heart"},
-    {"id":"choice-4b","group":"choice","target":"l’accès sans escalier","text":"I've got a heavy suitcase. I'll take the route with no stairs.","transcript":"I've got a heavy suitcase. I'll take the route with no stairs.","why":"La personne choisit un parcours accessible sans marches.","voice":"bf_emma"},
-    {"id":"sequence-1a","group":"sequence","target":"acheter le billet","text":"By the time I called my friend, I'd already bought my ticket.","transcript":"By the time I called my friend, I'd already bought my ticket.","why":"Le billet a été acheté avant l’autre événement.","voice":"am_michael"},
-    {"id":"sequence-1b","group":"sequence","target":"acheter le billet","text":"I bought my ticket and only then noticed the long queue for coffee.","transcript":"I bought my ticket and only then noticed the long queue for coffee.","why":"Le billet a été acheté avant l’autre événement.","voice":"bm_george"},
-    {"id":"sequence-2a","group":"sequence","target":"appeler un ami","text":"Before I bought a ticket, I rang my friend for advice.","transcript":"Before I bought a ticket, I rang my friend for advice.","why":"L’appel précède l’autre action du récit.","voice":"bm_george"},
-    {"id":"sequence-2b","group":"sequence","target":"appeler un ami","text":"I'd already called my friend when the doors finally opened.","transcript":"I'd already called my friend when the doors finally opened.","why":"L’appel précède l’autre action du récit.","voice":"am_michael"},
-    {"id":"sequence-3a","group":"sequence","target":"trouver une place","text":"I'd found a seat before the announcement started.","transcript":"I'd found a seat before the announcement started.","why":"La personne s’était déjà installée avant l’événement suivant.","voice":"am_michael"},
-    {"id":"sequence-3b","group":"sequence","target":"trouver une place","text":"Only after finding a seat did I take my coat off.","transcript":"Only after finding a seat did I take my coat off.","why":"La personne s’était déjà installée avant l’événement suivant.","voice":"bm_george"},
-    {"id":"sequence-4a","group":"sequence","target":"lire le panneau","text":"I read the notice before asking anyone at the desk.","transcript":"I read the notice before asking anyone at the desk.","why":"La lecture du panneau précède l’autre action.","voice":"bm_george"},
-    {"id":"sequence-4b","group":"sequence","target":"lire le panneau","text":"After reading the sign, I went back to get my bag.","transcript":"After reading the sign, I went back to get my bag.","why":"La lecture du panneau précède l’autre action.","voice":"am_michael"},
-    {"id":"condition-1a","group":"condition","target":"si le dernier bus part","text":"Take a taxi only if the last bus has already left.","transcript":"Take a taxi only if the last bus has already left.","why":"Le départ du dernier bus déclenche le changement.","voice":"af_heart"},
-    {"id":"condition-1b","group":"condition","target":"si le dernier bus part","text":"We'll walk back unless there's still a bus we can catch.","transcript":"We'll walk back unless there's still a bus we can catch.","why":"Le départ du dernier bus déclenche le changement.","voice":"bf_emma"},
-    {"id":"condition-2a","group":"condition","target":"si le lieu ferme","text":"Use the gym instead if the sports hall closes early.","transcript":"Use the gym instead if the sports hall closes early.","why":"C’est la fermeture du lieu qui déclenche le changement.","voice":"bf_emma"},
-    {"id":"condition-2b","group":"condition","target":"si le lieu ferme","text":"Stay here unless they close the building. In that case, go next door.","transcript":"Stay here unless they close the building. In that case, go next door.","why":"C’est la fermeture du lieu qui déclenche le changement.","voice":"af_heart"},
-    {"id":"condition-3a","group":"condition","target":"si la pluie commence","text":"Keep playing outside unless it starts to rain.","transcript":"Keep playing outside unless it starts to rain.","why":"Le plan change dès qu’il commence à pleuvoir.","voice":"af_heart"},
-    {"id":"condition-3b","group":"condition","target":"si la pluie commence","text":"If it starts raining, move the picnic under the bridge.","transcript":"If it starts raining, move the picnic under the bridge.","why":"Le plan change dès qu’il commence à pleuvoir.","voice":"bf_emma"},
-    {"id":"condition-4a","group":"condition","target":"si le groupe est complet","text":"Choose the afternoon tour if the morning group is full.","transcript":"Choose the afternoon tour if the morning group is full.","why":"Il faut changer de plan lorsque toutes les places sont prises.","voice":"bf_emma"},
-    {"id":"condition-4b","group":"condition","target":"si le groupe est complet","text":"Try the other class only if there are no places left in this one.","transcript":"Try the other class only if there are no places left in this one.","why":"Il faut changer de plan lorsque toutes les places sont prises.","voice":"af_heart"},
-    {"id":"evidence-1a","group":"evidence","target":"un témoignage direct","text":"The description comes from a passenger who was standing beside the door when it opened.","transcript":"The description comes from a passenger who was standing beside the door when it opened.","why":"Une personne décrit ce qu’elle a vu elle-même.","voice":"bm_george"},
-    {"id":"evidence-1b","group":"evidence","target":"un témoignage direct","text":"Our source watched the whole event from her window and described it to us afterwards.","transcript":"Our source watched the whole event from her window and described it to us afterwards.","why":"Une personne décrit ce qu’elle a vu elle-même.","voice":"am_michael"},
-    {"id":"evidence-2a","group":"evidence","target":"une mesure","text":"The conclusion comes from readings taken by a sensor on the bridge every hour.","transcript":"The conclusion comes from readings taken by a sensor on the bridge every hour.","why":"Une observation chiffrée a été relevée par un instrument.","voice":"am_michael"},
-    {"id":"evidence-2b","group":"evidence","target":"une mesure","text":"We checked the claim against temperatures recorded at the station itself.","transcript":"We checked the claim against temperatures recorded at the station itself.","why":"Une observation chiffrée a été relevée par un instrument.","voice":"bm_george"},
-    {"id":"evidence-3a","group":"evidence","target":"une estimation","text":"Nobody counted the crowd. The figure is our best guess from the size of the square.","transcript":"Nobody counted the crowd. The figure is our best guess from the size of the square.","why":"Le chiffre repose sur une approximation avant le décompte définitif.","voice":"bm_george"},
-    {"id":"evidence-3b","group":"evidence","target":"une estimation","text":"The final total isn't available. We've worked out a rough figure from the first returns.","transcript":"The final total isn't available. We've worked out a rough figure from the first returns.","why":"Le chiffre repose sur une approximation avant le décompte définitif.","voice":"am_michael"},
-    {"id":"evidence-4a","group":"evidence","target":"une rumeur","text":"Someone told a friend of mine, but nobody can say who actually saw it.","transcript":"Someone told a friend of mine, but nobody can say who actually saw it.","why":"La nouvelle circule sans témoin ni vérification identifiable.","voice":"am_michael"},
-    {"id":"evidence-4b","group":"evidence","target":"une rumeur","text":"The story is being passed around, and so far nobody has traced it to a source.","transcript":"The story is being passed around, and so far nobody has traced it to a source.","why":"La nouvelle circule sans témoin ni vérification identifiable.","voice":"bm_george"},
-    {"id":"intention-1a","group":"intention","target":"proposer un essai","text":"Before we commit for a year, why don't we give it a fortnight?","transcript":"Before we commit for a year, why don't we give it a fortnight?","why":"Elle suggère une période d’essai avant de prendre un engagement durable.","voice":"bf_emma"},
-    {"id":"intention-1b","group":"intention","target":"proposer un essai","text":"Could we run it for one weekend and see how people get on?","transcript":"Could we run it for one weekend and see how people get on?","why":"Elle suggère une période d’essai avant de prendre un engagement durable.","voice":"af_heart"},
-    {"id":"intention-2a","group":"intention","target":"demander une précision","text":"When you say local residents, does that include students living here for the term?","transcript":"When you say local residents, does that include students living here for the term?","why":"Elle souhaite faire préciser le sens ou le périmètre d’un terme.","voice":"af_heart"},
-    {"id":"intention-2b","group":"intention","target":"demander une précision","text":"Could you spell out what you mean by a reasonable delay?","transcript":"Could you spell out what you mean by a reasonable delay?","why":"Elle souhaite faire préciser le sens ou le périmètre d’un terme.","voice":"bf_emma"},
-    {"id":"intention-3a","group":"intention","target":"offrir son aide","text":"If finding a room is holding things up, I'd be happy to make the calls.","transcript":"If finding a room is holding things up, I'd be happy to make the calls.","why":"La personne propose de prendre à sa charge une partie du travail.","voice":"bf_emma"},
-    {"id":"intention-3b","group":"intention","target":"offrir son aide","text":"I have some time on Friday. Shall I take care of the bookings?","transcript":"I have some time on Friday. Shall I take care of the bookings?","why":"La personne propose de prendre à sa charge une partie du travail.","voice":"af_heart"},
-    {"id":"intention-4a","group":"intention","target":"reporter la décision","text":"Could we sleep on this and come back to it after the figures arrive?","transcript":"Could we sleep on this and come back to it after the figures arrive?","why":"Elle demande de remettre la décision à plus tard.","voice":"af_heart"},
-    {"id":"intention-4b","group":"intention","target":"reporter la décision","text":"I'd prefer to hold off on a decision until the others have had their say.","transcript":"I'd prefer to hold off on a decision until the others have had their say.","why":"Elle demande de remettre la décision à plus tard.","voice":"bf_emma"},
-    {"id":"stance-1a","group":"stance","target":"un accord conditionnel","text":"I could back the proposal, provided we guarantee places for the people who live nearby.","transcript":"I could back the proposal, provided we guarantee places for the people who live nearby.","why":"Le soutien dépend explicitement d’une condition.","voice":"am_michael"},
-    {"id":"stance-1b","group":"stance","target":"un accord conditionnel","text":"Count me in, as long as the extra cost doesn't fall on families.","transcript":"Count me in, as long as the extra cost doesn't fall on families.","why":"Le soutien dépend explicitement d’une condition.","voice":"bm_george"},
-    {"id":"stance-2a","group":"stance","target":"un désaccord poli","text":"I see the appeal, though I'm afraid I can't go along with the proposal as it stands.","transcript":"I see the appeal, though I'm afraid I can't go along with the proposal as it stands.","why":"La personne reconnaît un mérite avant de contester la proposition.","voice":"bm_george"},
-    {"id":"stance-2b","group":"stance","target":"un désaccord poli","text":"It's an interesting suggestion. I'm afraid it still leaves the main problem untouched.","transcript":"It's an interesting suggestion. I'm afraid it still leaves the main problem untouched.","why":"La personne reconnaît un mérite avant de contester la proposition.","voice":"am_michael"},
-    {"id":"stance-3a","group":"stance","target":"un soutien sans réserve","text":"I've read the whole proposal and I'm happy to support every part of it.","transcript":"I've read the whole proposal and I'm happy to support every part of it.","why":"La personne soutient la proposition dans son intégralité.","voice":"am_michael"},
-    {"id":"stance-3b","group":"stance","target":"un soutien sans réserve","text":"You've addressed all my concerns. The plan has my full support.","transcript":"You've addressed all my concerns. The plan has my full support.","why":"La personne soutient la proposition dans son intégralité.","voice":"bm_george"},
-    {"id":"stance-4a","group":"stance","target":"un avis en suspens","text":"I haven't made up my mind. I'd like to hear from the passengers first.","transcript":"I haven't made up my mind. I'd like to hear from the passengers first.","why":"Elle réserve explicitement son jugement.","voice":"bm_george"},
-    {"id":"stance-4b","group":"stance","target":"un avis en suspens","text":"I'd rather reserve judgement until we know what the trial actually involved.","transcript":"I'd rather reserve judgement until we know what the trial actually involved.","why":"Elle réserve explicitement son jugement.","voice":"am_michael"},
-    {"id":"scope-1a","group":"scope","target":"le public étudié","text":"Everyone surveyed held a season ticket, so occasional visitors might see things differently.","transcript":"Everyone surveyed held a season ticket, so occasional visitors might see things differently.","why":"Le groupe observé ne représente qu’une partie des usagers.","voice":"af_heart"},
-    {"id":"scope-1b","group":"scope","target":"le public étudié","text":"We interviewed adults throughout the town. Children's views weren't part of the survey.","transcript":"We interviewed adults throughout the town. Children's views weren't part of the survey.","why":"Le groupe observé ne représente qu’une partie des usagers.","voice":"bf_emma"},
-    {"id":"scope-2a","group":"scope","target":"la période étudiée","text":"Those figures cover the summer holidays, when travel patterns are hardly typical.","transcript":"Those figures cover the summer holidays, when travel patterns are hardly typical.","why":"Les observations portent seulement sur une période particulière.","voice":"bf_emma"},
-    {"id":"scope-2b","group":"scope","target":"la période étudiée","text":"We only collected data on weekdays. Weekend use could follow quite a different pattern.","transcript":"We only collected data on weekdays. Weekend use could follow quite a different pattern.","why":"Les observations portent seulement sur une période particulière.","voice":"af_heart"},
-    {"id":"scope-3a","group":"scope","target":"le lieu étudié","text":"Our figures all come from city stations. Rural stops may tell a different story.","transcript":"Our figures all come from city stations. Rural stops may tell a different story.","why":"Les observations portent sur un seul lieu ou type de lieu.","voice":"af_heart"},
-    {"id":"scope-3b","group":"scope","target":"le lieu étudié","text":"The trial took place in one neighbourhood. Results elsewhere could be quite different.","transcript":"The trial took place in one neighbourhood. Results elsewhere could be quite different.","why":"Les observations portent sur un seul lieu ou type de lieu.","voice":"bf_emma"},
-    {"id":"scope-4a","group":"scope","target":"la cause du changement","text":"Visits rose after the timetable changed, but that alone doesn't tell us what caused the increase.","transcript":"Visits rose after the timetable changed, but that alone doesn't tell us what caused the increase.","why":"L’évolution observée ne permet pas à elle seule d’en établir la cause.","voice":"bf_emma"},
-    {"id":"scope-4b","group":"scope","target":"la cause du changement","text":"Both figures fell together. That doesn't establish that one drop brought about the other.","transcript":"Both figures fell together. That doesn't establish that one drop brought about the other.","why":"L’évolution observée ne permet pas à elle seule d’en établir la cause.","voice":"af_heart"},
-    {"id":"compromise-1a","group":"compromise","target":"un essai limité","text":"Neither side wanted a permanent change, so they settled on a six-week trial.","transcript":"Neither side wanted a permanent change, so they settled on a six-week trial.","why":"La solution retenue est un test délimité dans le temps.","voice":"bm_george"},
-    {"id":"compromise-1b","group":"compromise","target":"un essai limité","text":"They agreed to try it until Easter, then decide whether it should continue.","transcript":"They agreed to try it until Easter, then decide whether it should continue.","why":"La solution retenue est un test délimité dans le temps.","voice":"am_michael"},
-    {"id":"compromise-2a","group":"compromise","target":"un partage des frais","text":"The council wanted a contribution. In the end, both organisations agreed to pay half.","transcript":"The council wanted a contribution. In the end, both organisations agreed to pay half.","why":"Les deux parties prennent chacune en charge une part du coût.","voice":"am_michael"},
-    {"id":"compromise-2b","group":"compromise","target":"un partage des frais","text":"The club will cover travel and the school will pay for the rooms.","transcript":"The club will cover travel and the school will pay for the rooms.","why":"Les deux parties prennent chacune en charge une part du coût.","voice":"bm_george"},
-    {"id":"compromise-3a","group":"compromise","target":"une ouverture décalée","text":"Residents objected to the early start, so both sides agreed to open an hour later.","transcript":"Residents objected to the early start, so both sides agreed to open an hour later.","why":"Le compromis porte sur une heure ou une date d’ouverture repoussée.","voice":"bm_george"},
-    {"id":"compromise-3b","group":"compromise","target":"une ouverture décalée","text":"They kept the venue and the price, but moved opening day back a fortnight.","transcript":"They kept the venue and the price, but moved opening day back a fortnight.","why":"Le compromis porte sur une heure ou une date d’ouverture repoussée.","voice":"am_michael"},
-    {"id":"compromise-4a","group":"compromise","target":"un accès prioritaire","text":"They kept the same number of places but agreed that local children would book first.","transcript":"They kept the same number of places but agreed that local children would book first.","why":"L’accord donne la priorité d’accès à un groupe identifié.","voice":"bm_george"},
-    {"id":"compromise-4b","group":"compromise","target":"un accès prioritaire","text":"Both sides accepted a booking window for residents before tickets go on general sale.","transcript":"Both sides accepted a booking window for residents before tickets go on general sale.","why":"L’accord donne la priorité d’accès à un groupe identifié.","voice":"am_michael"},
-    {"id":"revision-1a","group":"revision","target":"la cause annoncée","text":"We blamed the weather earlier. Engineers now confirm the delay was caused by a faulty signal.","transcript":"We blamed the weather earlier. Engineers now confirm the delay was caused by a faulty signal.","why":"La rectification porte sur l’origine de l’incident.","voice":"bf_emma"},
-    {"id":"revision-1b","group":"revision","target":"la cause annoncée","text":"Our report linked the closure to flooding. In fact, a damaged cable was responsible.","transcript":"Our report linked the closure to flooding. In fact, a damaged cable was responsible.","why":"La rectification porte sur l’origine de l’incident.","voice":"af_heart"},
-    {"id":"revision-2a","group":"revision","target":"le nombre annoncé","text":"We reported that twelve trains were affected. The operator has since revised that figure to eight.","transcript":"We reported that twelve trains were affected. The operator has since revised that figure to eight.","why":"La correction porte sur la quantité, les autres informations restant valables.","voice":"af_heart"},
-    {"id":"revision-2b","group":"revision","target":"le nombre annoncé","text":"The route was correct in our report, but we overstated the number of passengers on board.","transcript":"The route was correct in our report, but we overstated the number of passengers on board.","why":"La correction porte sur la quantité, les autres informations restant valables.","voice":"bf_emma"},
-    {"id":"revision-3a","group":"revision","target":"l’auteur de la décision","text":"We attributed the decision to the council. It was actually taken by the station manager.","transcript":"We attributed the decision to the council. It was actually taken by the station manager.","why":"La décision émane d’une autre autorité que celle annoncée.","voice":"bf_emma"},
-    {"id":"revision-3b","group":"revision","target":"l’auteur de la décision","text":"The policy stands, but our earlier report wrongly credited the school with adopting it.","transcript":"The policy stands, but our earlier report wrongly credited the school with adopting it.","why":"La décision émane d’une autre autorité que celle annoncée.","voice":"af_heart"},
-    {"id":"revision-4a","group":"revision","target":"la portée de la mesure","text":"Our bulletin implied the rule applied nationwide. It covers the coastal route alone.","transcript":"Our bulletin implied the rule applied nationwide. It covers the coastal route alone.","why":"La mesure couvre un ensemble plus restreint que celui annoncé.","voice":"af_heart"},
-    {"id":"revision-4b","group":"revision","target":"la portée de la mesure","text":"We said all tickets were affected. The restriction actually applies only to discounted returns.","transcript":"We said all tickets were affected. The restriction actually applies only to discounted returns.","why":"La mesure couvre un ensemble plus restreint que celui annoncé.","voice":"bf_emma"},
-    {"id":"implication-1a","group":"implication","target":"un coût oublié","text":"The ticket looks cheap. It's a pity the compulsory booking fee isn't in that figure.","transcript":"The ticket looks cheap. It's a pity the compulsory booking fee isn't in that figure.","why":"La personne signale une dépense absente du calcul.","voice":"am_michael"},
-    {"id":"implication-1b","group":"implication","target":"un coût oublié","text":"Those savings sound impressive until you include the cost of training everyone.","transcript":"Those savings sound impressive until you include the cost of training everyone.","why":"La personne signale une dépense absente du calcul.","voice":"bm_george"},
-    {"id":"implication-2a","group":"implication","target":"un délai trop court","text":"Friday sounds ambitious, given that nobody has even ordered the materials yet.","transcript":"Friday sounds ambitious, given that nobody has even ordered the materials yet.","why":"La personne met en doute la possibilité de finir à temps.","voice":"bm_george"},
-    {"id":"implication-2b","group":"implication","target":"un délai trop court","text":"If we start tomorrow, a Monday opening would leave remarkably little room for testing.","transcript":"If we start tomorrow, a Monday opening would leave remarkably little room for testing.","why":"La personne met en doute la possibilité de finir à temps.","voice":"am_michael"},
-    {"id":"implication-3a","group":"implication","target":"un échantillon biaisé","text":"Of course the reviews were enthusiastic. The only people asked were members of the fan club.","transcript":"Of course the reviews were enthusiastic. The only people asked were members of the fan club.","why":"Les personnes consultées ne représentent vraisemblablement pas tous les avis.","voice":"am_michael"},
-    {"id":"implication-3b","group":"implication","target":"un échantillon biaisé","text":"A survey at the cycle club is hardly likely to represent everyone who uses the road.","transcript":"A survey at the cycle club is hardly likely to represent everyone who uses the road.","why":"Les personnes consultées ne représentent vraisemblablement pas tous les avis.","voice":"bm_george"},
-    {"id":"implication-4a","group":"implication","target":"une promesse fragile","text":"They've announced the new service, though the funding agreement still hasn't been signed.","transcript":"They've announced the new service, though the funding agreement still hasn't been signed.","why":"La réalisation annoncée dépend d’un engagement encore incertain.","voice":"bm_george"},
-    {"id":"implication-4b","group":"implication","target":"une promesse fragile","text":"The leaflet promises daily visits, assuming volunteers turn up every single morning.","transcript":"The leaflet promises daily visits, assuming volunteers turn up every single morning.","why":"La réalisation annoncée dépend d’un engagement encore incertain.","voice":"am_michael"}
+    {
+      "id": "policy-1a",
+      "group": "policy",
+      "target": "un vote",
+      "text": "The board has endorsed the idea in principle, subject to a ballot of the full membership.",
+      "transcript": "The board has endorsed the idea in principle, subject to a ballot of the full membership.",
+      "why": "La mise en œuvre exige encore l’approbation par vote.",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "policy-1b",
+      "group": "policy",
+      "target": "un vote",
+      "text": "The agreement takes effect only once a majority of members have voted in favour.",
+      "transcript": "The agreement takes effect only once a majority of members have voted in favour.",
+      "why": "La mise en œuvre exige encore l’approbation par vote.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "policy-2a",
+      "group": "policy",
+      "target": "un financement",
+      "text": "The organisers have pencilled in a date, on the understanding that the grant comes through.",
+      "transcript": "The organisers have pencilled in a date, on the understanding that the grant comes through.",
+      "why": "Le feu vert dépend du versement ou de l’obtention des fonds.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "policy-2b",
+      "group": "policy",
+      "target": "un financement",
+      "text": "They can guarantee the service only if the sponsor releases the second instalment.",
+      "transcript": "They can guarantee the service only if the sponsor releases the second instalment.",
+      "why": "Le feu vert dépend du versement ou de l’obtention des fonds.",
+      "voice": "ca_vancouver_f"
+    },
+    {
+      "id": "policy-3a",
+      "group": "policy",
+      "target": "un contrôle indépendant",
+      "text": "The supplier has been provisionally accepted, pending an inspection by a team with no ties to the company.",
+      "transcript": "The supplier has been provisionally accepted, pending an inspection by a team with no ties to the company.",
+      "why": "Une vérification extérieure doit avoir lieu avant l’engagement définitif.",
+      "voice": "us_east_f"
+    },
+    {
+      "id": "policy-3b",
+      "group": "policy",
+      "target": "un contrôle indépendant",
+      "text": "The offer stands, provided an outside auditor can verify the figures.",
+      "transcript": "The offer stands, provided an outside auditor can verify the figures.",
+      "why": "Une vérification extérieure doit avoir lieu avant l’engagement définitif.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "policy-4a",
+      "group": "policy",
+      "target": "une autorisation écrite",
+      "text": "Verbal assurances won't do. The venue needs written permission before it can release the tickets.",
+      "transcript": "Verbal assurances won't do. The venue needs written permission before it can release the tickets.",
+      "why": "Une autorisation explicite par écrit est requise.",
+      "voice": "ca_toronto_m"
+    },
+    {
+      "id": "policy-4b",
+      "group": "policy",
+      "target": "une autorisation écrite",
+      "text": "They may reproduce the archive, on condition that the owner gives consent in writing.",
+      "transcript": "They may reproduce the archive, on condition that the owner gives consent in writing.",
+      "why": "Une autorisation explicite par écrit est requise.",
+      "voice": "australie_f"
+    },
+    {
+      "id": "inference-1a",
+      "group": "inference",
+      "target": "un effet à court terme",
+      "text": "Complaints dipped during the pilot. With follow-up still pending, we can only describe the initial effect.",
+      "transcript": "Complaints dipped during the pilot. With follow-up still pending, we can only describe the initial effect.",
+      "why": "La période d’observation permet seulement de constater un effet initial.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "inference-1b",
+      "group": "inference",
+      "target": "un effet à court terme",
+      "text": "The first week was quieter. Whether that improvement lasted beyond the launch is an open question.",
+      "transcript": "The first week was quieter. Whether that improvement lasted beyond the launch is an open question.",
+      "why": "La période d’observation permet seulement de constater un effet initial.",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "inference-2a",
+      "group": "inference",
+      "target": "un lien sans causalité",
+      "text": "Both districts gained passengers as fares fell, though the study couldn't isolate the influence of price.",
+      "transcript": "Both districts gained passengers as fares fell, though the study couldn't isolate the influence of price.",
+      "why": "Deux phénomènes varient ensemble, sans preuve que l’un provoque l’autre.",
+      "voice": "nz_radio_f"
+    },
+    {
+      "id": "inference-2b",
+      "group": "inference",
+      "target": "un lien sans causalité",
+      "text": "Satisfaction rose alongside attendance. The figures don't establish which, if either, drove the other.",
+      "transcript": "Satisfaction rose alongside attendance. The figures don't establish which, if either, drove the other.",
+      "why": "Deux phénomènes varient ensemble, sans preuve que l’un provoque l’autre.",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "inference-3a",
+      "group": "inference",
+      "target": "des effets contrastés",
+      "text": "The overall figure barely shifted, masking gains for commuters and losses for occasional travellers.",
+      "transcript": "The overall figure barely shifted, masking gains for commuters and losses for occasional travellers.",
+      "why": "Des sous-groupes ont connu des effets différents qu’une moyenne masquerait.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "inference-3b",
+      "group": "inference",
+      "target": "des effets contrastés",
+      "text": "Morning passengers benefited while evening users faced longer waits, leaving the average much as before.",
+      "transcript": "Morning passengers benefited while evening users faced longer waits, leaving the average much as before.",
+      "why": "Des sous-groupes ont connu des effets différents qu’une moyenne masquerait.",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "inference-4a",
+      "group": "inference",
+      "target": "des données insuffisantes",
+      "text": "With half the returns missing, we can't yet tell whether participation rose or fell.",
+      "transcript": "With half the returns missing, we can't yet tell whether participation rose or fell.",
+      "why": "Les données disponibles ne permettent même pas de déterminer le sens de l’évolution.",
+      "voice": "za_jeune_f"
+    },
+    {
+      "id": "inference-4b",
+      "group": "inference",
+      "target": "des données insuffisantes",
+      "text": "Too few comparable records survived to tell us which way the trend was heading.",
+      "transcript": "Too few comparable records survived to tell us which way the trend was heading.",
+      "why": "Les données disponibles ne permettent même pas de déterminer le sens de l’évolution.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "number-13-01",
+      "group": "platform-numbers",
+      "target": "13",
+      "text": "thirteen",
+      "transcript": "thirteen",
+      "why": "La terminaison -teen se termine par le son /n/.",
+      "ipa": "θɝˈtiːn",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "number-13-02",
+      "group": "platform-numbers",
+      "target": "30",
+      "text": "thirty",
+      "transcript": "thirty",
+      "why": "La dizaine finit en -ty, sans /n/ final.",
+      "ipa": "ˈθɝti",
+      "master": "public/audio/mots/thirty.mp3"
+    },
+    {
+      "id": "number-14-01",
+      "group": "platform-numbers",
+      "target": "14",
+      "text": "fourteen",
+      "transcript": "fourteen",
+      "why": "La terminaison -teen se termine par le son /n/.",
+      "ipa": "fɔrˈtiːn",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "number-14-02",
+      "group": "platform-numbers",
+      "target": "40",
+      "text": "forty",
+      "transcript": "forty",
+      "why": "La dizaine finit en -ty, sans /n/ final.",
+      "ipa": "ˈfɔrti",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "number-15-01",
+      "group": "platform-numbers",
+      "target": "15",
+      "text": "fifteen",
+      "transcript": "fifteen",
+      "why": "La terminaison -teen se termine par le son /n/.",
+      "ipa": "fɪfˈtiːn",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "number-15-02",
+      "group": "platform-numbers",
+      "target": "50",
+      "text": "fifty",
+      "transcript": "fifty",
+      "why": "La dizaine finit en -ty, sans /n/ final.",
+      "ipa": "ˈfɪfti",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "number-16-01",
+      "group": "platform-numbers",
+      "target": "16",
+      "text": "sixteen",
+      "transcript": "sixteen",
+      "why": "La terminaison -teen se termine par le son /n/.",
+      "ipa": "sɪksˈtiːn",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "number-16-02",
+      "group": "platform-numbers",
+      "target": "60",
+      "text": "sixty",
+      "transcript": "sixty",
+      "why": "La dizaine finit en -ty, sans /n/ final.",
+      "ipa": "ˈsɪksti",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "number-17-01",
+      "group": "platform-numbers",
+      "target": "17",
+      "text": "seventeen",
+      "transcript": "seventeen",
+      "why": "La terminaison -teen se termine par le son /n/.",
+      "ipa": "sɛvənˈtiːn",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "number-17-02",
+      "group": "platform-numbers",
+      "target": "70",
+      "text": "seventy",
+      "transcript": "seventy",
+      "why": "La dizaine finit en -ty, sans /n/ final.",
+      "ipa": "ˈsɛvənti",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "number-18-01",
+      "group": "platform-numbers",
+      "target": "18",
+      "text": "eighteen",
+      "transcript": "eighteen",
+      "why": "La terminaison -teen se termine par le son /n/.",
+      "ipa": "eɪˈtiːn",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "number-18-02",
+      "group": "platform-numbers",
+      "target": "80",
+      "text": "eighty",
+      "transcript": "eighty",
+      "why": "La dizaine finit en -ty, sans /n/ final.",
+      "ipa": "ˈeɪti",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "number-19-01",
+      "group": "platform-numbers",
+      "target": "19",
+      "text": "nineteen",
+      "transcript": "nineteen",
+      "why": "La terminaison -teen se termine par le son /n/.",
+      "ipa": "naɪnˈtiːn",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "number-19-02",
+      "group": "platform-numbers",
+      "target": "90",
+      "text": "ninety",
+      "transcript": "ninety",
+      "why": "La dizaine finit en -ty, sans /n/ final.",
+      "ipa": "ˈnaɪnti",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "clock-01",
+      "group": "clock",
+      "target": "08:15",
+      "text": "Quarter past eight.",
+      "transcript": "Quarter past eight.",
+      "why": "A quarter past eight correspond à huit heures et quart.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "clock-02",
+      "group": "clock",
+      "target": "08:45",
+      "text": "Quarter to nine.",
+      "transcript": "Quarter to nine.",
+      "why": "Il manque un quart d’heure pour arriver à neuf heures.",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "clock-03",
+      "group": "clock",
+      "target": "08:30",
+      "text": "Half past eight.",
+      "transcript": "Half past eight.",
+      "why": "Half past indique trente minutes après l’heure.",
+      "voice": "uk_senior_f"
+    },
+    {
+      "id": "clock-04",
+      "group": "clock",
+      "target": "09:15",
+      "text": "Quarter past nine.",
+      "transcript": "Quarter past nine.",
+      "why": "Le quart d’heure se compte après neuf heures.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "walk-work-01",
+      "group": "walk-work",
+      "target": "walk",
+      "text": "walk",
+      "transcript": "/wɔk/",
+      "why": "Walk contient la voyelle de talk.",
+      "ipa": "wɔk",
+      "master": "public/essais/beat-and-speak/audio/walk.mp3"
+    },
+    {
+      "id": "walk-work-02",
+      "group": "walk-work",
+      "target": "work",
+      "text": "work",
+      "transcript": "/wɝk/",
+      "why": "Work contient la voyelle de bird en anglais américain.",
+      "ipa": "wɝk",
+      "master": "public/essais/beat-and-speak/audio/work.mp3"
+    },
+    {
+      "id": "ship-sheep-01",
+      "group": "ship-sheep",
+      "target": "ship",
+      "text": "ship",
+      "transcript": "/ʃɪp/",
+      "why": "Ship contient la voyelle de sit.",
+      "ipa": "ʃɪp",
+      "master": "public/essais/beat-and-speak/audio/ship.mp3"
+    },
+    {
+      "id": "ship-sheep-02",
+      "group": "ship-sheep",
+      "target": "sheep",
+      "text": "sheep",
+      "transcript": "/ʃiːp/",
+      "why": "Sheep contient la voyelle de seat.",
+      "ipa": "ʃiːp",
+      "master": "public/essais/beat-and-speak/audio/sheep.mp3"
+    },
+    {
+      "id": "live-leave-01",
+      "group": "live-leave",
+      "target": "live",
+      "text": "live",
+      "transcript": "/lɪv/",
+      "why": "Le verbe live contient la voyelle de sit.",
+      "ipa": "lɪv",
+      "master": "public/essais/beat-and-speak/audio/live.mp3"
+    },
+    {
+      "id": "live-leave-02",
+      "group": "live-leave",
+      "target": "leave",
+      "text": "leave",
+      "transcript": "/liːv/",
+      "why": "Leave contient la voyelle de seat.",
+      "ipa": "liːv",
+      "master": "public/essais/beat-and-speak/audio/leave.mp3"
+    },
+    {
+      "id": "three-tree-01",
+      "group": "three-tree",
+      "target": "three",
+      "text": "three",
+      "transcript": "/θriː/",
+      "why": "Three commence par /θ/, langue contre les dents.",
+      "ipa": "θriː",
+      "master": "public/essais/beat-and-speak/audio/three.mp3"
+    },
+    {
+      "id": "three-tree-02",
+      "group": "three-tree",
+      "target": "tree",
+      "text": "tree",
+      "transcript": "/triː/",
+      "why": "Tree commence par /t/.",
+      "ipa": "triː",
+      "master": "public/essais/beat-and-speak/audio/tree.mp3"
+    },
+    {
+      "id": "can-01",
+      "group": "can",
+      "target": "CAN",
+      "text": "Yes, I can.",
+      "transcript": "Yes, I /kæn/.",
+      "why": "La réponse affirmative contient la forme forte de can.",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "can-02",
+      "group": "can",
+      "target": "CAN",
+      "text": "We can get there. It is possible.",
+      "transcript": "We … get there. It is possible.",
+      "why": "It is possible confirme que le trajet est possible.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "can-03",
+      "group": "can",
+      "target": "CAN'T",
+      "text": "No, I can't.",
+      "transcript": "No, I /kænt/.",
+      "why": "La réponse négative contient la contraction de cannot.",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "can-04",
+      "group": "can",
+      "target": "CAN'T",
+      "text": "We can't get there. The line is closed.",
+      "transcript": "We … get there. The line is closed.",
+      "why": "La fermeture de la ligne rend le trajet impossible.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "hes-01",
+      "group": "hes",
+      "target": "HE IS",
+      "text": "He's waiting on the platform.",
+      "transcript": "He's waiting on the platform.",
+      "why": "Devant waiting, ’s signifie is dans le présent continu.",
+      "voice": "in_jeune_f"
+    },
+    {
+      "id": "hes-02",
+      "group": "hes",
+      "target": "HE IS",
+      "text": "He's ready to board.",
+      "transcript": "He's ready to board.",
+      "why": "Devant l’adjectif ready, ’s signifie is.",
+      "voice": "us_east_m"
+    },
+    {
+      "id": "hes-03",
+      "group": "hes",
+      "target": "HE HAS",
+      "text": "He's already found the tickets.",
+      "transcript": "He's already found the tickets.",
+      "why": "Already found forme le present perfect avec has.",
+      "voice": "ke_podcast_f"
+    },
+    {
+      "id": "hes-04",
+      "group": "hes",
+      "target": "HE HAS",
+      "text": "He's been here all day.",
+      "transcript": "He's been here all day.",
+      "why": "Been est le participe passé employé après has.",
+      "voice": "us_west_m"
+    },
+    {
+      "id": "there-01",
+      "group": "there",
+      "target": "THERE",
+      "text": "Put your bag over there.",
+      "transcript": "Put your bag over ___.",
+      "why": "Over there désigne un endroit.",
+      "voice": "us_south_f"
+    },
+    {
+      "id": "there-02",
+      "group": "there",
+      "target": "THERE",
+      "text": "There are two seats left.",
+      "transcript": "___ are two seats left.",
+      "why": "There are annonce l’existence de deux places.",
+      "voice": "australie_m"
+    },
+    {
+      "id": "there-03",
+      "group": "there",
+      "target": "THEIR",
+      "text": "Their tickets are on the table.",
+      "transcript": "___ tickets are on the table.",
+      "why": "Le déterminant possessif their précède tickets.",
+      "voice": "us_senior_f"
+    },
+    {
+      "id": "there-04",
+      "group": "there",
+      "target": "THEIR",
+      "text": "We have their bags.",
+      "transcript": "We have ___ bags.",
+      "why": "Their précise à qui appartiennent les sacs.",
+      "voice": "nz_jeune_m"
+    },
+    {
+      "id": "there-05",
+      "group": "there",
+      "target": "THEY'RE",
+      "text": "They're waiting for the express.",
+      "transcript": "___ waiting for the express.",
+      "why": "They’re waiting se développe en they are waiting.",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "there-06",
+      "group": "there",
+      "target": "THEY'RE",
+      "text": "They're both on the train.",
+      "transcript": "___ both on the train.",
+      "why": "They are donne une phrase complète.",
+      "voice": "za_guide_m"
+    },
+    {
+      "id": "your-01",
+      "group": "your",
+      "target": "YOUR",
+      "text": "Show your ticket at the gate.",
+      "transcript": "Show ___ ticket at the gate.",
+      "why": "Your est un déterminant possessif devant ticket.",
+      "voice": "ca_vancouver_f"
+    },
+    {
+      "id": "your-02",
+      "group": "your",
+      "target": "YOU'RE",
+      "text": "You're in the right carriage.",
+      "transcript": "___ in the right carriage.",
+      "why": "You’re correspond à you are.",
+      "voice": "us_south_m"
+    },
+    {
+      "id": "its-01",
+      "group": "its",
+      "target": "ITS",
+      "text": "The train has lost its number plate.",
+      "transcript": "The train has lost ___ number plate.",
+      "why": "Le possessif its indique à quoi appartient la plaque.",
+      "voice": "us_east_f"
+    },
+    {
+      "id": "its-02",
+      "group": "its",
+      "target": "IT'S",
+      "text": "It's time to change trains.",
+      "transcript": "___ time to change trains.",
+      "why": "It’s time se développe en it is time.",
+      "voice": "us_senior_m"
+    },
+    {
+      "id": "hear-01",
+      "group": "hear",
+      "target": "HEAR",
+      "text": "Can you hear the bell?",
+      "transcript": "Can you ___ the bell?",
+      "why": "Hear est le verbe qui signifie « entendre ».",
+      "voice": "australie_f"
+    },
+    {
+      "id": "hear-02",
+      "group": "hear",
+      "target": "HERE",
+      "text": "Please wait here by the door.",
+      "transcript": "Please wait ___ by the door.",
+      "why": "Here désigne le lieu où attendre.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "wear-01",
+      "group": "wear",
+      "target": "WEAR",
+      "text": "Wear a warm coat today.",
+      "transcript": "___ a warm coat today.",
+      "why": "Wear à l’impératif invite à porter un vêtement.",
+      "voice": "nz_radio_f"
+    },
+    {
+      "id": "wear-02",
+      "group": "wear",
+      "target": "WHERE",
+      "text": "Where does this line end?",
+      "transcript": "___ does this line end?",
+      "why": "Where introduit une question sur un lieu.",
+      "voice": "ca_toronto_m"
+    },
+    {
+      "id": "service-01",
+      "group": "service",
+      "target": "RETARD",
+      "text": "The service is running twelve minutes behind schedule.",
+      "transcript": "The service is running twelve minutes behind schedule.",
+      "why": "Behind schedule indique un retard.",
+      "voice": "gare_femme_uk"
+    },
+    {
+      "id": "service-02",
+      "group": "service",
+      "target": "ANNULATION",
+      "text": "Today's last service will not run.",
+      "transcript": "Today's last service will not run.",
+      "why": "Will not run signifie que le train est supprimé.",
+      "voice": "gare_homme_uk"
+    },
+    {
+      "id": "service-03",
+      "group": "service",
+      "target": "DÉVIATION",
+      "text": "The express will travel via York instead of Leeds.",
+      "transcript": "The express will travel via York instead of Leeds.",
+      "why": "Via York instead of Leeds annonce une modification de trajet.",
+      "voice": "gare_femme_uk"
+    },
+    {
+      "id": "service-04",
+      "group": "service",
+      "target": "TERMINUS",
+      "text": "This train ends its journey at the next stop.",
+      "transcript": "This train ends its journey at the next stop.",
+      "why": "Ends its journey désigne le dernier arrêt.",
+      "voice": "gare_grave_uk"
+    },
+    {
+      "id": "bulletin-01",
+      "group": "bulletin",
+      "target": "CONFIRMÉ",
+      "text": "The revised timetable has been approved. It takes effect on Monday.",
+      "transcript": "The revised timetable has been approved. It takes effect on Monday.",
+      "why": "Has been approved indique que la décision est prise.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "bulletin-02",
+      "group": "bulletin",
+      "target": "ENVISAGÉ",
+      "text": "A later departure is under consideration. A decision is due this evening.",
+      "transcript": "A later departure is under consideration. A decision is due this evening.",
+      "why": "Under consideration indique qu’une décision reste à prendre.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "bulletin-03",
+      "group": "bulletin",
+      "target": "EXCLU",
+      "text": "The operator has ruled out closing the platform.",
+      "transcript": "The operator has ruled out closing the platform.",
+      "why": "Rule out signifie qu’on écarte explicitement cette possibilité.",
+      "voice": "gare_grave_uk"
+    },
+    {
+      "id": "bulletin-04",
+      "group": "bulletin",
+      "target": "À VÉRIFIER",
+      "text": "The report of a signalling fault has yet to be verified.",
+      "transcript": "The report of a signalling fault has yet to be verified.",
+      "why": "Has yet to be verified indique qu’une information reçue reste à confirmer.",
+      "voice": "uk_senior_f"
+    },
+    {
+      "id": "bulletin-05",
+      "group": "bulletin",
+      "target": "CONFIRMÉ",
+      "text": "Both operators have signed the agreement. The extra service will run.",
+      "transcript": "Both operators have signed the agreement. The extra service will run.",
+      "why": "L’accord signé et will run confirment la mise en service.",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "bulletin-06",
+      "group": "bulletin",
+      "target": "ENVISAGÉ",
+      "text": "One proposal would move the stop to York. The board will vote tomorrow.",
+      "transcript": "One proposal would move the stop to York. The board will vote tomorrow.",
+      "why": "Proposal et le vote à venir indiquent une option à l’étude.",
+      "voice": "nz_radio_f"
+    },
+    {
+      "id": "bulletin-07",
+      "group": "bulletin",
+      "target": "EXCLU",
+      "text": "A night service was suggested, but the board has rejected it.",
+      "transcript": "A night service was suggested, but the board has rejected it.",
+      "why": "Has rejected it indique que la proposition a été écartée.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "bulletin-08",
+      "group": "bulletin",
+      "target": "À VÉRIFIER",
+      "text": "A passenger reports a loose cable. Staff are checking the report.",
+      "transcript": "A passenger reports a loose cable. Staff are checking the report.",
+      "why": "Le signalement fait encore l’objet d’une vérification.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "bag-1a",
+      "group": "bag",
+      "target": "le livre",
+      "text": "Please bring your book.",
+      "transcript": "Please bring your book.",
+      "why": "Le mot « book » désigne le livre demandé.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "bag-1b",
+      "group": "bag",
+      "target": "le livre",
+      "text": "I need my English book.",
+      "transcript": "I need my English book.",
+      "why": "Le mot « book » désigne le livre demandé.",
+      "voice": "us_east_m"
+    },
+    {
+      "id": "bag-2a",
+      "group": "bag",
+      "target": "le stylo",
+      "text": "Can I have my pen, please?",
+      "transcript": "Can I have my pen, please?",
+      "why": "« Pen » est l’objet qui sert à écrire à l’encre.",
+      "voice": "us_west_m"
+    },
+    {
+      "id": "bag-2b",
+      "group": "bag",
+      "target": "le stylo",
+      "text": "Bring a pen to class.",
+      "transcript": "Bring a pen to class.",
+      "why": "« Pen » est l’objet qui sert à écrire à l’encre.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "bag-3a",
+      "group": "bag",
+      "target": "la règle",
+      "text": "I need a ruler, please.",
+      "transcript": "I need a ruler, please.",
+      "why": "La personne demande une règle, « ruler ».",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "bag-3b",
+      "group": "bag",
+      "target": "la règle",
+      "text": "Put your ruler in your bag.",
+      "transcript": "Put your ruler in your bag.",
+      "why": "La personne demande une règle, « ruler ».",
+      "voice": "australie_m"
+    },
+    {
+      "id": "bag-4a",
+      "group": "bag",
+      "target": "la gomme",
+      "text": "Please bring me an eraser.",
+      "transcript": "Please bring me an eraser.",
+      "why": "« Eraser » désigne une gomme.",
+      "voice": "nz_jeune_m"
+    },
+    {
+      "id": "bag-4b",
+      "group": "bag",
+      "target": "la gomme",
+      "text": "Put the eraser on my desk.",
+      "transcript": "Put the eraser on my desk.",
+      "why": "« Eraser » désigne une gomme.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "cafe-1a",
+      "group": "cafe",
+      "target": "de l’eau",
+      "text": "Water, please.",
+      "transcript": "Water, please.",
+      "why": "La commande contient le mot « water ».",
+      "voice": "za_jeune_f"
+    },
+    {
+      "id": "cafe-1b",
+      "group": "cafe",
+      "target": "de l’eau",
+      "text": "Can I have some water?",
+      "transcript": "Can I have some water?",
+      "why": "La commande contient le mot « water ».",
+      "voice": "jeune_uk_f"
+    },
+    {
+      "id": "cafe-2a",
+      "group": "cafe",
+      "target": "du lait",
+      "text": "A glass of milk, please.",
+      "transcript": "A glass of milk, please.",
+      "why": "« Milk » est la boisson demandée.",
+      "voice": "in_jeune_f"
+    },
+    {
+      "id": "cafe-2b",
+      "group": "cafe",
+      "target": "du lait",
+      "text": "I'd like some cold milk.",
+      "transcript": "I'd like some cold milk.",
+      "why": "« Milk » est la boisson demandée.",
+      "voice": "irlande_f"
+    },
+    {
+      "id": "cafe-3a",
+      "group": "cafe",
+      "target": "du jus de pomme",
+      "text": "Apple juice for me, please.",
+      "transcript": "Apple juice for me, please.",
+      "why": "La personne demande du jus de pomme, « apple juice ».",
+      "voice": "ecosse_f"
+    },
+    {
+      "id": "cafe-3b",
+      "group": "cafe",
+      "target": "du jus de pomme",
+      "text": "Can I have some apple juice?",
+      "transcript": "Can I have some apple juice?",
+      "why": "La personne demande du jus de pomme, « apple juice ».",
+      "voice": "ke_podcast_f"
+    },
+    {
+      "id": "cafe-4a",
+      "group": "cafe",
+      "target": "un chocolat chaud",
+      "text": "I'd like a hot chocolate.",
+      "transcript": "I'd like a hot chocolate.",
+      "why": "« Hot chocolate » désigne le chocolat chaud.",
+      "voice": "us_south_f"
+    },
+    {
+      "id": "cafe-4b",
+      "group": "cafe",
+      "target": "un chocolat chaud",
+      "text": "One hot chocolate, please.",
+      "transcript": "One hot chocolate, please.",
+      "why": "« Hot chocolate » désigne le chocolat chaud.",
+      "voice": "uk_liverpool_f"
+    },
+    {
+      "id": "weather-1a",
+      "group": "weather",
+      "target": "il pleut",
+      "text": "It's raining here.",
+      "transcript": "It's raining here.",
+      "why": "« Rain » ou « raining » signale la pluie.",
+      "voice": "za_guide_m"
+    },
+    {
+      "id": "weather-1b",
+      "group": "weather",
+      "target": "il pleut",
+      "text": "Look at all that rain!",
+      "transcript": "Look at all that rain!",
+      "why": "« Rain » ou « raining » signale la pluie.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "weather-2a",
+      "group": "weather",
+      "target": "il neige",
+      "text": "It's snowing outside.",
+      "transcript": "It's snowing outside.",
+      "why": "La neige se dit « snow ».",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "weather-2b",
+      "group": "weather",
+      "target": "il neige",
+      "text": "Look! Snow in the garden!",
+      "transcript": "Look! Snow in the garden!",
+      "why": "La neige se dit « snow ».",
+      "voice": "us_south_m"
+    },
+    {
+      "id": "weather-3a",
+      "group": "weather",
+      "target": "il fait soleil",
+      "text": "It's sunny today.",
+      "transcript": "It's sunny today.",
+      "why": "Les mots « sunny » et « sun » renvoient au soleil.",
+      "voice": "us_senior_m"
+    },
+    {
+      "id": "weather-3b",
+      "group": "weather",
+      "target": "il fait soleil",
+      "text": "Look! The sun is out.",
+      "transcript": "Look! The sun is out.",
+      "why": "Les mots « sunny » et « sun » renvoient au soleil.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "weather-4a",
+      "group": "weather",
+      "target": "il y a du vent",
+      "text": "It's very windy outside.",
+      "transcript": "It's very windy outside.",
+      "why": "« Wind » et « windy » signalent le vent.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "weather-4b",
+      "group": "weather",
+      "target": "il y a du vent",
+      "text": "Listen to the wind!",
+      "transcript": "Listen to the wind!",
+      "why": "« Wind » et « windy » signalent le vent.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "family-1a",
+      "group": "family",
+      "target": "sa mère",
+      "text": "My mum is coming for me.",
+      "transcript": "My mum is coming for me.",
+      "why": "L’enfant parle de sa mère, « mum » ou « mother ».",
+      "voice": "us_senior_f"
+    },
+    {
+      "id": "family-1b",
+      "group": "family",
+      "target": "sa mère",
+      "text": "My mother is here to get me.",
+      "transcript": "My mother is here to get me.",
+      "why": "L’enfant parle de sa mère, « mum » ou « mother ».",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "family-2a",
+      "group": "family",
+      "target": "son père",
+      "text": "My dad is here for me.",
+      "transcript": "My dad is here for me.",
+      "why": "« Dad » ou « father » désigne son père.",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "family-2b",
+      "group": "family",
+      "target": "son père",
+      "text": "My father is coming to get me.",
+      "transcript": "My father is coming to get me.",
+      "why": "« Dad » ou « father » désigne son père.",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "family-3a",
+      "group": "family",
+      "target": "sa sœur",
+      "text": "My sister is coming for me.",
+      "transcript": "My sister is coming for me.",
+      "why": "« My sister » désigne sa sœur.",
+      "voice": "ca_vancouver_f"
+    },
+    {
+      "id": "family-3b",
+      "group": "family",
+      "target": "sa sœur",
+      "text": "My big sister is here to get me.",
+      "transcript": "My big sister is here to get me.",
+      "why": "« My sister » désigne sa sœur.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "family-4a",
+      "group": "family",
+      "target": "son grand-père",
+      "text": "My grandpa is here for me.",
+      "transcript": "My grandpa is here for me.",
+      "why": "« Grandpa » et « grandfather » désignent son grand-père.",
+      "voice": "uk_senior_f"
+    },
+    {
+      "id": "family-4b",
+      "group": "family",
+      "target": "son grand-père",
+      "text": "My grandfather is coming to get me.",
+      "transcript": "My grandfather is coming to get me.",
+      "why": "« Grandpa » et « grandfather » désignent son grand-père.",
+      "voice": "us_east_f"
+    },
+    {
+      "id": "classroom-1a",
+      "group": "classroom",
+      "target": "s’asseoir",
+      "text": "Sit down, please.",
+      "transcript": "Sit down, please.",
+      "why": "« Sit down » et « take a seat » invitent à s’asseoir.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "classroom-1b",
+      "group": "classroom",
+      "target": "s’asseoir",
+      "text": "Please take a seat.",
+      "transcript": "Please take a seat.",
+      "why": "« Sit down » et « take a seat » invitent à s’asseoir.",
+      "voice": "ca_toronto_m"
+    },
+    {
+      "id": "classroom-2a",
+      "group": "classroom",
+      "target": "se lever",
+      "text": "Stand up, everyone.",
+      "transcript": "Stand up, everyone.",
+      "why": "« Stand up » demande de se mettre debout.",
+      "voice": "us_east_m"
+    },
+    {
+      "id": "classroom-2b",
+      "group": "classroom",
+      "target": "se lever",
+      "text": "Please stand up now.",
+      "transcript": "Please stand up now.",
+      "why": "« Stand up » demande de se mettre debout.",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "classroom-3a",
+      "group": "classroom",
+      "target": "ouvrir le livre",
+      "text": "Open your books, please.",
+      "transcript": "Open your books, please.",
+      "why": "Le verbe « open » porte sur le livre.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "classroom-3b",
+      "group": "classroom",
+      "target": "ouvrir le livre",
+      "text": "Please open your English book.",
+      "transcript": "Please open your English book.",
+      "why": "Le verbe « open » porte sur le livre.",
+      "voice": "us_west_m"
+    },
+    {
+      "id": "classroom-4a",
+      "group": "classroom",
+      "target": "fermer la porte",
+      "text": "Close the door, please.",
+      "transcript": "Close the door, please.",
+      "why": "« Close » et « shut » invitent à fermer la porte.",
+      "voice": "australie_m"
+    },
+    {
+      "id": "classroom-4b",
+      "group": "classroom",
+      "target": "fermer la porte",
+      "text": "Please shut the door.",
+      "transcript": "Please shut the door.",
+      "why": "« Close » et « shut » invitent à fermer la porte.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "outing-1a",
+      "group": "outing",
+      "target": "au parc",
+      "text": "I'm going to the park.",
+      "transcript": "I'm going to the park.",
+      "why": "« To the park » indique la destination.",
+      "voice": "jeune_uk_f"
+    },
+    {
+      "id": "outing-1b",
+      "group": "outing",
+      "target": "au parc",
+      "text": "Let's go to the park.",
+      "transcript": "Let's go to the park.",
+      "why": "« To the park » indique la destination.",
+      "voice": "australie_f"
+    },
+    {
+      "id": "outing-2a",
+      "group": "outing",
+      "target": "à la piscine",
+      "text": "I'm going to the swimming pool.",
+      "transcript": "I'm going to the swimming pool.",
+      "why": "« Pool » désigne ici la piscine.",
+      "voice": "nz_radio_f"
+    },
+    {
+      "id": "outing-2b",
+      "group": "outing",
+      "target": "à la piscine",
+      "text": "Let's go to the pool.",
+      "transcript": "Let's go to the pool.",
+      "why": "« Pool » désigne ici la piscine.",
+      "voice": "irlande_f"
+    },
+    {
+      "id": "outing-3a",
+      "group": "outing",
+      "target": "à la bibliothèque",
+      "text": "Let's go to the library.",
+      "transcript": "Let's go to the library.",
+      "why": "« Library » désigne la bibliothèque.",
+      "voice": "ecosse_f"
+    },
+    {
+      "id": "outing-3b",
+      "group": "outing",
+      "target": "à la bibliothèque",
+      "text": "I'm going to the library now.",
+      "transcript": "I'm going to the library now.",
+      "why": "« Library » désigne la bibliothèque.",
+      "voice": "za_jeune_f"
+    },
+    {
+      "id": "outing-4a",
+      "group": "outing",
+      "target": "à l’école",
+      "text": "I'm going to school.",
+      "transcript": "I'm going to school.",
+      "why": "« To school » indique que la personne va à l’école.",
+      "voice": "in_jeune_f"
+    },
+    {
+      "id": "outing-4b",
+      "group": "outing",
+      "target": "à l’école",
+      "text": "Let's walk to school.",
+      "transcript": "Let's walk to school.",
+      "why": "« To school » indique que la personne va à l’école.",
+      "voice": "uk_liverpool_f"
+    },
+    {
+      "id": "pets-1a",
+      "group": "pets",
+      "target": "un chat",
+      "text": "My cat is on the bed.",
+      "transcript": "My cat is on the bed.",
+      "why": "« Cat » et « kitten » désignent le chat ou le chaton.",
+      "voice": "nz_jeune_m"
+    },
+    {
+      "id": "pets-1b",
+      "group": "pets",
+      "target": "un chat",
+      "text": "I've got a little kitten.",
+      "transcript": "I've got a little kitten.",
+      "why": "« Cat » et « kitten » désignent le chat ou le chaton.",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "pets-2a",
+      "group": "pets",
+      "target": "un chien",
+      "text": "I walk my dog every day.",
+      "transcript": "I walk my dog every day.",
+      "why": "« Dog » et « puppy » désignent le chien ou le chiot.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "pets-2b",
+      "group": "pets",
+      "target": "un chien",
+      "text": "My puppy is very small.",
+      "transcript": "My puppy is very small.",
+      "why": "« Dog » et « puppy » désignent le chien ou le chiot.",
+      "voice": "za_guide_m"
+    },
+    {
+      "id": "pets-3a",
+      "group": "pets",
+      "target": "un poisson",
+      "text": "I've got a goldfish.",
+      "transcript": "I've got a goldfish.",
+      "why": "L’animal nommé est « fish » ou « goldfish ».",
+      "voice": "us_south_m"
+    },
+    {
+      "id": "pets-3b",
+      "group": "pets",
+      "target": "un poisson",
+      "text": "My fish is orange.",
+      "transcript": "My fish is orange.",
+      "why": "L’animal nommé est « fish » ou « goldfish ».",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "pets-4a",
+      "group": "pets",
+      "target": "un lapin",
+      "text": "My rabbit has long ears.",
+      "transcript": "My rabbit has long ears.",
+      "why": "« Rabbit » désigne un lapin.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "pets-4b",
+      "group": "pets",
+      "target": "un lapin",
+      "text": "I have a white rabbit.",
+      "transcript": "I have a white rabbit.",
+      "why": "« Rabbit » désigne un lapin.",
+      "voice": "us_senior_m"
+    },
+    {
+      "id": "quay-1a",
+      "group": "quay",
+      "target": "4",
+      "text": "Your train is on platform four.",
+      "transcript": "Your train is on platform four.",
+      "why": "« Four » désigne le quai 4.",
+      "voice": "gare_femme_uk"
+    },
+    {
+      "id": "quay-1b",
+      "group": "quay",
+      "target": "4",
+      "text": "Please go to platform four.",
+      "transcript": "Please go to platform four.",
+      "why": "« Four » désigne le quai 4.",
+      "voice": "gare_homme_uk"
+    },
+    {
+      "id": "quay-2a",
+      "group": "quay",
+      "target": "7",
+      "text": "Platform seven for the next train.",
+      "transcript": "Platform seven for the next train.",
+      "why": "« Seven » désigne le quai 7.",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "quay-2b",
+      "group": "quay",
+      "target": "7",
+      "text": "The train leaves from platform seven.",
+      "transcript": "The train leaves from platform seven.",
+      "why": "« Seven » désigne le quai 7.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "quay-3a",
+      "group": "quay",
+      "target": "12",
+      "text": "Go to platform twelve, please.",
+      "transcript": "Go to platform twelve, please.",
+      "why": "« Twelve » désigne le quai 12.",
+      "voice": "gare_femme_uk"
+    },
+    {
+      "id": "quay-3b",
+      "group": "quay",
+      "target": "12",
+      "text": "Platform twelve for your train.",
+      "transcript": "Platform twelve for your train.",
+      "why": "« Twelve » désigne le quai 12.",
+      "voice": "gare_homme_uk"
+    },
+    {
+      "id": "quay-4a",
+      "group": "quay",
+      "target": "20",
+      "text": "Your train leaves from platform twenty.",
+      "transcript": "Your train leaves from platform twenty.",
+      "why": "« Twenty » désigne le quai 20.",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "quay-4b",
+      "group": "quay",
+      "target": "20",
+      "text": "Please wait on platform twenty.",
+      "transcript": "Please wait on platform twenty.",
+      "why": "« Twenty » désigne le quai 20.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "errands-1a",
+      "group": "errands",
+      "target": "à la boulangerie",
+      "text": "We need fresh bread for lunch. Can you get some?",
+      "transcript": "We need fresh bread for lunch. Can you get some?",
+      "why": "Il faut du pain frais ou des petits pains.",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "errands-1b",
+      "group": "errands",
+      "target": "à la boulangerie",
+      "text": "Please pick up six bread rolls on your way home.",
+      "transcript": "Please pick up six bread rolls on your way home.",
+      "why": "Il faut du pain frais ou des petits pains.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "errands-2a",
+      "group": "errands",
+      "target": "à la pharmacie",
+      "text": "Please collect my medicine from the pharmacy.",
+      "transcript": "Please collect my medicine from the pharmacy.",
+      "why": "Le médicament ou le sirop se trouve à la pharmacie.",
+      "voice": "ca_toronto_m"
+    },
+    {
+      "id": "errands-2b",
+      "group": "errands",
+      "target": "à la pharmacie",
+      "text": "The doctor said to get some cough syrup.",
+      "transcript": "The doctor said to get some cough syrup.",
+      "why": "Le médicament ou le sirop se trouve à la pharmacie.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "errands-3a",
+      "group": "errands",
+      "target": "à la librairie",
+      "text": "I want to buy a book for my brother.",
+      "transcript": "I want to buy a book for my brother.",
+      "why": "Il s’agit d’acheter un livre, sans l’emprunter.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "errands-3b",
+      "group": "errands",
+      "target": "à la librairie",
+      "text": "Let's go to the bookshop for that new story.",
+      "transcript": "Let's go to the bookshop for that new story.",
+      "why": "Il s’agit d’acheter un livre, sans l’emprunter.",
+      "voice": "us_east_m"
+    },
+    {
+      "id": "errands-4a",
+      "group": "errands",
+      "target": "chez le fleuriste",
+      "text": "Could you buy some flowers for Mum?",
+      "transcript": "Could you buy some flowers for Mum?",
+      "why": "La demande porte sur un bouquet de fleurs.",
+      "voice": "us_west_m"
+    },
+    {
+      "id": "errands-4b",
+      "group": "errands",
+      "target": "chez le fleuriste",
+      "text": "Please bring me a bunch of yellow roses.",
+      "transcript": "Please bring me a bunch of yellow roses.",
+      "why": "La demande porte sur un bouquet de fleurs.",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "directions-1a",
+      "group": "directions",
+      "target": "tourner à gauche",
+      "text": "Turn left here, then look for the bank.",
+      "transcript": "Turn left here, then look for the bank.",
+      "why": "Le premier mouvement demandé est un virage à gauche.",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "directions-1b",
+      "group": "directions",
+      "target": "tourner à gauche",
+      "text": "First take the road on your left.",
+      "transcript": "First take the road on your left.",
+      "why": "Le premier mouvement demandé est un virage à gauche.",
+      "voice": "ke_podcast_f"
+    },
+    {
+      "id": "directions-2a",
+      "group": "directions",
+      "target": "tourner à droite",
+      "text": "Take the first street on your right.",
+      "transcript": "Take the first street on your right.",
+      "why": "Le message donne d’abord un virage à droite.",
+      "voice": "us_south_f"
+    },
+    {
+      "id": "directions-2b",
+      "group": "directions",
+      "target": "tourner à droite",
+      "text": "Turn right now. The park is on the left after that.",
+      "transcript": "Turn right now. The park is on the left after that.",
+      "why": "Le message donne d’abord un virage à droite.",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "directions-3a",
+      "group": "directions",
+      "target": "traverser",
+      "text": "Cross the road, then turn left.",
+      "transcript": "Cross the road, then turn left.",
+      "why": "La première étape consiste à traverser la route.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "directions-3b",
+      "group": "directions",
+      "target": "traverser",
+      "text": "First cross the street in front of you.",
+      "transcript": "First cross the street in front of you.",
+      "why": "La première étape consiste à traverser la route.",
+      "voice": "us_senior_f"
+    },
+    {
+      "id": "directions-4a",
+      "group": "directions",
+      "target": "aller tout droit",
+      "text": "Go straight ahead until you reach the bridge.",
+      "transcript": "Go straight ahead until you reach the bridge.",
+      "why": "La personne demande de continuer en face avant tout virage.",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "directions-4b",
+      "group": "directions",
+      "target": "aller tout droit",
+      "text": "Walk straight on. Turn right only after the café.",
+      "transcript": "Walk straight on. Turn right only after the café.",
+      "why": "La personne demande de continuer en face avant tout virage.",
+      "voice": "uk_senior_f"
+    },
+    {
+      "id": "meet-1a",
+      "group": "meet",
+      "target": "à la gare",
+      "text": "The park is too far. Let's meet at the station.",
+      "transcript": "The park is too far. Let's meet at the station.",
+      "why": "Le lieu retenu est la gare, « station ».",
+      "voice": "australie_m"
+    },
+    {
+      "id": "meet-1b",
+      "group": "meet",
+      "target": "à la gare",
+      "text": "Meet me at the station, near the ticket office.",
+      "transcript": "Meet me at the station, near the ticket office.",
+      "why": "Le lieu retenu est la gare, « station ».",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "meet-2a",
+      "group": "meet",
+      "target": "devant le cinéma",
+      "text": "The café is full. Meet me outside the cinema.",
+      "transcript": "The café is full. Meet me outside the cinema.",
+      "why": "Le rendez-vous est devant le cinéma.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "meet-2b",
+      "group": "meet",
+      "target": "devant le cinéma",
+      "text": "I'll wait for you in front of the cinema.",
+      "transcript": "I'll wait for you in front of the cinema.",
+      "why": "Le rendez-vous est devant le cinéma.",
+      "voice": "nz_jeune_m"
+    },
+    {
+      "id": "meet-3a",
+      "group": "meet",
+      "target": "à l’arrêt de bus",
+      "text": "Meet me at the bus stop by the park.",
+      "transcript": "Meet me at the bus stop by the park.",
+      "why": "Le rendez-vous se fait à l’arrêt de bus.",
+      "voice": "za_guide_m"
+    },
+    {
+      "id": "meet-3b",
+      "group": "meet",
+      "target": "à l’arrêt de bus",
+      "text": "Let's meet at the bus stop, then walk to school.",
+      "transcript": "Let's meet at the bus stop, then walk to school.",
+      "why": "Le rendez-vous se fait à l’arrêt de bus.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "meet-4a",
+      "group": "meet",
+      "target": "au café",
+      "text": "It's raining. Let's meet inside the café.",
+      "transcript": "It's raining. Let's meet inside the café.",
+      "why": "Les amis se retrouvent au café.",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "meet-4b",
+      "group": "meet",
+      "target": "au café",
+      "text": "I'll wait at the café across from the station.",
+      "transcript": "I'll wait at the café across from the station.",
+      "why": "Les amis se retrouvent au café.",
+      "voice": "us_south_m"
+    },
+    {
+      "id": "days-1a",
+      "group": "days",
+      "target": "lundi",
+      "text": "Sunday is no good. Let's go on Monday.",
+      "transcript": "Sunday is no good. Let's go on Monday.",
+      "why": "Le dernier jour retenu est « Monday ».",
+      "voice": "ca_vancouver_f"
+    },
+    {
+      "id": "days-1b",
+      "group": "days",
+      "target": "lundi",
+      "text": "We'll meet on Monday, after school.",
+      "transcript": "We'll meet on Monday, after school.",
+      "why": "Le dernier jour retenu est « Monday ».",
+      "voice": "jeune_uk_f"
+    },
+    {
+      "id": "days-2a",
+      "group": "days",
+      "target": "mercredi",
+      "text": "Tuesday is full. Wednesday is fine.",
+      "transcript": "Tuesday is full. Wednesday is fine.",
+      "why": "La date retenue est « Wednesday ».",
+      "voice": "irlande_f"
+    },
+    {
+      "id": "days-2b",
+      "group": "days",
+      "target": "mercredi",
+      "text": "Let's make it Wednesday instead of Thursday.",
+      "transcript": "Let's make it Wednesday instead of Thursday.",
+      "why": "La date retenue est « Wednesday ».",
+      "voice": "us_east_f"
+    },
+    {
+      "id": "days-3a",
+      "group": "days",
+      "target": "vendredi",
+      "text": "Can we change Saturday to Friday? Friday is better.",
+      "transcript": "Can we change Saturday to Friday? Friday is better.",
+      "why": "« Friday » est le jour qui convient finalement.",
+      "voice": "australie_f"
+    },
+    {
+      "id": "days-3b",
+      "group": "days",
+      "target": "vendredi",
+      "text": "We've moved the match to Friday.",
+      "transcript": "We've moved the match to Friday.",
+      "why": "« Friday » est le jour qui convient finalement.",
+      "voice": "ecosse_f"
+    },
+    {
+      "id": "days-4a",
+      "group": "days",
+      "target": "dimanche",
+      "text": "I work on Saturday. Let's go on Sunday.",
+      "transcript": "I work on Saturday. Let's go on Sunday.",
+      "why": "La proposition finale est « Sunday ».",
+      "voice": "uk_liverpool_f"
+    },
+    {
+      "id": "days-4b",
+      "group": "days",
+      "target": "dimanche",
+      "text": "Sunday is the only day we can all come.",
+      "transcript": "Sunday is the only day we can all come.",
+      "why": "La proposition finale est « Sunday ».",
+      "voice": "nz_radio_f"
+    },
+    {
+      "id": "packing-1a",
+      "group": "packing",
+      "target": "un parapluie",
+      "text": "Take an umbrella. It might rain this afternoon.",
+      "transcript": "Take an umbrella. It might rain this afternoon.",
+      "why": "La pluie annoncée explique le besoin d’un parapluie.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "packing-1b",
+      "group": "packing",
+      "target": "un parapluie",
+      "text": "Don't forget your umbrella when you go out.",
+      "transcript": "Don't forget your umbrella when you go out.",
+      "why": "La pluie annoncée explique le besoin d’un parapluie.",
+      "voice": "us_senior_m"
+    },
+    {
+      "id": "packing-2a",
+      "group": "packing",
+      "target": "une serviette",
+      "text": "We're going swimming. Put a towel in your bag.",
+      "transcript": "We're going swimming. Put a towel in your bag.",
+      "why": "La personne demande une serviette pour se sécher.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "packing-2b",
+      "group": "packing",
+      "target": "une serviette",
+      "text": "Take a towel so you can get dry.",
+      "transcript": "Take a towel so you can get dry.",
+      "why": "La personne demande une serviette pour se sécher.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "packing-3a",
+      "group": "packing",
+      "target": "une gourde",
+      "text": "Bring a water bottle. The walk is quite long.",
+      "transcript": "Bring a water bottle. The walk is quite long.",
+      "why": "Le message demande une bouteille pour emporter de l’eau.",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "packing-3b",
+      "group": "packing",
+      "target": "une gourde",
+      "text": "Fill your water bottle and put it in your bag.",
+      "transcript": "Fill your water bottle and put it in your bag.",
+      "why": "Le message demande une bouteille pour emporter de l’eau.",
+      "voice": "ca_toronto_m"
+    },
+    {
+      "id": "packing-4a",
+      "group": "packing",
+      "target": "une lampe",
+      "text": "Take a torch. The path is dark.",
+      "transcript": "Take a torch. The path is dark.",
+      "why": "« Torch » et « flashlight » désignent une lampe de poche.",
+      "voice": "us_east_m"
+    },
+    {
+      "id": "packing-4b",
+      "group": "packing",
+      "target": "une lampe",
+      "text": "Put a flashlight in your bag for tonight.",
+      "transcript": "Put a flashlight in your bag for tonight.",
+      "why": "« Torch » et « flashlight » désignent une lampe de poche.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "travel-1a",
+      "group": "travel",
+      "target": "à pied",
+      "text": "My bike is broken. I'll walk to school.",
+      "transcript": "My bike is broken. I'll walk to school.",
+      "why": "Le trajet retenu se fait à pied, « walk ».",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "travel-1b",
+      "group": "travel",
+      "target": "à pied",
+      "text": "It's a short trip, so I'm walking today.",
+      "transcript": "It's a short trip, so I'm walking today.",
+      "why": "Le trajet retenu se fait à pied, « walk ».",
+      "voice": "za_jeune_f"
+    },
+    {
+      "id": "travel-2a",
+      "group": "travel",
+      "target": "à vélo",
+      "text": "The bus is late. I'll ride my bike instead.",
+      "transcript": "The bus is late. I'll ride my bike instead.",
+      "why": "La personne a choisi le vélo.",
+      "voice": "in_jeune_f"
+    },
+    {
+      "id": "travel-2b",
+      "group": "travel",
+      "target": "à vélo",
+      "text": "It's sunny, so I'm cycling to the station.",
+      "transcript": "It's sunny, so I'm cycling to the station.",
+      "why": "La personne a choisi le vélo.",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "travel-3a",
+      "group": "travel",
+      "target": "en bus",
+      "text": "I usually walk, but today I'm taking the bus.",
+      "transcript": "I usually walk, but today I'm taking the bus.",
+      "why": "Le trajet retenu se fait en bus.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "travel-3b",
+      "group": "travel",
+      "target": "en bus",
+      "text": "My bike is at home. I'll catch the bus.",
+      "transcript": "My bike is at home. I'll catch the bus.",
+      "why": "Le trajet retenu se fait en bus.",
+      "voice": "ke_podcast_f"
+    },
+    {
+      "id": "travel-4a",
+      "group": "travel",
+      "target": "en train",
+      "text": "The bus takes too long. I'll take the train.",
+      "transcript": "The bus takes too long. I'll take the train.",
+      "why": "La personne prend le train pour ce trajet.",
+      "voice": "us_south_f"
+    },
+    {
+      "id": "travel-4b",
+      "group": "travel",
+      "target": "en train",
+      "text": "I'm catching the train this morning.",
+      "transcript": "I'm catching the train this morning.",
+      "why": "La personne prend le train pour ce trajet.",
+      "voice": "uk_senior_f"
+    },
+    {
+      "id": "change-1a",
+      "group": "change",
+      "target": "la météo",
+      "text": "We've moved the picnic indoors because of the storm.",
+      "transcript": "We've moved the picnic indoors because of the storm.",
+      "why": "C’est le mauvais temps qui empêche l’activité prévue.",
+      "voice": "us_west_m"
+    },
+    {
+      "id": "change-1b",
+      "group": "change",
+      "target": "la météo",
+      "text": "The outdoor match is off. The wind is too strong.",
+      "transcript": "The outdoor match is off. The wind is too strong.",
+      "why": "C’est le mauvais temps qui empêche l’activité prévue.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "change-2a",
+      "group": "change",
+      "target": "une panne",
+      "text": "Our coach broke down, so we'll leave later.",
+      "transcript": "Our coach broke down, so we'll leave later.",
+      "why": "Un équipement ou un véhicule a cessé de fonctionner.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "change-2b",
+      "group": "change",
+      "target": "une panne",
+      "text": "The projector stopped working. The film will have to wait.",
+      "transcript": "The projector stopped working. The film will have to wait.",
+      "why": "Un équipement ou un véhicule a cessé de fonctionner.",
+      "voice": "australie_m"
+    },
+    {
+      "id": "change-3a",
+      "group": "change",
+      "target": "une absence",
+      "text": "The guide is ill, so the tour is tomorrow.",
+      "transcript": "The guide is ill, so the tour is tomorrow.",
+      "why": "La personne nécessaire à l’activité ne peut pas venir.",
+      "voice": "nz_jeune_m"
+    },
+    {
+      "id": "change-3b",
+      "group": "change",
+      "target": "une absence",
+      "text": "Our coach can't come today. Training is cancelled.",
+      "transcript": "Our coach can't come today. Training is cancelled.",
+      "why": "La personne nécessaire à l’activité ne peut pas venir.",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "change-4a",
+      "group": "change",
+      "target": "un lieu complet",
+      "text": "The hall is fully booked, so we're meeting elsewhere.",
+      "transcript": "The hall is fully booked, so we're meeting elsewhere.",
+      "why": "Il n’y a plus de place dans le lieu prévu.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "change-4b",
+      "group": "change",
+      "target": "un lieu complet",
+      "text": "Every seat was taken. We had to choose another show.",
+      "transcript": "Every seat was taken. We had to choose another show.",
+      "why": "Il n’y a plus de place dans le lieu prévu.",
+      "voice": "za_guide_m"
+    },
+    {
+      "id": "lost-1a",
+      "group": "lost",
+      "target": "des initiales",
+      "text": "Mine looks just like that, but it has my initials inside.",
+      "transcript": "Mine looks just like that, but it has my initials inside.",
+      "why": "Les lettres du nom permettent d’identifier l’objet.",
+      "voice": "us_senior_f"
+    },
+    {
+      "id": "lost-1b",
+      "group": "lost",
+      "target": "des initiales",
+      "text": "You'll find the first letters of my name on the label.",
+      "transcript": "You'll find the first letters of my name on the label.",
+      "why": "Les lettres du nom permettent d’identifier l’objet.",
+      "voice": "jeune_uk_f"
+    },
+    {
+      "id": "lost-2a",
+      "group": "lost",
+      "target": "une rayure",
+      "text": "Mine has a long scratch across the front.",
+      "transcript": "Mine has a long scratch across the front.",
+      "why": "La marque distinctive est une rayure.",
+      "voice": "irlande_f"
+    },
+    {
+      "id": "lost-2b",
+      "group": "lost",
+      "target": "une rayure",
+      "text": "Look for a scratch near the handle. That's how I know it's mine.",
+      "transcript": "Look for a scratch near the handle. That's how I know it's mine.",
+      "why": "La marque distinctive est une rayure.",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "lost-3a",
+      "group": "lost",
+      "target": "un autocollant",
+      "text": "There's a little star sticker on the back of mine.",
+      "transcript": "There's a little star sticker on the back of mine.",
+      "why": "Un autocollant permet de distinguer l’objet.",
+      "voice": "ca_vancouver_f"
+    },
+    {
+      "id": "lost-3b",
+      "group": "lost",
+      "target": "un autocollant",
+      "text": "Look for the football sticker beside the handle.",
+      "transcript": "Look for the football sticker beside the handle.",
+      "why": "Un autocollant permet de distinguer l’objet.",
+      "voice": "ecosse_f"
+    },
+    {
+      "id": "lost-4a",
+      "group": "lost",
+      "target": "un ruban",
+      "text": "I tied a green ribbon around the handle.",
+      "transcript": "I tied a green ribbon around the handle.",
+      "why": "Un ruban est attaché à l’objet recherché.",
+      "voice": "uk_liverpool_f"
+    },
+    {
+      "id": "lost-4b",
+      "group": "lost",
+      "target": "un ruban",
+      "text": "Mine has a small ribbon on the side. The others don't.",
+      "transcript": "Mine has a small ribbon on the side. The others don't.",
+      "why": "Un ruban est attaché à l’objet recherché.",
+      "voice": "us_east_f"
+    },
+    {
+      "id": "voicemail-1a",
+      "group": "voicemail",
+      "target": "confirmer sa venue",
+      "text": "I'm booking the table tonight. Could you let me know if you're coming?",
+      "transcript": "I'm booking the table tonight. Could you let me know if you're coming?",
+      "why": "Elle demande de dire si l’on sera présent.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "voicemail-1b",
+      "group": "voicemail",
+      "target": "confirmer sa venue",
+      "text": "Before I buy the tickets, please tell me whether you can join us.",
+      "transcript": "Before I buy the tickets, please tell me whether you can join us.",
+      "why": "Elle demande de dire si l’on sera présent.",
+      "voice": "us_south_m"
+    },
+    {
+      "id": "voicemail-2a",
+      "group": "voicemail",
+      "target": "rapporter un objet",
+      "text": "Could you bring my camera back before the trip tomorrow?",
+      "transcript": "Could you bring my camera back before the trip tomorrow?",
+      "why": "Elle demande que l’objet emprunté lui soit rendu.",
+      "voice": "us_senior_m"
+    },
+    {
+      "id": "voicemail-2b",
+      "group": "voicemail",
+      "target": "rapporter un objet",
+      "text": "I need the book I lent you. Could you drop it off?",
+      "transcript": "I need the book I lent you. Could you drop it off?",
+      "why": "Elle demande que l’objet emprunté lui soit rendu.",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "voicemail-3a",
+      "group": "voicemail",
+      "target": "transmettre un message",
+      "text": "I can't reach Mia. Could you tell her the rehearsal has moved?",
+      "transcript": "I can't reach Mia. Could you tell her the rehearsal has moved?",
+      "why": "Elle demande de faire passer une information à quelqu’un d’autre.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "voicemail-3b",
+      "group": "voicemail",
+      "target": "transmettre un message",
+      "text": "Please pass the new meeting time on to the rest of the team.",
+      "transcript": "Please pass the new meeting time on to the rest of the team.",
+      "why": "Elle demande de faire passer une information à quelqu’un d’autre.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "voicemail-4a",
+      "group": "voicemail",
+      "target": "envoyer une photo",
+      "text": "I missed the board in class. Could you send me a picture of it?",
+      "transcript": "I missed the board in class. Could you send me a picture of it?",
+      "why": "La personne demande une image de ce qu’elle décrit.",
+      "voice": "ca_toronto_m"
+    },
+    {
+      "id": "voicemail-4b",
+      "group": "voicemail",
+      "target": "envoyer une photo",
+      "text": "Take a photo of the timetable and send it to me, please.",
+      "transcript": "Take a photo of the timetable and send it to me, please.",
+      "why": "La personne demande une image de ce qu’elle décrit.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "choice-1a",
+      "group": "choice",
+      "target": "le prix",
+      "text": "The coach takes longer, but the fare is half the price. I'll book it.",
+      "transcript": "The coach takes longer, but the fare is half the price. I'll book it.",
+      "why": "La personne préfère dépenser moins, même avec un autre inconvénient.",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "choice-1b",
+      "group": "choice",
+      "target": "le prix",
+      "text": "I'll put up with the extra stop if it saves me that much money.",
+      "transcript": "I'll put up with the extra stop if it saves me that much money.",
+      "why": "La personne préfère dépenser moins, même avec un autre inconvénient.",
+      "voice": "australie_f"
+    },
+    {
+      "id": "choice-2a",
+      "group": "choice",
+      "target": "le confort",
+      "text": "I'll take the later train. Those seats are much more comfortable.",
+      "transcript": "I'll take the later train. Those seats are much more comfortable.",
+      "why": "C’est le confort du siège ou la place pour les jambes qui décide.",
+      "voice": "nz_radio_f"
+    },
+    {
+      "id": "choice-2b",
+      "group": "choice",
+      "target": "le confort",
+      "text": "The fare is higher, but I want the extra legroom on a long trip.",
+      "transcript": "The fare is higher, but I want the extra legroom on a long trip.",
+      "why": "C’est le confort du siège ou la place pour les jambes qui décide.",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "choice-3a",
+      "group": "choice",
+      "target": "l’heure d’arrivée",
+      "text": "I'll catch the early train so I can be there before the meeting starts.",
+      "transcript": "I'll catch the early train so I can be there before the meeting starts.",
+      "why": "Le choix dépend de l’heure à laquelle on arrive.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "choice-3b",
+      "group": "choice",
+      "target": "l’heure d’arrivée",
+      "text": "The bus is cheaper, but it gets in after my appointment.",
+      "transcript": "The bus is cheaper, but it gets in after my appointment.",
+      "why": "Le choix dépend de l’heure à laquelle on arrive.",
+      "voice": "za_jeune_f"
+    },
+    {
+      "id": "choice-4a",
+      "group": "choice",
+      "target": "l’accès sans escalier",
+      "text": "Let's use the other station. It has a lift to every platform.",
+      "transcript": "Let's use the other station. It has a lift to every platform.",
+      "why": "La personne choisit un parcours accessible sans marches.",
+      "voice": "in_jeune_f"
+    },
+    {
+      "id": "choice-4b",
+      "group": "choice",
+      "target": "l’accès sans escalier",
+      "text": "I've got a heavy suitcase. I'll take the route with no stairs.",
+      "transcript": "I've got a heavy suitcase. I'll take the route with no stairs.",
+      "why": "La personne choisit un parcours accessible sans marches.",
+      "voice": "uk_senior_f"
+    },
+    {
+      "id": "sequence-1a",
+      "group": "sequence",
+      "target": "acheter le billet",
+      "text": "By the time I called my friend, I'd already bought my ticket.",
+      "transcript": "By the time I called my friend, I'd already bought my ticket.",
+      "why": "Le billet a été acheté avant l’autre événement.",
+      "voice": "us_east_m"
+    },
+    {
+      "id": "sequence-1b",
+      "group": "sequence",
+      "target": "acheter le billet",
+      "text": "I bought my ticket and only then noticed the long queue for coffee.",
+      "transcript": "I bought my ticket and only then noticed the long queue for coffee.",
+      "why": "Le billet a été acheté avant l’autre événement.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "sequence-2a",
+      "group": "sequence",
+      "target": "appeler un ami",
+      "text": "Before I bought a ticket, I rang my friend for advice.",
+      "transcript": "Before I bought a ticket, I rang my friend for advice.",
+      "why": "L’appel précède l’autre action du récit.",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "sequence-2b",
+      "group": "sequence",
+      "target": "appeler un ami",
+      "text": "I'd already called my friend when the doors finally opened.",
+      "transcript": "I'd already called my friend when the doors finally opened.",
+      "why": "L’appel précède l’autre action du récit.",
+      "voice": "us_west_m"
+    },
+    {
+      "id": "sequence-3a",
+      "group": "sequence",
+      "target": "trouver une place",
+      "text": "I'd found a seat before the announcement started.",
+      "transcript": "I'd found a seat before the announcement started.",
+      "why": "La personne s’était déjà installée avant l’événement suivant.",
+      "voice": "australie_m"
+    },
+    {
+      "id": "sequence-3b",
+      "group": "sequence",
+      "target": "trouver une place",
+      "text": "Only after finding a seat did I take my coat off.",
+      "transcript": "Only after finding a seat did I take my coat off.",
+      "why": "La personne s’était déjà installée avant l’événement suivant.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "sequence-4a",
+      "group": "sequence",
+      "target": "lire le panneau",
+      "text": "I read the notice before asking anyone at the desk.",
+      "transcript": "I read the notice before asking anyone at the desk.",
+      "why": "La lecture du panneau précède l’autre action.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "sequence-4b",
+      "group": "sequence",
+      "target": "lire le panneau",
+      "text": "After reading the sign, I went back to get my bag.",
+      "transcript": "After reading the sign, I went back to get my bag.",
+      "why": "La lecture du panneau précède l’autre action.",
+      "voice": "nz_jeune_m"
+    },
+    {
+      "id": "condition-1a",
+      "group": "condition",
+      "target": "si le dernier bus part",
+      "text": "Take a taxi only if the last bus has already left.",
+      "transcript": "Take a taxi only if the last bus has already left.",
+      "why": "Le départ du dernier bus déclenche le changement.",
+      "voice": "ke_podcast_f"
+    },
+    {
+      "id": "condition-1b",
+      "group": "condition",
+      "target": "si le dernier bus part",
+      "text": "We'll walk back unless there's still a bus we can catch.",
+      "transcript": "We'll walk back unless there's still a bus we can catch.",
+      "why": "Le départ du dernier bus déclenche le changement.",
+      "voice": "jeune_uk_f"
+    },
+    {
+      "id": "condition-2a",
+      "group": "condition",
+      "target": "si le lieu ferme",
+      "text": "Use the gym instead if the sports hall closes early.",
+      "transcript": "Use the gym instead if the sports hall closes early.",
+      "why": "C’est la fermeture du lieu qui déclenche le changement.",
+      "voice": "irlande_f"
+    },
+    {
+      "id": "condition-2b",
+      "group": "condition",
+      "target": "si le lieu ferme",
+      "text": "Stay here unless they close the building. In that case, go next door.",
+      "transcript": "Stay here unless they close the building. In that case, go next door.",
+      "why": "C’est la fermeture du lieu qui déclenche le changement.",
+      "voice": "us_south_f"
+    },
+    {
+      "id": "condition-3a",
+      "group": "condition",
+      "target": "si la pluie commence",
+      "text": "Keep playing outside unless it starts to rain.",
+      "transcript": "Keep playing outside unless it starts to rain.",
+      "why": "Le plan change dès qu’il commence à pleuvoir.",
+      "voice": "us_senior_f"
+    },
+    {
+      "id": "condition-3b",
+      "group": "condition",
+      "target": "si la pluie commence",
+      "text": "If it starts raining, move the picnic under the bridge.",
+      "transcript": "If it starts raining, move the picnic under the bridge.",
+      "why": "Le plan change dès qu’il commence à pleuvoir.",
+      "voice": "ecosse_f"
+    },
+    {
+      "id": "condition-4a",
+      "group": "condition",
+      "target": "si le groupe est complet",
+      "text": "Choose the afternoon tour if the morning group is full.",
+      "transcript": "Choose the afternoon tour if the morning group is full.",
+      "why": "Il faut changer de plan lorsque toutes les places sont prises.",
+      "voice": "uk_liverpool_f"
+    },
+    {
+      "id": "condition-4b",
+      "group": "condition",
+      "target": "si le groupe est complet",
+      "text": "Try the other class only if there are no places left in this one.",
+      "transcript": "Try the other class only if there are no places left in this one.",
+      "why": "Il faut changer de plan lorsque toutes les places sont prises.",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "evidence-1a",
+      "group": "evidence",
+      "target": "un témoignage direct",
+      "text": "The description comes from a passenger who was standing beside the door when it opened.",
+      "transcript": "The description comes from a passenger who was standing beside the door when it opened.",
+      "why": "Une personne décrit ce qu’elle a vu elle-même.",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "evidence-1b",
+      "group": "evidence",
+      "target": "un témoignage direct",
+      "text": "Our source watched the whole event from her window and described it to us afterwards.",
+      "transcript": "Our source watched the whole event from her window and described it to us afterwards.",
+      "why": "Une personne décrit ce qu’elle a vu elle-même.",
+      "voice": "za_guide_m"
+    },
+    {
+      "id": "evidence-2a",
+      "group": "evidence",
+      "target": "une mesure",
+      "text": "The conclusion comes from readings taken by a sensor on the bridge every hour.",
+      "transcript": "The conclusion comes from readings taken by a sensor on the bridge every hour.",
+      "why": "Une observation chiffrée a été relevée par un instrument.",
+      "voice": "us_south_m"
+    },
+    {
+      "id": "evidence-2b",
+      "group": "evidence",
+      "target": "une mesure",
+      "text": "We checked the claim against temperatures recorded at the station itself.",
+      "transcript": "We checked the claim against temperatures recorded at the station itself.",
+      "why": "Une observation chiffrée a été relevée par un instrument.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "evidence-3a",
+      "group": "evidence",
+      "target": "une estimation",
+      "text": "Nobody counted the crowd. The figure is our best guess from the size of the square.",
+      "transcript": "Nobody counted the crowd. The figure is our best guess from the size of the square.",
+      "why": "Le chiffre repose sur une approximation avant le décompte définitif.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "evidence-3b",
+      "group": "evidence",
+      "target": "une estimation",
+      "text": "The final total isn't available. We've worked out a rough figure from the first returns.",
+      "transcript": "The final total isn't available. We've worked out a rough figure from the first returns.",
+      "why": "Le chiffre repose sur une approximation avant le décompte définitif.",
+      "voice": "us_senior_m"
+    },
+    {
+      "id": "evidence-4a",
+      "group": "evidence",
+      "target": "une rumeur",
+      "text": "Someone told a friend of mine, but nobody can say who actually saw it.",
+      "transcript": "Someone told a friend of mine, but nobody can say who actually saw it.",
+      "why": "La nouvelle circule sans témoin ni vérification identifiable.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "evidence-4b",
+      "group": "evidence",
+      "target": "une rumeur",
+      "text": "The story is being passed around, and so far nobody has traced it to a source.",
+      "transcript": "The story is being passed around, and so far nobody has traced it to a source.",
+      "why": "La nouvelle circule sans témoin ni vérification identifiable.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "intention-1a",
+      "group": "intention",
+      "target": "proposer un essai",
+      "text": "Before we commit for a year, why don't we give it a fortnight?",
+      "transcript": "Before we commit for a year, why don't we give it a fortnight?",
+      "why": "Elle suggère une période d’essai avant de prendre un engagement durable.",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "intention-1b",
+      "group": "intention",
+      "target": "proposer un essai",
+      "text": "Could we run it for one weekend and see how people get on?",
+      "transcript": "Could we run it for one weekend and see how people get on?",
+      "why": "Elle suggère une période d’essai avant de prendre un engagement durable.",
+      "voice": "ca_vancouver_f"
+    },
+    {
+      "id": "intention-2a",
+      "group": "intention",
+      "target": "demander une précision",
+      "text": "When you say local residents, does that include students living here for the term?",
+      "transcript": "When you say local residents, does that include students living here for the term?",
+      "why": "Elle souhaite faire préciser le sens ou le périmètre d’un terme.",
+      "voice": "us_east_f"
+    },
+    {
+      "id": "intention-2b",
+      "group": "intention",
+      "target": "demander une précision",
+      "text": "Could you spell out what you mean by a reasonable delay?",
+      "transcript": "Could you spell out what you mean by a reasonable delay?",
+      "why": "Elle souhaite faire préciser le sens ou le périmètre d’un terme.",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "intention-3a",
+      "group": "intention",
+      "target": "offrir son aide",
+      "text": "If finding a room is holding things up, I'd be happy to make the calls.",
+      "transcript": "If finding a room is holding things up, I'd be happy to make the calls.",
+      "why": "La personne propose de prendre à sa charge une partie du travail.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "intention-3b",
+      "group": "intention",
+      "target": "offrir son aide",
+      "text": "I have some time on Friday. Shall I take care of the bookings?",
+      "transcript": "I have some time on Friday. Shall I take care of the bookings?",
+      "why": "La personne propose de prendre à sa charge une partie du travail.",
+      "voice": "australie_f"
+    },
+    {
+      "id": "intention-4a",
+      "group": "intention",
+      "target": "reporter la décision",
+      "text": "Could we sleep on this and come back to it after the figures arrive?",
+      "transcript": "Could we sleep on this and come back to it after the figures arrive?",
+      "why": "Elle demande de remettre la décision à plus tard.",
+      "voice": "nz_radio_f"
+    },
+    {
+      "id": "intention-4b",
+      "group": "intention",
+      "target": "reporter la décision",
+      "text": "I'd prefer to hold off on a decision until the others have had their say.",
+      "transcript": "I'd prefer to hold off on a decision until the others have had their say.",
+      "why": "Elle demande de remettre la décision à plus tard.",
+      "voice": "uk_senior_f"
+    },
+    {
+      "id": "stance-1a",
+      "group": "stance",
+      "target": "un accord conditionnel",
+      "text": "I could back the proposal, provided we guarantee places for the people who live nearby.",
+      "transcript": "I could back the proposal, provided we guarantee places for the people who live nearby.",
+      "why": "Le soutien dépend explicitement d’une condition.",
+      "voice": "ca_toronto_m"
+    },
+    {
+      "id": "stance-1b",
+      "group": "stance",
+      "target": "un accord conditionnel",
+      "text": "Count me in, as long as the extra cost doesn't fall on families.",
+      "transcript": "Count me in, as long as the extra cost doesn't fall on families.",
+      "why": "Le soutien dépend explicitement d’une condition.",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "stance-2a",
+      "group": "stance",
+      "target": "un désaccord poli",
+      "text": "I see the appeal, though I'm afraid I can't go along with the proposal as it stands.",
+      "transcript": "I see the appeal, though I'm afraid I can't go along with the proposal as it stands.",
+      "why": "La personne reconnaît un mérite avant de contester la proposition.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "stance-2b",
+      "group": "stance",
+      "target": "un désaccord poli",
+      "text": "It's an interesting suggestion. I'm afraid it still leaves the main problem untouched.",
+      "transcript": "It's an interesting suggestion. I'm afraid it still leaves the main problem untouched.",
+      "why": "La personne reconnaît un mérite avant de contester la proposition.",
+      "voice": "us_east_m"
+    },
+    {
+      "id": "stance-3a",
+      "group": "stance",
+      "target": "un soutien sans réserve",
+      "text": "I've read the whole proposal and I'm happy to support every part of it.",
+      "transcript": "I've read the whole proposal and I'm happy to support every part of it.",
+      "why": "La personne soutient la proposition dans son intégralité.",
+      "voice": "us_west_m"
+    },
+    {
+      "id": "stance-3b",
+      "group": "stance",
+      "target": "un soutien sans réserve",
+      "text": "You've addressed all my concerns. The plan has my full support.",
+      "transcript": "You've addressed all my concerns. The plan has my full support.",
+      "why": "La personne soutient la proposition dans son intégralité.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "stance-4a",
+      "group": "stance",
+      "target": "un avis en suspens",
+      "text": "I haven't made up my mind. I'd like to hear from the passengers first.",
+      "transcript": "I haven't made up my mind. I'd like to hear from the passengers first.",
+      "why": "Elle réserve explicitement son jugement.",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "stance-4b",
+      "group": "stance",
+      "target": "un avis en suspens",
+      "text": "I'd rather reserve judgement until we know what the trial actually involved.",
+      "transcript": "I'd rather reserve judgement until we know what the trial actually involved.",
+      "why": "Elle réserve explicitement son jugement.",
+      "voice": "australie_m"
+    },
+    {
+      "id": "scope-1a",
+      "group": "scope",
+      "target": "le public étudié",
+      "text": "Everyone surveyed held a season ticket, so occasional visitors might see things differently.",
+      "transcript": "Everyone surveyed held a season ticket, so occasional visitors might see things differently.",
+      "why": "Le groupe observé ne représente qu’une partie des usagers.",
+      "voice": "za_jeune_f"
+    },
+    {
+      "id": "scope-1b",
+      "group": "scope",
+      "target": "le public étudié",
+      "text": "We interviewed adults throughout the town. Children's views weren't part of the survey.",
+      "transcript": "We interviewed adults throughout the town. Children's views weren't part of the survey.",
+      "why": "Le groupe observé ne représente qu’une partie des usagers.",
+      "voice": "jeune_uk_f"
+    },
+    {
+      "id": "scope-2a",
+      "group": "scope",
+      "target": "la période étudiée",
+      "text": "Those figures cover the summer holidays, when travel patterns are hardly typical.",
+      "transcript": "Those figures cover the summer holidays, when travel patterns are hardly typical.",
+      "why": "Les observations portent seulement sur une période particulière.",
+      "voice": "irlande_f"
+    },
+    {
+      "id": "scope-2b",
+      "group": "scope",
+      "target": "la période étudiée",
+      "text": "We only collected data on weekdays. Weekend use could follow quite a different pattern.",
+      "transcript": "We only collected data on weekdays. Weekend use could follow quite a different pattern.",
+      "why": "Les observations portent seulement sur une période particulière.",
+      "voice": "in_jeune_f"
+    },
+    {
+      "id": "scope-3a",
+      "group": "scope",
+      "target": "le lieu étudié",
+      "text": "Our figures all come from city stations. Rural stops may tell a different story.",
+      "transcript": "Our figures all come from city stations. Rural stops may tell a different story.",
+      "why": "Les observations portent sur un seul lieu ou type de lieu.",
+      "voice": "ke_podcast_f"
+    },
+    {
+      "id": "scope-3b",
+      "group": "scope",
+      "target": "le lieu étudié",
+      "text": "The trial took place in one neighbourhood. Results elsewhere could be quite different.",
+      "transcript": "The trial took place in one neighbourhood. Results elsewhere could be quite different.",
+      "why": "Les observations portent sur un seul lieu ou type de lieu.",
+      "voice": "ecosse_f"
+    },
+    {
+      "id": "scope-4a",
+      "group": "scope",
+      "target": "la cause du changement",
+      "text": "Visits rose after the timetable changed, but that alone doesn't tell us what caused the increase.",
+      "transcript": "Visits rose after the timetable changed, but that alone doesn't tell us what caused the increase.",
+      "why": "L’évolution observée ne permet pas à elle seule d’en établir la cause.",
+      "voice": "uk_liverpool_f"
+    },
+    {
+      "id": "scope-4b",
+      "group": "scope",
+      "target": "la cause du changement",
+      "text": "Both figures fell together. That doesn't establish that one drop brought about the other.",
+      "transcript": "Both figures fell together. That doesn't establish that one drop brought about the other.",
+      "why": "L’évolution observée ne permet pas à elle seule d’en établir la cause.",
+      "voice": "us_south_f"
+    },
+    {
+      "id": "compromise-1a",
+      "group": "compromise",
+      "target": "un essai limité",
+      "text": "Neither side wanted a permanent change, so they settled on a six-week trial.",
+      "transcript": "Neither side wanted a permanent change, so they settled on a six-week trial.",
+      "why": "La solution retenue est un test délimité dans le temps.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "compromise-1b",
+      "group": "compromise",
+      "target": "un essai limité",
+      "text": "They agreed to try it until Easter, then decide whether it should continue.",
+      "transcript": "They agreed to try it until Easter, then decide whether it should continue.",
+      "why": "La solution retenue est un test délimité dans le temps.",
+      "voice": "nz_jeune_m"
+    },
+    {
+      "id": "compromise-2a",
+      "group": "compromise",
+      "target": "un partage des frais",
+      "text": "The council wanted a contribution. In the end, both organisations agreed to pay half.",
+      "transcript": "The council wanted a contribution. In the end, both organisations agreed to pay half.",
+      "why": "Les deux parties prennent chacune en charge une part du coût.",
+      "voice": "za_guide_m"
+    },
+    {
+      "id": "compromise-2b",
+      "group": "compromise",
+      "target": "un partage des frais",
+      "text": "The club will cover travel and the school will pay for the rooms.",
+      "transcript": "The club will cover travel and the school will pay for the rooms.",
+      "why": "Les deux parties prennent chacune en charge une part du coût.",
+      "voice": "uk_radio_m"
+    },
+    {
+      "id": "compromise-3a",
+      "group": "compromise",
+      "target": "une ouverture décalée",
+      "text": "Residents objected to the early start, so both sides agreed to open an hour later.",
+      "transcript": "Residents objected to the early start, so both sides agreed to open an hour later.",
+      "why": "Le compromis porte sur une heure ou une date d’ouverture repoussée.",
+      "voice": "jeune_uk_m"
+    },
+    {
+      "id": "compromise-3b",
+      "group": "compromise",
+      "target": "une ouverture décalée",
+      "text": "They kept the venue and the price, but moved opening day back a fortnight.",
+      "transcript": "They kept the venue and the price, but moved opening day back a fortnight.",
+      "why": "Le compromis porte sur une heure ou une date d’ouverture repoussée.",
+      "voice": "us_south_m"
+    },
+    {
+      "id": "compromise-4a",
+      "group": "compromise",
+      "target": "un accès prioritaire",
+      "text": "They kept the same number of places but agreed that local children would book first.",
+      "transcript": "They kept the same number of places but agreed that local children would book first.",
+      "why": "L’accord donne la priorité d’accès à un groupe identifié.",
+      "voice": "uk_newcastle_m"
+    },
+    {
+      "id": "compromise-4b",
+      "group": "compromise",
+      "target": "un accès prioritaire",
+      "text": "Both sides accepted a booking window for residents before tickets go on general sale.",
+      "transcript": "Both sides accepted a booking window for residents before tickets go on general sale.",
+      "why": "L’accord donne la priorité d’accès à un groupe identifié.",
+      "voice": "us_senior_m"
+    },
+    {
+      "id": "revision-1a",
+      "group": "revision",
+      "target": "la cause annoncée",
+      "text": "We blamed the weather earlier. Engineers now confirm the delay was caused by a faulty signal.",
+      "transcript": "We blamed the weather earlier. Engineers now confirm the delay was caused by a faulty signal.",
+      "why": "La rectification porte sur l’origine de l’incident.",
+      "voice": "prof_uk"
+    },
+    {
+      "id": "revision-1b",
+      "group": "revision",
+      "target": "la cause annoncée",
+      "text": "Our report linked the closure to flooding. In fact, a damaged cable was responsible.",
+      "transcript": "Our report linked the closure to flooding. In fact, a damaged cable was responsible.",
+      "why": "La rectification porte sur l’origine de l’incident.",
+      "voice": "us_senior_f"
+    },
+    {
+      "id": "revision-2a",
+      "group": "revision",
+      "target": "le nombre annoncé",
+      "text": "We reported that twelve trains were affected. The operator has since revised that figure to eight.",
+      "transcript": "We reported that twelve trains were affected. The operator has since revised that figure to eight.",
+      "why": "La correction porte sur la quantité, les autres informations restant valables.",
+      "voice": "prof_us_f"
+    },
+    {
+      "id": "revision-2b",
+      "group": "revision",
+      "target": "le nombre annoncé",
+      "text": "The route was correct in our report, but we overstated the number of passengers on board.",
+      "transcript": "The route was correct in our report, but we overstated the number of passengers on board.",
+      "why": "La correction porte sur la quantité, les autres informations restant valables.",
+      "voice": "dictee_uk_f"
+    },
+    {
+      "id": "revision-3a",
+      "group": "revision",
+      "target": "l’auteur de la décision",
+      "text": "We attributed the decision to the council. It was actually taken by the station manager.",
+      "transcript": "We attributed the decision to the council. It was actually taken by the station manager.",
+      "why": "La décision émane d’une autre autorité que celle annoncée.",
+      "voice": "conteuse_uk"
+    },
+    {
+      "id": "revision-3b",
+      "group": "revision",
+      "target": "l’auteur de la décision",
+      "text": "The policy stands, but our earlier report wrongly credited the school with adopting it.",
+      "transcript": "The policy stands, but our earlier report wrongly credited the school with adopting it.",
+      "why": "La décision émane d’une autre autorité que celle annoncée.",
+      "voice": "ca_vancouver_f"
+    },
+    {
+      "id": "revision-4a",
+      "group": "revision",
+      "target": "la portée de la mesure",
+      "text": "Our bulletin implied the rule applied nationwide. It covers the coastal route alone.",
+      "transcript": "Our bulletin implied the rule applied nationwide. It covers the coastal route alone.",
+      "why": "La mesure couvre un ensemble plus restreint que celui annoncé.",
+      "voice": "us_east_f"
+    },
+    {
+      "id": "revision-4b",
+      "group": "revision",
+      "target": "la portée de la mesure",
+      "text": "We said all tickets were affected. The restriction actually applies only to discounted returns.",
+      "transcript": "We said all tickets were affected. The restriction actually applies only to discounted returns.",
+      "why": "La mesure couvre un ensemble plus restreint que celui annoncé.",
+      "voice": "uk_senior_f"
+    },
+    {
+      "id": "implication-1a",
+      "group": "implication",
+      "target": "un coût oublié",
+      "text": "The ticket looks cheap. It's a pity the compulsory booking fee isn't in that figure.",
+      "transcript": "The ticket looks cheap. It's a pity the compulsory booking fee isn't in that figure.",
+      "why": "La personne signale une dépense absente du calcul.",
+      "voice": "prof_us_m"
+    },
+    {
+      "id": "implication-1b",
+      "group": "implication",
+      "target": "un coût oublié",
+      "text": "Those savings sound impressive until you include the cost of training everyone.",
+      "transcript": "Those savings sound impressive until you include the cost of training everyone.",
+      "why": "La personne signale une dépense absente du calcul.",
+      "voice": "ie_jeune_m"
+    },
+    {
+      "id": "implication-2a",
+      "group": "implication",
+      "target": "un délai trop court",
+      "text": "Friday sounds ambitious, given that nobody has even ordered the materials yet.",
+      "transcript": "Friday sounds ambitious, given that nobody has even ordered the materials yet.",
+      "why": "La personne met en doute la possibilité de finir à temps.",
+      "voice": "ie_conteur_m"
+    },
+    {
+      "id": "implication-2b",
+      "group": "implication",
+      "target": "un délai trop court",
+      "text": "If we start tomorrow, a Monday opening would leave remarkably little room for testing.",
+      "transcript": "If we start tomorrow, a Monday opening would leave remarkably little room for testing.",
+      "why": "La personne met en doute la possibilité de finir à temps.",
+      "voice": "ca_toronto_m"
+    },
+    {
+      "id": "implication-3a",
+      "group": "implication",
+      "target": "un échantillon biaisé",
+      "text": "Of course the reviews were enthusiastic. The only people asked were members of the fan club.",
+      "transcript": "Of course the reviews were enthusiastic. The only people asked were members of the fan club.",
+      "why": "Les personnes consultées ne représentent vraisemblablement pas tous les avis.",
+      "voice": "us_east_m"
+    },
+    {
+      "id": "implication-3b",
+      "group": "implication",
+      "target": "un échantillon biaisé",
+      "text": "A survey at the cycle club is hardly likely to represent everyone who uses the road.",
+      "transcript": "A survey at the cycle club is hardly likely to represent everyone who uses the road.",
+      "why": "Les personnes consultées ne représentent vraisemblablement pas tous les avis.",
+      "voice": "ecosse_m"
+    },
+    {
+      "id": "implication-4a",
+      "group": "implication",
+      "target": "une promesse fragile",
+      "text": "They've announced the new service, though the funding agreement still hasn't been signed.",
+      "transcript": "They've announced the new service, though the funding agreement still hasn't been signed.",
+      "why": "La réalisation annoncée dépend d’un engagement encore incertain.",
+      "voice": "dictee_uk_m"
+    },
+    {
+      "id": "implication-4b",
+      "group": "implication",
+      "target": "une promesse fragile",
+      "text": "The leaflet promises daily visits, assuming volunteers turn up every single morning.",
+      "transcript": "The leaflet promises daily visits, assuming volunteers turn up every single morning.",
+      "why": "La réalisation annoncée dépend d’un engagement encore incertain.",
+      "voice": "us_west_m"
+    }
   ]
 }

@@ -1,1011 +1,1011 @@
 {
   "bag-1a": {
-    "duration": 1.71,
-    "sha256": "36471be643eba94b457e3e5e0b5dc75d4c2a5ad1129e6b974630c9c6163973a0",
-    "source": "kokoro-v1.0",
+    "duration": 1.381,
+    "sha256": "6efac7e228b562b42a56f86157a161f5f09312d2b10c3316748195c337fc98f8",
+    "source": "fishaudio-drama-3",
     "text": "Please bring your book.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "bag-1b": {
-    "duration": 1.762,
-    "sha256": "22b8fabfb8c6a1a76567a94ce5bc78d2eaa24a809c6438474ccd4ad0ed23dc56",
-    "source": "kokoro-v1.0",
+    "duration": 1.205,
+    "sha256": "5094462b43c58f529e433fba1ce84bfdb2d09c3cde523be6c5b01fbbe1c52097",
+    "source": "fishaudio-drama-3",
     "text": "I need my English book.",
-    "voice": "am_michael"
+    "voice": "us_east_m"
   },
   "bag-2a": {
-    "duration": 1.796,
-    "sha256": "3cbf2e9229f76ece91dba482e64b678966b5d90d325921e35040fa745e37f503",
-    "source": "kokoro-v1.0",
+    "duration": 1.586,
+    "sha256": "f96e944832a411313ad3c438d42d58f5ae72c723fb7d9874824519aa824c44aa",
+    "source": "fishaudio-drama-3",
     "text": "Can I have my pen, please?",
-    "voice": "am_michael"
+    "voice": "us_west_m"
   },
   "bag-2b": {
-    "duration": 1.763,
-    "sha256": "bc71edc7365371477ef644e9e7900f7f2c81884b60c5d8be29d6d49eb27cbf20",
-    "source": "kokoro-v1.0",
+    "duration": 1.717,
+    "sha256": "faa0336459ef0518056dbeab6ea2348c59953317e3b7be8b972e96a4a30a8891",
+    "source": "fishaudio-drama-3",
     "text": "Bring a pen to class.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "bag-3a": {
-    "duration": 2.05,
-    "sha256": "d5e4890502912a3faca9f0a008540956294b7d2a66f0bb8d893831354ef939ff",
-    "source": "kokoro-v1.0",
+    "duration": 1.634,
+    "sha256": "7be8efc3f30394f4ba722047d6091a9b4f897c796c4c139c3f5a078301bb6df2",
+    "source": "fishaudio-drama-3",
     "text": "I need a ruler, please.",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "bag-3b": {
-    "duration": 1.727,
-    "sha256": "c4862559b492359b6cdfe0828b4ca0e7d691482099a448350b38257068c2bd4b",
-    "source": "kokoro-v1.0",
+    "duration": 2.258,
+    "sha256": "271a1bfe7f40ba3860a2952c8c03459a0295cc38e4d0d3bd229d8f355d76e61a",
+    "source": "fishaudio-drama-3",
     "text": "Put your ruler in your bag.",
-    "voice": "am_michael"
+    "voice": "australie_m"
   },
   "bag-4a": {
-    "duration": 1.77,
-    "sha256": "abc870ba7ef3df62e6626002eed0f04f1943a82a29ba1c2b4bbc9648bd11f4ea",
-    "source": "kokoro-v1.0",
+    "duration": 1.638,
+    "sha256": "1c4cd07005c2b19f0810ef946b66095b9a0ffdc8505ac4d0d7e701c61ed8342a",
+    "source": "fishaudio-drama-3",
     "text": "Please bring me an eraser.",
-    "voice": "am_michael"
+    "voice": "nz_jeune_m"
   },
   "bag-4b": {
-    "duration": 2.464,
-    "sha256": "b1e3278c14fc5cd52ff4e9edddfb0fc971c2954dbfac717996dd46f29c91717e",
-    "source": "kokoro-v1.0",
+    "duration": 1.783,
+    "sha256": "fa31ceb0c6a457ca6dc239b76a4a2671e039c680156cd1ed89d03960d9bd0ea8",
+    "source": "fishaudio-drama-3",
     "text": "Put the eraser on my desk.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "bulletin-01": {
-    "duration": 4.121,
-    "sha256": "96b9ed822e09a2e7ec9cff5638e6261d3fe3e84472b136bc269210897fe157af",
-    "source": "kokoro-v1.0",
+    "duration": 4.475,
+    "sha256": "be42b6013a4b5430e18a3632f802237d527ef112cb88dff90c8be9593934eb8f",
+    "source": "fishaudio-drama-3",
     "text": "The revised timetable has been approved. It takes effect on Monday.",
-    "voice": "bf_emma"
+    "voice": "uk_radio_m"
   },
   "bulletin-02": {
-    "duration": 5.886,
-    "sha256": "f6790fbabbea5b537bc659be042fbf6c2aea7d7a120f58e3bbf86c9fa7eb5c7a",
-    "source": "kokoro-v1.0",
+    "duration": 7.059,
+    "sha256": "c01f1f7e2e5510922302d7c3ff8dc7549185accb3192d658a7c2127415b14e7e",
+    "source": "fishaudio-drama-3",
     "text": "A later departure is under consideration. A decision is due this evening.",
-    "voice": "bm_george"
+    "voice": "conteuse_uk"
   },
   "bulletin-03": {
-    "duration": 2.78,
-    "sha256": "cc84880b6c4df4e09939651a4b4b2bb75f857144579bca0382a0fd3580d703a8",
-    "source": "kokoro-v1.0",
+    "duration": 3.434,
+    "sha256": "482ff1d5cf84664d960fb7f3edd8a3b9f85f3c415f88d0fdecf920b49980841f",
+    "source": "fishaudio-drama-3",
     "text": "The operator has ruled out closing the platform.",
-    "voice": "bf_emma"
+    "voice": "gare_grave_uk"
   },
   "bulletin-04": {
-    "duration": 4.198,
-    "sha256": "eba19ee78271b437dfa9ea52fc1bb8511163120a2a13985e2239cdb7b32f9e37",
-    "source": "kokoro-v1.0",
+    "duration": 3.629,
+    "sha256": "996b11e816e71134f7d04d9b4f32e04232dbb4eaccaee1ae52bafa7c165e4d7c",
+    "source": "fishaudio-drama-3",
     "text": "The report of a signalling fault has yet to be verified.",
-    "voice": "bm_george"
+    "voice": "uk_senior_f"
   },
   "bulletin-05": {
-    "duration": 4.035,
-    "sha256": "fcc4e9bb98c3f34f5a7471fc13c16e76d1671d7f1ef39aaa8d6b8d84f0d69c80",
-    "source": "kokoro-v1.0",
+    "duration": 5.168,
+    "sha256": "e37a462b0f1127ea5b8d1d376f62ec2ceb4f6503dfb10d94a5dd351abf7ea0d0",
+    "source": "fishaudio-drama-3",
     "text": "Both operators have signed the agreement. The extra service will run.",
-    "voice": "bf_emma"
+    "voice": "dictee_uk_f"
   },
   "bulletin-06": {
-    "duration": 4.787,
-    "sha256": "3a82105d7a7ab45919ff775c78dc3a63d4776290eba59217f27ce54677b1b89c",
-    "source": "kokoro-v1.0",
+    "duration": 4.521,
+    "sha256": "24c2c66693b6cd182a4666beff5e87f6c64d77afc30f0b55f5b9b626d5619367",
+    "source": "fishaudio-drama-3",
     "text": "One proposal would move the stop to York. The board will vote tomorrow.",
-    "voice": "bm_george"
+    "voice": "nz_radio_f"
   },
   "bulletin-07": {
-    "duration": 3.612,
-    "sha256": "21faeb01bf35693bb0842a43f83b47b8886faa2c7177ab55e5aa1fd5b501d006",
-    "source": "kokoro-v1.0",
+    "duration": 3.688,
+    "sha256": "742fe624b3f7276667499e9174926d16cf94a9e6fbc36bfe0fc2eb129042d86c",
+    "source": "fishaudio-drama-3",
     "text": "A night service was suggested, but the board has rejected it.",
-    "voice": "bf_emma"
+    "voice": "uk_radio_m"
   },
   "bulletin-08": {
-    "duration": 4.725,
-    "sha256": "09158f271eea3c09aca76bc0ad1aab152538fd4d2f47cda1b7b3c72f64158aad",
-    "source": "kokoro-v1.0",
+    "duration": 4.822,
+    "sha256": "b88b0e0aee668710d1b02df8a8d3d3c4bb6fc50e42d677a2ab19b16a0e5c80fd",
+    "source": "fishaudio-drama-3",
     "text": "A passenger reports a loose cable. Staff are checking the report.",
-    "voice": "bm_george"
+    "voice": "conteuse_uk"
   },
   "cafe-1a": {
-    "duration": 1.086,
-    "sha256": "cede1c556883b25690bdbb1043fde931eba3a1f84f772097a78830171045fc2d",
-    "source": "kokoro-v1.0",
+    "duration": 0.927,
+    "sha256": "c62bed30465a6487bfc06661d5cb0225e7f9c070b633901ea5228469f1d31ddc",
+    "source": "fishaudio-drama-3",
     "text": "Water, please.",
-    "voice": "af_heart"
+    "voice": "za_jeune_f"
   },
   "cafe-1b": {
-    "duration": 1.613,
-    "sha256": "b5f7f79d836137eee634ef49a7b1b945a78ed76ae15b69a99606d9f5b017eacb",
-    "source": "kokoro-v1.0",
+    "duration": 1.795,
+    "sha256": "e31f0ddedeb65f3dc48b4ffdb39c71fda9a7aaa446e6a8feb02eb9bd0d5443c2",
+    "source": "fishaudio-drama-3",
     "text": "Can I have some water?",
-    "voice": "bf_emma"
+    "voice": "jeune_uk_f"
   },
   "cafe-2a": {
-    "duration": 1.555,
-    "sha256": "db07ad9a11962a1ad4153cffb889ab7dfe6d14f12f6e03c651af2186c78f0dbb",
-    "source": "kokoro-v1.0",
+    "duration": 1.839,
+    "sha256": "56ea822a413e28383be5e1cca66d00efb4d122bb1b5f180ac5ae0682c8c25570",
+    "source": "fishaudio-drama-3",
     "text": "A glass of milk, please.",
-    "voice": "af_heart"
+    "voice": "in_jeune_f"
   },
   "cafe-2b": {
-    "duration": 1.773,
-    "sha256": "2979571fa20e5f97d2a49dcf0f7524f012f4719bed9ba945c29e38338fe6bb00",
-    "source": "kokoro-v1.0",
+    "duration": 1.494,
+    "sha256": "89ba4f6a7e396700f0a8e08ada0ee0f5d5d4532021481da185d2db351c5e4a6c",
+    "source": "fishaudio-drama-3",
     "text": "I'd like some cold milk.",
-    "voice": "bf_emma"
+    "voice": "irlande_f"
   },
   "cafe-3a": {
-    "duration": 1.762,
-    "sha256": "1367d92f1106ca3229f53218835f12bee5123b705f8f48fe4dfdd0f94e9ffb23",
-    "source": "kokoro-v1.0",
+    "duration": 1.744,
+    "sha256": "0ad5a3ab957bdb4913fe48e29587990f37981f3ce41875f4f6f106d090aea24e",
+    "source": "fishaudio-drama-3",
     "text": "Apple juice for me, please.",
-    "voice": "bf_emma"
+    "voice": "ecosse_f"
   },
   "cafe-3b": {
-    "duration": 1.682,
-    "sha256": "add4469fac34d742b4b023e9c7055131e229fbf087baef8a41a9ec44af92618a",
-    "source": "kokoro-v1.0",
+    "duration": 1.85,
+    "sha256": "e7cc4531f130fa4568011b64160fe3fba292cf7b7e03058b99cbb07fee4de237",
+    "source": "fishaudio-drama-3",
     "text": "Can I have some apple juice?",
-    "voice": "af_heart"
+    "voice": "ke_podcast_f"
   },
   "cafe-4a": {
-    "duration": 1.517,
-    "sha256": "578083f6f1e68e0fcf15bf3faf04fbf7ff8181a7e4c0dab200db693145921874",
-    "source": "kokoro-v1.0",
+    "duration": 1.429,
+    "sha256": "3ed00c5831d8cd6d3487d1f5f5b800ab430aa3801f109cdf2abe3d20a8e58f42",
+    "source": "fishaudio-drama-3",
     "text": "I'd like a hot chocolate.",
-    "voice": "af_heart"
+    "voice": "us_south_f"
   },
   "cafe-4b": {
-    "duration": 1.747,
-    "sha256": "8b626e420303d965422f95c48e32742761a431f141634ada5dcbee24bf4c5ff7",
-    "source": "kokoro-v1.0",
+    "duration": 1.453,
+    "sha256": "6ec55ea049b1c5882f9720f9ccfeac61e9870a01df0cc9c1ac9db186118fc246",
+    "source": "fishaudio-drama-3",
     "text": "One hot chocolate, please.",
-    "voice": "bf_emma"
+    "voice": "uk_liverpool_f"
   },
   "can-01": {
-    "duration": 1.096,
-    "sha256": "61d99a3358ccf1d4cebcedfa739c5a9d1322abdb5259e3e4290cd104ef727106",
-    "source": "kokoro-v1.0",
+    "duration": 1.614,
+    "sha256": "1017484e8568e9253769895d427f2b817b4cafbc21517ca4b22c3f526efb0c6d",
+    "source": "fishaudio-drama-3",
     "text": "Yes, I can.",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "can-02": {
-    "duration": 2.196,
-    "sha256": "ebc01fd62a68a34cd789a5615cbe50344bf40611e62a8915d38b200d21dcee64",
-    "source": "kokoro-v1.0",
+    "duration": 2.911,
+    "sha256": "43da799e1712ce8696d96fd01e90c49d0f1305ca724df574580892223e030ec5",
+    "source": "fishaudio-drama-3",
     "text": "We can get there. It is possible.",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "can-03": {
-    "duration": 1.023,
-    "sha256": "96b39d26e5d6cc93234b3d847b846e6af92119dc16adbf20b04922714a47cd2a",
-    "source": "kokoro-v1.0",
+    "duration": 1.699,
+    "sha256": "d26c30e3f359758efa3c3f3ad5d3b848fdc1a67c187c1e22bccb133ec8f2d3e0",
+    "source": "fishaudio-drama-3",
     "text": "No, I can't.",
-    "voice": "af_heart"
+    "voice": "prof_uk"
   },
   "can-04": {
-    "duration": 2.611,
-    "sha256": "f919b8ad416c1a2a1d53232222ef71f1f0dc8452cc4a2be7435175955d24196f",
-    "source": "kokoro-v1.0",
+    "duration": 4.423,
+    "sha256": "85d1cd8eafc1ecfbb99d7f27ba9d33dc84f5c4c0bcdf58fcdb2548d1d53c307e",
+    "source": "fishaudio-drama-3",
     "text": "We can't get there. The line is closed.",
-    "voice": "am_michael"
+    "voice": "dictee_uk_m"
   },
   "change-1a": {
-    "duration": 3.353,
-    "sha256": "0bfc78e89561b194962c2e8cc55e2b58db5ec890eb14f868e8214d43501983ae",
-    "source": "kokoro-v1.0",
+    "duration": 3.213,
+    "sha256": "39ecd92e834b5d7764f70d3daab3983a3032b39af48ec2a994b46a11f1a4906f",
+    "source": "fishaudio-drama-3",
     "text": "We've moved the picnic indoors because of the storm.",
-    "voice": "am_michael"
+    "voice": "us_west_m"
   },
   "change-1b": {
-    "duration": 3.55,
-    "sha256": "0fd489ab1799be0120e0f710ec9e3226f575a6b397c0631eadd59d9ea1f15fb7",
-    "source": "kokoro-v1.0",
+    "duration": 3.751,
+    "sha256": "898d2d105358da6d7a320c2585bc6d62d6b852438a844563ef7b221a8bf72943",
+    "source": "fishaudio-drama-3",
     "text": "The outdoor match is off. The wind is too strong.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "change-2a": {
-    "duration": 2.917,
-    "sha256": "c919efc53be070cd9145dc5c7f3131492cfc57816263a88d0332eb2c04e8a893",
-    "source": "kokoro-v1.0",
+    "duration": 3.773,
+    "sha256": "b374e6edfb05fb38a6f6a5a4264d31451cd0bf14dd8266a9050381aeb401b29e",
+    "source": "fishaudio-drama-3",
     "text": "Our coach broke down, so we'll leave later.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "change-2b": {
-    "duration": 3.557,
-    "sha256": "7a290dc692de2d085496e96674f4ca38f62466b040fbf3db7e8e99eade7c081d",
-    "source": "kokoro-v1.0",
+    "duration": 3.522,
+    "sha256": "2b4e84c73d7e5da96c801cc80b99eb34507e82f4b456e6b179a8680f38d08fc2",
+    "source": "fishaudio-drama-3",
     "text": "The projector stopped working. The film will have to wait.",
-    "voice": "am_michael"
+    "voice": "australie_m"
   },
   "change-3a": {
-    "duration": 2.868,
-    "sha256": "9691b6ff00e5c1a9045f8640fc804f3143d632c569e182081551b7144318bca2",
-    "source": "kokoro-v1.0",
+    "duration": 3.045,
+    "sha256": "9876817577ef94f5700a668f19df19fa129c31ac8245de7d153904817011926b",
+    "source": "fishaudio-drama-3",
     "text": "The guide is ill, so the tour is tomorrow.",
-    "voice": "am_michael"
+    "voice": "nz_jeune_m"
   },
   "change-3b": {
-    "duration": 3.578,
-    "sha256": "1afbf050a46047378c55b3fcf2683ad76ab7dce7941a777ac584433d31e6fdf2",
-    "source": "kokoro-v1.0",
+    "duration": 3.211,
+    "sha256": "9c764632ee4b0b19a807ac6875636239b6f71c82f4f2b8b0304bfed5d95498b1",
+    "source": "fishaudio-drama-3",
     "text": "Our coach can't come today. Training is cancelled.",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "change-4a": {
-    "duration": 3.262,
-    "sha256": "29afd7c4d8cba87f24e015a1587ec24abb3eae08ccd467afc60634c30e665123",
-    "source": "kokoro-v1.0",
+    "duration": 3.493,
+    "sha256": "b2e9478a890b6e287c21eab4a19704b3657b855cb34886fb1cc8e9bf637643e0",
+    "source": "fishaudio-drama-3",
     "text": "The hall is fully booked, so we're meeting elsewhere.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "change-4b": {
-    "duration": 3.386,
-    "sha256": "a02bf2948058d2d5488c4d832f835800fcbe5ee6d98b29f6be9496d242c32fbd",
-    "source": "kokoro-v1.0",
+    "duration": 3.382,
+    "sha256": "763d3ec67d82aa469e974c76bee872989e76748bb45e176b5dbd0cd8a44d933f",
+    "source": "fishaudio-drama-3",
     "text": "Every seat was taken. We had to choose another show.",
-    "voice": "am_michael"
+    "voice": "za_guide_m"
   },
   "choice-1a": {
-    "duration": 4.002,
-    "sha256": "5cd4862c7c4bd4f9ebb0be2aeb1b4d107ffc92c4b955120d6f14664fea9406ab",
-    "source": "kokoro-v1.0",
+    "duration": 5.134,
+    "sha256": "dd5648b34d54605a2d84d85cb3f999b4b6d5a47f240334b77adae34916ea5751",
+    "source": "fishaudio-drama-3",
     "text": "The coach takes longer, but the fare is half the price. I'll book it.",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "choice-1b": {
-    "duration": 3.598,
-    "sha256": "a03e24aea0b3d11dd85918adb9547d95dee6edc8db1d944860de7efe28deb1d6",
-    "source": "kokoro-v1.0",
+    "duration": 3.542,
+    "sha256": "f9e0acbfba969cf9a205c9044f661ad179c98ae7965823789611c9021e4392d2",
+    "source": "fishaudio-drama-3",
     "text": "I'll put up with the extra stop if it saves me that much money.",
-    "voice": "af_heart"
+    "voice": "australie_f"
   },
   "choice-2a": {
-    "duration": 3.554,
-    "sha256": "d33db0f3d1538ea02f5c23ea442a90960e7fde7c3d7dadcc640be92b37803995",
-    "source": "kokoro-v1.0",
+    "duration": 4.65,
+    "sha256": "842cc19ddcd0aa883723dfc896667eb7c0501d818946616a502dfdbc9f6df17c",
+    "source": "fishaudio-drama-3",
     "text": "I'll take the later train. Those seats are much more comfortable.",
-    "voice": "af_heart"
+    "voice": "nz_radio_f"
   },
   "choice-2b": {
-    "duration": 3.626,
-    "sha256": "298972eec6881931bed6d287a44a786c24423ffb9e7c73bd2b9702d9101e8e10",
-    "source": "kokoro-v1.0",
+    "duration": 4.934,
+    "sha256": "3613a406967d0f0c8e2b13eae0f31a7efddc903affb1981ec6c19f9d54e2163e",
+    "source": "fishaudio-drama-3",
     "text": "The fare is higher, but I want the extra legroom on a long trip.",
-    "voice": "bf_emma"
+    "voice": "dictee_uk_f"
   },
   "choice-3a": {
-    "duration": 3.723,
-    "sha256": "4718b314325901678882b28ce1f365e6861bf6310b01319babd87280923d06f9",
-    "source": "kokoro-v1.0",
+    "duration": 3.995,
+    "sha256": "e50da4fdcc92c4d4bb3c3f02dd311caa9b980b2633687cb8e15ec229e8d95787",
+    "source": "fishaudio-drama-3",
     "text": "I'll catch the early train so I can be there before the meeting starts.",
-    "voice": "bf_emma"
+    "voice": "conteuse_uk"
   },
   "choice-3b": {
-    "duration": 3.252,
-    "sha256": "096298a3e93ab41496a4c50f2631dfc39277bf50b414cef7f783f7ebfe4ee430",
-    "source": "kokoro-v1.0",
+    "duration": 3.419,
+    "sha256": "37686e023d9d071e7e42e40febaec06d8a69f202d20188f68b0dd10f1d2fdec5",
+    "source": "fishaudio-drama-3",
     "text": "The bus is cheaper, but it gets in after my appointment.",
-    "voice": "af_heart"
+    "voice": "za_jeune_f"
   },
   "choice-4a": {
-    "duration": 3.746,
-    "sha256": "f28a7ae8fe1a47c722e8c4e6b880c2776b4a90d8f0cd32dda86b044dac4cd2eb",
-    "source": "kokoro-v1.0",
+    "duration": 4.436,
+    "sha256": "df6c5637a7ecd213b3398b621c9b19edc4e30deda1f8070c04f9f2afc48802d8",
+    "source": "fishaudio-drama-3",
     "text": "Let's use the other station. It has a lift to every platform.",
-    "voice": "af_heart"
+    "voice": "in_jeune_f"
   },
   "choice-4b": {
-    "duration": 3.568,
-    "sha256": "3345b8bc85e37e4b123e72c79ecfbab0d7edb082331c41c973f7d68d86f83493",
-    "source": "kokoro-v1.0",
+    "duration": 4.571,
+    "sha256": "8ceb7bafb8f649c0714e02b4d448f300727e99d180a353b68192103668bcf636",
+    "source": "fishaudio-drama-3",
     "text": "I've got a heavy suitcase. I'll take the route with no stairs.",
-    "voice": "bf_emma"
+    "voice": "uk_senior_f"
   },
   "classroom-1a": {
-    "duration": 1.658,
-    "sha256": "d635abc6bf0432e4121175290275dc8fd5a6f12493b23d680c632f8c311f54fb",
-    "source": "kokoro-v1.0",
+    "duration": 1.874,
+    "sha256": "02f4d5910fe466514aa5e21dc47f5939885eb46d5a56474a4182ae9ac5839c8f",
+    "source": "fishaudio-drama-3",
     "text": "Sit down, please.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "classroom-1b": {
-    "duration": 1.377,
-    "sha256": "413658ddcd0c0e8448cbaa2eaafe1b6446960562c48c0ac5cd33d6aaec432dcd",
-    "source": "kokoro-v1.0",
+    "duration": 0.928,
+    "sha256": "f09ad28e71028a920de5068733875c0c3c3bac03f993aa5b1bb09d231c77167d",
+    "source": "fishaudio-drama-3",
     "text": "Please take a seat.",
-    "voice": "am_michael"
+    "voice": "ca_toronto_m"
   },
   "classroom-2a": {
-    "duration": 1.461,
-    "sha256": "1fe192b511ce81535ddd315c54b1a12af84751d6441905ca88a97a0b9c9c8603",
-    "source": "kokoro-v1.0",
+    "duration": 1.05,
+    "sha256": "8f388a880fe288d6f58d678055fb9bb03fa5f0ea5e87b5f2c78957ecb6176dc0",
+    "source": "fishaudio-drama-3",
     "text": "Stand up, everyone.",
-    "voice": "am_michael"
+    "voice": "us_east_m"
   },
   "classroom-2b": {
-    "duration": 1.682,
-    "sha256": "330aecd5fda0656bed509c2397d04b50e566dccae33c1f47f8cb5f997d207a49",
-    "source": "kokoro-v1.0",
+    "duration": 1.23,
+    "sha256": "dd4399396f09ef846cbffc9f2574e14834ec8bab0efc1c8eb7b57045a0f9a6cb",
+    "source": "fishaudio-drama-3",
     "text": "Please stand up now.",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "classroom-3a": {
-    "duration": 1.978,
-    "sha256": "0eb899675f5d317c88c28ee83935eea00e6ddd4f7d4d6889758d39eddae550aa",
-    "source": "kokoro-v1.0",
+    "duration": 1.722,
+    "sha256": "8299f35aa339656c57c03a1bee4c3de9a3ae3397f4cada18b36fbe8dc8d573e2",
+    "source": "fishaudio-drama-3",
     "text": "Open your books, please.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "classroom-3b": {
-    "duration": 2.09,
-    "sha256": "80bd4f47caf9b577ddf77d7d4e0eb590eef82af20cf521ceeff01f51a4ddbd47",
-    "source": "kokoro-v1.0",
+    "duration": 1.62,
+    "sha256": "2385eb8efe3bb59c357fd825270fc7174c926eef0ac962eac42fe6a8c032caf7",
+    "source": "fishaudio-drama-3",
     "text": "Please open your English book.",
-    "voice": "am_michael"
+    "voice": "us_west_m"
   },
   "classroom-4a": {
-    "duration": 1.582,
-    "sha256": "9e6f37c857a0408398405a352b22ad92c13d72e27986e919fa98a69a84a8a2e1",
-    "source": "kokoro-v1.0",
+    "duration": 1.35,
+    "sha256": "b18ca30568b7b7f3d4020003ea387a1efc6b9e39ae51bfa69f89914bc9934055",
+    "source": "fishaudio-drama-3",
     "text": "Close the door, please.",
-    "voice": "am_michael"
+    "voice": "australie_m"
   },
   "classroom-4b": {
-    "duration": 1.688,
-    "sha256": "1d6bf052a33c5de4e734499daa5926f93aa2f691906c362e6ea96510a98502d1",
-    "source": "kokoro-v1.0",
+    "duration": 1.975,
+    "sha256": "2599c26419012093bf2f306f1467c67ed54542f3c9110e402f87e6978551dcb5",
+    "source": "fishaudio-drama-3",
     "text": "Please shut the door.",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "clock-01": {
-    "duration": 1.48,
-    "sha256": "9bea7f82ed694eab7374b0ce0abb80501dd349fdb96194aa3b4eeb60671ccd85",
-    "source": "kokoro-v1.0",
+    "duration": 1.37,
+    "sha256": "b226280eba8200d447136b9159fb093cfeae79108978120b88340b1ba3c197ca",
+    "source": "fishaudio-drama-3",
     "text": "Quarter past eight.",
-    "voice": "bf_emma"
+    "voice": "conteuse_uk"
   },
   "clock-02": {
-    "duration": 1.541,
-    "sha256": "449cb36755e7e1079efa496fedc1c3d486b2cce1b371517cc6d3de6fe8aad636",
-    "source": "kokoro-v1.0",
+    "duration": 1.42,
+    "sha256": "fdb6c42620aaa058ab2c2cdc3f5889f721facf117f5bd9690fa514a2bbc3efd5",
+    "source": "fishaudio-drama-3",
     "text": "Quarter to nine.",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "clock-03": {
-    "duration": 1.421,
-    "sha256": "71719ab2c68d2c67994d1868e7c1dfdb4b533f37d3b59a9c931198608ba13d66",
-    "source": "kokoro-v1.0",
+    "duration": 1.67,
+    "sha256": "45c3fe788095e44b188ac7a882dc04c9632e52e3e434702eb9a82d01f67a772b",
+    "source": "fishaudio-drama-3",
     "text": "Half past eight.",
-    "voice": "bf_emma"
+    "voice": "uk_senior_f"
   },
   "clock-04": {
-    "duration": 1.787,
-    "sha256": "d47996e385d0eb423cc9e1716696bb6a9e0568945ac53036a37e4ebee1ad5914",
-    "source": "kokoro-v1.0",
+    "duration": 1.931,
+    "sha256": "75b04068c4b5607865f7c43a8c957adb6dce8fe485658d4db54b845927fddc4c",
+    "source": "fishaudio-drama-3",
     "text": "Quarter past nine.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "compromise-1a": {
-    "duration": 5.333,
-    "sha256": "f36c3e7b57cb021c2ce9cfe13215163e7099177394c4061a08bf711590ca197d",
-    "source": "kokoro-v1.0",
+    "duration": 5.552,
+    "sha256": "6a2820b3ba80d14532231435c2ac3999a44018c2146f67f89b80f6e98a6c922f",
+    "source": "fishaudio-drama-3",
     "text": "Neither side wanted a permanent change, so they settled on a six-week trial.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "compromise-1b": {
-    "duration": 5.05,
-    "sha256": "af17e06ee5370adcadbe7c54a68122e73484a747c91219cd87a71da21f6c1df4",
-    "source": "kokoro-v1.0",
+    "duration": 4.308,
+    "sha256": "0901f3d0ced4b238c11b3714cea6dbecb6b1eb48b15932ae54a2aceb451ed042",
+    "source": "fishaudio-drama-3",
     "text": "They agreed to try it until Easter, then decide whether it should continue.",
-    "voice": "am_michael"
+    "voice": "nz_jeune_m"
   },
   "compromise-2a": {
-    "duration": 6.352,
-    "sha256": "d67a686c45687e9d952f4d972f98e9b881bf35e3cdc3d320068db5e6d0709db7",
-    "source": "kokoro-v1.0",
+    "duration": 5.182,
+    "sha256": "0a4411d2d45b3bbab4f4014cfc683c4f4a029ca2c0b85a77233aab0cbab79cab",
+    "source": "fishaudio-drama-3",
     "text": "The council wanted a contribution. In the end, both organisations agreed to pay half.",
-    "voice": "am_michael"
+    "voice": "za_guide_m"
   },
   "compromise-2b": {
-    "duration": 4.051,
-    "sha256": "c0f94356d2960d037fe91e01066f432f6dc657399fbb59aba74518921f0a2378",
-    "source": "kokoro-v1.0",
+    "duration": 3.535,
+    "sha256": "1c12fd9d175042d318436b1db7c9aa9e6a262429c91cf023551c99b7051c6e51",
+    "source": "fishaudio-drama-3",
     "text": "The club will cover travel and the school will pay for the rooms.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "compromise-3a": {
-    "duration": 5.979,
-    "sha256": "4a413f1254d3cc12fda222479c6e91eae040387ceaabf73f46349dd691a52b33",
-    "source": "kokoro-v1.0",
+    "duration": 5.084,
+    "sha256": "1efef15c9dbae86252b240466b06550029afae8bd7a955e092e89b9895a1de53",
+    "source": "fishaudio-drama-3",
     "text": "Residents objected to the early start, so both sides agreed to open an hour later.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "compromise-3b": {
-    "duration": 4.712,
-    "sha256": "1610d669fdbb1f8cd2d20db52ad05e5e173d055531e8529198987c1bc27394b2",
-    "source": "kokoro-v1.0",
+    "duration": 7.192,
+    "sha256": "8a4693cc2649104059912a510147b163dbb096efd60a6bd1045925ca3f51bbba",
+    "source": "fishaudio-drama-3",
     "text": "They kept the venue and the price, but moved opening day back a fortnight.",
-    "voice": "am_michael"
+    "voice": "us_south_m"
   },
   "compromise-4a": {
-    "duration": 5.37,
-    "sha256": "08ae9a4ab6c4b385c1c96fbedd9f2a64642dc05127404cb4780923921316a3f7",
-    "source": "kokoro-v1.0",
+    "duration": 5.162,
+    "sha256": "653afe5af7cde07fdf79b8a4c1305d1f8ab408f1c68285d4fe6650767dad57de",
+    "source": "fishaudio-drama-3",
     "text": "They kept the same number of places but agreed that local children would book first.",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "compromise-4b": {
-    "duration": 5.841,
-    "sha256": "6ce5cf755b1a18fd31f1d24dbd9a8312715d68c66af35d599453b993d28a7b88",
-    "source": "kokoro-v1.0",
+    "duration": 5.464,
+    "sha256": "13a072f3a9a8e3d249472d703e675b94dac5feda27976eead06e1f39e3e23365",
+    "source": "fishaudio-drama-3",
     "text": "Both sides accepted a booking window for residents before tickets go on general sale.",
-    "voice": "am_michael"
+    "voice": "us_senior_m"
   },
   "condition-1a": {
-    "duration": 3.431,
-    "sha256": "a12774719120d416c450d5d27ca923f904c0df216588100fc3a91fe15e9018c1",
-    "source": "kokoro-v1.0",
+    "duration": 4.021,
+    "sha256": "f9f00cfedf19aa02e2ef361c3a54d56280fb0541bb018b43b1d772261d9e164f",
+    "source": "fishaudio-drama-3",
     "text": "Take a taxi only if the last bus has already left.",
-    "voice": "af_heart"
+    "voice": "ke_podcast_f"
   },
   "condition-1b": {
-    "duration": 2.816,
-    "sha256": "a2f1948b5399ae92af58d85a280386ae53a75b676f8c52ab231b62fa7f785ff7",
-    "source": "kokoro-v1.0",
+    "duration": 2.814,
+    "sha256": "20d986efb39ccacc494e550c24e2b37e3e2a494e9f862d8713c8e31be70d634e",
+    "source": "fishaudio-drama-3",
     "text": "We'll walk back unless there's still a bus we can catch.",
-    "voice": "bf_emma"
+    "voice": "jeune_uk_f"
   },
   "condition-2a": {
-    "duration": 3.17,
-    "sha256": "1eb6d507fc8586df6ba5393b1134c6647dcf7a7e4772170e4ea50336781d28cd",
-    "source": "kokoro-v1.0",
+    "duration": 3.645,
+    "sha256": "7ef81dada0ccb66359dd098ecbf037eeebfc9d2e555fa0ed72567ac3c889b418",
+    "source": "fishaudio-drama-3",
     "text": "Use the gym instead if the sports hall closes early.",
-    "voice": "bf_emma"
+    "voice": "irlande_f"
   },
   "condition-2b": {
-    "duration": 3.98,
-    "sha256": "6d91bf5e62f729a8e7e85ca59734a5bd5b5aa17766258499d4fe3a1d3b7d481c",
-    "source": "kokoro-v1.0",
+    "duration": 5.042,
+    "sha256": "40c67d79caf7b263912eebfb79877e54935bd13f1da75c930e5bc712e55a05c5",
+    "source": "fishaudio-drama-3",
     "text": "Stay here unless they close the building. In that case, go next door.",
-    "voice": "af_heart"
+    "voice": "us_south_f"
   },
   "condition-3a": {
-    "duration": 2.774,
-    "sha256": "7b78d32e50bfb238871000ec51c0e7a46ec8ce8920068f9d9f729d8d3b3d9e9e",
-    "source": "kokoro-v1.0",
+    "duration": 2.862,
+    "sha256": "17936e160cbc5e1e8ae7a648288c4aecaea2b8e1e226a2767a1a71ea8528491d",
+    "source": "fishaudio-drama-3",
     "text": "Keep playing outside unless it starts to rain.",
-    "voice": "af_heart"
+    "voice": "us_senior_f"
   },
   "condition-3b": {
-    "duration": 3.054,
-    "sha256": "9af23e8133cf11ee67f47fc1072b1c9116cf720f1b8cb3cf697df9402610a4f9",
-    "source": "kokoro-v1.0",
+    "duration": 4.16,
+    "sha256": "ec3c1c42cb7312ab57a768e6bba53989bf5d89cdb8ed5e97fdd093dd791da98d",
+    "source": "fishaudio-drama-3",
     "text": "If it starts raining, move the picnic under the bridge.",
-    "voice": "bf_emma"
+    "voice": "ecosse_f"
   },
   "condition-4a": {
-    "duration": 2.909,
-    "sha256": "dcaf4a5405ac7fd5bbf86bf9cfa125768812a9e8ea45f27b021f321f533b88fd",
-    "source": "kokoro-v1.0",
+    "duration": 2.805,
+    "sha256": "656f5568c5c02582489acbdeedea8c2e0bb09d086154a2e2f3c428d0251a49fc",
+    "source": "fishaudio-drama-3",
     "text": "Choose the afternoon tour if the morning group is full.",
-    "voice": "bf_emma"
+    "voice": "uk_liverpool_f"
   },
   "condition-4b": {
-    "duration": 3.785,
-    "sha256": "3da4089d0e71e2c5c4980cdb3dd7ae281ea3455bb5eef53b33edde578fa959aa",
-    "source": "kokoro-v1.0",
+    "duration": 4.723,
+    "sha256": "f2520015524412566989ef2ca9aebc9887a2afc0d6c5c9b7a375ab858061861f",
+    "source": "fishaudio-drama-3",
     "text": "Try the other class only if there are no places left in this one.",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "days-1a": {
-    "duration": 2.506,
-    "sha256": "89da24d61a0910cd04fb61e0a37079f1b2ff8372c00ca94b74174e54a22fa35a",
-    "source": "kokoro-v1.0",
+    "duration": 3.607,
+    "sha256": "90b49c7f9cceae3e99ceea9ec11b964135885942fcde74d92d5edbd1f6bb6909",
+    "source": "fishaudio-drama-3",
     "text": "Sunday is no good. Let's go on Monday.",
-    "voice": "af_heart"
+    "voice": "ca_vancouver_f"
   },
   "days-1b": {
-    "duration": 2.043,
-    "sha256": "a1dd96690dcab9b2cb5cccde3c5e996fdbff4839d093d1b2943a9e099af4f670",
-    "source": "kokoro-v1.0",
+    "duration": 2.224,
+    "sha256": "e7f83ecb89c61922d967c039bf421f0d1f61e17a52a81c3730e6ed663c66fc61",
+    "source": "fishaudio-drama-3",
     "text": "We'll meet on Monday, after school.",
-    "voice": "bf_emma"
+    "voice": "jeune_uk_f"
   },
   "days-2a": {
-    "duration": 2.332,
-    "sha256": "ee9e27959c9e0ae9a74a56b3ff0895a2e9ebeaa26d7fdcd75ff0115ca5fad672",
-    "source": "kokoro-v1.0",
+    "duration": 3.296,
+    "sha256": "4c87bea77c1c0a390c6254b4554532cbca5cd4f574eaf76821e111a8189fd1b3",
+    "source": "fishaudio-drama-3",
     "text": "Tuesday is full. Wednesday is fine.",
-    "voice": "bf_emma"
+    "voice": "irlande_f"
   },
   "days-2b": {
-    "duration": 2.493,
-    "sha256": "e80410026beb00cd946250bf195fa8a6badf325fe26c352c13ff59d328e9a235",
-    "source": "kokoro-v1.0",
+    "duration": 2.596,
+    "sha256": "8bbe88ac70c8f7cbfdf4def02e99f3e1dd0c12e402d5a5624d1793f59a20e985",
+    "source": "fishaudio-drama-3",
     "text": "Let's make it Wednesday instead of Thursday.",
-    "voice": "af_heart"
+    "voice": "us_east_f"
   },
   "days-3a": {
-    "duration": 3.176,
-    "sha256": "96c4b523dd38a413ca26630abcdd10cf230ba68cc6ffce58a301d63e4237077c",
-    "source": "kokoro-v1.0",
+    "duration": 3.516,
+    "sha256": "2d9b10086c1e1fec9a1145bc5c348ade2364c169a1f7127bfe20daa1258ea0b7",
+    "source": "fishaudio-drama-3",
     "text": "Can we change Saturday to Friday? Friday is better.",
-    "voice": "af_heart"
+    "voice": "australie_f"
   },
   "days-3b": {
-    "duration": 1.915,
-    "sha256": "bb4b920879808870f02de7824475b9e42394b34281bce306fdb444649e61f211",
-    "source": "kokoro-v1.0",
+    "duration": 2.352,
+    "sha256": "e118b0526c34a9db99bcd178ec970f6f530068704b49da9a90fc297aecdd141f",
+    "source": "fishaudio-drama-3",
     "text": "We've moved the match to Friday.",
-    "voice": "bf_emma"
+    "voice": "ecosse_f"
   },
   "days-4a": {
-    "duration": 2.661,
-    "sha256": "0f760d7d56d931a37834a5e7d0355a537f1bb2055e71d08295f03dd29e6e29ff",
-    "source": "kokoro-v1.0",
+    "duration": 2.995,
+    "sha256": "ab5743eb4af907934ddb731ffb371a6a6666a1ca780cc8b372f1500360c470c8",
+    "source": "fishaudio-drama-3",
     "text": "I work on Saturday. Let's go on Sunday.",
-    "voice": "bf_emma"
+    "voice": "uk_liverpool_f"
   },
   "days-4b": {
-    "duration": 2.482,
-    "sha256": "bbe33e9c65e51f63af21c04fd6988544417db2488524e4f9ced077a8b391ca8c",
-    "source": "kokoro-v1.0",
+    "duration": 2.928,
+    "sha256": "2883cfa1c4a8cac47a9cd34c986106405af4fe095b26aab1225321a0ef625858",
+    "source": "fishaudio-drama-3",
     "text": "Sunday is the only day we can all come.",
-    "voice": "af_heart"
+    "voice": "nz_radio_f"
   },
   "directions-1a": {
-    "duration": 2.157,
-    "sha256": "5072604409dbc83dc8b5958d0154f2a90a20947f1526281b2879fa1fa8492399",
-    "source": "kokoro-v1.0",
+    "duration": 3.17,
+    "sha256": "d439378b2dfd860c7729e745d74ecbee2a733210572b7b6b64fe4d895e3a34e8",
+    "source": "fishaudio-drama-3",
     "text": "Turn left here, then look for the bank.",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "directions-1b": {
-    "duration": 1.862,
-    "sha256": "c718a572aabf65040bac89817dd50ed3d3cc7cdda4c8a7634181c8b0d7dfda9a",
-    "source": "kokoro-v1.0",
+    "duration": 1.943,
+    "sha256": "7072f71b81dff37a982061bc041fb1f4c08ecc1d87b232d1c5368a6abd251e55",
+    "source": "fishaudio-drama-3",
     "text": "First take the road on your left.",
-    "voice": "af_heart"
+    "voice": "ke_podcast_f"
   },
   "directions-2a": {
-    "duration": 1.826,
-    "sha256": "bbc028ca090533718d0b248cc92f316a0dc2c79392440871ba9184cc738c10f6",
-    "source": "kokoro-v1.0",
+    "duration": 2.259,
+    "sha256": "c3a91a22e6a29a9d608e3efc6f59e2ed4f611a4ca56de6b3ac9a144675474761",
+    "source": "fishaudio-drama-3",
     "text": "Take the first street on your right.",
-    "voice": "af_heart"
+    "voice": "us_south_f"
   },
   "directions-2b": {
-    "duration": 3.175,
-    "sha256": "d4b5515d226f77238efef8a8467c991c0446672a30841f8912cc9abdb172139c",
-    "source": "kokoro-v1.0",
+    "duration": 4.066,
+    "sha256": "67eebf7e2652c5557591286f60dafe785eb417e4f32c3a87474c2657ba1dc083",
+    "source": "fishaudio-drama-3",
     "text": "Turn right now. The park is on the left after that.",
-    "voice": "bf_emma"
+    "voice": "dictee_uk_f"
   },
   "directions-3a": {
-    "duration": 1.966,
-    "sha256": "64b5bdb63ffcc7eb6d7275f99182c024739afe9c9ebf97651515954449fea55c",
-    "source": "kokoro-v1.0",
+    "duration": 2.714,
+    "sha256": "35a6a6a081c0edda76172efa10cfb82430bc8d08f8491bc7f70641270d4d9293",
+    "source": "fishaudio-drama-3",
     "text": "Cross the road, then turn left.",
-    "voice": "bf_emma"
+    "voice": "conteuse_uk"
   },
   "directions-3b": {
-    "duration": 1.882,
-    "sha256": "afbfe53966bb44d82331da735cc8b3e29f88db24e75b8c5c566222d55e93139f",
-    "source": "kokoro-v1.0",
+    "duration": 2.518,
+    "sha256": "03aa1fe9e6e0a9cbb9e636a81cf9be4e6edc6e12d9d437f225e6a1ea02e8f08d",
+    "source": "fishaudio-drama-3",
     "text": "First cross the street in front of you.",
-    "voice": "af_heart"
+    "voice": "us_senior_f"
   },
   "directions-4a": {
-    "duration": 2.455,
-    "sha256": "8c9b149b3385030b881b7837cb568eccb40bfe6fe32e71041f4df4c52f858309",
-    "source": "kokoro-v1.0",
+    "duration": 3.122,
+    "sha256": "06b71d311e3bc105573554502dec7039b90ecc95e6bacbd5694664a46f7ae548",
+    "source": "fishaudio-drama-3",
     "text": "Go straight ahead until you reach the bridge.",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "directions-4b": {
-    "duration": 3.131,
-    "sha256": "7856b5bebd42dabd917af2eac70a5987f8a4f4b55b694646b566cc602e28f082",
-    "source": "kokoro-v1.0",
+    "duration": 3.775,
+    "sha256": "08e9bde7ab10344010b1fbe037e5176356959a568250bbf2c7ca963a22c57bb7",
+    "source": "fishaudio-drama-3",
     "text": "Walk straight on. Turn right only after the café.",
-    "voice": "bf_emma"
+    "voice": "uk_senior_f"
   },
   "errands-1a": {
-    "duration": 3.216,
-    "sha256": "8a2b15815952192d016bd74323a75015656f4f5272058c35983c0c2f50e283e1",
-    "source": "kokoro-v1.0",
+    "duration": 3.526,
+    "sha256": "46936467b0f3b0e07c2f39e2be5ca09998b65deac5a78e6bd8e9d876d2cf69be",
+    "source": "fishaudio-drama-3",
     "text": "We need fresh bread for lunch. Can you get some?",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "errands-1b": {
-    "duration": 3.057,
-    "sha256": "1521ecbc5865b873259159a6f1b06c05350c7d8667d76c4cbfbd10cd695aa70d",
-    "source": "kokoro-v1.0",
+    "duration": 2.854,
+    "sha256": "d3383e9223580bb3e5d522d501c196368f0e5039956129c82d1adfb23ad3d1bf",
+    "source": "fishaudio-drama-3",
     "text": "Please pick up six bread rolls on your way home.",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "errands-2a": {
-    "duration": 2.714,
-    "sha256": "3d7e6d89b0161803b985f877c3b9518eb264c8d914aab3cb3b66339730fca4da",
-    "source": "kokoro-v1.0",
+    "duration": 2.628,
+    "sha256": "ff96ffa8a9addabbc73ab2f1cb90a1dda2c1e90c3e7c17d409a923a8f8de5fe5",
+    "source": "fishaudio-drama-3",
     "text": "Please collect my medicine from the pharmacy.",
-    "voice": "am_michael"
+    "voice": "ca_toronto_m"
   },
   "errands-2b": {
-    "duration": 2.814,
-    "sha256": "b41f7856848bb921061a73bc79dcd207d63fe77e076af3b445ea86ef367876d5",
-    "source": "kokoro-v1.0",
+    "duration": 2.298,
+    "sha256": "e4e38e1c86634a7b8c7d6c485160c63b6af2afe87f78f8b034d04dafc23d48d0",
+    "source": "fishaudio-drama-3",
     "text": "The doctor said to get some cough syrup.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "errands-3a": {
-    "duration": 2.445,
-    "sha256": "a4db415b3d554f3d85e6623c0a1b38ce53391bd6968c9f4cce5f840a7a751eb4",
-    "source": "kokoro-v1.0",
+    "duration": 2.486,
+    "sha256": "d6572a41383eff245f600b5d18d5ebd15cc0428889c0d182b81adce06dc3b1a8",
+    "source": "fishaudio-drama-3",
     "text": "I want to buy a book for my brother.",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "errands-3b": {
-    "duration": 2.572,
-    "sha256": "b0c31e508004e75006b64191b59eba1b9775c174b1114b90ed9a7bfcb320c51a",
-    "source": "kokoro-v1.0",
+    "duration": 2.488,
+    "sha256": "e53a3e5ed5a534727e314084f8d5910cb0a66c4cdd339c033b787d01bc0ba8c7",
+    "source": "fishaudio-drama-3",
     "text": "Let's go to the bookshop for that new story.",
-    "voice": "am_michael"
+    "voice": "us_east_m"
   },
   "errands-4a": {
-    "duration": 2.101,
-    "sha256": "33852d8beaa6ff6c51c65c379fd801518a8ad904b323b9ea0a609c3ab4ecdc53",
-    "source": "kokoro-v1.0",
+    "duration": 2.431,
+    "sha256": "1f9eb8bbb26354f0fc31838a47a1d96049b1a8d8e1a3fadc464622e9d3da09f4",
+    "source": "fishaudio-drama-3",
     "text": "Could you buy some flowers for Mum?",
-    "voice": "am_michael"
+    "voice": "us_west_m"
   },
   "errands-4b": {
-    "duration": 3.04,
-    "sha256": "c5b21f896053ef3293b47d5f6d556a0dd9ccf069bb97d1939f68865e575fc103",
-    "source": "kokoro-v1.0",
+    "duration": 2.365,
+    "sha256": "0c81dd76657edd3cec840e3805bbbfae09f41e489a05b2cc93b1d17f6be03fce",
+    "source": "fishaudio-drama-3",
     "text": "Please bring me a bunch of yellow roses.",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "evidence-1a": {
-    "duration": 5.242,
-    "sha256": "0f7ee65177647f7543045eef5ebacd78a803f71cb3a30f679090b8fa6b9d25f4",
-    "source": "kokoro-v1.0",
+    "duration": 4.031,
+    "sha256": "b83532f2cb1195ab54d212f3dd9b1cbf139a30bb0a7fc0581b3b2d057728b8fc",
+    "source": "fishaudio-drama-3",
     "text": "The description comes from a passenger who was standing beside the door when it opened.",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "evidence-1b": {
-    "duration": 5.22,
-    "sha256": "a6fc30c784bdd0082f58ad4afcc97957fb6b7bd2e2e21c1285ed2a85008cac0d",
-    "source": "kokoro-v1.0",
+    "duration": 4.965,
+    "sha256": "ad05a70e072a385289ddf376209a550ee67a32a110526ddcd1b9e7318431121d",
+    "source": "fishaudio-drama-3",
     "text": "Our source watched the whole event from her window and described it to us afterwards.",
-    "voice": "am_michael"
+    "voice": "za_guide_m"
   },
   "evidence-2a": {
-    "duration": 5.062,
-    "sha256": "a83b986a713e5880ee4a2cc64e3546120f224213ad05e737f8e7a7aa64aef10f",
-    "source": "kokoro-v1.0",
+    "duration": 4.434,
+    "sha256": "3e2e5cc515ff59fac0ab35e42373452258b1036c3e7017e3a3fadae51657894a",
+    "source": "fishaudio-drama-3",
     "text": "The conclusion comes from readings taken by a sensor on the bridge every hour.",
-    "voice": "am_michael"
+    "voice": "us_south_m"
   },
   "evidence-2b": {
-    "duration": 4.692,
-    "sha256": "b8718ef071fdaec319c3289e79fadaa5816a6112bc71f51070b747d1795661ca",
-    "source": "kokoro-v1.0",
+    "duration": 4.346,
+    "sha256": "11fba90910aa588b2dc9ce8a28e9e1129adae0511606237bfad78ff7e2f282e6",
+    "source": "fishaudio-drama-3",
     "text": "We checked the claim against temperatures recorded at the station itself.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "evidence-3a": {
-    "duration": 5.524,
-    "sha256": "db4bd83bb74e52ae7d8b4aa234e6a92b57b46e48b13ca7b1177be4616a8a0c28",
-    "source": "kokoro-v1.0",
+    "duration": 4.911,
+    "sha256": "66be501956ef1c2f19ba3a99095d34dc6206204d7968a730f35ca6c573176828",
+    "source": "fishaudio-drama-3",
     "text": "Nobody counted the crowd. The figure is our best guess from the size of the square.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "evidence-3b": {
-    "duration": 5.801,
-    "sha256": "8928a65b953eda7ca5b7381dc88f00b318172e51d7b8c87ea177b7438743ab3a",
-    "source": "kokoro-v1.0",
+    "duration": 5.303,
+    "sha256": "75fc9c97b2d66bd4d588967faad8fe7eda047b1abadf2f971dabc04d7c39c44c",
+    "source": "fishaudio-drama-3",
     "text": "The final total isn't available. We've worked out a rough figure from the first returns.",
-    "voice": "am_michael"
+    "voice": "us_senior_m"
   },
   "evidence-4a": {
-    "duration": 4.61,
-    "sha256": "81a548396fe680a728bb6dab55ef51f66ab6262c997e15977d0246ba9be0faa1",
-    "source": "kokoro-v1.0",
+    "duration": 4.944,
+    "sha256": "cfa72515f5cef272d6949e7a0f673c445daf27b25e6053adae534c08bd2c81d5",
+    "source": "fishaudio-drama-3",
     "text": "Someone told a friend of mine, but nobody can say who actually saw it.",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "evidence-4b": {
-    "duration": 5.232,
-    "sha256": "97254aee64310e864806f6961721737245c3332a7b2f9bb31b883e64449dd4de",
-    "source": "kokoro-v1.0",
+    "duration": 5.574,
+    "sha256": "ab4db989a5c7b7717a643c1818f2d414be07506203d372a1298add306bca4721",
+    "source": "fishaudio-drama-3",
     "text": "The story is being passed around, and so far nobody has traced it to a source.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "family-1a": {
-    "duration": 1.573,
-    "sha256": "52ffd45ffd286e1df6209c0de31f836855a6308d11d1bdcff9f37f4c56c28aab",
-    "source": "kokoro-v1.0",
+    "duration": 2.21,
+    "sha256": "26512722c1982a33d14c82f1849b86af5af357dedcbd7d0ef595c0533690145c",
+    "source": "fishaudio-drama-3",
     "text": "My mum is coming for me.",
-    "voice": "af_heart"
+    "voice": "us_senior_f"
   },
   "family-1b": {
-    "duration": 1.808,
-    "sha256": "685ee7200dfcb2222832e50b6506e2b56ec28d9474dbabda929eded128cf2898",
-    "source": "kokoro-v1.0",
+    "duration": 1.978,
+    "sha256": "4ce19d0558058c435562200a657ad739508b5b49b2b263f12a939f2bc46ccbc9",
+    "source": "fishaudio-drama-3",
     "text": "My mother is here to get me.",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "family-2a": {
-    "duration": 1.655,
-    "sha256": "48e37fcfed138e395eb120a066924e5fb6140932d3b5d7a8e5637d3d558a4d42",
-    "source": "kokoro-v1.0",
+    "duration": 1.723,
+    "sha256": "840ae0ca15a4beefcb3b1f675ffeaed991d3e5da3a68ff4183dba8fdfc0ca03d",
+    "source": "fishaudio-drama-3",
     "text": "My dad is here for me.",
-    "voice": "bf_emma"
+    "voice": "dictee_uk_f"
   },
   "family-2b": {
-    "duration": 1.848,
-    "sha256": "25f3095721d668bdbb800ea2d71820511417c431eac60b3e982f26ac26938356",
-    "source": "kokoro-v1.0",
+    "duration": 2.158,
+    "sha256": "9697570b3c5f45a5eb6c3ea5b02581e73507439526fd77cf097a6e7ee537d692",
+    "source": "fishaudio-drama-3",
     "text": "My father is coming to get me.",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "family-3a": {
-    "duration": 1.71,
-    "sha256": "444b137ca0075be50ce2a6eb4715b43840fd6463f6ad9224fcd7e9014bfa71b8",
-    "source": "kokoro-v1.0",
+    "duration": 2.196,
+    "sha256": "ca4072e3a4c2d3d14fa9eed7020e59c79ecc37d1e1bc46c1b36d4b5b5349807a",
+    "source": "fishaudio-drama-3",
     "text": "My sister is coming for me.",
-    "voice": "af_heart"
+    "voice": "ca_vancouver_f"
   },
   "family-3b": {
-    "duration": 2.105,
-    "sha256": "2123614cb76f102758edeef7d50d9922df6450c02b73fdd060c3f9e02d6c9080",
-    "source": "kokoro-v1.0",
+    "duration": 3.25,
+    "sha256": "aece93b03bc049fd41e348898db8cc4e602f2c65384c1fbbb9e83db25e13dc56",
+    "source": "fishaudio-drama-3",
     "text": "My big sister is here to get me.",
-    "voice": "bf_emma"
+    "voice": "conteuse_uk"
   },
   "family-4a": {
-    "duration": 1.874,
-    "sha256": "839d4a6a077df0a6c9eb9cc8c4bd964b74e18df30cb473fc924729fdea532b09",
-    "source": "kokoro-v1.0",
+    "duration": 2.07,
+    "sha256": "671c239158a4ef90608b3185c6e0e9daeb8031fa2cf8015e8dccd1726ab20f0a",
+    "source": "fishaudio-drama-3",
     "text": "My grandpa is here for me.",
-    "voice": "bf_emma"
+    "voice": "uk_senior_f"
   },
   "family-4b": {
-    "duration": 2.125,
-    "sha256": "d9ea9c9a3e3224d364f92fc782890c27b28e1c46105716df14d6470414574097",
-    "source": "kokoro-v1.0",
+    "duration": 2.228,
+    "sha256": "4e798b3445369782076ae14b8d4b8c391ca405a2c2aa8cd4c65f6711b0a6590f",
+    "source": "fishaudio-drama-3",
     "text": "My grandfather is coming to get me.",
-    "voice": "af_heart"
+    "voice": "us_east_f"
   },
   "hear-01": {
-    "duration": 1.213,
-    "sha256": "437dc818284b4e75b2ca2f84859751b07732eedd1248f13d8b09a8bdaf6daf40",
-    "source": "kokoro-v1.0",
+    "duration": 1.311,
+    "sha256": "e4084e7c6c547df750652f1a2fd28d4bf6f9f45e80a55d8d39112acfd9f2c00b",
+    "source": "fishaudio-drama-3",
     "text": "Can you hear the bell?",
-    "voice": "af_heart"
+    "voice": "australie_f"
   },
   "hear-02": {
-    "duration": 1.93,
-    "sha256": "77420fc2ab6a5abb8b512c18d25da19d0cd48db7f5221bb2bb741c018c003777",
-    "source": "kokoro-v1.0",
+    "duration": 1.775,
+    "sha256": "c17c035c7ef2b7cbbd609547df6b0623da8652e00e766ae1ba73e8c71158286b",
+    "source": "fishaudio-drama-3",
     "text": "Please wait here by the door.",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "hes-01": {
-    "duration": 1.759,
-    "sha256": "b6158c037a6349c94d46f47b07f16cc51b8a4d36e8165e1f01696fceda6371bf",
-    "source": "kokoro-v1.0",
+    "duration": 1.898,
+    "sha256": "2ab6b8ac027885f6d98d6c09ce52c68f6be711c2ec7cce13875a48d9ae48ae64",
+    "source": "fishaudio-drama-3",
     "text": "He's waiting on the platform.",
-    "voice": "af_heart"
+    "voice": "in_jeune_f"
   },
   "hes-02": {
-    "duration": 1.514,
-    "sha256": "04ca95b7cd9f73d100e1fca685a676d8587ea56c9b36e03626eb1ab8bc0c32bf",
-    "source": "kokoro-v1.0",
+    "duration": 1.202,
+    "sha256": "526c7a53fa9d18115873a2b1ad264c761b41ab86f834b07ae57bfb442df020af",
+    "source": "fishaudio-drama-3",
     "text": "He's ready to board.",
-    "voice": "am_michael"
+    "voice": "us_east_m"
   },
   "hes-03": {
-    "duration": 1.648,
-    "sha256": "955c77f61569af306b637392fb246edde274f249fe855a292551f2fc45b3f45e",
-    "source": "kokoro-v1.0",
+    "duration": 1.747,
+    "sha256": "0dd21ae60ffc641b61f9d3564c996fa3f37171a5faa5f3c68c3ab95fd84a17d4",
+    "source": "fishaudio-drama-3",
     "text": "He's already found the tickets.",
-    "voice": "af_heart"
+    "voice": "ke_podcast_f"
   },
   "hes-04": {
-    "duration": 1.726,
-    "sha256": "fec2730bd8a29e99549263e86088c33050b3788d6e5946dcfd92f18ff75edc94",
-    "source": "kokoro-v1.0",
+    "duration": 1.788,
+    "sha256": "6476bf09a2a67b0fc7ea4e4ef56e9f60f6b78514e1558471e8e2bd8d26e8cda8",
+    "source": "fishaudio-drama-3",
     "text": "He's been here all day.",
-    "voice": "am_michael"
+    "voice": "us_west_m"
   },
   "implication-1a": {
-    "duration": 5.322,
-    "sha256": "126678367df111c668702b444858a9416a1de491c23170b113b9e2f711dad315",
-    "source": "kokoro-v1.0",
+    "duration": 5.321,
+    "sha256": "2b2ee7b26514b35757ea1316fe2d1501b1b5b0e6a0e6382163dbd4eef1f08faf",
+    "source": "fishaudio-drama-3",
     "text": "The ticket looks cheap. It's a pity the compulsory booking fee isn't in that figure.",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "implication-1b": {
-    "duration": 5.629,
-    "sha256": "25a3cc4e989b423e6ddda56ced659c75f6881e8b46b766a7a38e59f49509d2de",
-    "source": "kokoro-v1.0",
+    "duration": 3.51,
+    "sha256": "30147b2f7b922ab29272da5b6338d6e5741c5dde6b546ced3fd9729d99ca3525",
+    "source": "fishaudio-drama-3",
     "text": "Those savings sound impressive until you include the cost of training everyone.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "implication-2a": {
-    "duration": 5.606,
-    "sha256": "05a3d3b7e788834cd0006a6101c9fd5cd92818092911f8634e87b8d5f711af76",
-    "source": "kokoro-v1.0",
+    "duration": 5.101,
+    "sha256": "10a9917741bcacf0f80fb8b86f95516c036532cb2681750d70380c8bbb37af72",
+    "source": "fishaudio-drama-3",
     "text": "Friday sounds ambitious, given that nobody has even ordered the materials yet.",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "implication-2b": {
-    "duration": 5.672,
-    "sha256": "0ab7399415710eeb97b155cd7016b16fc24497b126d201f3883dc14a900b5ec5",
-    "source": "kokoro-v1.0",
+    "duration": 5.271,
+    "sha256": "9debc84e2a42a2bd6da65a7bd498e3b410112ae232f7a2cc52af179403883db3",
+    "source": "fishaudio-drama-3",
     "text": "If we start tomorrow, a Monday opening would leave remarkably little room for testing.",
-    "voice": "am_michael"
+    "voice": "ca_toronto_m"
   },
   "implication-3a": {
-    "duration": 6.44,
-    "sha256": "08d9750e69c720ce72fc10c402bfc2907f2fbf08964f3661ccf23d2b6af8790c",
-    "source": "kokoro-v1.0",
+    "duration": 5.306,
+    "sha256": "29ade012440ebe96c91d577acd368a3ce82e488a2abf114c11bd5a243d890606",
+    "source": "fishaudio-drama-3",
     "text": "Of course the reviews were enthusiastic. The only people asked were members of the fan club.",
-    "voice": "am_michael"
+    "voice": "us_east_m"
   },
   "implication-3b": {
-    "duration": 6.021,
-    "sha256": "f28932c4c1754ab4bf0b180101f9f9ba85f15faa040d66b13728584974bce2bc",
-    "source": "kokoro-v1.0",
+    "duration": 5.144,
+    "sha256": "da273abd2d3ca6119af542983cefc49d7c5e301dc7d0a4e7d7ed0a5f6c195a1b",
+    "source": "fishaudio-drama-3",
     "text": "A survey at the cycle club is hardly likely to represent everyone who uses the road.",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "implication-4a": {
-    "duration": 4.811,
-    "sha256": "e6e7bdeba6c8ba1d0957f41853dd0bc446180885af136f28ae33618f19a0a8f4",
-    "source": "kokoro-v1.0",
+    "duration": 5.367,
+    "sha256": "0e48d9a262f16bfd3675d5aadc29904c9eda7529a2be90ac081cfe1ba1b5d70d",
+    "source": "fishaudio-drama-3",
     "text": "They've announced the new service, though the funding agreement still hasn't been signed.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "implication-4b": {
-    "duration": 5.789,
-    "sha256": "a1e764e1542317f8228ea6e787775f5d344db50cecda0aa904c7a34195328f67",
-    "source": "kokoro-v1.0",
+    "duration": 5.461,
+    "sha256": "93eddba25e0add334ba136fdfcf2d9b44df0a13ef9e69cd21e8284eaef2e5bb5",
+    "source": "fishaudio-drama-3",
     "text": "The leaflet promises daily visits, assuming volunteers turn up every single morning.",
-    "voice": "am_michael"
+    "voice": "us_west_m"
   },
   "inference-1a": {
-    "duration": 6.914,
-    "sha256": "9fbd9f7a17f1a8dc471a7421553757d3465373bdac6d67c2f3a09481f4d703d1",
-    "source": "kokoro-v1.0",
+    "duration": 6.681,
+    "sha256": "68f33d2a9c3f1b65bdbdf27618028e07550aba854a282be08a96351c0924ef62",
+    "source": "fishaudio-drama-3",
     "text": "Complaints dipped during the pilot. With follow-up still pending, we can only describe the initial effect.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "inference-1b": {
-    "duration": 5.615,
-    "sha256": "c00729b6e33f165f44523aae40df1c5c64e221afce17147923a9129f6886dafd",
-    "source": "kokoro-v1.0",
+    "duration": 7.522,
+    "sha256": "ff30f9a1782912bd5c4e21ad016839f4992ebd306a937464c9ca2333cb17cd9a",
+    "source": "fishaudio-drama-3",
     "text": "The first week was quieter. Whether that improvement lasted beyond the launch is an open question.",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "inference-2a": {
-    "duration": 6.281,
-    "sha256": "6c6e09e1b13f16f905ff2b034b016d61cb55668beeeae412787a5ad07235e339",
-    "source": "kokoro-v1.0",
+    "duration": 6.787,
+    "sha256": "ffb93ca39826a3292557dee0fc57c5edb441997e2866992c7ab1990f8d1eb42a",
+    "source": "fishaudio-drama-3",
     "text": "Both districts gained passengers as fares fell, though the study couldn't isolate the influence of price.",
-    "voice": "af_heart"
+    "voice": "nz_radio_f"
   },
   "inference-2b": {
-    "duration": 7.336,
-    "sha256": "71c47e7710b96abf2947f1efaa2277e92253e809c671fb5e2ff8dc216bafd201",
-    "source": "kokoro-v1.0",
+    "duration": 7.239,
+    "sha256": "754e1565c8e6fc4e923f125d491cf670be8492ca18d46562f502b00bc6b10b4b",
+    "source": "fishaudio-drama-3",
     "text": "Satisfaction rose alongside attendance. The figures don't establish which, if either, drove the other.",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "inference-3a": {
-    "duration": 7.151,
-    "sha256": "42f6607ea1c952be2737479e2cb827170b7843faf9f2df5e8bd8a089bdf7bb8c",
-    "source": "kokoro-v1.0",
+    "duration": 6.083,
+    "sha256": "cade697f3e588282b2746d7a951ccc7e8fde45c6ae9bd42a338b6bb192eb3a72",
+    "source": "fishaudio-drama-3",
     "text": "The overall figure barely shifted, masking gains for commuters and losses for occasional travellers.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "inference-3b": {
-    "duration": 6.327,
-    "sha256": "01131c46099eeac2359b092f2a65bee41806b6d9fdf3ff1c1ba935e6d5e5cf6d",
-    "source": "kokoro-v1.0",
+    "duration": 8.743,
+    "sha256": "af7ef3397bd622b3bda3db200d602d773749254f8dfda2d5f1dc7eafa585732e",
+    "source": "fishaudio-drama-3",
     "text": "Morning passengers benefited while evening users faced longer waits, leaving the average much as before.",
-    "voice": "bf_emma"
+    "voice": "dictee_uk_f"
   },
   "inference-4a": {
-    "duration": 5.08,
-    "sha256": "0c4d9231f821a465aea967697fdb61673a3a2b80cc5949f6daa0ab9d75544700",
-    "source": "kokoro-v1.0",
+    "duration": 5.474,
+    "sha256": "849a8ede6b6d6aba5c6ecdaecec7691c7907e5d517b29856b3ea8458700cec89",
+    "source": "fishaudio-drama-3",
     "text": "With half the returns missing, we can't yet tell whether participation rose or fell.",
-    "voice": "af_heart"
+    "voice": "za_jeune_f"
   },
   "inference-4b": {
-    "duration": 5.748,
-    "sha256": "38ed88962c178bbfa2c8b8e1bb8954867f46410facc754fda13987e3b5f69220",
-    "source": "kokoro-v1.0",
+    "duration": 5.066,
+    "sha256": "485474dcd304f90330dfb740fe947839e7ebe694dc23418e0ba8df4c8a791f97",
+    "source": "fishaudio-drama-3",
     "text": "Too few comparable records survived to tell us which way the trend was heading.",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "intention-1a": {
-    "duration": 3.033,
-    "sha256": "e33973929754a21470ef2ca0330f55bbf2bc3d0656216f5a2bc7f5a0fece64c7",
-    "source": "kokoro-v1.0",
+    "duration": 4.386,
+    "sha256": "5ca62028421487831a4f505cda17ac85ecb73f95c2e47c872b31cb8a5164ef8a",
+    "source": "fishaudio-drama-3",
     "text": "Before we commit for a year, why don't we give it a fortnight?",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "intention-1b": {
-    "duration": 3.269,
-    "sha256": "66de2463269187864ed8d6b8952c89264566ca22512806910187a8978139dc6b",
-    "source": "kokoro-v1.0",
+    "duration": 5.437,
+    "sha256": "7a592a7380f3dcc640873fa34c483e703ebcc84b72de0d8ceb0d9788ac0b8308",
+    "source": "fishaudio-drama-3",
     "text": "Could we run it for one weekend and see how people get on?",
-    "voice": "af_heart"
+    "voice": "ca_vancouver_f"
   },
   "intention-2a": {
-    "duration": 4.308,
-    "sha256": "e4a6680be4c41b16f98dac8a8075a1c05245f9c6c3a1210e823c6badaadd1a9b",
-    "source": "kokoro-v1.0",
+    "duration": 5.938,
+    "sha256": "e040adaa7a53fec3e8c4c72d702849f4615b523c198134dd0c2c57ea4fa3fb5e",
+    "source": "fishaudio-drama-3",
     "text": "When you say local residents, does that include students living here for the term?",
-    "voice": "af_heart"
+    "voice": "us_east_f"
   },
   "intention-2b": {
-    "duration": 2.937,
-    "sha256": "de1567bf68d10880cdca896d60ec64d280387ba7596c87270242625bb6726770",
-    "source": "kokoro-v1.0",
+    "duration": 4.806,
+    "sha256": "500222490f6408103905b51fb8e5ab7e39f91f6d0a58c8e8ac88015989fefdca",
+    "source": "fishaudio-drama-3",
     "text": "Could you spell out what you mean by a reasonable delay?",
-    "voice": "bf_emma"
+    "voice": "dictee_uk_f"
   },
   "intention-3a": {
-    "duration": 3.82,
-    "sha256": "d3c6aee6928330d0e9521bb1a4471c94126c5f2b681b8aa82842e1af25b7cdd8",
-    "source": "kokoro-v1.0",
+    "duration": 6.085,
+    "sha256": "5a855518b1aa3265fd853e30e7a2fb6703d9550fd7d851b0a1c76e8e4972abbc",
+    "source": "fishaudio-drama-3",
     "text": "If finding a room is holding things up, I'd be happy to make the calls.",
-    "voice": "bf_emma"
+    "voice": "conteuse_uk"
   },
   "intention-3b": {
-    "duration": 3.369,
-    "sha256": "ef444144af14200bd2616387db70e3e9016e848497ba710bde324d699d4f9c29",
-    "source": "kokoro-v1.0",
+    "duration": 3.878,
+    "sha256": "15288d28c4556d9bf78798a89dab7384bfca46217cc99ddd73dfbed522e99c1a",
+    "source": "fishaudio-drama-3",
     "text": "I have some time on Friday. Shall I take care of the bookings?",
-    "voice": "af_heart"
+    "voice": "australie_f"
   },
   "intention-4a": {
-    "duration": 3.482,
-    "sha256": "d98e7eb3d44cbf8f4cb2d28b9cfce4ee5c337c59998b28341aa99407388ef9ee",
-    "source": "kokoro-v1.0",
+    "duration": 4.719,
+    "sha256": "1fbfb6cc7b000b5e1ce5678a0f9f9fd70444341aad6c9b4b8d0c9a3d339b8eac",
+    "source": "fishaudio-drama-3",
     "text": "Could we sleep on this and come back to it after the figures arrive?",
-    "voice": "af_heart"
+    "voice": "nz_radio_f"
   },
   "intention-4b": {
-    "duration": 3.789,
-    "sha256": "10f0f272ab3eec8e77a68baf285c95cf78d8247b2c2a3c01062fe0db3dee725c",
-    "source": "kokoro-v1.0",
+    "duration": 5.69,
+    "sha256": "63c6ca873c919b0921d956d4480cbaacd68401bc33874c09096394b37fb649c2",
+    "source": "fishaudio-drama-3",
     "text": "I'd prefer to hold off on a decision until the others have had their say.",
-    "voice": "bf_emma"
+    "voice": "uk_senior_f"
   },
   "its-01": {
-    "duration": 2.177,
-    "sha256": "fe32655727ab5509bac2ec425ef15fa82bceaba910d1a81ae3622030c981db18",
-    "source": "kokoro-v1.0",
+    "duration": 2.393,
+    "sha256": "14c68b55a55afabe2599d78f5fea5c32c5191cf37c9ebee27b284d7d4ab9a421",
+    "source": "fishaudio-drama-3",
     "text": "The train has lost its number plate.",
-    "voice": "af_heart"
+    "voice": "us_east_f"
   },
   "its-02": {
-    "duration": 1.882,
-    "sha256": "b827ef987f6de33c4dd7c09d6b8af3d2680f95f7e27ede1ee92b416015e5467b",
-    "source": "kokoro-v1.0",
+    "duration": 1.909,
+    "sha256": "db3bbb87deed43647f48bb7179e001a93c3bc295c21593b4601e0766e42c23fa",
+    "source": "fishaudio-drama-3",
     "text": "It's time to change trains.",
-    "voice": "am_michael"
+    "voice": "us_senior_m"
   },
   "live-leave-01": {
     "duration": 0.578,
@@ -1020,123 +1020,123 @@
     "text": "leave"
   },
   "lost-1a": {
-    "duration": 3.44,
-    "sha256": "5689b9a3cf2850d1e1e3df2372af0ef96b35c01cef1db1394ba802a757c6df3a",
-    "source": "kokoro-v1.0",
+    "duration": 4.773,
+    "sha256": "9d53b7f24ccf464cb62c6fe81f162c8121fa8a21485fb470c07282589f155c80",
+    "source": "fishaudio-drama-3",
     "text": "Mine looks just like that, but it has my initials inside.",
-    "voice": "af_heart"
+    "voice": "us_senior_f"
   },
   "lost-1b": {
-    "duration": 2.743,
-    "sha256": "4be844094f40f7542a0527f4095a8b3c5f2ed73dfcb38dbbebf14af83e87ec47",
-    "source": "kokoro-v1.0",
+    "duration": 3.892,
+    "sha256": "c08d729041a99f784c433d08beade51795a7d2c00ea2683d68254798e94a34a2",
+    "source": "fishaudio-drama-3",
     "text": "You'll find the first letters of my name on the label.",
-    "voice": "bf_emma"
+    "voice": "jeune_uk_f"
   },
   "lost-2a": {
-    "duration": 2.427,
-    "sha256": "5f8b80f41e33533a5f5d0fc03731867e597c6e2eefd5a2d9acde5066ef1540e6",
-    "source": "kokoro-v1.0",
+    "duration": 3.414,
+    "sha256": "e4d89dcbf1aa1dcbcb0cb35a666ba8a7c0b6896cb931e4ed9f288e2560c6e242",
+    "source": "fishaudio-drama-3",
     "text": "Mine has a long scratch across the front.",
-    "voice": "bf_emma"
+    "voice": "irlande_f"
   },
   "lost-2b": {
-    "duration": 3.523,
-    "sha256": "247d36edc57166696a9f452bb76873f23ef147d3d1e181707ae0f6efc7db2dfc",
-    "source": "kokoro-v1.0",
+    "duration": 4.03,
+    "sha256": "57ae280c1a35eca2959b645dada129c88b416cf7541ad45adf571dadc21537db",
+    "source": "fishaudio-drama-3",
     "text": "Look for a scratch near the handle. That's how I know it's mine.",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "lost-3a": {
-    "duration": 2.403,
-    "sha256": "862841d9622a6e3909be81073477ea67a1d00f00e97c5543411332cf84f5b06b",
-    "source": "kokoro-v1.0",
+    "duration": 3.209,
+    "sha256": "34b03ad5f617b97623bc3cfb76f0b0ce985b34b137ce9177e88c791c71806624",
+    "source": "fishaudio-drama-3",
     "text": "There's a little star sticker on the back of mine.",
-    "voice": "af_heart"
+    "voice": "ca_vancouver_f"
   },
   "lost-3b": {
-    "duration": 2.528,
-    "sha256": "825c435a1d5a13a41ac637970643b630e9bc62863fda9fa5e7be1e105bf52d5b",
-    "source": "kokoro-v1.0",
+    "duration": 3.235,
+    "sha256": "a8d3390d061b223d7466df9b3cbe770b044463cdf476520f2acd014c906f05a8",
+    "source": "fishaudio-drama-3",
     "text": "Look for the football sticker beside the handle.",
-    "voice": "bf_emma"
+    "voice": "ecosse_f"
   },
   "lost-4a": {
-    "duration": 2.249,
-    "sha256": "368c8f6896eb5fc7dfe26c2287858993f13eb41e026b952745c1231da0d3e7a5",
-    "source": "kokoro-v1.0",
+    "duration": 2.842,
+    "sha256": "49d2e00252d96180e9c9bb2f60b7a2019476e39601f64d03fe89939da95b75fb",
+    "source": "fishaudio-drama-3",
     "text": "I tied a green ribbon around the handle.",
-    "voice": "bf_emma"
+    "voice": "uk_liverpool_f"
   },
   "lost-4b": {
-    "duration": 3.307,
-    "sha256": "6c0b9e5ba9f71774af9b0d14c19bb7581541d2621254b0cda7a7702a18edd687",
-    "source": "kokoro-v1.0",
+    "duration": 4.79,
+    "sha256": "c7b8d5237554c28f895db898bef800e3907c004d13d107c2875c844bfe020963",
+    "source": "fishaudio-drama-3",
     "text": "Mine has a small ribbon on the side. The others don't.",
-    "voice": "af_heart"
+    "voice": "us_east_f"
   },
   "meet-1a": {
-    "duration": 3.15,
-    "sha256": "81d50018262362c62d59647c99cd3dfed42206686e114af0bb4f4bd6925be9b7",
-    "source": "kokoro-v1.0",
+    "duration": 3.42,
+    "sha256": "6984da07ca5944fe25de5ca14c21b706a711dfdfcedcde0f7dcef0683c94ca6d",
+    "source": "fishaudio-drama-3",
     "text": "The park is too far. Let's meet at the station.",
-    "voice": "am_michael"
+    "voice": "australie_m"
   },
   "meet-1b": {
-    "duration": 3.111,
-    "sha256": "a92c75e55f937bd83dd487f7c878027c0f510b18d83852901f134a46e21620e3",
-    "source": "kokoro-v1.0",
+    "duration": 3.828,
+    "sha256": "dff06e860f047d1086a65e3c25dc3b225311a06100caba0f443f05c914069a14",
+    "source": "fishaudio-drama-3",
     "text": "Meet me at the station, near the ticket office.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "meet-2a": {
-    "duration": 3.412,
-    "sha256": "8fc9c1d58bb50edef92a7a85a1a2032e7832673b18ace743f1f16e19f57aa0d5",
-    "source": "kokoro-v1.0",
+    "duration": 3.598,
+    "sha256": "34787f289a9e7e4316259eb4534f8d1427c9cb07eceef1c59d6a459399aa03ae",
+    "source": "fishaudio-drama-3",
     "text": "The café is full. Meet me outside the cinema.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "meet-2b": {
-    "duration": 2.262,
-    "sha256": "09f94886ee66bdfe186d404847a65bddc1f7750a2d17f2f22b37fdc504f183c6",
-    "source": "kokoro-v1.0",
+    "duration": 1.693,
+    "sha256": "c57cd064271e3c830c20d312aea57a37257356675f8aa3189fb862de6219bed3",
+    "source": "fishaudio-drama-3",
     "text": "I'll wait for you in front of the cinema.",
-    "voice": "am_michael"
+    "voice": "nz_jeune_m"
   },
   "meet-3a": {
-    "duration": 2.35,
-    "sha256": "7a8e140de73d5d9817346184f0e9b89afe791abafc07bb99942c510e55446889",
-    "source": "kokoro-v1.0",
+    "duration": 2.286,
+    "sha256": "8ad243977470b184d705945265501c15e131aee519aa8522e8702ea3ab3c076a",
+    "source": "fishaudio-drama-3",
     "text": "Meet me at the bus stop by the park.",
-    "voice": "am_michael"
+    "voice": "za_guide_m"
   },
   "meet-3b": {
-    "duration": 3.119,
-    "sha256": "da0ef3a1c7e47e74778d0e39fed972029f0e8ecbffcf7a468ab0d5047b4c610c",
-    "source": "kokoro-v1.0",
+    "duration": 2.861,
+    "sha256": "3728ddbfbcc8cadc1e336dc47445b13e504278e51a5f433e9bc95879ad5d380d",
+    "source": "fishaudio-drama-3",
     "text": "Let's meet at the bus stop, then walk to school.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "meet-4a": {
-    "duration": 3.052,
-    "sha256": "fb7b287b916f13aca6883ec9d8c44e80f8906c4fdd809615e56a4a076b3bb34b",
-    "source": "kokoro-v1.0",
+    "duration": 2.663,
+    "sha256": "62585327b54716c05c9cef0c7177f030c8eebd0cb8f931ddadc2349c1ec36deb",
+    "source": "fishaudio-drama-3",
     "text": "It's raining. Let's meet inside the café.",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "meet-4b": {
-    "duration": 2.735,
-    "sha256": "adbc3513dab0b521312aecb7face793a3b9682c1b571c1b171c0dd80e2ac038a",
-    "source": "kokoro-v1.0",
+    "duration": 2.751,
+    "sha256": "3a355fd0290141f8532ca3f8fe36e1710d61dda877a365c8b28a50900b5e824f",
+    "source": "fishaudio-drama-3",
     "text": "I'll wait at the café across from the station.",
-    "voice": "am_michael"
+    "voice": "us_south_m"
   },
   "number-13-01": {
-    "duration": 0.834,
-    "sha256": "201a6444c45a966d7a3788d6e2d700d74e24485b47694a106effb141ec20ce23",
-    "source": "kokoro-v1.0",
+    "duration": 0.911,
+    "sha256": "9e84f6c6d20c5aa7287aef6a7621385776ef857b62c017853408f8685d4b3a81",
+    "source": "fishaudio-drama-3",
     "text": "thirteen",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "number-13-02": {
     "duration": 0.576,
@@ -1145,564 +1145,564 @@
     "text": "thirty"
   },
   "number-14-01": {
-    "duration": 0.833,
-    "sha256": "0699f5d497bb5b4c6b58812709c834b1d8ff9b48f717df98234f5dd1d97cc031",
-    "source": "kokoro-v1.0",
+    "duration": 0.964,
+    "sha256": "694f5c8b0d1a6414ebe50cd6f52a7c20b09997fa6f814c4189d9a85fa2018d9c",
+    "source": "fishaudio-drama-3",
     "text": "fourteen",
-    "voice": "af_heart"
+    "voice": "dictee_uk_f"
   },
   "number-14-02": {
-    "duration": 0.754,
-    "sha256": "5306b42b735562bf8891c2d3b5c57d8e2958f8f0bf548bdcdc36ca15a2a94b68",
-    "source": "kokoro-v1.0",
+    "duration": 0.74,
+    "sha256": "1c6b7a02e73d0c3101952fa68d1845146bed84bb202372b6a4b26cd74109d4ea",
+    "source": "fishaudio-drama-3",
     "text": "forty",
-    "voice": "af_heart"
+    "voice": "prof_us_m"
   },
   "number-15-01": {
-    "duration": 0.837,
-    "sha256": "26a9723f5b00c3891bbb9c4e45d6c10c3fa7b9aeebfe3f45e15fe9997995939d",
-    "source": "kokoro-v1.0",
+    "duration": 1.77,
+    "sha256": "cfcdbd4dad7bb9dafa269eeaee23fa2c0ca3a43a2ffd47fe3f0aa7394d292fed",
+    "source": "fishaudio-drama-3",
     "text": "fifteen",
-    "voice": "af_heart"
+    "voice": "dictee_uk_m"
   },
   "number-15-02": {
-    "duration": 0.83,
-    "sha256": "e9e821b7988f1422f69d43eb5bccef5ce644d3e0bbfe77c2dbd064549b4ee4d8",
-    "source": "kokoro-v1.0",
+    "duration": 0.674,
+    "sha256": "ed0edc99ae50c309435f3614975d82a45332baebfee5bbb15c112a608736e6ee",
+    "source": "fishaudio-drama-3",
     "text": "fifty",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "number-16-01": {
-    "duration": 0.897,
-    "sha256": "e71dc63a67163602bbef2c0361f43b130d65bd3af5b33b951fe464fbc1322834",
-    "source": "kokoro-v1.0",
+    "duration": 0.882,
+    "sha256": "0e37d2e3aa40ced37515acb02bcc70b228f4cc603bb9dd5b286298b1afa0f63d",
+    "source": "fishaudio-drama-3",
     "text": "sixteen",
-    "voice": "af_heart"
+    "voice": "dictee_uk_f"
   },
   "number-16-02": {
-    "duration": 0.866,
-    "sha256": "5c1b86bcb047d3875932478a61a365fdec89fe6103ce2b4661c019b8a80e1649",
-    "source": "kokoro-v1.0",
+    "duration": 0.645,
+    "sha256": "d40d945cf56192e2b27d00df6e47d713c65937956fc7582f09768eb4fc1ab145",
+    "source": "fishaudio-drama-3",
     "text": "sixty",
-    "voice": "af_heart"
+    "voice": "prof_us_m"
   },
   "number-17-01": {
-    "duration": 0.952,
-    "sha256": "7a118687aca09b56b340a6d3f87889a757d7044d0b9e0a14e51e8e8145dd58f5",
-    "source": "kokoro-v1.0",
+    "duration": 1.118,
+    "sha256": "dc94936992425c30a78babf3e2552dfe83df409d23f13b3088f89a90033fe5c8",
+    "source": "fishaudio-drama-3",
     "text": "seventeen",
-    "voice": "af_heart"
+    "voice": "dictee_uk_m"
   },
   "number-17-02": {
-    "duration": 0.884,
-    "sha256": "0fe0500d39d09557a4c179091fc827f25468f75368730b417e96c23e6240466f",
-    "source": "kokoro-v1.0",
+    "duration": 0.776,
+    "sha256": "8cdce1f3c372ed2837c1a2e52abc8c6368a33ac104c5b41a9a4d1c27198b3571",
+    "source": "fishaudio-drama-3",
     "text": "seventy",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "number-18-01": {
-    "duration": 0.792,
-    "sha256": "c35513bbaa82a647f56019112cfc2c26e22b57dbda9f4999392d36351dc5ea7b",
-    "source": "kokoro-v1.0",
+    "duration": 0.902,
+    "sha256": "78a6b1993fecb29a48781752f80f471113d93f3ff7279f5f413805f31f101600",
+    "source": "fishaudio-drama-3",
     "text": "eighteen",
-    "voice": "af_heart"
+    "voice": "dictee_uk_f"
   },
   "number-18-02": {
-    "duration": 0.716,
-    "sha256": "bbe61079642a4814f5b7df29033a4f6ea024379a5a40a0d7a895079f8a57742d",
-    "source": "kokoro-v1.0",
+    "duration": 0.536,
+    "sha256": "0e0e435e0b4846b865103eb635530eceb991ab3ef82d6e48346bf24dcaffce88",
+    "source": "fishaudio-drama-3",
     "text": "eighty",
-    "voice": "af_heart"
+    "voice": "prof_us_m"
   },
   "number-19-01": {
-    "duration": 0.9,
-    "sha256": "d8b5a9c99a824e9e589838aa9cc586fa30cfe2c39a71403f3104e0357de8088f",
-    "source": "kokoro-v1.0",
+    "duration": 0.925,
+    "sha256": "91d828024152b8a1bac7bd8bbcc3d937ec42193d7d728414c41329ca1c7bf02e",
+    "source": "fishaudio-drama-3",
     "text": "nineteen",
-    "voice": "af_heart"
+    "voice": "dictee_uk_m"
   },
   "number-19-02": {
-    "duration": 0.832,
-    "sha256": "03d0dc181901b23d1904e1e8022ee5455fae18cef14ced8fcc5d041cc9e14bb3",
-    "source": "kokoro-v1.0",
+    "duration": 0.879,
+    "sha256": "0ed853b106d0ace1db819bdb2986e883774503f1a7436bceebd2c2b4bc80661a",
+    "source": "fishaudio-drama-3",
     "text": "ninety",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "outing-1a": {
-    "duration": 1.593,
-    "sha256": "d528be0a30fe4cfea2b9a1f2e05356bba55d5c4c9141c84407cd6ef9fda19787",
-    "source": "kokoro-v1.0",
+    "duration": 1.436,
+    "sha256": "d4d4086729c82a53b227bdd1bd81940d8100a715540e1d107ea79eb670bd1d90",
+    "source": "fishaudio-drama-3",
     "text": "I'm going to the park.",
-    "voice": "bf_emma"
+    "voice": "jeune_uk_f"
   },
   "outing-1b": {
-    "duration": 1.39,
-    "sha256": "cc68fe08eb73f33f4c0a796125e61a2d58cf3e9a967b7e0010eb1dd9e77fbec3",
-    "source": "kokoro-v1.0",
+    "duration": 1.61,
+    "sha256": "66ab894da6dfeefddbfdf02de56d7b155c128974cdaef5d748d10785a727dc73",
+    "source": "fishaudio-drama-3",
     "text": "Let's go to the park.",
-    "voice": "af_heart"
+    "voice": "australie_f"
   },
   "outing-2a": {
-    "duration": 1.663,
-    "sha256": "e40df2c6eecc154a62f2710d2f2b61a7e910c6d77f56c229ee3b15678955dd81",
-    "source": "kokoro-v1.0",
+    "duration": 1.667,
+    "sha256": "1668f9ac3d5c407c422f796a4017551ab09195c386f8b6f3064199488e40ab54",
+    "source": "fishaudio-drama-3",
     "text": "I'm going to the swimming pool.",
-    "voice": "af_heart"
+    "voice": "nz_radio_f"
   },
   "outing-2b": {
-    "duration": 1.49,
-    "sha256": "7943b4c10685ad776e5c6c22beb084f293e5a7521124ff05d3e7a1ac4a1ceb38",
-    "source": "kokoro-v1.0",
+    "duration": 1.756,
+    "sha256": "a1f5be76d4e5320a36afe51cd89f1b176a62e482e5ed74d3a07db008ea8aa707",
+    "source": "fishaudio-drama-3",
     "text": "Let's go to the pool.",
-    "voice": "bf_emma"
+    "voice": "irlande_f"
   },
   "outing-3a": {
-    "duration": 1.644,
-    "sha256": "5bb00db24be0c942b7db48dbf7071d8ce0fc343d4f956f06ff87795f87a9becb",
-    "source": "kokoro-v1.0",
+    "duration": 2.2,
+    "sha256": "767009acc2d692b68848ecf1fe2807e5f73983e6b47f64665397ea793f72ac2e",
+    "source": "fishaudio-drama-3",
     "text": "Let's go to the library.",
-    "voice": "bf_emma"
+    "voice": "ecosse_f"
   },
   "outing-3b": {
-    "duration": 1.749,
-    "sha256": "ad189331d02bfdee1e88ab25069c13ea2f1bed9fb4019d9a0f0e85f82c0aab84",
-    "source": "kokoro-v1.0",
+    "duration": 2.464,
+    "sha256": "34d423d17a81b9449a554c595d36547733745c7c8c17c8b3b506d1dfa392108d",
+    "source": "fishaudio-drama-3",
     "text": "I'm going to the library now.",
-    "voice": "af_heart"
+    "voice": "za_jeune_f"
   },
   "outing-4a": {
-    "duration": 1.283,
-    "sha256": "6b4e4b930a234500d1009af8d9994011f17ae44c46097e675c7871163bae14bb",
-    "source": "kokoro-v1.0",
+    "duration": 1.208,
+    "sha256": "098d3aa4fb2d14dfe5869e91388d74853b9afa1aa4da7d19d5887afa88a53a6c",
+    "source": "fishaudio-drama-3",
     "text": "I'm going to school.",
-    "voice": "af_heart"
+    "voice": "in_jeune_f"
   },
   "outing-4b": {
-    "duration": 1.49,
-    "sha256": "57a1ea89afa39054f879ff351bfe28aef2039d0102813a1792c28958699118ce",
-    "source": "kokoro-v1.0",
+    "duration": 1.292,
+    "sha256": "d94d990762e17f58777fe7166f4c2189ac065426e146ff9999d1ba88f21ad450",
+    "source": "fishaudio-drama-3",
     "text": "Let's walk to school.",
-    "voice": "bf_emma"
+    "voice": "uk_liverpool_f"
   },
   "packing-1a": {
-    "duration": 3.212,
-    "sha256": "8bb3a083741ee1fd7d8c5334e9c31d2a134111edaa47c82f5b57e6ca2d7eacee",
-    "source": "kokoro-v1.0",
+    "duration": 2.728,
+    "sha256": "f87e4f4a6a3f38cce252c2ae252f213b022ffc57f50fd37d64df7223064e5ed6",
+    "source": "fishaudio-drama-3",
     "text": "Take an umbrella. It might rain this afternoon.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "packing-1b": {
-    "duration": 2.457,
-    "sha256": "d512d1d43ab0d16db34fa8364d6861ad063e7897395e63bb85e784c0f4901b01",
-    "source": "kokoro-v1.0",
+    "duration": 2.333,
+    "sha256": "d34aad19e2b1c2679f176fc057f19118a9ef7d83f2b3bd97b526b069c1d5fdac",
+    "source": "fishaudio-drama-3",
     "text": "Don't forget your umbrella when you go out.",
-    "voice": "am_michael"
+    "voice": "us_senior_m"
   },
   "packing-2a": {
-    "duration": 2.87,
-    "sha256": "2180c898beb43444ae77636f5fb43ed1d484054d5afa898c9cbbb6943a450970",
-    "source": "kokoro-v1.0",
+    "duration": 2.688,
+    "sha256": "8be2a45d4abb3d8976e5015e96927df8080977504636c650fb9be06d8debe35b",
+    "source": "fishaudio-drama-3",
     "text": "We're going swimming. Put a towel in your bag.",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "packing-2b": {
-    "duration": 2.676,
-    "sha256": "093a74b83398b3eb910d7b8d32e9960838d05619b1bb0b8ec4a2426af4d71c88",
-    "source": "kokoro-v1.0",
+    "duration": 2.163,
+    "sha256": "99ae2e94b8ae6bb446f712ed78e458d2365c0addbf2540fa5eb7dea02fdb809d",
+    "source": "fishaudio-drama-3",
     "text": "Take a towel so you can get dry.",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "packing-3a": {
-    "duration": 3.204,
-    "sha256": "6a4b2a6c3ee8f4448f3f228cac4137cd915eecdcbad5f6a0b2d376982ce0b589",
-    "source": "kokoro-v1.0",
+    "duration": 2.74,
+    "sha256": "9608be8b501dc2230e875ef50554ccd730016bf0ff2ad7adcf622f2c91e4f8c8",
+    "source": "fishaudio-drama-3",
     "text": "Bring a water bottle. The walk is quite long.",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "packing-3b": {
-    "duration": 2.798,
-    "sha256": "a58fe682c0200a70e6eea0c67d127b74f6771987a22527d9d30032aedd47a5e6",
-    "source": "kokoro-v1.0",
+    "duration": 2.628,
+    "sha256": "ea9f7d6a5c6e22323a59cf0a645cd3d93012b64d66140fdd17b126c5f1d6d43d",
+    "source": "fishaudio-drama-3",
     "text": "Fill your water bottle and put it in your bag.",
-    "voice": "am_michael"
+    "voice": "ca_toronto_m"
   },
   "packing-4a": {
-    "duration": 2.438,
-    "sha256": "73a64fc3296e40ef3223a735798bd96111beac7ab0f76ca953ecfc3697fd402d",
-    "source": "kokoro-v1.0",
+    "duration": 2.441,
+    "sha256": "ee3ecec9470ce38dd67f9003889b03f252062aa4aa11923e6107b699635eac07",
+    "source": "fishaudio-drama-3",
     "text": "Take a torch. The path is dark.",
-    "voice": "am_michael"
+    "voice": "us_east_m"
   },
   "packing-4b": {
-    "duration": 2.822,
-    "sha256": "5b3863fc981f6f5cdf40c402f74027a7b6d1849202829bf0cdd096c6eea36319",
-    "source": "kokoro-v1.0",
+    "duration": 2.782,
+    "sha256": "2a176cb511acec1199ef5c3b58c06d85d4ce92c13e45ef34878942877ace97b8",
+    "source": "fishaudio-drama-3",
     "text": "Put a flashlight in your bag for tonight.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "pets-1a": {
-    "duration": 1.581,
-    "sha256": "d80c8be76468774e793056d9629dc955b848ecc583fe249b74d439265ba3ac18",
-    "source": "kokoro-v1.0",
+    "duration": 1.754,
+    "sha256": "7ec850a4e67a489264e9dc4ab89b8d52afd6688d487d83af6a3fc858cad82303",
+    "source": "fishaudio-drama-3",
     "text": "My cat is on the bed.",
-    "voice": "am_michael"
+    "voice": "nz_jeune_m"
   },
   "pets-1b": {
-    "duration": 1.706,
-    "sha256": "911c535849dc6d6a4261b8f80611c9be7048376dccdc682059cac390bdfd41e6",
-    "source": "kokoro-v1.0",
+    "duration": 1.655,
+    "sha256": "544f14ca0d1114fc26e2ce1433b3ab8d4684c5db17f089b7371373349fd78b57",
+    "source": "fishaudio-drama-3",
     "text": "I've got a little kitten.",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "pets-2a": {
-    "duration": 2.273,
-    "sha256": "9013681c4e8189d011e0d19300669b01a0f63a167a9d0f83f7028ef1475a22a0",
-    "source": "kokoro-v1.0",
+    "duration": 2.918,
+    "sha256": "40f6db52fad10ccf58c6ec9dc2ba49aab94a97cc8162007d7eb0efe16f036a41",
+    "source": "fishaudio-drama-3",
     "text": "I walk my dog every day.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "pets-2b": {
-    "duration": 1.629,
-    "sha256": "8808da0882febf6f708c5b3c186dbc96c8fdf6222469d0b86aeb6eb37fc3c4e8",
-    "source": "kokoro-v1.0",
+    "duration": 2.114,
+    "sha256": "696c60b51cdaada62725c467c376020db933285a7949bf84e24e38a582d2ce99",
+    "source": "fishaudio-drama-3",
     "text": "My puppy is very small.",
-    "voice": "am_michael"
+    "voice": "za_guide_m"
   },
   "pets-3a": {
-    "duration": 1.47,
-    "sha256": "3bf6ff9e0c535242386b7024244d2bafa1ef893d5b27c6431ba9da96571e28d8",
-    "source": "kokoro-v1.0",
+    "duration": 1.707,
+    "sha256": "7a81d5063736b70f483492519843caa6b5b243ec99252e37976ca1d0d2e033cb",
+    "source": "fishaudio-drama-3",
     "text": "I've got a goldfish.",
-    "voice": "am_michael"
+    "voice": "us_south_m"
   },
   "pets-3b": {
-    "duration": 1.922,
-    "sha256": "9e3086517da58de241190d8477dbb5e6cfb972b2183b947ae757f7ff6c12fbd8",
-    "source": "kokoro-v1.0",
+    "duration": 1.964,
+    "sha256": "56ec5b31871f097c5ac3f27d4c683d872a4e316c6a3f84406149de850d1fb23f",
+    "source": "fishaudio-drama-3",
     "text": "My fish is orange.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "pets-4a": {
-    "duration": 2.358,
-    "sha256": "92291888d6b2bf82a47ef28ab199bee9983b19656a7466e1a2f4a941bd39e0c0",
-    "source": "kokoro-v1.0",
+    "duration": 2.258,
+    "sha256": "088475aaeac4bb7747d64779eb4c3dfa9d9b915bc1f4f9bbc081981bcb4e0923",
+    "source": "fishaudio-drama-3",
     "text": "My rabbit has long ears.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "pets-4b": {
-    "duration": 1.487,
-    "sha256": "f3f9aa4cd475af693b797bc87ef06412b8546edabff59fa9d50f0881e11c2f45",
-    "source": "kokoro-v1.0",
+    "duration": 2.498,
+    "sha256": "fc6cb2354d892f8fb2bc28f881018f16d045ac7390dfc52327e0054a0ae3b226",
+    "source": "fishaudio-drama-3",
     "text": "I have a white rabbit.",
-    "voice": "am_michael"
+    "voice": "us_senior_m"
   },
   "policy-1a": {
-    "duration": 5.272,
-    "sha256": "bb77950301c937648c4bed0e981e5c4a5ce88992e25e88f4a8433a4a7496344c",
-    "source": "kokoro-v1.0",
+    "duration": 5.544,
+    "sha256": "69fcd7d5ec322707c6275ba39d1ea92472647e0b2929359c5f2490e00bd483df",
+    "source": "fishaudio-drama-3",
     "text": "The board has endorsed the idea in principle, subject to a ballot of the full membership.",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "policy-1b": {
-    "duration": 5.714,
-    "sha256": "75beec5572e13d2686a4b8940bc02289807811ef8f9869a78f22ae25ffb62352",
-    "source": "kokoro-v1.0",
+    "duration": 5.652,
+    "sha256": "05118f7d07473e72a3482c608b519559e225551ae3a2efefb27975f593562cba",
+    "source": "fishaudio-drama-3",
     "text": "The agreement takes effect only once a majority of members have voted in favour.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "policy-2a": {
-    "duration": 5.499,
-    "sha256": "f00b269993763c0c5147f25baae7329cae9d02173fbdb3914878bb367f22d108",
-    "source": "kokoro-v1.0",
+    "duration": 4.722,
+    "sha256": "63d2e5234048d2b8cc6f9c088f991c9b39645a7c63b0a9b09764e2d09327b0a0",
+    "source": "fishaudio-drama-3",
     "text": "The organisers have pencilled in a date, on the understanding that the grant comes through.",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "policy-2b": {
-    "duration": 4.787,
-    "sha256": "c6248d62122124d79b52e21b5fcc194a4d8de9d11d902e8a189812b5fa742487",
-    "source": "kokoro-v1.0",
+    "duration": 5.386,
+    "sha256": "0013511d3c907dc96aa6f4e7f438257b343f7239d0debacfae88fa8c909b6d70",
+    "source": "fishaudio-drama-3",
     "text": "They can guarantee the service only if the sponsor releases the second instalment.",
-    "voice": "af_heart"
+    "voice": "ca_vancouver_f"
   },
   "policy-3a": {
-    "duration": 6.579,
-    "sha256": "13d7e832d88952ab56eec5a3a4d150fae9dcc1180bc9729543db431b23d4254f",
-    "source": "kokoro-v1.0",
+    "duration": 6.154,
+    "sha256": "6f1f43190c50d8f63f4071e2f13bb41fd098a011f67f17e80557a58494ba35b7",
+    "source": "fishaudio-drama-3",
     "text": "The supplier has been provisionally accepted, pending an inspection by a team with no ties to the company.",
-    "voice": "af_heart"
+    "voice": "us_east_f"
   },
   "policy-3b": {
-    "duration": 5.079,
-    "sha256": "298029307d62057873a8ea37ce78fb7c2375de3457cf2d4d65119fb97983ab1d",
-    "source": "kokoro-v1.0",
+    "duration": 4.771,
+    "sha256": "6685328f1bd35ea571bbcddacf9c8f0d9c51859db6d9e61af132c659994b25fd",
+    "source": "fishaudio-drama-3",
     "text": "The offer stands, provided an outside auditor can verify the figures.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "policy-4a": {
-    "duration": 6.426,
-    "sha256": "ec7c66355ec4c3c68692b40fb857035ae4da5031704209981db930ee4f9ca841",
-    "source": "kokoro-v1.0",
+    "duration": 6.389,
+    "sha256": "8c3bb8614b0b93e4edbb9a7934a056ae5de3539b947ac352a7820f9810e1b386",
+    "source": "fishaudio-drama-3",
     "text": "Verbal assurances won't do. The venue needs written permission before it can release the tickets.",
-    "voice": "am_michael"
+    "voice": "ca_toronto_m"
   },
   "policy-4b": {
-    "duration": 4.975,
-    "sha256": "93b37fca2f485b32a3b17b6227c09daa6bdc4d4cc6e3f1717dbd25f6b1e6e19d",
-    "source": "kokoro-v1.0",
+    "duration": 5.005,
+    "sha256": "10ce26c5f5a8755d6b5c596df91b903dbb6193c2a4782cbd516727cae0596c6b",
+    "source": "fishaudio-drama-3",
     "text": "They may reproduce the archive, on condition that the owner gives consent in writing.",
-    "voice": "af_heart"
+    "voice": "australie_f"
   },
   "quay-1a": {
-    "duration": 1.904,
-    "sha256": "31592e3898c0f99171640178cf1c964ec8334f594c0adde9ec10c37b0a671983",
-    "source": "kokoro-v1.0",
+    "duration": 2.625,
+    "sha256": "4959be92ad01db0696686097a95ff8070d0a23e4875bf64960f42c2b80cae355",
+    "source": "fishaudio-drama-3",
     "text": "Your train is on platform four.",
-    "voice": "af_heart"
+    "voice": "gare_femme_uk"
   },
   "quay-1b": {
-    "duration": 1.877,
-    "sha256": "811f0478af80ce39020184292276f5381e71e51ebfca056715f912a13cc03e74",
-    "source": "kokoro-v1.0",
+    "duration": 2.687,
+    "sha256": "a801260b8c468e98ddb749c8cb0c6388e6fffcc956f19fc608df4a99727ad8f2",
+    "source": "fishaudio-drama-3",
     "text": "Please go to platform four.",
-    "voice": "bf_emma"
+    "voice": "gare_homme_uk"
   },
   "quay-2a": {
-    "duration": 2.0,
-    "sha256": "d23adf1f40950fbc211c6811929af634e25e8ffa1e3a80490ec23efa43ee985f",
-    "source": "kokoro-v1.0",
+    "duration": 8.382,
+    "sha256": "acc7df9ddee0492f1cc01d6f18f4cd4460a4a093a74e29d12a9c90013dabb3be",
+    "source": "fishaudio-drama-3",
     "text": "Platform seven for the next train.",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "quay-2b": {
-    "duration": 2.039,
-    "sha256": "e9ec973d0d27ebca470657d2b87ccecb6af790dd9f0f2ba7c3410ce2c756f80a",
-    "source": "kokoro-v1.0",
+    "duration": 2.818,
+    "sha256": "8424dd520b1f4546ea71fa57a7cd96b78539cae5974cbb067dad92685f75779f",
+    "source": "fishaudio-drama-3",
     "text": "The train leaves from platform seven.",
-    "voice": "af_heart"
+    "voice": "dictee_uk_m"
   },
   "quay-3a": {
-    "duration": 1.877,
-    "sha256": "7c3c14b10a48dfbdb8534d98693833728d21d8be7ceacb6fed2a39b621a22b18",
-    "source": "kokoro-v1.0",
+    "duration": 6.234,
+    "sha256": "f9322e310e12c7f310911216f0fbc317898f1a305736928991de4fff72975de7",
+    "source": "fishaudio-drama-3",
     "text": "Go to platform twelve, please.",
-    "voice": "af_heart"
+    "voice": "gare_femme_uk"
   },
   "quay-3b": {
-    "duration": 1.923,
-    "sha256": "70fbdd1521ab51a04167303ac9456864b107571d9b74dd8cc3dcb8efe1c2e1b8",
-    "source": "kokoro-v1.0",
+    "duration": 6.099,
+    "sha256": "64f4034b32749b04ac41188212a311e6591486529bbafa7ac24748269f0e019b",
+    "source": "fishaudio-drama-3",
     "text": "Platform twelve for your train.",
-    "voice": "bf_emma"
+    "voice": "gare_homme_uk"
   },
   "quay-4a": {
-    "duration": 2.334,
-    "sha256": "130b2e2c8363053665bb1f516b1571cf59e29c4504e11cddf94af466bc214e65",
-    "source": "kokoro-v1.0",
+    "duration": 2.951,
+    "sha256": "e932df67843b9883af02bdadf1cbae2d71f47b4f6a4b08a9e63ae8cf8290f924",
+    "source": "fishaudio-drama-3",
     "text": "Your train leaves from platform twenty.",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "quay-4b": {
-    "duration": 1.893,
-    "sha256": "b189e6d3f801d9d62cc59f19a7889739a1dba5d836fbb37db2efd3a66769077c",
-    "source": "kokoro-v1.0",
+    "duration": 5.141,
+    "sha256": "5fff85536cc88163f93f52b54f28b4c8efa4cd2dfacc88712a6d925d89e6d853",
+    "source": "fishaudio-drama-3",
     "text": "Please wait on platform twenty.",
-    "voice": "af_heart"
+    "voice": "dictee_uk_m"
   },
   "revision-1a": {
-    "duration": 5.447,
-    "sha256": "a19f9ac5a569b0453fbce8472878a771a6b9dfa09a6d2e76703cb390bb6a673e",
-    "source": "kokoro-v1.0",
+    "duration": 6.279,
+    "sha256": "7312cd55d6a1bab70556423bac55686d6755e7e68d1b82bec27b888fa1a9a524",
+    "source": "fishaudio-drama-3",
     "text": "We blamed the weather earlier. Engineers now confirm the delay was caused by a faulty signal.",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "revision-1b": {
-    "duration": 5.49,
-    "sha256": "8f34b7bdbcff376ad00babfdaedd01bea3127f3ed2fa132ced4c2ac9ac1bd661",
-    "source": "kokoro-v1.0",
+    "duration": 6.237,
+    "sha256": "6e32d7103b1cd21a8204baeb0473a3e35f85218eaf0d3da533a816cc675badeb",
+    "source": "fishaudio-drama-3",
     "text": "Our report linked the closure to flooding. In fact, a damaged cable was responsible.",
-    "voice": "af_heart"
+    "voice": "us_senior_f"
   },
   "revision-2a": {
-    "duration": 5.609,
-    "sha256": "5a87aebb9258d5686b362a4cb2d8df179888ea9e420420e20703973f8ce552a7",
-    "source": "kokoro-v1.0",
+    "duration": 6.497,
+    "sha256": "ee20dab62d3a07ec435df2cf22deeac87c1331fb8b115fd122975fc0282ee4d7",
+    "source": "fishaudio-drama-3",
     "text": "We reported that twelve trains were affected. The operator has since revised that figure to eight.",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "revision-2b": {
-    "duration": 5.054,
-    "sha256": "a01f81297f864ab8560202b1df2b1ac720aca1ed375cfb9e0112bb08c0f1ad54",
-    "source": "kokoro-v1.0",
+    "duration": 6.014,
+    "sha256": "ce65f315020246806b793fec589fccdf63e329dd411a1ac24f7455b76a79f03e",
+    "source": "fishaudio-drama-3",
     "text": "The route was correct in our report, but we overstated the number of passengers on board.",
-    "voice": "bf_emma"
+    "voice": "dictee_uk_f"
   },
   "revision-3a": {
-    "duration": 5.117,
-    "sha256": "c3e4fc79324ccfea516911da4635fb528e9602e7f41bfd5a1f75ea04d269f8fd",
-    "source": "kokoro-v1.0",
+    "duration": 5.751,
+    "sha256": "eb4fe4d94c13cdabc112845bff91d9a3cd7bec52eca67965bc5a1b17867a5389",
+    "source": "fishaudio-drama-3",
     "text": "We attributed the decision to the council. It was actually taken by the station manager.",
-    "voice": "bf_emma"
+    "voice": "conteuse_uk"
   },
   "revision-3b": {
-    "duration": 4.939,
-    "sha256": "b3d912b70ae1620209366990b38218961802e9cb05d5ccff758840c836028914",
-    "source": "kokoro-v1.0",
+    "duration": 6.03,
+    "sha256": "92e79ef8f2c31ff1aebeaecbce5d9330c1d8bbef2c8256aab3a4242edd7dfad3",
+    "source": "fishaudio-drama-3",
     "text": "The policy stands, but our earlier report wrongly credited the school with adopting it.",
-    "voice": "af_heart"
+    "voice": "ca_vancouver_f"
   },
   "revision-4a": {
-    "duration": 5.347,
-    "sha256": "a65524a0b9631f195920a3c4250450c060b51a949c02d760b526dfab6380dd73",
-    "source": "kokoro-v1.0",
+    "duration": 5.795,
+    "sha256": "27c52cf4a7dbe8447f68897138fe355a179ef320bf586ee0f7821295021dd4ea",
+    "source": "fishaudio-drama-3",
     "text": "Our bulletin implied the rule applied nationwide. It covers the coastal route alone.",
-    "voice": "af_heart"
+    "voice": "us_east_f"
   },
   "revision-4b": {
-    "duration": 5.555,
-    "sha256": "f9386e887c0d9c351e9eec108461796e49e281a851515f6f51f637822d34a8a6",
-    "source": "kokoro-v1.0",
+    "duration": 6.341,
+    "sha256": "47609fc732da935fde61473e90b5a3f48f563bb8d330abc01503ece85f0bd211",
+    "source": "fishaudio-drama-3",
     "text": "We said all tickets were affected. The restriction actually applies only to discounted returns.",
-    "voice": "bf_emma"
+    "voice": "uk_senior_f"
   },
   "scope-1a": {
-    "duration": 5.386,
-    "sha256": "c449c89827f0bc2d197ceefff9728d3ddd27cd7ed877139cb92d3cb5c1981859",
-    "source": "kokoro-v1.0",
+    "duration": 6.619,
+    "sha256": "40c5008a26bffd12901ce806c766ff76acabd14282e9f09aef32c6d6c62f7e7c",
+    "source": "fishaudio-drama-3",
     "text": "Everyone surveyed held a season ticket, so occasional visitors might see things differently.",
-    "voice": "af_heart"
+    "voice": "za_jeune_f"
   },
   "scope-1b": {
-    "duration": 4.661,
-    "sha256": "58169c2a9b61fb95cbb9a4f8646a4afac5380136acb9e7768f5661b7d4c264d3",
-    "source": "kokoro-v1.0",
+    "duration": 6.446,
+    "sha256": "785f36ad516d5029925324be29bc440e39be972b00643e79dff6ca614ab8973f",
+    "source": "fishaudio-drama-3",
     "text": "We interviewed adults throughout the town. Children's views weren't part of the survey.",
-    "voice": "bf_emma"
+    "voice": "jeune_uk_f"
   },
   "scope-2a": {
-    "duration": 4.586,
-    "sha256": "6c3a682795fd191ab780b99c6f70f8ba189d2ffb23cba9f1dc4be8761c749923",
-    "source": "kokoro-v1.0",
+    "duration": 5.289,
+    "sha256": "c0fc9e6a0ddf4efb86d61ea9a8d9470f77435ad0bc15d494b6c73ccab6a88102",
+    "source": "fishaudio-drama-3",
     "text": "Those figures cover the summer holidays, when travel patterns are hardly typical.",
-    "voice": "bf_emma"
+    "voice": "irlande_f"
   },
   "scope-2b": {
-    "duration": 5.031,
-    "sha256": "d99ebe868c0e528226a49917d304ea753628d623eeed1f596ef4b4bb248d8339",
-    "source": "kokoro-v1.0",
+    "duration": 6.459,
+    "sha256": "781d5522a080abd04fa21b20f081d8ab4d8888b8d117640f519696478a738e60",
+    "source": "fishaudio-drama-3",
     "text": "We only collected data on weekdays. Weekend use could follow quite a different pattern.",
-    "voice": "af_heart"
+    "voice": "in_jeune_f"
   },
   "scope-3a": {
-    "duration": 4.834,
-    "sha256": "65b5c60f76020527d4ae4d4b3afc508a43f3f93b8a1f7d795228b2ba8803645f",
-    "source": "kokoro-v1.0",
+    "duration": 6.487,
+    "sha256": "3bc5d18ae77975d6ecd22d4a2abd741b532980dee8f563ec3d7e0bb0f2207e83",
+    "source": "fishaudio-drama-3",
     "text": "Our figures all come from city stations. Rural stops may tell a different story.",
-    "voice": "af_heart"
+    "voice": "ke_podcast_f"
   },
   "scope-3b": {
-    "duration": 4.564,
-    "sha256": "5a12de6103bccf0d31bc4f05d0ab68e336c204b00192719b9aa595a3d1bfd939",
-    "source": "kokoro-v1.0",
+    "duration": 6.854,
+    "sha256": "ff9e60e6b3f6c2720079085f132a20876d5becee83da44e3cbc12ab409d3fbb8",
+    "source": "fishaudio-drama-3",
     "text": "The trial took place in one neighbourhood. Results elsewhere could be quite different.",
-    "voice": "bf_emma"
+    "voice": "ecosse_f"
   },
   "scope-4a": {
-    "duration": 5.616,
-    "sha256": "d1a38288343d75817826db1f60f4c1900fa978f5bf2a8a99ffcfda6d83f255e1",
-    "source": "kokoro-v1.0",
+    "duration": 5.288,
+    "sha256": "678151173b7009633d50f9bdc0c5e37e68030a7135d446323b5e6faa77aeab77",
+    "source": "fishaudio-drama-3",
     "text": "Visits rose after the timetable changed, but that alone doesn't tell us what caused the increase.",
-    "voice": "bf_emma"
+    "voice": "uk_liverpool_f"
   },
   "scope-4b": {
-    "duration": 4.913,
-    "sha256": "0e405b6ce5ce93b7c759247c97126bfc464ba95a01150b5136462fdce0929e1e",
-    "source": "kokoro-v1.0",
+    "duration": 6.379,
+    "sha256": "209cb8a4f157952be968b6714b329c85227771eb5a4e54a55408e6db53abd278",
+    "source": "fishaudio-drama-3",
     "text": "Both figures fell together. That doesn't establish that one drop brought about the other.",
-    "voice": "af_heart"
+    "voice": "us_south_f"
   },
   "sequence-1a": {
-    "duration": 3.95,
-    "sha256": "f20cbba7b39dc4030d7521e055d59105f109455a1b37341be05a56ffb2bc255a",
-    "source": "kokoro-v1.0",
+    "duration": 3.074,
+    "sha256": "35d1c0b5fdd617f6c417613c63f5aa1e1902b925cb9e0b1fdc70bad31c09f20f",
+    "source": "fishaudio-drama-3",
     "text": "By the time I called my friend, I'd already bought my ticket.",
-    "voice": "am_michael"
+    "voice": "us_east_m"
   },
   "sequence-1b": {
-    "duration": 4.444,
-    "sha256": "dc163c3f4b1a30745ef4cc077dc8514282ffb5d608fc6b6bd6c171ecca011e06",
-    "source": "kokoro-v1.0",
+    "duration": 4.476,
+    "sha256": "344174376dc83719a2d191657303e68f316183bd78b9650839d59c5c84f93719",
+    "source": "fishaudio-drama-3",
     "text": "I bought my ticket and only then noticed the long queue for coffee.",
-    "voice": "bm_george"
+    "voice": "jeune_uk_m"
   },
   "sequence-2a": {
-    "duration": 3.727,
-    "sha256": "15f9488f767548462edeeb3009aa8a90fb2c2987718100f1716144d7e20dfcc9",
-    "source": "kokoro-v1.0",
+    "duration": 3.396,
+    "sha256": "b29bb36e3af255977723e414cfd01055d610216cef9f2e54a4ab558a39dd432f",
+    "source": "fishaudio-drama-3",
     "text": "Before I bought a ticket, I rang my friend for advice.",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "sequence-2b": {
-    "duration": 3.888,
-    "sha256": "7d6cbc2aebdbc78f3f480dece255fd5c7296940efd42ac5a2d7dcd6d8445ef1f",
-    "source": "kokoro-v1.0",
+    "duration": 3.027,
+    "sha256": "76aa262d3daafc721f2671d6b38f43fbc2b9547e6676cbbfabd0d530a8e4251c",
+    "source": "fishaudio-drama-3",
     "text": "I'd already called my friend when the doors finally opened.",
-    "voice": "am_michael"
+    "voice": "us_west_m"
   },
   "sequence-3a": {
-    "duration": 2.811,
-    "sha256": "3315eccab7ad67e7b73177a8a734239b1a928381c54e56f117eef4193289b80b",
-    "source": "kokoro-v1.0",
+    "duration": 2.727,
+    "sha256": "179892a91ebf1025b320cbf399938fac03b68d2669b87326a3c7bf2e40cbbd8e",
+    "source": "fishaudio-drama-3",
     "text": "I'd found a seat before the announcement started.",
-    "voice": "am_michael"
+    "voice": "australie_m"
   },
   "sequence-3b": {
-    "duration": 3.844,
-    "sha256": "7792336006293d9da5ff0c8874df903483e21d03907de09815c46db7b4aa915e",
-    "source": "kokoro-v1.0",
+    "duration": 2.947,
+    "sha256": "31f97f1c10f98894bb7f08ab4f64070a29c6f4335c90aef7320f3552f00c244e",
+    "source": "fishaudio-drama-3",
     "text": "Only after finding a seat did I take my coat off.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "sequence-4a": {
-    "duration": 3.82,
-    "sha256": "e7908c4aaf666cd8ed8a19fcc443779bdb3591a7b8dc27378f1ea7d61e964668",
-    "source": "kokoro-v1.0",
+    "duration": 3.905,
+    "sha256": "b857ea45ef928f93e3b1bda146f6dc6f750b22d2609661f4ca3ea76f816a6381",
+    "source": "fishaudio-drama-3",
     "text": "I read the notice before asking anyone at the desk.",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "sequence-4b": {
-    "duration": 3.441,
-    "sha256": "7e92c18fcf475d9acde373152111c5105c0f561564e215d10440908b8cbcf8b4",
-    "source": "kokoro-v1.0",
+    "duration": 2.594,
+    "sha256": "5c8f11a9a01e6b5ccc3f6cc05d0678e099437e91555d6ddb64b0f4f4ea284b6c",
+    "source": "fishaudio-drama-3",
     "text": "After reading the sign, I went back to get my bag.",
-    "voice": "am_michael"
+    "voice": "nz_jeune_m"
   },
   "service-01": {
-    "duration": 2.786,
-    "sha256": "326e26d32839a546d48db7d7c6c4b0fe5cd7d5e80630c141e0201d3a3c1a21d1",
-    "source": "kokoro-v1.0",
+    "duration": 3.45,
+    "sha256": "df09912726c37b3e7bbf16d263c73696789fb326a0a14951ec4855b9e731911a",
+    "source": "fishaudio-drama-3",
     "text": "The service is running twelve minutes behind schedule.",
-    "voice": "bf_emma"
+    "voice": "gare_femme_uk"
   },
   "service-02": {
-    "duration": 2.797,
-    "sha256": "36609b6a482bd5d1ac40f07aed47ae9800a94700d857ea9c0c9eafa2a22c1413",
-    "source": "kokoro-v1.0",
+    "duration": 3.559,
+    "sha256": "1f7bee8e4d68a14a9d0c2dbe074b7e646c042e5823677d8dbb5be9ad824b0811",
+    "source": "fishaudio-drama-3",
     "text": "Today's last service will not run.",
-    "voice": "bm_george"
+    "voice": "gare_homme_uk"
   },
   "service-03": {
-    "duration": 2.906,
-    "sha256": "a6b2caa586093476bbcbeece813c05656888c305ad7f167d0ee27423ddb95044",
-    "source": "kokoro-v1.0",
+    "duration": 3.818,
+    "sha256": "452353b38f1c5fd9c204b2bc51fc525451bdac3df1e11e19f5c0f14d45e14522",
+    "source": "fishaudio-drama-3",
     "text": "The express will travel via York instead of Leeds.",
-    "voice": "bf_emma"
+    "voice": "gare_femme_uk"
   },
   "service-04": {
-    "duration": 3.035,
-    "sha256": "26d9f029f6ced1f3c1e675fd9d4b6d2e885fd56cbf20fe5001538502378196c0",
-    "source": "kokoro-v1.0",
+    "duration": 4.013,
+    "sha256": "9058d27322f2af4980eb1989b11e2df16aba920704b66b7d729b09019cbd0ca2",
+    "source": "fishaudio-drama-3",
     "text": "This train ends its journey at the next stop.",
-    "voice": "bm_george"
+    "voice": "gare_grave_uk"
   },
   "ship-sheep-01": {
     "duration": 0.584,
@@ -1717,102 +1717,102 @@
     "text": "sheep"
   },
   "stance-1a": {
-    "duration": 5.825,
-    "sha256": "278f9b9edb4a355ac05592b4577149b675b96082144f46baea6d4f8ba43fded8",
-    "source": "kokoro-v1.0",
+    "duration": 6.482,
+    "sha256": "6cbc9076b1f3c2ddc2bc7c38fb93e45f84a54965ef6c5f6a6ad56bd342547e25",
+    "source": "fishaudio-drama-3",
     "text": "I could back the proposal, provided we guarantee places for the people who live nearby.",
-    "voice": "am_michael"
+    "voice": "ca_toronto_m"
   },
   "stance-1b": {
-    "duration": 4.544,
-    "sha256": "6c13fae99f60f56c020a4cd5a494a98970f6dfbf0c06e793b9862df9df6b312a",
-    "source": "kokoro-v1.0",
+    "duration": 3.855,
+    "sha256": "104baf892c2f032cc14ce64d23be697fd1d8662d63c8d23f0689096b128acd3e",
+    "source": "fishaudio-drama-3",
     "text": "Count me in, as long as the extra cost doesn't fall on families.",
-    "voice": "bm_george"
+    "voice": "uk_newcastle_m"
   },
   "stance-2a": {
-    "duration": 5.162,
-    "sha256": "ced3817a9a9afad72366ab122f0c809e94fb38fac87b25aa839b5eb3cecee987",
-    "source": "kokoro-v1.0",
+    "duration": 5.2,
+    "sha256": "b1f9b4ba821409c3c6fd88b6e2a5edccf054a275391b9da50efb5790f5c6d8bc",
+    "source": "fishaudio-drama-3",
     "text": "I see the appeal, though I'm afraid I can't go along with the proposal as it stands.",
-    "voice": "bm_george"
+    "voice": "ie_jeune_m"
   },
   "stance-2b": {
-    "duration": 5.787,
-    "sha256": "6ba1e09225caee72552b19b93d153625e743e4b2f43afe6a4da204089830cc9e",
-    "source": "kokoro-v1.0",
+    "duration": 5.522,
+    "sha256": "f46af9ecdd2f7f773470ddee6945e47dbc28f6b0eb68c50c185b13e8e1d6ad0c",
+    "source": "fishaudio-drama-3",
     "text": "It's an interesting suggestion. I'm afraid it still leaves the main problem untouched.",
-    "voice": "am_michael"
+    "voice": "us_east_m"
   },
   "stance-3a": {
-    "duration": 4.638,
-    "sha256": "312f83795e04540ab9b05aea507b046a16c5528b9d99595dc88b993785d65c49",
-    "source": "kokoro-v1.0",
+    "duration": 3.76,
+    "sha256": "f836e153fb3754b490a854cf94f4ae438ca8bbc84b40fbc75f2a78b3c44fcea7",
+    "source": "fishaudio-drama-3",
     "text": "I've read the whole proposal and I'm happy to support every part of it.",
-    "voice": "am_michael"
+    "voice": "us_west_m"
   },
   "stance-3b": {
-    "duration": 4.582,
-    "sha256": "e3d54c07c01c21d7c161ee4201fa1b6eaede5eef5d5fce550146f7267b04a763",
-    "source": "kokoro-v1.0",
+    "duration": 5.553,
+    "sha256": "31af7bf07ecc795454ec4e3a6f61f2290946644534a60545111864d52c3c15c5",
+    "source": "fishaudio-drama-3",
     "text": "You've addressed all my concerns. The plan has my full support.",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "stance-4a": {
-    "duration": 4.555,
-    "sha256": "30318cbee237da18d39819cf966cb826f81b4df47be527f3e93b7443605e93c9",
-    "source": "kokoro-v1.0",
+    "duration": 4.405,
+    "sha256": "16ae1dce1a5aa9ecafb954b0b909ee5fbd9e9dbb03b7dec263e2348417d30735",
+    "source": "fishaudio-drama-3",
     "text": "I haven't made up my mind. I'd like to hear from the passengers first.",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "stance-4b": {
-    "duration": 5.114,
-    "sha256": "0eefd0517493926ba407930126fbb770eac7b15741d6e018b1c2077aa570c0ae",
-    "source": "kokoro-v1.0",
+    "duration": 5.739,
+    "sha256": "984a517c24e3be2a86fc777cde8cd957feb8f9d6806036fcc2d1fda98a49d529",
+    "source": "fishaudio-drama-3",
     "text": "I'd rather reserve judgement until we know what the trial actually involved.",
-    "voice": "am_michael"
+    "voice": "australie_m"
   },
   "there-01": {
-    "duration": 1.378,
-    "sha256": "0e8bd1e5ccf62e51007693fdd4278bd2d0f18808cb8dde02016869223fcda92f",
-    "source": "kokoro-v1.0",
+    "duration": 1.627,
+    "sha256": "29725942d17c67a77060a1da23dcbe78df63ebdc341a7d29b9f3ac4d039589a3",
+    "source": "fishaudio-drama-3",
     "text": "Put your bag over there.",
-    "voice": "af_heart"
+    "voice": "us_south_f"
   },
   "there-02": {
-    "duration": 1.617,
-    "sha256": "6a15ff4498d2aa557fa03ce4ef8676a422270c1c173830e0d32fd065e9cfd5ee",
-    "source": "kokoro-v1.0",
+    "duration": 1.68,
+    "sha256": "515aea3cb75cf10ce607f46e9fb19f7d94e63bafd93cd0013233e854d7fbb06a",
+    "source": "fishaudio-drama-3",
     "text": "There are two seats left.",
-    "voice": "am_michael"
+    "voice": "australie_m"
   },
   "there-03": {
-    "duration": 1.682,
-    "sha256": "ba0e9d72fa32a631147fd759015598370d6d86f0731e57c7f580b3a7af949c47",
-    "source": "kokoro-v1.0",
+    "duration": 2.384,
+    "sha256": "5c10bc12d2c6f4e6b66d06f75711287a3edb991bf1e5775feaa93ca0d357b790",
+    "source": "fishaudio-drama-3",
     "text": "Their tickets are on the table.",
-    "voice": "af_heart"
+    "voice": "us_senior_f"
   },
   "there-04": {
-    "duration": 1.355,
-    "sha256": "88556f2a77b43bf6d36d47a395c833df57e89cf7e994ea224ee36e69711addb5",
-    "source": "kokoro-v1.0",
+    "duration": 1.471,
+    "sha256": "1145131ed3a93451d732c62be198391c834de07a5590e6924774b19a010d27ca",
+    "source": "fishaudio-drama-3",
     "text": "We have their bags.",
-    "voice": "am_michael"
+    "voice": "nz_jeune_m"
   },
   "there-05": {
-    "duration": 1.682,
-    "sha256": "33270ba435b969c2e9964c9508442b5fa13107ae21739d12177157d5b3c75b60",
-    "source": "kokoro-v1.0",
+    "duration": 2.21,
+    "sha256": "cc10d4f0fbb38271cc927496761a750f1b2ad67d5d6a84ab5bc5165b787a89f5",
+    "source": "fishaudio-drama-3",
     "text": "They're waiting for the express.",
-    "voice": "af_heart"
+    "voice": "prof_us_f"
   },
   "there-06": {
-    "duration": 1.706,
-    "sha256": "d50adb092187bd5794f41c15682774ed676ad30ff528e73506f885b67bd16673",
-    "source": "kokoro-v1.0",
+    "duration": 1.582,
+    "sha256": "e7950b95309bee0dbf6531291f19d78d7b16fc68c04c7d90d79790405d982755",
+    "source": "fishaudio-drama-3",
     "text": "They're both on the train.",
-    "voice": "am_michael"
+    "voice": "za_guide_m"
   },
   "three-tree-01": {
     "duration": 0.534,
@@ -1827,116 +1827,116 @@
     "text": "tree"
   },
   "travel-1a": {
-    "duration": 2.501,
-    "sha256": "a9e8ced1b20a9b673ae1e4c60213430d648324cddefafeed1d3371cddf2ea7ec",
-    "source": "kokoro-v1.0",
+    "duration": 3.107,
+    "sha256": "f20f842bbe258eab048a6aff6f79af040e03cc6fdd123bfa2f0c3e59911d03ed",
+    "source": "fishaudio-drama-3",
     "text": "My bike is broken. I'll walk to school.",
-    "voice": "bf_emma"
+    "voice": "prof_uk"
   },
   "travel-1b": {
-    "duration": 2.292,
-    "sha256": "49a6fa28fa2d577dc3d5fdacf137643b3e7e4af5e72e3cefe01a332e00e485a8",
-    "source": "kokoro-v1.0",
+    "duration": 2.858,
+    "sha256": "4bbb9377fc2f402e5df4cadc3292449f07058d3d38ca0d9cfd8e88727e507bf5",
+    "source": "fishaudio-drama-3",
     "text": "It's a short trip, so I'm walking today.",
-    "voice": "af_heart"
+    "voice": "za_jeune_f"
   },
   "travel-2a": {
-    "duration": 2.659,
-    "sha256": "8ba805f603721fae987022cdad11863fe2842f0f5c7b381f31e354425afaa78c",
-    "source": "kokoro-v1.0",
+    "duration": 3.236,
+    "sha256": "6c66f1e363b561196add6a49acdcf2c917656533dcdc493383568c32401b897a",
+    "source": "fishaudio-drama-3",
     "text": "The bus is late. I'll ride my bike instead.",
-    "voice": "af_heart"
+    "voice": "in_jeune_f"
   },
   "travel-2b": {
-    "duration": 2.43,
-    "sha256": "5a1c79e3cf68bb106f1f2b1bc8124d73b0beed6e247b72a35f8e1a96bc6d7254",
-    "source": "kokoro-v1.0",
+    "duration": 3.194,
+    "sha256": "495d1a9d1c260470aaa0a9f711d6627f4781061dbfef86b389634f4bc991d86c",
+    "source": "fishaudio-drama-3",
     "text": "It's sunny, so I'm cycling to the station.",
-    "voice": "bf_emma"
+    "voice": "dictee_uk_f"
   },
   "travel-3a": {
-    "duration": 2.699,
-    "sha256": "d15cc271dc02364c097d0f94b83a8f0009a6aef136b0f099343723499ed90662",
-    "source": "kokoro-v1.0",
+    "duration": 3.707,
+    "sha256": "1c4e6d54ad9e64ba70a841a3762e682af10de26693759d24c73f9ad97dbc3500",
+    "source": "fishaudio-drama-3",
     "text": "I usually walk, but today I'm taking the bus.",
-    "voice": "bf_emma"
+    "voice": "conteuse_uk"
   },
   "travel-3b": {
-    "duration": 2.429,
-    "sha256": "c95a9701746101bd95c7f80b2ab6495d990c87bf688dc2111f29fa59229a7a6e",
-    "source": "kokoro-v1.0",
+    "duration": 2.92,
+    "sha256": "a7118e70c79db09f9776e11d1c6aa4e19ed67069a5811061c710d72644762e8c",
+    "source": "fishaudio-drama-3",
     "text": "My bike is at home. I'll catch the bus.",
-    "voice": "af_heart"
+    "voice": "ke_podcast_f"
   },
   "travel-4a": {
-    "duration": 2.571,
-    "sha256": "5d3e89d81c84819a10458f0ea50de58dcb22e25cf4be97741f8c68d396e268aa",
-    "source": "kokoro-v1.0",
+    "duration": 3.523,
+    "sha256": "60c8ab65b362aeead9872a4f32be8398955947c1ccce588dfd6865cb95d42dc1",
+    "source": "fishaudio-drama-3",
     "text": "The bus takes too long. I'll take the train.",
-    "voice": "af_heart"
+    "voice": "us_south_f"
   },
   "travel-4b": {
-    "duration": 2.015,
-    "sha256": "55ac6cb484905e3cf6c354785f481c60e33fd48ac990d3b0763fa02995ec2a19",
-    "source": "kokoro-v1.0",
+    "duration": 1.96,
+    "sha256": "d602a9c5e73e763fa6c62b8795889dba0443f7451b3825cf46eb2edc545269a1",
+    "source": "fishaudio-drama-3",
     "text": "I'm catching the train this morning.",
-    "voice": "bf_emma"
+    "voice": "uk_senior_f"
   },
   "voicemail-1a": {
-    "duration": 4.036,
-    "sha256": "edeaac093c1b488d714c92507913c0acc1ba97506038e81b851b140d8371a4dd",
-    "source": "kokoro-v1.0",
+    "duration": 3.708,
+    "sha256": "fec7a8d61ad6afbd4f60f858deb1e050abbe9f81d07a038b3381c40a08c77fe0",
+    "source": "fishaudio-drama-3",
     "text": "I'm booking the table tonight. Could you let me know if you're coming?",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "voicemail-1b": {
-    "duration": 4.035,
-    "sha256": "fab9e7054fe334a8c68c1a2236a53273d9d84aa152b7a8e77ebe88de734f1647",
-    "source": "kokoro-v1.0",
+    "duration": 4.862,
+    "sha256": "2ad66d6fca83729b58e5a7f9e0552c03b43a9d8ea3146a7a5f5b13e5e9e74671",
+    "source": "fishaudio-drama-3",
     "text": "Before I buy the tickets, please tell me whether you can join us.",
-    "voice": "am_michael"
+    "voice": "us_south_m"
   },
   "voicemail-2a": {
-    "duration": 3.259,
-    "sha256": "999a7dcd1800098eb4c3b94faf501a844aeacc771e70eecf3b6c49724216a300",
-    "source": "kokoro-v1.0",
+    "duration": 2.484,
+    "sha256": "e5f78867d22d7fb9e5d5a02a8b4e5ed7c0a6398a97ba3430467b9bdd90e22531",
+    "source": "fishaudio-drama-3",
     "text": "Could you bring my camera back before the trip tomorrow?",
-    "voice": "am_michael"
+    "voice": "us_senior_m"
   },
   "voicemail-2b": {
-    "duration": 3.177,
-    "sha256": "7e79da2d296f6fe7275a46028cd2c51dc6b17db15bcff097888438fb8f06e955",
-    "source": "kokoro-v1.0",
+    "duration": 3.25,
+    "sha256": "9555a19176088766f9487e62b4300c4274a05d145ad13923f4bb575ebce9ae8c",
+    "source": "fishaudio-drama-3",
     "text": "I need the book I lent you. Could you drop it off?",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "voicemail-3a": {
-    "duration": 3.836,
-    "sha256": "6784d0083049a8bcf9ead25aef4b3bd03cc435af93f23989bd8fbe0204fe166f",
-    "source": "kokoro-v1.0",
+    "duration": 3.38,
+    "sha256": "b61835375e2034af4e59162cd9077ba4c7b7fde751673f8febd72ff640305d72",
+    "source": "fishaudio-drama-3",
     "text": "I can't reach Mia. Could you tell her the rehearsal has moved?",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "voicemail-3b": {
-    "duration": 3.599,
-    "sha256": "0ba454a256dbf3d91d94283df01503175f3250db864d185ea6d80b2801e76fc2",
-    "source": "kokoro-v1.0",
+    "duration": 2.799,
+    "sha256": "a0a58bde71ebd4838714185736a1b3d39304f77279256af81e9b52113a1f91d7",
+    "source": "fishaudio-drama-3",
     "text": "Please pass the new meeting time on to the rest of the team.",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "voicemail-4a": {
-    "duration": 3.692,
-    "sha256": "a20a531323c7d0a0b038de551db8eb4237a1a72be1a99cf58f44bb4e4cec990c",
-    "source": "kokoro-v1.0",
+    "duration": 3.297,
+    "sha256": "7eaf184364589bcac834551285130035358d491e6a6a51fdade7b2104eb1d800",
+    "source": "fishaudio-drama-3",
     "text": "I missed the board in class. Could you send me a picture of it?",
-    "voice": "am_michael"
+    "voice": "ca_toronto_m"
   },
   "voicemail-4b": {
-    "duration": 3.994,
-    "sha256": "4fe42eb0d4fcb35391da083df1bbd415677598839903f64369b83a72d93ee907",
-    "source": "kokoro-v1.0",
+    "duration": 2.92,
+    "sha256": "a7db945fb0795d98b6a305ae5c78e92aa338195df0a372ff45737afe4dc57da9",
+    "source": "fishaudio-drama-3",
     "text": "Take a photo of the timetable and send it to me, please.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "walk-work-01": {
     "duration": 0.684,
@@ -1951,87 +1951,87 @@
     "text": "work"
   },
   "wear-01": {
-    "duration": 1.535,
-    "sha256": "37acda47a173bce78b81ef9ac1b8a770c4fb8f7d5d52c900edd09c1d69b45d3d",
-    "source": "kokoro-v1.0",
+    "duration": 2.117,
+    "sha256": "0316737452fa90035290de1de180ef9d1b5a12422b09cc4565a78d5ebf78a2a0",
+    "source": "fishaudio-drama-3",
     "text": "Wear a warm coat today.",
-    "voice": "af_heart"
+    "voice": "nz_radio_f"
   },
   "wear-02": {
-    "duration": 1.577,
-    "sha256": "d87b9d79b2c2457cd0626f0c7256bee9eb0142c3d8613e9691dd936ec25d6a2e",
-    "source": "kokoro-v1.0",
+    "duration": 2.442,
+    "sha256": "38838da4087fa6020acba6b0d4e3f614eb60f58e960b04dd48ee125d8eebbf20",
+    "source": "fishaudio-drama-3",
     "text": "Where does this line end?",
-    "voice": "am_michael"
+    "voice": "ca_toronto_m"
   },
   "weather-1a": {
-    "duration": 1.19,
-    "sha256": "175770c71b87a8be11d0892b0c19b36b3ab00ef2a8069b8924c53633edc12ef0",
-    "source": "kokoro-v1.0",
+    "duration": 1.371,
+    "sha256": "f965f8226d74b8932ac9e48796f2c49913bf921951488016c3951e1630b1c18e",
+    "source": "fishaudio-drama-3",
     "text": "It's raining here.",
-    "voice": "am_michael"
+    "voice": "za_guide_m"
   },
   "weather-1b": {
-    "duration": 1.741,
-    "sha256": "93358b37b6134b096189f7754fb15ceeeadbe4ca428ee61c8e40e1f000fc2195",
-    "source": "kokoro-v1.0",
+    "duration": 1.879,
+    "sha256": "273cbfb325540d3ad0518e0fd9139acf57eefd110a3c8f81fe97eb0b4f50bb96",
+    "source": "fishaudio-drama-3",
     "text": "Look at all that rain!",
-    "voice": "bm_george"
+    "voice": "ie_conteur_m"
   },
   "weather-2a": {
-    "duration": 1.799,
-    "sha256": "195e798159fac466e4c46d401a9358a8ae71aa13e697b0e4716d09077b6e77b3",
-    "source": "kokoro-v1.0",
+    "duration": 1.731,
+    "sha256": "45d5db08301ef87832a0b9f22e60a16ff58d8991535f09056150c5d4eb5ce73e",
+    "source": "fishaudio-drama-3",
     "text": "It's snowing outside.",
-    "voice": "bm_george"
+    "voice": "ecosse_m"
   },
   "weather-2b": {
-    "duration": 1.567,
-    "sha256": "e923214dc04a7fd0d1d1383f6c5ac3e544dcf26df5f86107e0186959f4b16b83",
-    "source": "kokoro-v1.0",
+    "duration": 2.092,
+    "sha256": "d00accf78104e76961672a98bf75b094274b9d651240cbdaf2a45317add1a4c3",
+    "source": "fishaudio-drama-3",
     "text": "Look! Snow in the garden!",
-    "voice": "am_michael"
+    "voice": "us_south_m"
   },
   "weather-3a": {
-    "duration": 1.286,
-    "sha256": "d12c94d175422d56f44c4fd58a50fd1a99bcaec68fc5e51569f844f96f85d9cb",
-    "source": "kokoro-v1.0",
+    "duration": 1.405,
+    "sha256": "6dd382c7d26acdd5ecc314547a50461371b8a37c5e5340f426d8c79611cdee43",
+    "source": "fishaudio-drama-3",
     "text": "It's sunny today.",
-    "voice": "am_michael"
+    "voice": "us_senior_m"
   },
   "weather-3b": {
-    "duration": 1.696,
-    "sha256": "d9ec000f3e87229f7b9697581a9ad50ab33264b9b9d070e445feeb12e20b1e91",
-    "source": "kokoro-v1.0",
+    "duration": 2.498,
+    "sha256": "bfdf031a5b3f6a7f8de1f22c8d10999a24400256b6e2ceabaa8ba8303e361bac",
+    "source": "fishaudio-drama-3",
     "text": "Look! The sun is out.",
-    "voice": "bm_george"
+    "voice": "dictee_uk_m"
   },
   "weather-4a": {
-    "duration": 2.327,
-    "sha256": "4b99ec5328dda3566a9eb069dd40c08230e9633547aa8c5735516fd5348079ed",
-    "source": "kokoro-v1.0",
+    "duration": 1.874,
+    "sha256": "d8a1815dbc9b84f0aa2e067bb18cd6bdf941b9bc255dce9199db591838b94e3a",
+    "source": "fishaudio-drama-3",
     "text": "It's very windy outside.",
-    "voice": "bm_george"
+    "voice": "uk_radio_m"
   },
   "weather-4b": {
-    "duration": 1.376,
-    "sha256": "558792055e99d4f39808c7e466487c95af7ab14ddd52d28b074cb846d4467e7e",
-    "source": "kokoro-v1.0",
+    "duration": 1.861,
+    "sha256": "8205d3ca04b9081ae4f4a4511865dc81c42f07616d03e1bc8e63734de0970035",
+    "source": "fishaudio-drama-3",
     "text": "Listen to the wind!",
-    "voice": "am_michael"
+    "voice": "prof_us_m"
   },
   "your-01": {
-    "duration": 1.54,
-    "sha256": "82d4554f3e50f1f2be0d720414aaba4d12a808e3c1e28b7b0e1e7785fdb7864c",
-    "source": "kokoro-v1.0",
+    "duration": 1.78,
+    "sha256": "ca37a117805debad190fb76d30a45427dfd6b25d708a4c3dcdf48723b4a431b4",
+    "source": "fishaudio-drama-3",
     "text": "Show your ticket at the gate.",
-    "voice": "af_heart"
+    "voice": "ca_vancouver_f"
   },
   "your-02": {
-    "duration": 1.521,
-    "sha256": "fd39bb382ebd26081fb5ddb6d23169179e16a08689cf0cb37cfe48559b309c7f",
-    "source": "kokoro-v1.0",
+    "duration": 1.839,
+    "sha256": "92b3882a96c3344d332845e3db6941e64206b2aa7df5ae6530ae80c0fc44209b",
+    "source": "fishaudio-drama-3",
     "text": "You're in the right carriage.",
-    "voice": "am_michael"
+    "voice": "us_south_m"
   }
 }

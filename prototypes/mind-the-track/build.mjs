@@ -44,7 +44,7 @@ export function extractBank() {
   for (const clip of audio.clips) {
     const take=takes[clip.id];
     if (Boolean(clip.master)===Boolean(clip.voice) || take?.text!==clip.text ||
-        take.source!==(clip.master || "kokoro-v1.0") || take.voice!==clip.voice ||
+        take.source!==(clip.master || "fishaudio-drama-3") || take.voice!==clip.voice ||
         !/^[0-9a-f]{64}$/.test(take.sha256) || !Number.isFinite(take.duration) || take.duration<=0.18 || take.duration>=12)
       throw Error("Recording source, voice, text or duration differs for "+clip.id);
     clip.duration=take.duration;

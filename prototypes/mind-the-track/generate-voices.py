@@ -16,8 +16,8 @@ ROOT = HERE.parents[1]
 AUDIO = HERE / "audio"
 INDEX = AUDIO / "takes.json"
 CACHE = Path(os.environ.get("EQ_KOKORO_DIR", r"D:\Caches\EnglishQuest-audio"))
-ENGINE = "kokoro-v1.0"
-VOICES = ("af_heart", "bm_george", "bf_emma", "am_michael")
+ENGINE = "fishaudio-drama-3"
+VOICES = ('australie_f', 'australie_m', 'ca_toronto_m', 'ca_vancouver_f', 'conteuse_uk', 'dictee_uk_f', 'dictee_uk_m', 'ecosse_f', 'ecosse_m', 'gare_femme_uk', 'gare_grave_uk', 'gare_homme_uk', 'ie_conteur_m', 'ie_jeune_m', 'in_jeune_f', 'irlande_f', 'jeune_uk_f', 'jeune_uk_m', 'ke_podcast_f', 'nz_jeune_m', 'nz_radio_f', 'prof_uk', 'prof_us_f', 'prof_us_m', 'uk_liverpool_f', 'uk_newcastle_m', 'uk_radio_m', 'uk_senior_f', 'us_east_f', 'us_east_m', 'us_senior_f', 'us_senior_m', 'us_south_f', 'us_south_m', 'us_west_m', 'za_guide_m', 'za_jeune_f')
 # Same public catalogues and archive assignment as scripts/game-audio-packs.cjs.
 PACKS = {"public/audio/mots": ("voice-packs", "mots", 12),
          "public/essais/beat-and-speak/audio": ("soundcaster-voices", "audio", 8)}
