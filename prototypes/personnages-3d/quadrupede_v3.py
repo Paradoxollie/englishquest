@@ -730,9 +730,14 @@ class QuadrupedeV3:
             for fi in np.nonzero(sel_f)[0]:
                 mesh.polygons[int(fi)].select = True
             bpy.ops.object.mode_set(mode="EDIT")
-            bpy.ops.uv.unwrap(method="ANGLE_BASED", margin=0.004)
+            # Smart UV 66° + average_islands_scale + pack_islands : 0 triangle UV retourné, 0 chevauchement
+            # même sur les touffes de fourrure pointues (Ollie chef, etc.), tout en gardant le visage lisse d'un seul tenant !
+            bpy.ops.uv.smart_project(
+                angle_limit=math.radians(66), island_margin=0.004,
+                area_weight=0.0, correct_aspect=True, scale_to_bounds=True,
+            )
             bpy.ops.uv.average_islands_scale()
-            bpy.ops.uv.pack_islands(rotate=(val_g != 1), margin=0.004)
+            bpy.ops.uv.pack_islands(rotate=(val_g != 1), margin=0.005)
             bpy.ops.object.mode_set(mode="OBJECT")
             uv_l = mesh.uv_layers.active
             ls_all = np.empty(nf, dtype=np.int32)
@@ -840,24 +845,41 @@ class QuadrupedeV3:
             N_b = tex_nrm[ys_b, xs_b]
             n_b = len(P_b)
             u_s, v_s = np.zeros(n_b, dtype=np.float32), np.zeros(n_b, dtype=np.float32)
+            ext_ok = np.ones(n_b, dtype=bool)
             find_n = bvh_raw.find_nearest
             ray_c = bvh_raw.ray_cast
             n_ray_hit = 0
+            n_ext_near = 0
             for idx in range(n_b):
                 px_i, py_i, pz_i = float(P_b[idx, 0]), float(P_b[idx, 1]), float(P_b[idx, 2])
                 nx_i, ny_i, nz_i = float(N_b[idx, 0]), float(N_b[idx, 1]), float(N_b[idx, 2])
-                # Départ rapproché (+3,2 mm dehors) + normale externe stricte (`n_hit · N > 0.15`) :
-                # touche TOUJOURS la vraie peau externe sans jamais sauter d'une oreille vers la visière !
+                # Passe 1 : départ rapproché (+3,2 mm dehors) + normale externe stricte (`n_hit · N > 0.15`)
                 loc, n_hit, fi, hit_dist = ray_c(
                     (px_i + 0.0032 * nx_i, py_i + 0.0032 * ny_i, pz_i + 0.0032 * nz_i),
                     (-nx_i, -ny_i, -nz_i),
                     0.0095,
                 )
-                if fi is not None and hit_dist < 0.0075 and (n_hit.x * nx_i + n_hit.y * ny_i + n_hit.z * nz_i) > 0.15:
+                if fi is not None and hit_dist < 0.0080 and (n_hit.x * nx_i + n_hit.y * ny_i + n_hit.z * nz_i) > 0.15:
                     n_ray_hit += 1
                 else:
-                    loc, _, fi, _ = find_n((px_i, py_i, pz_i))
+                    # Passe 2 : rayon élargi (+12 mm -> -N sur 28 mm) pour les pointes de fourrure lissées ou creux profonds
+                    loc, n_hit, fi, hit_dist = ray_c(
+                        (px_i + 0.0120 * nx_i, py_i + 0.0120 * ny_i, pz_i + 0.0120 * nz_i),
+                        (-nx_i, -ny_i, -nz_i),
+                        0.0280,
+                    )
+                    if fi is not None and hit_dist < 0.0240 and (n_hit.x * nx_i + n_hit.y * ny_i + n_hit.z * nz_i) > 0.15:
+                        n_ray_hit += 1
+                    else:
+                        # Passe 3 : plus proche point légèrement décalé vers l'extérieur (+2,5 mm) ;
+                        # si malgré tout il tombe sur la paroi interne (`n_hit · N <= 0`), on le marque pour inpainting propre !
+                        loc, n_hit, fi, _ = find_n((px_i + 0.0025 * nx_i, py_i + 0.0025 * ny_i, pz_i + 0.0025 * nz_i))
+                        if fi is not None and (n_hit.x * nx_i + n_hit.y * ny_i + n_hit.z * nz_i) > 0.0:
+                            n_ext_near += 1
+                        else:
+                            ext_ok[idx] = False
                 if fi is None:
+                    ext_ok[idx] = False
                     continue
                 t0, t1, t2 = rt[fi]
                 a, b, c = rv[t0], rv[t1], rv[t2]
@@ -880,8 +902,19 @@ class QuadrupedeV3:
                     bu = bv = bw = 1.0 / 3.0
                 u_s[idx] = (bu * float(ru[fi, 0, 0]) + bv * float(ru[fi, 1, 0]) + bw * float(ru[fi, 2, 0])) * (rw - 1)
                 v_s[idx] = (bu * float(ru[fi, 0, 1]) + bv * float(ru[fi, 1, 1]) + bw * float(ru[fi, 2, 1])) * (rh - 1)
-            print("RAY-CAST EXTÉRIEUR TRELLIS 2 : %.1f %% peau externe directe (%d / %d)" % (100.0 * n_ray_hit / max(1, n_b), n_ray_hit, n_b))
+            print("RAY-CAST EXTÉRIEUR TRELLIS 2 : %.1f %% direct + %.1f %% proche-ext = %.1f %% peau externe (%d / %d)" % (
+                100.0 * n_ray_hit / max(1, n_b), 100.0 * n_ext_near / max(1, n_b),
+                100.0 * (n_ray_hit + n_ext_near) / max(1, n_b), n_ray_hit + n_ext_near, n_b))
             raw_sampled = GV3._echantillonner_bilineaire(rtex, u_s, v_s)
+            # Comble proprement en espace UV tout texel qui aurait touché la paroi interne double-coque -> 0 tache noire interne !
+            if (not ext_ok.all()) and ext_ok.any():
+                grille_ext = np.zeros((S, S, 3), dtype=np.float32)
+                grille_ext[ys_b, xs_b] = raw_sampled
+                masque_ext = np.zeros((S, S), dtype=bool)
+                masque_ext[ys_b[ext_ok], xs_b[ext_ok]] = True
+                grille_fill, _ = G.etaler(grille_ext, masque_ext, 16)
+                remp = ~ext_ok
+                raw_sampled[remp] = grille_fill[ys_b[remp], xs_b[remp]]
             if self.mode_natif_bd:
                 # Garde l'albédo natif 100 % exact et fidèle (l'étalonnage BD sur-mesure est fait dans `retouche_peinture_fn`).
                 clean_b = np.clip(raw_sampled, 0.0, 1.0)

@@ -101,6 +101,42 @@ _COURSE_STYLES = {
         hanche_ecart=8.5, lean_h=14.0, lean_c=9.0, lean_p=7.0, sway=0.032, bascule=7.8,
         torsion=13.5, vol=0.048, doigts=20.0, abduc_plus=4.0, tete_bob=2.5,
     ),
+    "skateur": dict(
+        # Léo : course cool et rebondissante de skateur, épaules souples et balancier décontracté !
+        cuisse=[42.0, 24.0, -8.0, -40.0, -30.0, 22.0, 68.0, 58.0],
+        genou=[16.0, 44.0, 26.0, 12.0, 90.0, 118.0, 94.0, 34.0],
+        bras=[-50.0, -36.0, -2.0, 38.0, 60.0, 44.0, 8.0, -30.0],
+        coude=[56.0, 50.0, 58.0, 74.0, 82.0, 72.0, 60.0, 56.0],
+        hanche_ecart=4.2, lean_h=12.5, lean_c=6.5, lean_p=5.0, sway=0.024, bascule=5.2,
+        torsion=12.5, vol=0.088, doigts=8.0, abduc_plus=6.0, tete_bob=3.0,
+    ),
+    "messagere": dict(
+        # Alma : foulée rapide, efficace et déterminée de messagère-coureuse !
+        cuisse=[40.0, 20.0, -10.0, -46.0, -38.0, 18.0, 66.0, 58.0],
+        genou=[12.0, 38.0, 22.0, 10.0, 92.0, 120.0, 92.0, 32.0],
+        bras=[-52.0, -40.0, -6.0, 42.0, 72.0, 54.0, 12.0, -32.0],
+        coude=[96.0, 90.0, 98.0, 110.0, 116.0, 108.0, 98.0, 94.0],
+        hanche_ecart=2.8, lean_h=15.0, lean_c=8.0, lean_p=6.0, sway=0.016, bascule=3.8,
+        torsion=10.5, vol=0.082, doigts=14.0, abduc_plus=2.0, tete_bob=1.4,
+    ),
+    "limier": dict(
+        # Basile : pas pressé de limier détective distingué, buste plutôt droit et démarche ferme !
+        cuisse=[30.0, 16.0, -6.0, -30.0, -24.0, 14.0, 48.0, 42.0],
+        genou=[16.0, 38.0, 24.0, 14.0, 72.0, 92.0, 76.0, 34.0],
+        bras=[-36.0, -26.0, -2.0, 30.0, 52.0, 38.0, 8.0, -22.0],
+        coude=[78.0, 74.0, 80.0, 92.0, 96.0, 88.0, 80.0, 78.0],
+        hanche_ecart=6.5, lean_h=6.5, lean_c=4.0, lean_p=3.0, sway=0.026, bascule=5.5,
+        torsion=8.5, vol=0.044, doigts=10.0, abduc_plus=5.0, tete_bob=2.2,
+    ),
+    "apothicaire": dict(
+        # Nora : course légère, vive et agile d'exploratrice botanique !
+        cuisse=[42.0, 22.0, -8.0, -40.0, -34.0, 22.0, 70.0, 62.0],
+        genou=[14.0, 38.0, 22.0, 12.0, 90.0, 118.0, 94.0, 30.0],
+        bras=[-40.0, -28.0, 4.0, 40.0, 64.0, 46.0, 14.0, -24.0],
+        coude=[74.0, 70.0, 78.0, 94.0, 102.0, 92.0, 82.0, 76.0],
+        hanche_ecart=3.2, lean_h=9.0, lean_c=5.5, lean_p=4.5, sway=0.022, bascule=4.8,
+        torsion=10.0, vol=0.092, doigts=10.0, abduc_plus=4.0, tete_bob=2.6,
+    ),
 }
 
 
@@ -342,11 +378,159 @@ _SAUT_COLOSSE = [
     }),
 ]
 
+# Saut « ollie / grab » de skateur (Léo — `skateur`) : genoux regroupés en l'air + bras en équilibre stylé !
+_SAUT_SKATEUR = [
+    (0.00, {
+        "hanches": rx(20) @ rz(10), "colonne": rx(10) @ rz(-4), "poitrine": rx(8) @ rz(-4),
+        "cou": rx(-12), "tete": rx(-14),
+        "cuisse.D": rx(-56) @ ry(6), "tibia.D": rx(82), "pied.D": rx(10), "orteil.D": rx(0),
+        "cuisse.G": rx(-48) @ ry(-6), "tibia.G": rx(76), "pied.G": rx(10), "orteil.G": rx(0),
+        "clavicule.D": ry(4), "bras.D": rx(28) @ ry(30), "avant_bras.D": rx(-42), "doigts.D": ry(0),
+        "clavicule.G": ry(-4), "bras.G": rx(-24) @ ry(-26), "avant_bras.G": rx(-48), "doigts.G": ry(0),
+    }),
+    (0.32, {
+        "hanches": rx(8) @ ry(-10) @ rz(26), "colonne": rx(6) @ rz(-10), "poitrine": rx(8) @ rz(-12),
+        "cou": rx(-8) @ rz(-6), "tete": rx(-10) @ ry(8) @ rz(-8),
+        "cuisse.D": rx(-106) @ ry(14), "tibia.D": rx(122), "pied.D": rx(12), "orteil.D": rx(0),
+        "cuisse.G": rx(-84) @ ry(-12), "tibia.G": rx(108), "pied.G": rx(8), "orteil.G": rx(0),
+        "clavicule.D": ry(8), "bras.D": rx(-56) @ ry(18), "avant_bras.D": rx(-26), "doigts.D": ry(-10),
+        "clavicule.G": ry(-12), "bras.G": rx(-86) @ ry(-52), "avant_bras.G": rx(-16), "doigts.G": ry(0),
+    }),
+    (0.66, {
+        "hanches": rx(6) @ ry(-6) @ rz(18), "colonne": rx(4) @ rz(-8), "poitrine": rx(4) @ rz(-8),
+        "cou": rx(-6) @ rz(-4), "tete": rx(-8) @ ry(4) @ rz(-4),
+        "cuisse.D": rx(-92) @ ry(10), "tibia.D": rx(104), "pied.D": rx(8), "orteil.D": rx(0),
+        "cuisse.G": rx(-64) @ ry(-10), "tibia.G": rx(84), "pied.G": rx(4), "orteil.G": rx(0),
+        "clavicule.D": ry(6), "bras.D": rx(-42) @ ry(24), "avant_bras.D": rx(-28), "doigts.D": ry(0),
+        "clavicule.G": ry(-10), "bras.G": rx(-72) @ ry(-46), "avant_bras.G": rx(-20), "doigts.G": ry(0),
+    }),
+    (1.00, {
+        "hanches": rx(16) @ rz(4), "colonne": rx(8), "poitrine": rx(6),
+        "cou": rx(-10), "tete": rx(-12),
+        "cuisse.D": rx(-46) @ ry(6), "tibia.D": rx(52), "pied.D": rx(10), "orteil.D": rx(0),
+        "cuisse.G": rx(-38) @ ry(-6), "tibia.G": rx(48), "pied.G": rx(8), "orteil.G": rx(0),
+        "clavicule.D": ry(4), "bras.D": rx(-20) @ ry(28), "avant_bras.D": rx(-36), "doigts.D": ry(0),
+        "clavicule.G": ry(-4), "bras.G": rx(-20) @ ry(-28), "avant_bras.G": rx(-36), "doigts.G": ry(0),
+    }),
+]
+
+# Saut de haie athlétique de messagère (Alma — `messagere`) : jambe avant tendue haute, jambe arrière allongée !
+_SAUT_MESSAGERE = [
+    (0.00, {
+        "hanches": rx(18) @ rz(-6), "colonne": rx(10), "poitrine": rx(8),
+        "cou": rx(-12), "tete": rx(-14),
+        "cuisse.D": rx(-48) @ ry(4), "tibia.D": rx(74), "pied.D": rx(8), "orteil.D": rx(0),
+        "cuisse.G": rx(22) @ ry(-4), "tibia.G": rx(24), "pied.G": rx(-30), "orteil.G": rx(-24),
+        "clavicule.D": ry(4), "bras.D": rx(-54) @ ry(18), "avant_bras.D": rx(-86), "doigts.D": ry(-14),
+        "clavicule.G": ry(-4), "bras.G": rx(44) @ ry(-18), "avant_bras.G": rx(-66), "doigts.G": ry(14),
+    }),
+    (0.32, {
+        "hanches": rx(14) @ rz(-10), "colonne": rx(10) @ rz(6), "poitrine": rx(8) @ rz(8),
+        "cou": rx(-14) @ rz(-4), "tete": rx(-16) @ rz(-4),
+        "cuisse.D": rx(-94) @ ry(4), "tibia.D": rx(28), "pied.D": rx(-10), "orteil.D": rx(0),
+        "cuisse.G": rx(42) @ ry(-10), "tibia.G": rx(92), "pied.G": rx(-24), "orteil.G": rx(0),
+        "clavicule.D": ry(6), "bras.D": rx(34) @ ry(24), "avant_bras.D": rx(-68), "doigts.D": ry(-12),
+        "clavicule.G": ry(-8), "bras.G": rx(-84) @ ry(-22), "avant_bras.G": rx(-28), "doigts.G": ry(12),
+    }),
+    (0.65, {
+        "hanches": rx(10) @ rz(-6), "colonne": rx(8) @ rz(4), "poitrine": rx(6) @ rz(4),
+        "cou": rx(-10), "tete": rx(-12),
+        "cuisse.D": rx(-76) @ ry(4), "tibia.D": rx(34), "pied.D": rx(-4), "orteil.D": rx(0),
+        "cuisse.G": rx(18) @ ry(-8), "tibia.G": rx(84), "pied.G": rx(-18), "orteil.G": rx(0),
+        "clavicule.D": ry(6), "bras.D": rx(22) @ ry(22), "avant_bras.D": rx(-62), "doigts.D": ry(-10),
+        "clavicule.G": ry(-6), "bras.G": rx(-66) @ ry(-24), "avant_bras.G": rx(-38), "doigts.G": ry(10),
+    }),
+    (1.00, {
+        "hanches": rx(14), "colonne": rx(8), "poitrine": rx(6),
+        "cou": rx(-10), "tete": rx(-12),
+        "cuisse.D": rx(-38) @ ry(4), "tibia.D": rx(34), "pied.D": rx(8), "orteil.D": rx(0),
+        "cuisse.G": rx(12) @ ry(-4), "tibia.G": rx(46), "pied.G": rx(-10), "orteil.G": rx(0),
+        "clavicule.D": ry(4), "bras.D": rx(-34) @ ry(20), "avant_bras.D": rx(-54), "doigts.D": ry(-10),
+        "clavicule.G": ry(-4), "bras.G": rx(24) @ ry(-20), "avant_bras.G": rx(-54), "doigts.G": ry(10),
+    }),
+]
+
+# Bond distingué de détective (Basile — `limier`) : saut de flaque londonienne, buste droit, bras équilibrés !
+_SAUT_LIMIER = [
+    (0.00, {
+        "hanches": rx(14), "colonne": rx(6), "poitrine": rx(6),
+        "cou": rx(-8), "tete": rx(-10),
+        "cuisse.D": rx(-42) @ ry(8), "tibia.D": rx(64), "pied.D": rx(10), "orteil.D": rx(0),
+        "cuisse.G": rx(-38) @ ry(-8), "tibia.G": rx(60), "pied.G": rx(10), "orteil.G": rx(0),
+        "clavicule.D": ry(4), "bras.D": rx(22) @ ry(24), "avant_bras.D": rx(-62), "doigts.D": ry(-10),
+        "clavicule.G": ry(-4), "bras.G": rx(22) @ ry(-24), "avant_bras.G": rx(-62), "doigts.G": ry(10),
+    }),
+    (0.35, {
+        "hanches": rx(-4) @ rz(-6), "colonne": rx(-2), "poitrine": rx(-4),
+        "cou": rx(-2), "tete": rx(-4) @ ry(4),
+        "cuisse.D": rx(-64) @ ry(10), "tibia.D": rx(76), "pied.D": rx(-10), "orteil.D": rx(0),
+        "cuisse.G": rx(18) @ ry(-10), "tibia.G": rx(58), "pied.G": rx(-16), "orteil.G": rx(0),
+        "clavicule.D": ry(8), "bras.D": rx(-68) @ ry(34), "avant_bras.D": rx(-56), "doigts.D": ry(-10),
+        "clavicule.G": ry(-8), "bras.G": rx(-36) @ ry(-38), "avant_bras.G": rx(-48), "doigts.G": ry(10),
+    }),
+    (0.70, {
+        "hanches": rx(2) @ rz(-3), "colonne": rx(2), "poitrine": rx(2),
+        "cou": rx(-4), "tete": rx(-4),
+        "cuisse.D": rx(-54) @ ry(10), "tibia.D": rx(62), "pied.D": rx(-6), "orteil.D": rx(0),
+        "cuisse.G": rx(-10) @ ry(-10), "tibia.G": rx(64), "pied.G": rx(-12), "orteil.G": rx(0),
+        "clavicule.D": ry(6), "bras.D": rx(-52) @ ry(30), "avant_bras.D": rx(-52), "doigts.D": ry(-8),
+        "clavicule.G": ry(-6), "bras.G": rx(-24) @ ry(-34), "avant_bras.G": rx(-46), "doigts.G": ry(8),
+    }),
+    (1.00, {
+        "hanches": rx(12), "colonne": rx(6), "poitrine": rx(6),
+        "cou": rx(-8), "tete": rx(-8),
+        "cuisse.D": rx(-36) @ ry(8), "tibia.D": rx(46), "pied.D": rx(8), "orteil.D": rx(0),
+        "cuisse.G": rx(-30) @ ry(-8), "tibia.G": rx(44), "pied.G": rx(8), "orteil.G": rx(0),
+        "clavicule.D": ry(4), "bras.D": rx(-22) @ ry(22), "avant_bras.D": rx(-44), "doigts.D": ry(-8),
+        "clavicule.G": ry(-4), "bras.G": rx(-22) @ ry(-22), "avant_bras.G": rx(-44), "doigts.G": ry(8),
+    }),
+]
+
+# Bond « Eurêka ! » léger d'apothicaire (Nora — `apothicaire`) : genoux agiles + bras épanouis !
+_SAUT_APOTHICAIRE = [
+    (0.00, {
+        "hanches": rx(16), "colonne": rx(8), "poitrine": rx(6),
+        "cou": rx(-10), "tete": rx(-12),
+        "cuisse.D": rx(-50) @ ry(5), "tibia.D": rx(78), "pied.D": rx(10), "orteil.D": rx(0),
+        "cuisse.G": rx(-44) @ ry(-5), "tibia.G": rx(74), "pied.G": rx(10), "orteil.G": rx(0),
+        "clavicule.D": ry(4), "bras.D": rx(24) @ ry(22), "avant_bras.D": rx(-58), "doigts.D": ry(0),
+        "clavicule.G": ry(-4), "bras.G": rx(24) @ ry(-22), "avant_bras.G": rx(-58), "doigts.G": ry(0),
+    }),
+    (0.32, {
+        "hanches": rx(-8) @ rz(6), "colonne": rx(-6) @ rz(-4), "poitrine": rx(-6) @ rz(-4),
+        "cou": rx(-4), "tete": rx(-8) @ ry(5),
+        "cuisse.D": rx(-78) @ ry(8), "tibia.D": rx(94), "pied.D": rx(-18), "orteil.D": rx(0),
+        "cuisse.G": rx(24) @ ry(-8), "tibia.G": rx(76), "pied.G": rx(-24), "orteil.G": rx(0),
+        "clavicule.D": ry(12), "bras.D": rx(-118) @ ry(30), "avant_bras.D": rx(-22), "doigts.D": ry(0),
+        "clavicule.G": ry(-10), "bras.G": rx(-92) @ ry(-40), "avant_bras.G": rx(-34), "doigts.G": ry(0),
+    }),
+    (0.64, {
+        "hanches": rx(-2) @ rz(3), "colonne": rx(-2), "poitrine": rx(-2),
+        "cou": rx(-4), "tete": rx(-6) @ ry(-4),
+        "cuisse.D": rx(-62) @ ry(8), "tibia.D": rx(82), "pied.D": rx(-14), "orteil.D": rx(0),
+        "cuisse.G": rx(-28) @ ry(-8), "tibia.G": rx(86), "pied.G": rx(-16), "orteil.G": rx(0),
+        "clavicule.D": ry(10), "bras.D": rx(-104) @ ry(34), "avant_bras.D": rx(-26), "doigts.D": ry(0),
+        "clavicule.G": ry(-10), "bras.G": rx(-104) @ ry(-34), "avant_bras.G": rx(-26), "doigts.G": ry(0),
+    }),
+    (1.00, {
+        "hanches": rx(14), "colonne": rx(8), "poitrine": rx(6),
+        "cou": rx(-8), "tete": rx(-10),
+        "cuisse.D": rx(-40) @ ry(5), "tibia.D": rx(46), "pied.D": rx(8), "orteil.D": rx(0),
+        "cuisse.G": rx(-32) @ ry(-5), "tibia.G": rx(44), "pied.G": rx(6), "orteil.G": rx(0),
+        "clavicule.D": ry(4), "bras.D": rx(-28) @ ry(24), "avant_bras.D": rx(-38), "doigts.D": ry(0),
+        "clavicule.G": ry(-4), "bras.G": rx(-28) @ ry(-24), "avant_bras.G": rx(-38), "doigts.G": ry(0),
+    }),
+]
+
 _SAUT_PAR_STYLE = {
     "heros": (_SAUT_POSES, 0.58),
     "acrobate": (_SAUT_ACROBATE, 0.65),
     "aviatrice": (_SAUT_AVIATRICE, 0.62),
     "colosse": (_SAUT_COLOSSE, 0.52),
+    "skateur": (_SAUT_SKATEUR, 0.64),
+    "messagere": (_SAUT_MESSAGERE, 0.62),
+    "limier": (_SAUT_LIMIER, 0.50),
+    "apothicaire": (_SAUT_APOTHICAIRE, 0.62),
 }
 
 
@@ -439,6 +623,94 @@ def pose_glissade_v3(h, i, n):
             "avant_bras.G": rx(-12.0),
             "main.G": rx(8.0),
             "doigts.G": ry(0.0),
+        }
+
+    if style == "skateur":
+        # Glissade « powerslide » de skateur : profil bas sur le côté, bras grands ouverts en équilibre !
+        return {
+            "hanches": rx(-28.0 + 1.5 * s1) @ ry(-10.0) @ rz(42.0),
+            "colonne": rx(10.0 + 1.0 * c1) @ rz(-18.0),
+            "poitrine": rx(10.0 + 1.0 * s1) @ rz(-18.0),
+            "cou": rx(8.0) @ rz(-6.0),
+            "tete": rx(10.0 + 2.0 * s1) @ ry(4.0) @ rz(-12.0),
+            "cuisse.G": rx(-54.0 + 2.0 * s1) @ ry(-16.0),
+            "tibia.G": rx(18.0 + 2.0 * c1),
+            "pied.G": rx(-14.0), "orteil.G": rx(0.0),
+            "cuisse.D": rx(-86.0 - 2.0 * s1) @ ry(14.0),
+            "tibia.D": rx(98.0 + 3.0 * s1),
+            "pied.D": rx(26.0), "orteil.D": rx(0.0),
+            "clavicule.G": ry(-10.0) @ rz(-6.0),
+            "bras.G": rx(24.0) @ ry(-52.0 - 3.0 * s1) @ rz(-10.0),
+            "avant_bras.G": rx(-18.0 + 3.0 * c1), "main.G": rx(8.0), "doigts.G": ry(0.0),
+            "clavicule.D": ry(8.0) @ rz(6.0),
+            "bras.D": rx(-64.0 + 3.0 * s1) @ ry(26.0) @ rz(8.0),
+            "avant_bras.D": rx(-22.0 - 3.0 * c1), "main.D": rz(-4.0), "doigts.D": ry(0.0),
+        }
+
+    if style == "messagere":
+        # Glissade tactique basse de coursière : jambe avant filante + bras stabilisateur !
+        return {
+            "hanches": rx(-48.0 + 1.5 * s1) @ ry(-6.0) @ rz(18.0),
+            "colonne": rx(12.0 + 1.0 * c1) @ rz(-8.0),
+            "poitrine": rx(12.0 + 1.0 * s1) @ rz(-8.0),
+            "cou": rx(10.0),
+            "tete": rx(14.0 + 1.8 * s1) @ rz(-4.0),
+            "cuisse.G": rx(-48.0 + 2.0 * s1) @ ry(-8.0),
+            "tibia.G": rx(8.0 + 2.0 * c1),
+            "pied.G": rx(-14.0), "orteil.G": rx(0.0),
+            "cuisse.D": rx(-98.0 - 2.0 * s1) @ ry(12.0),
+            "tibia.D": rx(104.0 + 3.0 * s1),
+            "pied.D": rx(34.0), "orteil.D": rx(0.0),
+            "clavicule.G": ry(-8.0) @ rz(-6.0),
+            "bras.G": rx(28.0) @ ry(-38.0 - 2.5 * s1) @ rz(-14.0),
+            "avant_bras.G": rx(-16.0 + 3.0 * c1), "main.G": rx(12.0), "doigts.G": ry(0.0),
+            "clavicule.D": ry(6.0) @ rz(4.0),
+            "bras.D": rx(-56.0 + 3.0 * s1) @ ry(20.0) @ rz(10.0),
+            "avant_bras.D": rx(-28.0 - 3.0 * c1), "main.D": rz(-4.0), "doigts.D": ry(-12.0),
+        }
+
+    if style == "limier":
+        # Glissade comique de détective sur les talons : buste renversé en arrière, deux bras en balancier distingué !
+        return {
+            "hanches": rx(-32.0 + 1.5 * s1) @ ry(4.0 * c1),
+            "colonne": rx(6.0 + 1.0 * c1),
+            "poitrine": rx(6.0 + 1.2 * s1),
+            "cou": rx(8.0),
+            "tete": rx(10.0 + 2.0 * s1) @ ry(-3.0 * c1),
+            "cuisse.D": rx(-56.0 + 2.0 * s1) @ ry(10.0),
+            "tibia.D": rx(18.0 + 2.0 * c1),
+            "pied.D": rx(14.0), "orteil.D": rx(0.0),
+            "cuisse.G": rx(-52.0 - 2.0 * s1) @ ry(-10.0),
+            "tibia.G": rx(20.0 - 2.0 * c1),
+            "pied.G": rx(14.0), "orteil.G": rx(0.0),
+            "clavicule.D": ry(8.0),
+            "bras.D": rx(-28.0 + 2.5 * s1) @ ry(48.0 + 3.0 * c1),
+            "avant_bras.D": rx(-48.0), "main.D": rz(-4.0), "doigts.D": ry(-8.0),
+            "clavicule.G": ry(-8.0),
+            "bras.G": rx(-28.0 - 2.5 * s1) @ ry(-48.0 - 3.0 * c1),
+            "avant_bras.G": rx(-48.0), "main.G": rz(4.0), "doigts.G": ry(8.0),
+        }
+
+    if style == "apothicaire":
+        # Glissade agile genoux bas + bras profilés en équilibre !
+        return {
+            "hanches": rx(-42.0 + 1.5 * s1) @ ry(4.0) @ rz(-18.0),
+            "colonne": rx(12.0 + 1.0 * c1) @ rz(8.0),
+            "poitrine": rx(12.0 + 1.0 * s1) @ rz(8.0),
+            "cou": rx(10.0),
+            "tete": rx(12.0 + 1.8 * s1) @ rz(6.0),
+            "cuisse.D": rx(-68.0 + 2.0 * s1) @ ry(10.0),
+            "tibia.D": rx(92.0 + 2.0 * c1),
+            "pied.D": rx(22.0), "orteil.D": rx(0.0),
+            "cuisse.G": rx(-78.0 - 2.0 * s1) @ ry(-10.0),
+            "tibia.G": rx(102.0 - 2.0 * c1),
+            "pied.G": rx(26.0), "orteil.G": rx(0.0),
+            "clavicule.D": ry(8.0),
+            "bras.D": rx(20.0 + 2.0 * s1) @ ry(44.0 + 2.5 * c1),
+            "avant_bras.D": rx(-24.0), "main.D": rx(8.0), "doigts.D": ry(0.0),
+            "clavicule.G": ry(-8.0),
+            "bras.G": rx(-34.0 - 2.0 * s1) @ ry(-38.0 - 2.5 * c1),
+            "avant_bras.G": rx(-28.0), "main.G": rx(6.0), "doigts.G": ry(0.0),
         }
 
     if style == "colosse":
@@ -761,6 +1033,42 @@ def pose_victoire_v3(h, i, n):
             "avant_bras.G": rx(-10.0 * saut - 36.0 * tasse), "main.G": rz(4.0), "doigts.G": ry(0.0),
         }
         pose["vol"] = 0.25 * h.k * (saut ** 1.35)
+    elif style == "skateur":
+        # Bond de victoire skateur avec torsion stylée et poing levé !
+        pose = {
+            "hanches": rx(8.0 * tasse - 6.0 * saut) @ ry(8.0 * cote * saut) @ rz(18.0 * cote * saut),
+            "colonne": rx(5.0 * tasse - 5.0 * saut) @ rz(-8.0 * cote),
+            "poitrine": rx(4.0 * tasse - 6.0 * saut) @ rz(-8.0 * cote),
+            "cou": rx(-4.0 * tasse - 3.0 * saut),
+            "tete": rx(-6.0 * saut - 2.0) @ ry(8.0 * cote),
+            "cuisse.G": rx(-22.0 * tasse - 48.0 * saut) @ ry(-8.0),
+            "tibia.G": rx(42.0 * tasse + 82.0 * saut), "pied.G": rx(-12.0 * saut), "orteil.G": rx(0.0),
+            "cuisse.D": rx(-22.0 * tasse - 24.0 * saut) @ ry(8.0),
+            "tibia.D": rx(42.0 * tasse + 56.0 * saut), "pied.D": rx(-12.0 * saut), "orteil.D": rx(0.0),
+            "clavicule.D": ry(12.0 * saut), "bras.D": rx(-128.0 * d_haut - 52.0 * g_haut - 18.0 * tasse) @ ry(24.0 + 14.0 * saut),
+            "avant_bras.D": rx(-22.0 * d_haut - 46.0 * g_haut - 40.0 * tasse), "main.D": rz(-4.0), "doigts.D": ry(-10.0),
+            "clavicule.G": ry(-12.0 * saut), "bras.G": rx(-128.0 * g_haut - 52.0 * d_haut - 18.0 * tasse) @ ry(-24.0 - 14.0 * saut),
+            "avant_bras.G": rx(-22.0 * g_haut - 46.0 * d_haut - 40.0 * tasse), "main.G": rz(4.0), "doigts.G": ry(10.0),
+        }
+        pose["vol"] = 0.27 * h.k * (saut ** 1.35)
+    elif style == "limier":
+        # Petit saut distingué de détective satisfait (« Élémentaire ! ») !
+        pose = {
+            "hanches": rx(8.0 * tasse - 5.0 * saut) @ ry(3.0 * cote) @ rz(6.0 * cote),
+            "colonne": rx(4.0 * tasse - 4.0 * saut),
+            "poitrine": rx(3.0 * tasse - 5.0 * saut),
+            "cou": rx(-3.0 * tasse - 3.0 * saut),
+            "tete": rx(-6.0 * saut - 2.0) @ ry(6.0 * cote),
+            "cuisse.G": rx(-18.0 * tasse - 22.0 * saut) @ ry(-8.0),
+            "tibia.G": rx(34.0 * tasse + 46.0 * saut), "pied.G": rx(-8.0 * saut), "orteil.G": rx(0.0),
+            "cuisse.D": rx(-18.0 * tasse - 22.0 * saut) @ ry(8.0),
+            "tibia.D": rx(34.0 * tasse + 46.0 * saut), "pied.D": rx(-8.0 * saut), "orteil.D": rx(0.0),
+            "clavicule.D": ry(8.0 * saut), "bras.D": rx(-104.0 * d_haut - 36.0 * g_haut - 14.0 * tasse) @ ry(20.0 + 10.0 * saut),
+            "avant_bras.D": rx(-32.0 * d_haut - 58.0 * g_haut - 44.0 * tasse), "main.D": rz(-4.0), "doigts.D": ry(-10.0),
+            "clavicule.G": ry(-8.0 * saut), "bras.G": rx(-104.0 * g_haut - 36.0 * d_haut - 14.0 * tasse) @ ry(-20.0 - 10.0 * saut),
+            "avant_bras.G": rx(-32.0 * g_haut - 58.0 * d_haut - 44.0 * tasse), "main.G": rz(4.0), "doigts.G": ry(10.0),
+        }
+        pose["vol"] = 0.19 * h.k * (saut ** 1.35)
     elif style == "colosse":
         # Double flex musclé d'ours polaire avec gros bond solide !
         pose = {

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** Héros disposant déjà de leur modèle 3D HD v3 optimisé dans `public/art/heros-3d/`. */
-export const HEROES_3D = new Set(["atlas", "maya", "ollie", "sam", "sora", "toby"]);
+export const HEROES_3D = new Set(["alma", "atlas", "basile", "leo", "maya", "nora", "ollie", "ollie-chef", "sam", "sora", "toby"]);
 
 export type Hero3DAnim = "repos" | "course" | "saut" | "glissade" | "victoire" | "attaque" | "esquive" | "marche" | "trot";
 

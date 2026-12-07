@@ -1,9 +1,14 @@
 {
   "version": 3,
   "heroes": [
+    "alma",
     "atlas",
+    "basile",
+    "leo",
     "maya",
+    "nora",
     "ollie",
+    "ollie-chef",
     "sam",
     "sora",
     "toby"

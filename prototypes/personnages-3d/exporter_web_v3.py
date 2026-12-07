@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC_DIR = ROOT / "output" / "personnages-3d" / "generes"
 OUT_DIR = ROOT / "public" / "art" / "heros-3d"
 
-DEFAULT_HEROES = ["sam", "ollie", "maya", "sora", "atlas", "toby"]
+DEFAULT_HEROES = ["sam", "ollie", "maya", "sora", "atlas", "toby", "leo", "ollie-chef", "alma", "basile", "nora"]
 
 
 def _pad4(data: bytes, pad_byte: bytes = b"\x00") -> bytes:

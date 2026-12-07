@@ -6,7 +6,7 @@ import { lirePersonnage } from "/art/heros-3d/lire-glb.mjs";
 import { attacherOrnement3D } from "/art/heros-3d/ornements-3d.mjs";
 
 const MOTEUR = "/essais/word-run/vendor/three.module.js";
-const HEROS_DISPOS = new Set(["atlas", "maya", "ollie", "sam", "sora", "toby"]);
+const HEROS_DISPOS = new Set(["alma", "atlas", "basile", "leo", "maya", "nora", "ollie", "ollie-chef", "sam", "sora", "toby"]);
 const HAUT_PAPIER = 98 / 48;
 const TROIS_QUARTS = 1.0;
 const borne = (v, a, b) => Math.min(b, Math.max(a, v));

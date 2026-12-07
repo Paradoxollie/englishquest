@@ -136,6 +136,23 @@ def pose_course_q3(q, i, n):
 
     c_reg = math.cos(a - 0.50)
     s_reg = math.sin(a - 0.50)
+    if style == "chef":
+        # Ollie Maître-Chef : galop fier et relevé qui garde la toque blanche bien droite en équilibre !
+        dos_x = -4.2 * c_reg - 4.0
+        poit_x = -5.0 * c_reg - 5.0
+        bass_x = -8.5 * c_reg - 1.0
+        pose["dos"] = rx(dos_x) @ ry(2.4 * math.sin(a)) @ rz(2.0 * math.sin(a + 0.6))
+        pose["poitrail"] = rx(poit_x) @ rz(-1.8 * math.sin(a + 0.6))
+        pose["bassin"] = rx(bass_x) @ ry(-2.2 * math.sin(a))
+        comp_tete = -(dos_x + poit_x) * 0.85
+        pose["cou"] = rx(comp_tete * 0.50 - 3.5)
+        pose["tete"] = rx(comp_tete * 0.50 - 2.0) @ ry(-1.0 * math.sin(a)) @ rz(1.0 * math.sin(a))
+        _oreilles(q, pose, recul=11.0 + 7.0 * math.sin(a - 1.0), ecart=6.0 + 2.5 * c_reg, asym=1.8 * s_reg)
+        _queue(q, pose, bases=(16.0, 10.0, 6.0, 4.0), ondes_x=(4.5, 6.0, 7.5, 9.0),
+               ondes_z=(10.0, 14.0, 18.0, 22.0), phase=a - 0.75)
+        pose["vol"] = 0.080 * q.k * (max(0.0, -c_reg) ** 1.45)
+        return pose
+
     if style == "renard":
         # Course rasante et allongée de renard éclaireur : dos plus horizontal, museau tendu devant, queue horizontale en balancier !
         dos_x = -3.8 * c_reg + 1.8
@@ -316,6 +333,16 @@ def pose_saut_q3(q, i, n):
     u = i / max(n - 1, 1)
     style = getattr(q, "style_anim", "chiot")
     u_air = min(u / 0.94, 1.0)
+    if style == "chef":
+        # Bond joyeux de petit chef : arc franc en gardant la toque fièrement dressée !
+        pose = _interpoler(_SAUT_Q3, u)
+        pose["vol"] = 4.0 * 0.60 * q.k * u_air * (1.0 - u_air)
+        pose["cou"] = rx(-4.0) @ pose.get("cou", rx(0))
+        _oreilles(q, pose, recul=10.0 + 18.0 * math.sin(math.pi * u_air), ecart=9.0 + 3.0 * math.sin(math.pi * u_air))
+        _queue(q, pose, bases=(18.0 + 10.0 * math.sin(math.pi * u_air), 12.0 + 5.0 * u, 8.0, 5.0),
+               ondes_x=(3.5, 4.5, 6.0, 7.5), ondes_z=(8.0, 11.0, 14.0, 17.0), phase=TAU * u)
+        return pose
+
     if style == "renard":
         pose = _interpoler(_SAUT_RENARD_Q3, u)
         pose["vol"] = 4.0 * 0.68 * q.k * u_air * (1.0 - u_air)
@@ -342,6 +369,27 @@ def pose_glissade_q3(q, i, n):
     s1 = math.sin(o)
     c1 = math.cos(o)
     s2 = math.sin(2.0 * o)
+    if getattr(q, "style_anim", "chiot") == "chef":
+        # Glissade rapide de cuisine : corps bas qui file droit tout en gardant la tête fière et la toque droite !
+        pose = {
+            "dos": rx(4.0 + 1.5 * s2) @ ry(4.0 * s1) @ rz(3.0 * c1),
+            "poitrail": rx(10.0 + 1.2 * s2) @ rz(-2.5 * c1),
+            "bassin": rx(-10.0 - 1.5 * s2) @ ry(-3.5 * s1),
+            "cou": rx(-24.0 - 1.5 * s2) @ rz(-2.0 * c1),
+            "tete": rx(-14.0 + 1.5 * s2) @ ry(-3.0 * s1) @ rz(2.0 * s1),
+            "epaule.G": rx(-68.0 + 3.0 * s1) @ ry(-14.0),
+            "avant.G": rx(12.0), "pied_av.G": rx(22.0 + 3.0 * s1),
+            "epaule.D": rx(-64.0 - 3.0 * s1) @ ry(14.0),
+            "avant.D": rx(14.0), "pied_av.D": rx(22.0 - 3.0 * s1),
+            "cuisse.G": rx(58.0 - 3.0 * s1) @ ry(-14.0),
+            "jarret.G": rx(22.0), "pied_ar.G": rx(26.0),
+            "cuisse.D": rx(54.0 + 3.0 * s1) @ ry(14.0),
+            "jarret.D": rx(22.0), "pied_ar.D": rx(26.0),
+        }
+        _oreilles(q, pose, recul=28.0 + 4.0 * s2, ecart=12.0 + 2.5 * c1, asym=2.5 * s1)
+        _queue(q, pose, bases=(18.0, 12.0, 8.0, 5.0), ondes_x=(3.0, 4.0, 5.5, 7.0),
+               ondes_z=(12.0, 16.0, 20.0, 24.0), phase=2.0 * o)
+        return pose
     if getattr(q, "style_anim", "chiot") == "renard":
         pose = {
             "dos": rx(8.0 + 1.5 * s2) @ ry(18.0 + 2.5 * s1) @ rz(-14.0 + 2.0 * c1),
