@@ -267,7 +267,7 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
                     </p>
                   </div>
                   {chapter.exam.status !== "locked" ? (
-                    <Link href={`/examen/${chapter.id}`} className={`eq-btn ${chapter.exam.status === "open" ? "eq-btn-gold" : "eq-btn-ghost"} eq-btn-sm`}>
+                    <Link prefetch={false} href={`/examen/${chapter.id}`} className={`eq-btn ${chapter.exam.status === "open" ? "eq-btn-gold" : "eq-btn-ghost"} eq-btn-sm`}>
                       {chapter.exam.status === "open" ? "Passer l'examen" : "Repasser"}
                     </Link>
                   ) : null}
@@ -315,11 +315,11 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
                       </ol>
                       <p className="eq-map-card-note">{mission.note}</p>
                       <div className="eq-map-card-actions">
-                        <Link href={mission.cta.href} className={`eq-btn eq-btn-${mission.cta.tone}`}>
+                        <Link prefetch={false} href={mission.cta.href} className={`eq-btn eq-btn-${mission.cta.tone}`}>
                           {mission.cta.label}
                         </Link>
                         {mission.secondary ? (
-                          <Link href={mission.secondary.href} className="eq-btn eq-btn-ghost">
+                          <Link prefetch={false} href={mission.secondary.href} className="eq-btn eq-btn-ghost">
                             {mission.secondary.label}
                           </Link>
                         ) : null}
@@ -337,11 +337,11 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
                             : "Tu peux ouvrir ce cours et réussir son quiz pour le retrouver sur ta carte."}
                       </p>
                       <div className="eq-map-card-actions">
-                        <Link href={`/cours/${selected.courseId}`} className="eq-btn eq-btn-ghost">
+                        <Link prefetch={false} href={`/cours/${selected.courseId}`} className="eq-btn eq-btn-ghost">
                           {selected.status === "completed" ? "Relire le cours" : "Lire en révision libre"}
                         </Link>
                         {selected.gameSlug ? (
-                          <Link href={`/play/${selected.gameSlug}?cours=${selected.courseId}`} className="eq-btn eq-btn-ghost">
+                          <Link prefetch={false} href={`/play/${selected.gameSlug}?cours=${selected.courseId}`} className="eq-btn eq-btn-ghost">
                             S&apos;entraîner sur la notion
                           </Link>
                         ) : null}

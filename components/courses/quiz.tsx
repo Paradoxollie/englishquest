@@ -336,10 +336,10 @@ export function Quiz({ questions }: QuizProps) {
           {maxCombo >= 5 ? ` Meilleure série : ${maxCombo} bonnes réponses d'affilée.` : ""}
         </p>
         {recallResult && <p className="eq-quiz-sync">
-          {recallResult.correct ? "Rappel réussi" : "Rappel à reprendre"} · <Link className="eq-text-link" href={`/cours/${recallResult.course}#lecon`}>Revoir le cours {recallResult.course}</Link>
+          {recallResult.correct ? "Rappel réussi" : "Rappel à reprendre"} · <Link prefetch={false} className="eq-text-link" href={`/cours/${recallResult.course}#lecon`}>Revoir le cours {recallResult.course}</Link>
         </p>}
         {syncMessage ? <p className="eq-quiz-sync" role="status">{syncMessage}</p> : null}
-        {mission?.isAuthenticated && saveState === "saved" && <Link href="/profile/suivi" className="eq-text-link">Voir mon suivi</Link>}
+        {mission?.isAuthenticated && saveState === "saved" && <Link prefetch={false} href="/profile/suivi" className="eq-text-link">Voir mon suivi</Link>}
         {passed && mission && !mission.isAuthenticated ? (
           <p className="eq-quiz-sync" role="status">
             {saveState === "saved" ? "Ta réussite est gardée sur cet appareil. Avec un compte, tu pourras aussi la retrouver ailleurs."
@@ -350,7 +350,7 @@ export function Quiz({ questions }: QuizProps) {
         ) : null}
         {passed && mission && saveState === "saved" ? (
           <p className="eq-quiz-sync">
-            <Link href="/recompenses" className="eq-text-link">
+            <Link prefetch={false} href="/recompenses" className="eq-text-link">
               {mission.isAuthenticated ? "Voir ma collection" : "Découvrir les récompenses"}
             </Link>
           </p>
@@ -365,11 +365,11 @@ export function Quiz({ questions }: QuizProps) {
           {passed && mission && !mission.isAuthenticated && saveState !== "saving" && saveState !== "idle" ? (
             <>
               {nextCourse ? (
-                <Link href={`/cours/${nextCourse}`} className="eq-btn eq-btn-gold">
+                <Link prefetch={false} href={`/cours/${nextCourse}`} className="eq-btn eq-btn-gold">
                   Continuer vers la mission {nextCourse}
                 </Link>
               ) : null}
-              <Link href="/auth/signup?next=/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
+              <Link prefetch={false} href="/auth/signup?next=/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
                 {saveState === "saved" ? "Garder ma progression avec un compte" : "Créer un compte"}
               </Link>
             </>
@@ -378,7 +378,7 @@ export function Quiz({ questions }: QuizProps) {
             Refaire le quiz
           </button>
           {passed && (!mission || mission.isAuthenticated || (saveState !== "idle" && saveState !== "saving")) ? (
-            <Link href="/tous-les-cours/parcours" className={mission && !mission.isAuthenticated && nextCourse ? "eq-btn eq-btn-ghost" : "eq-btn eq-btn-gold"}>
+            <Link prefetch={false} href="/tous-les-cours/parcours" className={mission && !mission.isAuthenticated && nextCourse ? "eq-btn eq-btn-ghost" : "eq-btn eq-btn-gold"}>
               Retour à la carte
             </Link>
           ) : null}

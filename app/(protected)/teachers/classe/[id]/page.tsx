@@ -70,7 +70,7 @@ export default async function TeacherClassPage({ params, searchParams }: ClassPa
   return (
     <div className="eq-container eq-section eq-teach">
       <nav aria-label="Fil d'Ariane">
-        <Link href="/teachers" className="eq-teach-back">
+        <Link prefetch={false} href="/teachers" className="eq-teach-back">
           Toutes vos classes
         </Link>
       </nav>
@@ -96,7 +96,7 @@ export default async function TeacherClassPage({ params, searchParams }: ClassPa
           <p className="eq-teach-code" aria-label={`Code : ${summary.code.split("").join(" ")}`}>
             {formatClassCode(summary.code)}
           </p>
-          <Link href={`/teachers/classe/${summary.id}/code`} className="eq-btn eq-btn-gold eq-btn-sm">
+          <Link prefetch={false} href={`/teachers/classe/${summary.id}/code`} className="eq-btn eq-btn-gold eq-btn-sm">
             Afficher le code en grand
           </Link>
           {!archived && <PupilInvitation code={summary.code} firstName={summary.askFirstName} savePrompt={setGuestNamePrompt.bind(null, summary.id)} />}
@@ -180,11 +180,11 @@ export default async function TeacherClassPage({ params, searchParams }: ClassPa
                       </div>
                       <span className={`eq-chip ${scoreTone(course.average)}`}>{course.average} %</span>
                       <div className="eq-class-struggles-actions">
-                        <Link href={`/cours/${course.courseId}`} className="eq-btn eq-btn-ghost eq-btn-sm" target="_blank">
+                        <Link prefetch={false} href={`/cours/${course.courseId}`} className="eq-btn eq-btn-ghost eq-btn-sm" target="_blank">
                           Revoir le cours
                         </Link>
                         {!archived && !assignedIds.includes(course.courseId) ? (
-                          <Link
+                          <Link prefetch={false}
                             href={`/teachers/classe/${summary.id}?mission=${course.courseId}#devoirs`}
                             className="eq-btn eq-btn-ghost eq-btn-sm"
                           >

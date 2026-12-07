@@ -39,7 +39,7 @@ export function GameCard({
 
   if (compact) {
     return (
-      <Link
+      <Link prefetch={false}
         href={href}
         className={`eq-card eq-card-link grid gap-3 p-4 ${highlighted ? "border-[var(--pro-gold-edge)] ring-2 ring-[var(--pro-gold-fill)]" : ""}`}
         aria-label={`${game.name} : ${presentation.hook}`}
@@ -59,7 +59,7 @@ export function GameCard({
   return (
     <Link
       id={catalogue ? `jeu-${game.slug}` : undefined}
-      prefetch={catalogue ? false : undefined}
+      prefetch={false}
       href={href}
       className={`eq-game-card eq-card-link ${highlighted ? "is-highlighted" : ""}`}
       aria-label={catalogue ? `${game.name}. ${skill}. ${hook}` : `${game.name} : ${hook}`}

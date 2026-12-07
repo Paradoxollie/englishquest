@@ -39,7 +39,7 @@ export function AssignmentList({ assignments, today }: { assignments: TeacherAss
                   {dueLabel(assignment.dueDate, today)}
                 </p>
               </div>
-              <Link href={`/cours/${assignment.courseId}`} className="eq-btn eq-btn-ghost eq-btn-sm" target="_blank">
+              <Link prefetch={false} href={`/cours/${assignment.courseId}`} className="eq-btn eq-btn-ghost eq-btn-sm" target="_blank">
                 Voir le cours
               </Link>
             </div>

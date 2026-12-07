@@ -64,7 +64,7 @@ export default async function PlayPage() {
       >
         Les {games.length} jeux se lancent sans inscription. Chaque jour, un jeu différent ouvre la sélection.
         {" "}
-        <Link href="/leaderboard" className="eq-text-link">
+        <Link prefetch={false} href="/leaderboard" className="eq-text-link">
           Voir la ligue et les classements →
         </Link>
       </PageHead>
@@ -81,13 +81,13 @@ export default async function PlayPage() {
                 Objectif ciblé sur cette notion : {missionLabel} dans {missionGame.name}.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href={`/play/${missionGame.slug}`} className="eq-btn eq-btn-gold">
+                <Link prefetch={false} href={`/play/${missionGame.slug}`} className="eq-btn eq-btn-gold">
                   Lancer {missionGame.name}
                 </Link>
-                <Link href={`/cours/${activeCourse.courseId}`} className="eq-btn eq-btn-ghost">
+                <Link prefetch={false} href={`/cours/${activeCourse.courseId}`} className="eq-btn eq-btn-ghost">
                   Revoir le cours
                 </Link>
-                <Link href={`/leaderboard?game=${missionGame.slug}`} className="eq-btn eq-btn-ghost">
+                <Link prefetch={false} href={`/leaderboard?game=${missionGame.slug}`} className="eq-btn eq-btn-ghost">
                   Classement
                 </Link>
               </div>

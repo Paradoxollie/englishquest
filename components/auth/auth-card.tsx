@@ -26,7 +26,7 @@ export function AuthCard({
 
       <p className="mt-6 border-t border-[var(--line)] pt-5 text-center text-sm eq-muted">
         {footerHint}{" "}
-        <Link href={footerHref} className="eq-text-link">
+        <Link prefetch={false} href={footerHref} className="eq-text-link">
           {footerLinkLabel}
         </Link>
       </p>

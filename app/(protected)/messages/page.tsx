@@ -21,7 +21,7 @@ export default async function MyMessagesPage() {
   return <div>
     <PageHead caption="Support" title="Mes messages">Retrouve tes échanges avec l’équipe English Quest.</PageHead>
     <div className="eq-container eq-section grid gap-5">
-      <Link href="/contact" className="eq-btn eq-btn-primary justify-self-start">Nouveau message</Link>
+      <Link prefetch={false} href="/contact" className="eq-btn eq-btn-primary justify-self-start">Nouveau message</Link>
       {error ? <p role="alert" className="eq-card p-5">Ta boîte de réception est momentanément indisponible.</p>
         : !messages.length && <p className="eq-card p-5">Tu n’as pas encore envoyé de message depuis ce compte.</p>}
       {messages.map(thread => <article key={thread.id} className="eq-card grid min-w-0 gap-4 p-5">

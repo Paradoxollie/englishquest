@@ -24,7 +24,7 @@ function ClassCard({ item, showOwner }: { item: TeacherClassSummary; showOwner: 
     <article className="eq-card eq-teach-class">
       <div className="eq-teach-class-head">
         <h3 className="eq-h3">
-          <Link href={`/teachers/classe/${item.id}`}>{item.name}</Link>
+          <Link prefetch={false} href={`/teachers/classe/${item.id}`}>{item.name}</Link>
         </h3>
         <span className={`eq-chip ${item.pupilCount > 0 ? "eq-chip-cyan" : "eq-chip-muted"}`}>{pupilCountLabel(item.pupilCount)}</span>
       </div>
@@ -36,13 +36,13 @@ function ClassCard({ item, showOwner }: { item: TeacherClassSummary; showOwner: 
         </p>
       </div>
       <div className="eq-home-actions mt-auto">
-        <Link href={`/teachers/classe/${item.id}`} className="eq-btn eq-btn-primary eq-btn-sm">
+        <Link prefetch={false} href={`/teachers/classe/${item.id}`} className="eq-btn eq-btn-primary eq-btn-sm">
           Ouvrir la classe
         </Link>
         <Link href={`/teachers/classe/${item.id}/direct`} prefetch={false} className="eq-btn eq-btn-gold eq-btn-sm">
           Séance en direct
         </Link>
-        <Link href={`/teachers/classe/${item.id}/code`} className="eq-btn eq-btn-ghost eq-btn-sm">
+        <Link prefetch={false} href={`/teachers/classe/${item.id}/code`} className="eq-btn eq-btn-ghost eq-btn-sm">
           Afficher le code en grand
         </Link>
       </div>
@@ -154,7 +154,7 @@ export default async function TeachersPage() {
             <ul className="eq-class-status-list">
               {archived.map((item) => (
                 <li key={item.id}>
-                  <Link href={`/teachers/classe/${item.id}`}>{item.name}</Link>
+                  <Link prefetch={false} href={`/teachers/classe/${item.id}`}>{item.name}</Link>
                   <span className="eq-muted text-sm">
                     {pupilCountLabel(item.pupilCount)}
                     {isAdmin && !item.isOwn && item.teacherName ? ` · ${item.teacherName}` : ""}

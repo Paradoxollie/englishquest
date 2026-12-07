@@ -23,7 +23,7 @@ export default async function GuestAssignmentPage({ params }: { params: Promise<
   const marks = (data?.marks ?? []) as { id: string; ok: boolean }[];
   const correct = marks.filter(mark => mark.ok).length;
   return <section className="eq-container eq-section">
-    <Link href="/rejoindre" className="eq-text-link">Retour à ma classe</Link>
+    <Link prefetch={false} href="/rejoindre" className="eq-text-link">Retour à ma classe</Link>
     <h1 className="eq-h2 mt-3">{work.title}</h1>
     {work.note && <p>{work.note}</p>}
     <GuestHomework assignment={id} course={work.course} initial={{ courseId: work.course, correct, score: 100 * correct,

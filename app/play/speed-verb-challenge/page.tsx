@@ -33,7 +33,7 @@ export default async function SpeedVerbChallengePage() {
       isLoggedIn={Boolean(user)}
     >
       <SpeedVerbGame isLoggedIn={Boolean(user)} missionTarget={mission && mission.quizPassed && !mission.alreadyReached ? mission.scoreTarget : null} />
-      <p className="mt-4"><Link href="/cours/11#section-quelques-verbes-irreguliers" className="eq-text-link">Revoir cinq verbes irréguliers et leurs exemples au prétérit</Link></p>
+      <p className="mt-4"><Link prefetch={false} href="/cours/11#section-quelques-verbes-irreguliers" className="eq-text-link">Revoir cinq verbes irréguliers et leurs exemples au prétérit</Link></p>
     </GameShell>
   );
 }

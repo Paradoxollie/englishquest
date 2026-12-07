@@ -62,7 +62,7 @@ export function GuestConversation() {
     </>}
     <div className="flex flex-wrap gap-2">
       {token && <button type="button" className="eq-btn eq-btn-ghost" disabled={busy} onClick={refresh}>Actualiser les réponses</button>}
-      {!thread && !busy && <Link href="/contact" className="eq-btn eq-btn-ghost">Aller à la page Contact</Link>}
+      {!thread && !busy && <Link prefetch={false} href="/contact" className="eq-btn eq-btn-ghost">Aller à la page Contact</Link>}
     </div>
   </section>;
 }

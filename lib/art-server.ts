@@ -1,27 +1,35 @@
 import "server-only";
-import fs from "node:fs";
-import path from "node:path";
-
-const cache = new Map<string, boolean>();
 
 /**
- * Retourne le chemin public si le fichier existe dans `public/`, sinon null.
- * Le résultat est mis en cache pour la durée du processus.
+ * Couvertures publiées dans `public/` pour l'accueil et les pages de jeux.
+ * Évite `fs.existsSync` dynamique côté serveur (qui faisait tracer les 18 500+
+ * fichiers de `public/` dans chaque fonction Vercel et alourdissait les démarrages).
+ */
+const PUBLISHED_ART = new Set<string>([
+  "/art/bd/couverture-heros.jpg",
+  "/art/bd/hero-surge.webp",
+  "/art/bd/heros-jeu-brewmaster-duo.webp",
+  "/art/bd/heros-jeu-echo-signal-v3.jpg",
+  "/art/bd/heros-jeu-enigma-scroll.jpg",
+  "/art/bd/heros-jeu-flash-translation.jpg",
+  "/art/bd/heros-jeu-flashback.jpg",
+  "/art/bd/heros-jeu-grammar-rush.jpg",
+  "/art/bd/heros-jeu-mind-the-track-duo.webp",
+  "/art/bd/heros-jeu-soundcaster-duo.webp",
+  "/art/bd/heros-jeu-space-lex.jpg",
+  "/art/bd/heros-jeu-speed-verb-challenge.jpg",
+  "/art/bd/heros-jeu-spell-strike-v3.jpg",
+  "/art/bd/heros-jeu-wordfall.jpg",
+  "/essais/word-run/art/cover-ollie.webp",
+  "/inkbound-arena/art/arena-cover-ollie.webp",
+]);
+
+/**
+ * Retourne le chemin public si le visuel publié existe dans `public/`, sinon null.
  */
 export function resolveArt(publicPath: string | null | undefined): string | null {
   if (!publicPath) {
     return null;
   }
-  const known = cache.get(publicPath);
-  if (known !== undefined) {
-    return known ? publicPath : null;
-  }
-  let exists = false;
-  try {
-    exists = fs.existsSync(path.join(process.cwd(), "public", publicPath));
-  } catch {
-    exists = false;
-  }
-  cache.set(publicPath, exists);
-  return exists ? publicPath : null;
+  return PUBLISHED_ART.has(publicPath) ? publicPath : null;
 }

@@ -16,13 +16,13 @@ export default function GlobalNotFound() {
           Cette page n&apos;existe pas ou a été déplacée. Retrouve l&apos;aventure, les cours ou les jeux ci-dessous.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/" className="eq-btn eq-btn-primary">
+          <Link prefetch={false} href="/" className="eq-btn eq-btn-primary">
             Accueil
           </Link>
-          <Link href="/play" className="eq-btn eq-btn-gold">
+          <Link prefetch={false} href="/play" className="eq-btn eq-btn-gold">
             Tous les jeux
           </Link>
-          <Link href="/quest" className="eq-btn eq-btn-ghost">
+          <Link prefetch={false} href="/quest" className="eq-btn eq-btn-ghost">
             Carte d&apos;aventure
           </Link>
         </div>

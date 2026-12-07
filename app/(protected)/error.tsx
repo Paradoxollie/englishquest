@@ -32,7 +32,7 @@ export default function ProtectedError({
           >
             Réessayer
           </button>
-          <Link
+          <Link prefetch={false}
             href="/"
             className="eq-btn eq-btn-ghost text-center"
           >

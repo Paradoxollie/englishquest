@@ -27,7 +27,7 @@ export default async function TeacherLivePage({ params }: { params: Promise<{ id
   return (
     <div className="eq-container eq-section live-teacher">
       <nav aria-label="Fil d’Ariane">
-        <Link href={`/teachers/classe/${classroom.id}`} className="eq-teach-back">
+        <Link prefetch={false} href={`/teachers/classe/${classroom.id}`} className="eq-teach-back">
           {classroom.name}
         </Link>
       </nav>

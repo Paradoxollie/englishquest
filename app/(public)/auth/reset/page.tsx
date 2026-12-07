@@ -30,7 +30,7 @@ export default async function ResetPasswordPage() {
           <p className="text-[var(--muted)]">
             Les liens de réinitialisation expirent vite et ne servent qu&apos;une fois. Demande-en un nouveau.
           </p>
-          <Link href="/auth/forgot" className="eq-btn eq-btn-primary">
+          <Link prefetch={false} href="/auth/forgot" className="eq-btn eq-btn-primary">
             Nouveau lien
           </Link>
         </div>

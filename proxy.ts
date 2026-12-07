@@ -2,7 +2,7 @@ import type { NextFetchEvent, NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { REQUEST_PATH_HEADER } from "@/lib/navigation/safe-next";
 import { forwardWithSupabaseSession } from "@/lib/supabase/refresh-session";
-import { isPrefetchRequest, recordSiteVisit } from "@/lib/traffic/site-visit";
+import { isAutomatedVisitor, isPrefetchRequest, recordSiteVisit } from "@/lib/traffic/site-visit";
 
 function isLiveClassPath(pathname: string) {
   return pathname === "/rejoindre" || pathname.startsWith("/rejoindre/") || pathname.startsWith("/activite-classe/")
@@ -43,7 +43,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set(REQUEST_PATH_HEADER, path.pathname + path.search);
     return request.method === "GET"
-      ? forwardWithSupabaseSession(request, requestHeaders)
+      ? forwardWithSupabaseSession(request, requestHeaders, pathname === "/" ? { redirectHomeIfAuthenticated: true } : undefined)
       : NextResponse.next({ request: { headers: requestHeaders } });
   }
 
@@ -62,20 +62,26 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   }
   if (request.method !== "GET") return forwardPage();
 
-  // Les essais locaux, les aperçus et les préchargements ne comptent pas comme des visites.
+  // Les essais locaux, les aperçus, les robots et les préchargements ne comptent pas comme des visites.
   if (
     process.env.VERCEL_ENV === "preview"
     || ["localhost", "127.0.0.1", "[::1]"].includes(request.nextUrl.hostname)
     || isPrefetchRequest(request.headers)
+    || isAutomatedVisitor(request.headers.get("user-agent"))
   ) {
     return forwardPage();
+  }
+
+  const response = await forwardPage();
+  if (response.status >= 300 && response.status < 400) {
+    return response;
   }
 
   event.waitUntil(recordSiteVisit(request.headers, pathname, visitReferrer(request) || null).catch((error: unknown) => {
     console.error("Site visit could not be recorded:", error instanceof Error ? error.message : "unknown");
   }));
 
-  return forwardPage();
+  return response;
 }
 
 export const config = {
@@ -84,6 +90,13 @@ export const config = {
     "/essais/word-run/index.html",
     "/essais/brewmaster",
     "/essais/brewmaster/index.html",
-    "/((?!api|_next|favicon\\.ico|audio/|art/|inkbound-arena/|essais/word-run/|essais/brewmaster/|(?:sitemap\\.xml|ads\\.txt|robots\\.txt)$|.*\\.(?:ico|png|jpg|jpeg|svg|gif|webp|css|js|json|woff|woff2|ttf|eot|txt)$).*)",
+    {
+      source: "/((?!api|_next|favicon\\.ico|audio/|art/|game-ui/|data/|inkbound-arena/|essais/word-run/|essais/brewmaster/|essais/mind-the-track/|essais/beat-and-speak/|essais/word-survivor/|(?:sitemap\\.xml|ads\\.txt|robots\\.txt)$|.*\\.(?:ico|png|jpg|jpeg|svg|gif|webp|avif|css|js|mjs|map|json|woff|woff2|ttf|eot|txt|xml|pdf|mp3|wav|ogg|m4a|glb|gltf|wasm)$).*)",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "next-router-segment-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
   ],
 };

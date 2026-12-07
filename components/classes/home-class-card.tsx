@@ -35,7 +35,7 @@ async function HomeClassCardContent() {
     if (viewer.role !== "student") return null;
     return (
       <p className="eq-class-hint">
-        <Link href="/profile#classe">Tu as un code de classe ?</Link>
+        <Link prefetch={false} href="/profile#classe">Tu as un code de classe ?</Link>
       </p>
     );
   }
@@ -94,7 +94,7 @@ async function HomeClassCardContent() {
             <span className={`eq-chip ${homework.status === "en_retard" ? "eq-chip-coral" : "eq-chip-cyan"}`}>
               {ASSIGNMENT_STATUS_LABELS[homework.status]}
             </span>
-            <Link href={`/cours/${homework.courseId}`} className="eq-btn eq-btn-primary eq-btn-sm">
+            <Link prefetch={false} href={`/cours/${homework.courseId}`} className="eq-btn eq-btn-primary eq-btn-sm">
               Ouvrir le cours
             </Link>
           </li>

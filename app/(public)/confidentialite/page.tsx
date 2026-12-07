@@ -63,7 +63,7 @@ export default function PrivacyPage() {
             Ton pseudo et le bilan invité des devoirs restent consultables dix jours après ton entrée. Le bilan d’une séance en direct
             reste consultable dix jours après sa fin. Les données arrivées à échéance sont effacées au passage horaire suivant dans la base active.</p>
           <p>Ton professeur peut effacer ta participation plus tôt. Pour demander une correction ou un effacement, adresse-toi à ton professeur
-            ou utilise le <Link href="/contact">formulaire de contact</Link>. Si tu choisis de créer un compte, le suivi durable commence avec ce compte.</p>
+            ou utilise le <Link prefetch={false} href="/contact">formulaire de contact</Link>. Si tu choisis de créer un compte, le suivi durable commence avec ce compte.</p>
           <p>Pour un usage scolaire, l’enseignant informe son chef d’établissement et se rapproche du délégué à la protection des données de son académie
             pour les conditions de traitement, l’information des familles et l’exercice des droits.{" "}
             <a href="https://www.education.gouv.fr/les-enjeux-de-la-protection-des-donnees-au-sein-de-l-education-455253">Repères du ministère de l’Éducation nationale</a>.</p>
@@ -147,9 +147,9 @@ export default function PrivacyPage() {
           <h2 className="eq-h2">Tes droits</h2>
           <p>
             Tu peux consulter, corriger ou effacer tes données à tout moment. Pour effacer, va sur ta page{" "}
-            <Link href="/profile">Profil</Link>, section Compte, bouton « Supprimer mon compte » : tout part
+            <Link prefetch={false} href="/profile">Profil</Link>, section Compte, bouton « Supprimer mon compte » : tout part
             immédiatement, scores compris, et ce n&apos;est pas réversible. Pour le reste (une correction, une
-            copie de tes données), écris par le <Link href="/contact">formulaire de contact</Link> depuis ton
+            copie de tes données), écris par le <Link prefetch={false} href="/contact">formulaire de contact</Link> depuis ton
             compte ; réponse sous un mois au plus.
           </p>
           <p>
@@ -169,7 +169,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="eq-h2">Responsable du traitement</h2>
           <p>
-            Pierre Marienne, éditeur du site (voir les <Link href="/mentions-legales">mentions légales</Link>).
+            Pierre Marienne, éditeur du site (voir les <Link prefetch={false} href="/mentions-legales">mentions légales</Link>).
           </p>
         </section>
 

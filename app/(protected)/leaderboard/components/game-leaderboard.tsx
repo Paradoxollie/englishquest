@@ -154,13 +154,13 @@ export function GameLeaderboard({
         <section className={compact ? "eq-card eq-game-board" : "eq-card eq-board-panel"} aria-label={compact ? "Classement" : undefined} aria-live="polite">
           {compact ? <div className="flex flex-wrap items-center justify-between gap-2">
             <h3>Classement</h3>
-            <Link href={`/leaderboard?game=${selectedSlug}&difficulty=${selectedBucketKey}&mode=${mode}`} className="eq-text-link text-xs">Tout voir →</Link>
+            <Link prefetch={false} href={`/leaderboard?game=${selectedSlug}&difficulty=${selectedBucketKey}&mode=${mode}`} className="eq-text-link text-xs">Tout voir →</Link>
           </div> : <div className="eq-board-head">
             <div>
               <h2 className="eq-h3">{selectedGame.name}</h2>
               {selectedGame.description ? <p className="eq-muted">{selectedGame.description}</p> : null}
             </div>
-            <Link href={`/play/${selectedGame.slug}`} className="eq-btn eq-btn-primary eq-btn-sm">
+            <Link prefetch={false} href={`/play/${selectedGame.slug}`} className="eq-btn eq-btn-primary eq-btn-sm">
               Jouer
             </Link>
           </div>}

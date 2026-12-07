@@ -49,7 +49,7 @@ export default function AboutPage() {
               écrivez-moi via le formulaire de contact.
             </p>
             <div className="mt-4">
-              <Link href="/contact" className="eq-btn eq-btn-ghost">
+              <Link prefetch={false} href="/contact" className="eq-btn eq-btn-ghost">
                 Écrire via contact
               </Link>
             </div>

@@ -213,7 +213,7 @@ export default async function AdminDashboardPage() {
                       <span className="eq-caption">Récents</span>
                       <h2 className="eq-h2 mt-1">Utilisateurs</h2>
                     </div>
-                    <Link href="/dashboard/users" className="eq-text-link inline-flex items-center gap-1.5 text-sm">
+                    <Link prefetch={false} href="/dashboard/users" className="eq-text-link inline-flex items-center gap-1.5 text-sm">
                       Voir tout
                       <ArrowRightIcon className="h-4 w-4" />
                     </Link>
@@ -262,11 +262,11 @@ export default async function AdminDashboardPage() {
             <div className="eq-card p-6">
               <span className="eq-caption">Accès</span>
               <div className="mt-4 flex flex-col gap-3">
-                <Link href="/teachers" className="eq-btn eq-btn-primary">
+                <Link prefetch={false} href="/teachers" className="eq-btn eq-btn-primary">
                   <TeacherIcon className="h-4 w-4" />
                   Espace professeurs
                 </Link>
-                <Link href="/dashboard/promote-admin" className="eq-btn eq-btn-ghost">
+                <Link prefetch={false} href="/dashboard/promote-admin" className="eq-btn eq-btn-ghost">
                   <TrophyIcon className="h-4 w-4" />
                   Promotion admin
                 </Link>
@@ -333,7 +333,7 @@ function StatCard({
   );
 
   return href ? (
-    <Link href={href} className="block h-full">
+    <Link prefetch={false} href={href} className="block h-full">
       {content}
     </Link>
   ) : (
@@ -393,7 +393,7 @@ function QuickAction({
   variant: string;
 }) {
   return (
-    <Link href={href} className={`eq-btn eq-btn-sm ${variant}`}>
+    <Link prefetch={false} href={href} className={`eq-btn eq-btn-sm ${variant}`}>
       <Icon className="h-4 w-4" />
       {label}
     </Link>

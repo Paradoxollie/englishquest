@@ -69,7 +69,7 @@ export function WeeklyLeagueSection({ league, currentUserId }: { league: WeeklyL
       ) : league.entries.length === 0 ? (
         <div className="eq-board-empty">
           <p className="eq-muted">Personne n&apos;a encore gagné d&apos;XP cette semaine. La première place est à prendre.</p>
-          <Link href="/play" className="eq-btn eq-btn-gold eq-btn-sm mt-3">
+          <Link prefetch={false} href="/play" className="eq-btn eq-btn-gold eq-btn-sm mt-3">
             Jouer une partie
           </Link>
         </div>

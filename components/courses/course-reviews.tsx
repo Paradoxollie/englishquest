@@ -22,7 +22,7 @@ export function CourseReviews({ reader }: { reader: string }) {
       {reviews.map(review => {
         const course = getCourseById(review.course);
         return <li key={`${review.course}-${review.id}`} className="eq-card flex flex-wrap items-baseline gap-3 p-3">
-          <Link className="eq-text-link" href={`/cours/${review.course}#${review.id}`}>{course?.publicTitle ?? course?.title} · {review.title}</Link>
+          <Link prefetch={false} className="eq-text-link" href={`/cours/${review.course}#${review.id}`}>{course?.publicTitle ?? course?.title} · {review.title}</Link>
           {review.dueToday ? <button className="eq-btn eq-btn-ghost eq-btn-sm" type="button" onClick={() => advanceReview(reader, review)}>J’ai refait un exemple</button>
             : <span>Prochain rappel le {new Date(review.due).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</span>}
         </li>;

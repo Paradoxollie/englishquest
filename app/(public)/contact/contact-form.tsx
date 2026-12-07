@@ -123,7 +123,7 @@ export function ContactForm({ user, profile, initialSubject }: ContactFormProps)
             <p>Garde ce lien pour toi. Toute personne qui l’ouvre peut lire l’échange et y répondre.</p>
             <ReceiptLink path={state.receipt} remember />
           </div>}
-          {isAuthenticated && <Link href="/messages" className="eq-btn eq-btn-ghost mt-3">Ouvrir mes messages</Link>}
+          {isAuthenticated && <Link prefetch={false} href="/messages" className="eq-btn eq-btn-ghost mt-3">Ouvrir mes messages</Link>}
         </div>
       )}
 

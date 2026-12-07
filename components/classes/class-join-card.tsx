@@ -13,7 +13,7 @@ export async function ClassJoinCard({ viewer }: { viewer: Pick<Viewer, "id" | "r
   if (viewer.role === "teacher") {
     return (
       <div id="classe">
-        <Link href="/teachers" className="eq-btn eq-btn-gold">Gérer mes classes</Link>
+        <Link prefetch={false} href="/teachers" className="eq-btn eq-btn-gold">Gérer mes classes</Link>
       </div>
     );
   }

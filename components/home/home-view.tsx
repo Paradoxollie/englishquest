@@ -107,7 +107,7 @@ export function HomeView({
               <ul className="eq-home-badges" aria-label={`Derniers badges, ${badgeCount} au total`}>
                 {latestBadges.map((badge) => (
                   <li key={badge.key}>
-                    <Link href="/profile#badges" className="eq-badge-pill" title={getBadgeDefinition(badge.key)?.description}>
+                    <Link prefetch={false} href="/profile#badges" className="eq-badge-pill" title={getBadgeDefinition(badge.key)?.description}>
                       <BadgeMedal tier={badge.tier} category={getBadgeDefinition(badge.key)?.category ?? "mission"} size={22} />
                       <span>{badge.name}</span>
                     </Link>
@@ -158,7 +158,7 @@ export function HomeView({
               premiers chapitres et tu commences au bon endroit. Sinon, la mission 1 t&apos;attend juste en dessous.
             </p>
             <div className="eq-home-actions">
-              <Link href="/test-de-niveau" className="eq-btn eq-btn-primary">
+              <Link prefetch={false} href="/test-de-niveau" className="eq-btn eq-btn-primary">
                 Passer le test de niveau
               </Link>
             </div>
@@ -198,15 +198,15 @@ export function HomeView({
                 </div>
               ) : null}
               <div className="eq-home-actions">
-                <Link href={mission.cta.href} className="eq-btn eq-btn-primary eq-btn-lg">
+                <Link prefetch={false} href={mission.cta.href} className="eq-btn eq-btn-primary eq-btn-lg">
                   {mission.cta.label}
                 </Link>
                 {mission.secondary ? (
-                  <Link href={mission.secondary.href} className="eq-btn eq-btn-ghost">
+                  <Link prefetch={false} href={mission.secondary.href} className="eq-btn eq-btn-ghost">
                     {mission.secondary.label}
                   </Link>
                 ) : null}
-                <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
+                <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
                   Voir la carte
                 </Link>
               </div>
@@ -224,10 +224,10 @@ export function HomeView({
                 Tu as terminé les 70 cours. Tu peux les revoir sur la carte ou retrouver Maya et Sam dans la BD.
               </p>
               <div className="eq-home-actions">
-                <Link href="/play" className="eq-btn eq-btn-gold">
+                <Link prefetch={false} href="/play" className="eq-btn eq-btn-gold">
                   Jouer
                 </Link>
-                <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
+                <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
                   Voir la carte
                 </Link>
               </div>
@@ -263,7 +263,7 @@ export function HomeView({
                 const done = daily.dailyPlayedGames.includes(game.slug);
                 return (
                   <li key={game.slug} className={done ? "is-done" : ""}>
-                    <Link href={`/play/${game.slug}`}>{game.name}</Link>
+                    <Link prefetch={false} href={`/play/${game.slug}`}>{game.name}</Link>
                     <span>{done ? "Joué" : "À jouer"}</span>
                   </li>
                 );
@@ -275,7 +275,7 @@ export function HomeView({
             </p>
             {nextDailyGame && !daily.dailyGoalReached ? (
               <div className="eq-home-actions mt-auto">
-                <Link href={`/play/${nextDailyGame.slug}`} className="eq-btn eq-btn-primary">
+                <Link prefetch={false} href={`/play/${nextDailyGame.slug}`} className="eq-btn eq-btn-primary">
                   Jouer à {nextDailyGame.name}
                 </Link>
               </div>
@@ -303,7 +303,7 @@ export function HomeView({
                 </p>
               )}
               <p className="text-xs font-bold text-[var(--muted)]">Remise à zéro lundi, {week.resetLabel}.</p>
-              <Link href="/leaderboard#ligue" className="eq-btn eq-btn-ghost eq-btn-sm w-fit">
+              <Link prefetch={false} href="/leaderboard#ligue" className="eq-btn eq-btn-ghost eq-btn-sm w-fit">
                 Voir la ligue
               </Link>
             </section>
@@ -319,7 +319,7 @@ export function HomeView({
               Les jeux
             </h2>
           </div>
-          <Link href="/play" className="eq-text-link">
+          <Link prefetch={false} href="/play" className="eq-text-link">
             Tous les jeux
           </Link>
         </div>

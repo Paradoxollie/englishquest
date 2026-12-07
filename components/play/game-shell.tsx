@@ -23,7 +23,7 @@ export function GameShell({ game, mission, isLoggedIn, children }: GameShellProp
   const guestNote = !isLoggedIn ? (
     <p className="launch-guest">
       En solo sans compte, ton score reste sur l’écran de fin. Pour retrouver tes scores et tes récompenses, tu peux{" "}
-      <Link href="/auth/signup" className="eq-text-link">créer un compte</Link>.
+      <Link prefetch={false} href="/auth/signup" className="eq-text-link">créer un compte</Link>.
     </p>
   ) : null;
 
@@ -40,7 +40,7 @@ export function GameShell({ game, mission, isLoggedIn, children }: GameShellProp
                   {mission.quizPassed ? "Quiz réussi." : `Lis le cours et réussis son quiz à 80 % pour gagner ${mission.rewardXp} XP et ${mission.rewardGold} pièces d’or.`}
                   {mission.alreadyReached ? " Ton objectif de jeu est atteint." : null}
                 </p>
-                <Link href={`/cours/${mission.courseId}`} className="eq-text-link">Ouvrir le cours</Link>
+                <Link prefetch={false} href={`/cours/${mission.courseId}`} className="eq-text-link">Ouvrir le cours</Link>
               </LaunchDialog>
             )}
           </div>

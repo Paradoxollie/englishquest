@@ -32,7 +32,7 @@ export default function QuestError({
           >
             Réessayer
           </button>
-          <Link
+          <Link prefetch={false}
             href="/quest"
             className="eq-btn eq-btn-ghost text-center"
           >

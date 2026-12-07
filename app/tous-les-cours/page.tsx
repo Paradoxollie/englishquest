@@ -32,16 +32,16 @@ export default async function TousLesCoursPage() {
       <PageHead caption="La bibliothèque · A1 à B2+" title="Cours d’anglais avec exercices et quiz">
         <p>
           Choisis parmi 70 leçons gratuites. Tu peux commencer par{" "}
-          <Link href="/cours/1" className="eq-text-link">être et avoir en anglais</Link>, revoir{" "}
-          <Link href="/cours/19" className="eq-text-link">quand employer much ou many</Link>{" "}
+          <Link prefetch={false} href="/cours/1" className="eq-text-link">être et avoir en anglais</Link>, revoir{" "}
+          <Link prefetch={false} href="/cours/19" className="eq-text-link">quand employer much ou many</Link>{" "}
           ou suivre les sept chapitres dans l’ordre.
           {!user && " Sans compte, tes quiz réussis restent sur ce navigateur. Avec un compte, tu peux les retrouver sur un autre appareil."}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-primary gap-3"><Image src="/art/parcours/baie.webp" alt="" width={42} height={34} unoptimized className="rounded" /><span>Mon parcours guidé de 70 cours</span></Link>
+          <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-primary gap-3"><Image src="/art/parcours/baie.webp" alt="" width={42} height={34} unoptimized className="rounded" /><span>Mon parcours guidé de 70 cours</span></Link>
           {(isLoggedIn || guest?.placementChapter || roadmap.completedCount > 0) && recommendedCourse ? (
             <>
-              <Link href={`/cours/${recommendedCourse.courseId}`} className="eq-text-link">
+              <Link prefetch={false} href={`/cours/${recommendedCourse.courseId}`} className="eq-text-link">
                 Reprendre le cours {recommendedCourse.courseId}
               </Link>
               <span className="text-sm font-bold">
@@ -49,7 +49,7 @@ export default async function TousLesCoursPage() {
               </span>
             </>
           ) : roadmap.completedCount < roadmap.totalCourses ? (
-            <Link href="/test-de-niveau" className="eq-text-link">
+            <Link prefetch={false} href="/test-de-niveau" className="eq-text-link">
               Tu ne sais pas par où commencer ? Teste ton niveau
             </Link>
           ) : null}

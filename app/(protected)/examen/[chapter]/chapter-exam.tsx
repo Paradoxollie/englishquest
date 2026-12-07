@@ -119,7 +119,7 @@ export function ChapterExam({
                   </div>
                   <span>{item.answer}</span>
                   <p>{item.explanation}</p>
-                  <Link href={`/cours/${item.course}#lecon`}>Revoir le cours {item.course}</Link>
+                  <Link prefetch={false} href={`/cours/${item.course}#lecon`}>Revoir le cours {item.course}</Link>
                 </li>
               ))}
             </ul>
@@ -130,7 +130,7 @@ export function ChapterExam({
           <button type="button" className="eq-btn eq-btn-primary" onClick={() => window.location.reload()}>
             Repasser
           </button>
-          <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
+          <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">
             Voir la carte
           </Link>
         </div>

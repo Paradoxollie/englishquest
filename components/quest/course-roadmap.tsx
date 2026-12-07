@@ -180,7 +180,7 @@ export async function CourseRoadmap() {
       <section className="eq-quest-head">
         <div className="eq-container eq-quest-head-row">
           <div className="grid justify-items-start gap-4">
-            <Link href="/tous-les-cours" className="eq-text-link">← Tous les cours</Link>
+            <Link prefetch={false} href="/tous-les-cours" className="eq-text-link">← Tous les cours</Link>
             <h1 className="eq-cover-title eq-slam eq-slam-2">
               {player ? `${player.username}, ta carte des cours` : `${roadmap.totalCourses} missions, ${chapters.length} chapitres`}
             </h1>
@@ -217,17 +217,17 @@ export async function CourseRoadmap() {
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {mission ? (
-                <Link href={mission.cta.href} className="eq-btn eq-btn-primary">
+                <Link prefetch={false} href={mission.cta.href} className="eq-btn eq-btn-primary">
                   {roadmap.completedCount === 0 && currentCourse?.courseId === 1 ? "Commencer au début" : mission.cta.label}
                 </Link>
               ) : null}
               {roadmap.completedCount === 0 && !placement.taken ? (
-                <Link href="/test-de-niveau" className="eq-text-link">
+                <Link prefetch={false} href="/test-de-niveau" className="eq-text-link">
                   Trouver mon point de départ
                 </Link>
               ) : null}
               {!isLoggedIn ? (
-                <Link href="/auth/signup?next=/tous-les-cours/parcours" className="eq-text-link">
+                <Link prefetch={false} href="/auth/signup?next=/tous-les-cours/parcours" className="eq-text-link">
                   {hasGuestProgress ? "Garder ma progression avec un compte" : "Créer un compte"}
                 </Link>
               ) : null}
@@ -254,7 +254,7 @@ export async function CourseRoadmap() {
             <b>Mission {justCompleted.courseId} validée.</b> {lessons[justCompleted.courseId]?.title ?? justCompleted.title} :
             {" "}+{justCompleted.rewardXp} XP et +{justCompleted.rewardGold} or.
             {justCompleted.courseId === roadmap.totalCourses ? " Tu as atteint la dernière mission." : " La mission suivante est ouverte."}
-            {" "}<Link href="/recompenses?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
+            {" "}<Link prefetch={false} href="/recompenses?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
           </div>
         </div>
       ) : null}

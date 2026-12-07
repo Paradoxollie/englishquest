@@ -22,7 +22,7 @@ export function CollectionInvitation() {
         <div className={styles.invitationCopy}>
           <h2 id="home-collection-title" className="eq-h2">Compose ta collection</h2>
           <p>Avec un compte, l’expérience des missions et des jeux te fait monter de niveau. Dépense ton or pour recruter les personnages qui t’accompagneront sur la carte, choisir un décor ou piloter un nouveau vaisseau.</p>
-          <Link className="eq-btn eq-btn-gold" href="/recompenses?categorie=personnages">Rencontrer les personnages</Link>
+          <Link prefetch={false} className="eq-btn eq-btn-gold" href="/recompenses?categorie=personnages">Rencontrer les personnages</Link>
         </div>
       </div>
     </section>

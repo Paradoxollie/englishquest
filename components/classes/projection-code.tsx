@@ -55,7 +55,7 @@ export function ProjectionCode({ classLabel, code, joinAddress, backHref, archiv
           <button type="button" className="eq-btn eq-btn-ghost eq-btn-sm" onClick={toggleFullscreen}>
             {fullscreen ? "Quitter le plein écran" : "Plein écran"}
           </button>
-          <Link href={backHref} className="eq-btn eq-btn-ghost eq-btn-sm">
+          <Link prefetch={false} href={backHref} className="eq-btn eq-btn-ghost eq-btn-sm">
             Fermer
           </Link>
         </div>

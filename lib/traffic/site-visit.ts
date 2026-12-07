@@ -2,8 +2,12 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
-const AUTO_VISITOR = /bot|crawler|spider|scraper|slurp|ia_archiver|facebookexternalhit|embedly|quora|pinterest|whatsapp|flipboard|skypeuripreview|nuzzel|bitrix|xing-contenttabreceiver|google-inspectiontool|bingpreview|headlesschrome|playwright|puppeteer|lighthouse/i;
+const AUTO_VISITOR = /bot|crawler|spider|scraper|slurp|ia_archiver|facebookexternalhit|embedly|quora|pinterest|whatsapp|flipboard|skypeuripreview|nuzzel|bitrix|xing-contenttabreceiver|google-inspectiontool|bingpreview|headlesschrome|playwright|puppeteer|lighthouse|anthropic-ai|meta-externalagent|bytespider|yandex|curl\/|wget\/|python-requests|python-urllib|go-http-client|node-fetch|axios\/|vercel-screenshot|uptime|pingdom|datadog|check_http/i;
 let client: ReturnType<typeof createSupabaseAdminClient> | undefined;
+
+export function isAutomatedVisitor(userAgent: string | null | undefined) {
+  return Boolean(userAgent && AUTO_VISITOR.test(userAgent));
+}
 
 function referrerOrigin(referrer: string | null) {
   if (!referrer) return null;
@@ -27,7 +31,7 @@ export function isPrefetchRequest(headers: Headers) {
 
 export async function recordSiteVisit(headers: Headers, pathname: string, referrer: string | null) {
   const userAgent = headers.get("user-agent") || null;
-  if (userAgent && AUTO_VISITOR.test(userAgent)) return "bot";
+  if (isAutomatedVisitor(userAgent)) return "bot";
 
   if (isPrefetchRequest(headers)) {
     return "prefetch";

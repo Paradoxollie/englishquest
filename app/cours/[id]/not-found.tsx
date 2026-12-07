@@ -17,7 +17,7 @@ export default function CourseNotFound() {
         <p className="eq-lead mx-auto mb-8">
           Ce cours n&apos;existe pas encore ou n&apos;est pas disponible.
         </p>
-        <Link
+        <Link prefetch={false}
           href="/tous-les-cours"
           className="eq-btn eq-btn-primary"
         >

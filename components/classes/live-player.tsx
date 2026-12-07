@@ -66,9 +66,9 @@ function WaitingRoom({ snapshot, countdown, guestWork }: { snapshot: LiveSnapsho
       ) : null}
       {!snapshot.session && guestWork && guestWork.length > 0 && <section className="eq-player-programme">
         <h2>Travail donné par le professeur</h2>
-        <ul>{guestWork.map(work => <li key={work.id}><Link className="eq-text-link" href={`/rejoindre/devoir/${work.id}`}>{work.title}</Link></li>)}</ul>
+        <ul>{guestWork.map(work => <li key={work.id}><Link prefetch={false} className="eq-text-link" href={`/rejoindre/devoir/${work.id}`}>{work.title}</Link></li>)}</ul>
       </section>}
-      <Link className="eq-text-link eq-player-back" href={guestWork ? "/rejoindre" : "/home"}>{guestWork ? "Ma participation et mes devoirs" : "Retour à mes devoirs"}</Link>
+      <Link prefetch={false} className="eq-text-link eq-player-back" href={guestWork ? "/rejoindre" : "/home"}>{guestWork ? "Ma participation et mes devoirs" : "Retour à mes devoirs"}</Link>
     </div>
   );
 }
@@ -109,7 +109,7 @@ function PlayerPodium({ snapshot, now, guest }: { snapshot: LiveSnapshot; now: n
         </div>
       ) : null}
       {showResults ? <p className="eq-muted">La prochaine séance de cette classe s’ouvrira ici automatiquement.</p> : null}
-      <Link href={guest ? "/rejoindre" : "/home"} className="eq-btn eq-btn-gold">{guest ? "Ma participation en classe" : "Retour à mon accueil"}</Link>
+      <Link prefetch={false} href={guest ? "/rejoindre" : "/home"} className="eq-btn eq-btn-gold">{guest ? "Ma participation en classe" : "Retour à mon accueil"}</Link>
     </section>
   );
 }
@@ -137,9 +137,9 @@ export function LivePlayer({ classId, playerId, guestWork }: { classId: string; 
         <h1>Séance en direct</h1>
         <p role={issue ? "alert" : "status"}>{issue?.text ?? "Ouverture de la séance…"}</p>
         {issue?.status === 401 && !guestWork ? (
-          <Link className="eq-btn eq-btn-gold" href={`/auth/login?next=${encodeURIComponent(`/direct/${classId}`)}`}>Me reconnecter</Link>
+          <Link prefetch={false} className="eq-btn eq-btn-gold" href={`/auth/login?next=${encodeURIComponent(`/direct/${classId}`)}`}>Me reconnecter</Link>
         ) : issue?.status ? (
-          <Link className="eq-btn eq-btn-gold" href="/rejoindre">Entrer mon code de classe</Link>
+          <Link prefetch={false} className="eq-btn eq-btn-gold" href="/rejoindre">Entrer mon code de classe</Link>
         ) : issue ? <button type="button" className="eq-btn eq-btn-ghost" onClick={refresh}>Réessayer</button> : null}
       </section>
     );
@@ -181,7 +181,7 @@ export function LivePlayer({ classId, playerId, guestWork }: { classId: string; 
           <PlayerRound key={boundaryKey} round={round} index={stageIndex} sessionId={session.id} playerId={playerId} self={snapshot.self} record={record} active={playing} />
         </div>
       ) : null}
-      {playing ? <Link href={guestWork ? "/rejoindre" : "/home"} className="eq-text-link eq-player-back">Quitter le direct</Link> : null}
+      {playing ? <Link prefetch={false} href={guestWork ? "/rejoindre" : "/home"} className="eq-text-link eq-player-back">Quitter le direct</Link> : null}
     </div>
   );
 }

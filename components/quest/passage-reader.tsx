@@ -109,9 +109,23 @@ export function PassageReader({ episode, steps, saved, savedOnAccount, draftKey,
     if (!initialized) return;
     if (done) { try { localStorage.removeItem(draftKey); } catch { /* Optional local copy. */ } return; }
     track({ index, opened, sheet: phase === "question", phase, beat, retryHint, choice, tiles, clue, gameAnswers, quiz, shuffle, replaying }, onAccount && index === savedStage);
-    const timer = window.setTimeout(() => { void flush(); }, 1300);
+    const timer = window.setTimeout(() => { void flush(); }, 15_000);
     return () => window.clearTimeout(timer);
   }, [initialized, done, draftKey, index, opened, phase, beat, retryHint, choice, tiles, clue, gameAnswers, quiz, shuffle, replaying, onAccount, savedStage, track, flush]);
+
+  useEffect(() => {
+    if (!onAccount || done) return;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") void flush();
+    };
+    const onPageHide = () => { void flush(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [onAccount, done, flush]);
 
   function leave(event: { preventDefault: () => void }) {
     if (!onAccount) return;
@@ -181,7 +195,7 @@ export function PassageReader({ episode, steps, saved, savedOnAccount, draftKey,
 
   return <article className="atlas-reader" data-story={episode.id} data-chapter={Math.ceil(episode.id / 5)} data-stage={index} data-phase={feedback?.ok ? "success" : phase} data-beat={beat}>
     <div className="atlas-reader-progress"><nav className="atlas-reader-nav" aria-label="Navigation dans l’aventure">
-      <Link href="/quest/atlas" onNavigate={leave}>← Carte des mondes</Link><span>Escale {episode.id} · {savedStage}/{steps.length} validées</span>
+      <Link prefetch={false} href="/quest/atlas" onNavigate={leave}>← Carte des mondes</Link><span>Escale {episode.id} · {savedStage}/{steps.length} validées</span>
     </nav>
     {opened && !done && <ol className="atlas-part-meter" aria-label="Les trois parties de l’escale">
       {partTitles.map((title, i) => {
@@ -202,10 +216,10 @@ export function PassageReader({ episode, steps, saved, savedOnAccount, draftKey,
         {done ? <>
           <p className="atlas-skill">Tu as réussi à {episode.skill.charAt(0).toLowerCase() + episode.skill.slice(1)}</p>
           <p className="atlas-save">{steps.length} épreuves validées · {onAccount ? "Sur ton compte" : "Sur cet appareil"}</p>
-          <Link className="atlas-cta" href={next ? `/quest/atlas/${next.id}` : "/quest/atlas"}>{next ? "Découvrir le monde suivant" : "Retrouver mon Atlas"} →</Link>
+          <Link prefetch={false} className="atlas-cta" href={next ? `/quest/atlas/${next.id}` : "/quest/atlas"}>{next ? "Découvrir le monde suivant" : "Retrouver mon Atlas"} →</Link>
           <button className="atlas-replay" onClick={() => move(0)}>Rejouer cette escale</button>
-          {episode.course && <Link className="atlas-link" href={`/cours/${episode.course.id}`}>Retrouver dans les cours · {episode.course.topic}</Link>}
-          <Link className="atlas-link" href={`/contact?escale=${episode.id}`}>Donner mon avis sur cette escale</Link>
+          {episode.course && <Link prefetch={false} className="atlas-link" href={`/cours/${episode.course.id}`}>Retrouver dans les cours · {episode.course.topic}</Link>}
+          <Link prefetch={false} className="atlas-link" href={`/contact?escale=${episode.id}`}>Donner mon avis sur cette escale</Link>
         </> : <>
           <p className="atlas-save">{episode.minutes} environ</p>
           <button className="atlas-cta" onClick={() => move(0)}>Ouvrir la BD <span aria-hidden="true">→</span></button>

@@ -67,7 +67,7 @@ export function TrialQuestion({ trial }: { trial: Trial }) {
           </div>
         )}
       </div>
-      <Link href={trial.nextUrl} className={`eq-text-link ${styles.continue}`}>{trial.nextLabel}<span aria-hidden="true"> →</span></Link>
+      <Link prefetch={false} href={trial.nextUrl} className={`eq-text-link ${styles.continue}`}>{trial.nextLabel}<span aria-hidden="true"> →</span></Link>
     </>
   );
 }

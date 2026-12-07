@@ -38,7 +38,7 @@ export default async function RewardsPage({ searchParams }: {
         <div className="eq-card">
           <h1 className="eq-h1">Récompenses</h1>
           <p>Ton profil est momentanément indisponible.</p>
-          <Link className="wardrobe-text-link" href="/profile">Ouvrir mon profil</Link>
+          <Link prefetch={false} className="wardrobe-text-link" href="/profile">Ouvrir mon profil</Link>
         </div>
       ) : (
         <WardrobeProvider collection={collection} gold={player?.gold ?? 0}

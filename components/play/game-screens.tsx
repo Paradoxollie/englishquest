@@ -489,10 +489,10 @@ export function GameEnd({
       {rewardStatus === "guest" ? (
         <p className="eq-game-end-note">
           Avec un compte, tes prochaines parties peuvent te rapporter de l&apos;XP et des pièces d&apos;or pour ta collection.{" "}
-          <Link href="/recompenses" className="eq-text-link">
+          <Link prefetch={false} href="/recompenses" className="eq-text-link">
             Découvrir les récompenses
           </Link>{" · "}
-          <Link href="/auth/signup" className="eq-text-link">
+          <Link prefetch={false} href="/auth/signup" className="eq-text-link">
             Créer un compte
           </Link>
         </p>
@@ -593,14 +593,14 @@ export function GameEnd({
               ) : null}
               {totalXp > 0 || totalGold > 0 ? (
                 <p className="eq-game-end-note eq-game-reward-breakdown">
-                  <Link href="/recompenses?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
+                  <Link prefetch={false} href="/recompenses?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>
                 </p>
               ) : null}
               {rewards.newBadges && rewards.newBadges.length > 0 ? (
                 <p className="eq-game-badges">
                   {rewards.newBadges.length > 1 ? "Badges débloqués : " : "Badge débloqué : "}
                   <b>{rewards.newBadges.map((badge) => badge.name).join(", ")}</b>.{" "}
-                  <Link href="/profile#badges">Voir mes badges</Link>
+                  <Link prefetch={false} href="/profile#badges">Voir mes badges</Link>
                 </p>
               ) : null}
             </div>
@@ -621,7 +621,7 @@ export function GameEnd({
           <b>Mission {rewards.courseCompleted.courseNumber} validée.</b> {rewards.courseCompleted.courseTitle} :
           + {rewards.courseCompleted.rewards.xp} XP, + {rewards.courseCompleted.rewards.gold} or. La mission suivante est
           ouverte.
-          <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-gold eq-btn-sm">
+          <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-gold eq-btn-sm">
             Voir la carte
           </Link>
         </div>
@@ -636,7 +636,7 @@ export function GameEnd({
           Rejouer
         </button>
         {gameSlug && rewardStatus !== "guest" ? (
-          <Link href={`/leaderboard?game=${gameSlug}`} className="eq-btn eq-btn-ghost">
+          <Link prefetch={false} href={`/leaderboard?game=${gameSlug}`} className="eq-btn eq-btn-ghost">
             Classement
           </Link>
         ) : null}

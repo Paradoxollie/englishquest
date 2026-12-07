@@ -103,16 +103,16 @@ export function MissionBar({ entry, mission, chapterLabel, nextEntry, practiceBe
             <span>{note}</span>
             <span className="flex flex-wrap gap-2">
               {practiceHref ? (
-                <Link href={practiceHref} className="eq-btn eq-btn-ghost eq-btn-sm">
+                <Link prefetch={false} href={practiceHref} className="eq-btn eq-btn-ghost eq-btn-sm">
                   S&apos;entraîner sur la notion
                 </Link>
               ) : null}
               {completed && nextEntry ? (
-                <Link href={`/cours/${nextEntry.courseId}`} className="eq-btn eq-btn-gold eq-btn-sm">
+                <Link prefetch={false} href={`/cours/${nextEntry.courseId}`} className="eq-btn eq-btn-gold eq-btn-sm">
                   Mission suivante
                 </Link>
               ) : null}
-              <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost eq-btn-sm">
+              <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost eq-btn-sm">
                 Voir la carte
               </Link>
             </span>

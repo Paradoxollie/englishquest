@@ -31,13 +31,13 @@ export function LessonPractice({ prompt, course, gameHref, reader }: { prompt: L
       <p lang="en">{prompt.alternative}</p>
       <p><strong>Relis ta proposition.</strong> {prompt.explanation}</p>
       <p>Tu peux employer d’autres mots pour remplir ces critères. Seul le quiz donne une note automatique.</p>
-      {course === 48 && <Link href="/cours/13">Revoir used to et be used to</Link>}
+      {course === 48 && <Link prefetch={false} href="/cours/13">Revoir used to et be used to</Link>}
     </div>
     {prompt.extension && <details>
       <summary>Essayer une autre situation</summary>
       <p>{prompt.extension.situation}</p>
       <details><summary>Voir une réponse possible</summary><p lang="en">{prompt.extension.answer}</p><p>{prompt.extension.explanation}</p></details>
     </details>}
-    {gameHref && <p><Link href={gameHref}>Jouer à Grammar Rush avec cette notion →</Link></p>}
+    {gameHref && <p><Link prefetch={false} href={gameHref}>Jouer à Grammar Rush avec cette notion →</Link></p>}
   </section>;
 }

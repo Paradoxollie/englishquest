@@ -13,7 +13,7 @@ export default function LegalNoticePage() {
     <div>
       <PageHead caption="Informations légales" title="Mentions légales">
         Ce que la loi demande d&apos;afficher, en clair. Pour tout ce qui concerne tes données, voir la{" "}
-        <Link href="/confidentialite" className="eq-text-link">
+        <Link prefetch={false} href="/confidentialite" className="eq-text-link">
           politique de confidentialité
         </Link>
         .
@@ -29,7 +29,7 @@ export default function LegalNoticePage() {
           </p>
           <p>
             Directeur de la publication : Pierre Marienne. Contact : par le{" "}
-            <Link href="/contact">formulaire de contact</Link>. Conformément à l&apos;article 6 III 2 de la
+            <Link prefetch={false} href="/contact">formulaire de contact</Link>. Conformément à l&apos;article 6 III 2 de la
             loi du 21 juin 2004 pour la confiance dans l&apos;économie numérique, l&apos;éditeur non
             professionnel a communiqué ses coordonnées complètes à l&apos;hébergeur.
           </p>

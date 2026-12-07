@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { isCustomItemKey } from "@/lib/shop/visibility";
 import { starterReplacementKey } from "@/lib/shop/characters";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -15,6 +16,24 @@ export interface ProfileCollection {
 
 const fields = "id,item_key,item_type,name,description,image_url,color_theme,price_gold,required_level,display_order,is_active,is_public,collection_key,is_collection_reward,created_at,updated_at";
 
+const getCachedPublicShopCatalogue = unstable_cache(
+  async (): Promise<ShopItem[]> => {
+    const db = createSupabaseAdminClient();
+    const { data, error } = await db
+      .from("shop_items")
+      .select(fields)
+      .eq("is_public", true)
+      .eq("is_active", true)
+      .is("owner_user_id", null);
+    if (error) {
+      throw error;
+    }
+    return (data ?? []) as ShopItem[];
+  },
+  ["public-shop-catalogue-v1"],
+  { revalidate: 3600, tags: ["shop-catalogue"] }
+);
+
 function joinedItem(value: ShopItem | ShopItem[] | null | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
@@ -27,7 +46,10 @@ function isMissingOrnamentSchema(error: { code?: string; message?: string } | nu
 export async function loadProfileCollection(userId: string | null): Promise<ProfileCollection> {
   const db = createSupabaseAdminClient();
   const [catalogue, ownership, initialWorn] = await Promise.all([
-    db.from("shop_items").select(fields).eq("is_public", true).eq("is_active", true).is("owner_user_id", null),
+    getCachedPublicShopCatalogue().then(
+      (data) => ({ data, error: null as unknown }),
+      (error: unknown) => ({ data: null as ShopItem[] | null, error })
+    ),
     userId ? db.from("user_items").select(`shop_item_id,item:shop_items(${fields})`).eq("user_id", userId) : null,
     userId ? db.from("user_equipped_items").select(`
       avatar:shop_items!equipped_avatar_id(${fields}),

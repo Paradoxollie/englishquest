@@ -61,10 +61,10 @@ export default function TeachersLandingPage() {
             séance, les devoirs rendus et les notions à reprendre dans votre espace professeur.
           </p>
           <div className="eq-home-actions">
-            <Link href="/contact" className="eq-btn eq-btn-gold eq-btn-lg">
+            <Link prefetch={false} href="/contact" className="eq-btn eq-btn-gold eq-btn-lg">
               Demander un compte professeur
             </Link>
-            <Link href="/tous-les-cours" className="eq-btn eq-btn-ghost eq-btn-lg">
+            <Link prefetch={false} href="/tous-les-cours" className="eq-btn eq-btn-ghost eq-btn-lg">
               Voir les soixante-dix cours
             </Link>
           </div>
@@ -125,10 +125,10 @@ export default function TeachersLandingPage() {
             ))}
           </ol>
           <div className="eq-home-actions mt-6">
-            <Link href="/contact" className="eq-btn eq-btn-gold">
+            <Link prefetch={false} href="/contact" className="eq-btn eq-btn-gold">
               Écrire depuis la page Contact
             </Link>
-            <Link href="/auth/signup" className="eq-btn eq-btn-ghost">
+            <Link prefetch={false} href="/auth/signup" className="eq-btn eq-btn-ghost">
               Créer un compte
             </Link>
           </div>

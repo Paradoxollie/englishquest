@@ -115,6 +115,42 @@ function HeaderMenu({ state, signedIn, loading, onLogout }: {
   );
 }
 
+const HEADER_CACHE_TTL_MS = 5 * 60_000;
+const HEADER_CACHE_PREFIX = "eq-header-state-v1:";
+
+function readCachedHeaderState(userId: string): { state: HeaderState; savedAt: number } | null {
+  try {
+    const storage = typeof window !== "undefined" ? window.sessionStorage : undefined;
+    const raw = storage?.getItem(`${HEADER_CACHE_PREFIX}${userId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { state?: HeaderState; savedAt?: number } | null;
+    if (!parsed?.state?.isAuthenticated || !parsed.state.role || typeof parsed.savedAt !== "number") return null;
+    if (Date.now() - parsed.savedAt > HEADER_CACHE_TTL_MS) return null;
+    return { state: parsed.state, savedAt: parsed.savedAt };
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedHeaderState(userId: string, state: HeaderState) {
+  try {
+    const storage = typeof window !== "undefined" ? window.sessionStorage : undefined;
+    storage?.setItem(`${HEADER_CACHE_PREFIX}${userId}`, JSON.stringify({ state, savedAt: Date.now() }));
+  } catch {
+    // Stockage indisponible (navigation privée stricte ou environnement de test).
+  }
+}
+
+function clearCachedHeaderState(userId: string | null) {
+  if (!userId) return;
+  try {
+    const storage = typeof window !== "undefined" ? window.sessionStorage : undefined;
+    storage?.removeItem(`${HEADER_CACHE_PREFIX}${userId}`);
+  } catch {
+    // Ignoré si sessionStorage est indisponible.
+  }
+}
+
 export function AppHeader() {
   const { user, loading } = useAuth();
   const userId = user?.id ?? null;
@@ -131,12 +167,25 @@ export function AppHeader() {
     let lastChecked = 0;
     let retryTimer: number | undefined;
 
-    async function loadHeaderState(allowRetry = true) {
-      lastChecked = Date.now();
+    async function loadHeaderState(allowRetry = true, forceFresh = false) {
       window.clearTimeout(retryTimer);
       controller?.abort();
       const request = new AbortController();
       controller = request;
+
+      if (!forceFresh) {
+        const cached = readCachedHeaderState(account);
+        if (cached) {
+          lastChecked = cached.savedAt;
+          await Promise.resolve();
+          if (!request.signal.aborted) {
+            setAccountHeader({ userId: account, state: cached.state });
+          }
+          return;
+        }
+      }
+
+      lastChecked = Date.now();
 
       try {
         const response = await fetch("/api/header-state", { cache: "no-store", signal: request.signal });
@@ -149,6 +198,7 @@ export function AppHeader() {
 
         if (request.signal.aborted) return;
         if (data.isAuthenticated && data.role) {
+          writeCachedHeaderState(account, data);
           setAccountHeader({ userId: account, state: data });
           return;
         }
@@ -160,20 +210,24 @@ export function AppHeader() {
       setAccountHeader(current => current?.userId === account ? current : {
         userId: account, state: { ...guestHeaderState, isAuthenticated: true },
       });
-      if (allowRetry) retryTimer = window.setTimeout(() => void loadHeaderState(false), 2500);
+      if (allowRetry) retryTimer = window.setTimeout(() => void loadHeaderState(false, true), 2500);
     }
 
     void loadHeaderState();
 
     const handleRefresh = () => {
-      void loadHeaderState();
+      clearCachedHeaderState(account);
+      void loadHeaderState(true, true);
+    };
+    const handleOnline = () => {
+      if (Date.now() - lastChecked > HEADER_CACHE_TTL_MS) handleRefresh();
     };
     window.addEventListener("eq:reward", handleRefresh);
     window.addEventListener("itemEquipped", handleRefresh);
     window.addEventListener("eq:contact-notices", handleRefresh);
-    window.addEventListener("online", handleRefresh);
+    window.addEventListener("online", handleOnline);
     const onReturn = () => {
-      if (document.visibilityState === "visible" && Date.now() - lastChecked > 60_000) handleRefresh();
+      if (document.visibilityState === "visible" && Date.now() - lastChecked > HEADER_CACHE_TTL_MS) handleRefresh();
     };
     document.addEventListener("visibilitychange", onReturn);
 
@@ -183,12 +237,13 @@ export function AppHeader() {
       window.removeEventListener("eq:reward", handleRefresh);
       window.removeEventListener("itemEquipped", handleRefresh);
       window.removeEventListener("eq:contact-notices", handleRefresh);
-      window.removeEventListener("online", handleRefresh);
+      window.removeEventListener("online", handleOnline);
       document.removeEventListener("visibilitychange", onReturn);
     };
   }, [isAuthPage, userId]);
 
   const handleLogout = async () => {
+    clearCachedHeaderState(userId);
     await logoutAction();
     setAccountHeader(null);
     router.refresh();

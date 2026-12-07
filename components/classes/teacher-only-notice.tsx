@@ -13,10 +13,10 @@ export function TeacherOnlyNotice() {
         </p>
         <p className="eq-muted">Élève : pour rejoindre ta classe, tape le code de ton professeur dans ton profil.</p>
         <div className="eq-home-actions">
-          <Link href="/profs" className="eq-btn eq-btn-gold">
+          <Link prefetch={false} href="/profs" className="eq-btn eq-btn-gold">
             Pour les profs
           </Link>
-          <Link href="/profile#classe" className="eq-btn eq-btn-ghost">
+          <Link prefetch={false} href="/profile#classe" className="eq-btn eq-btn-ghost">
             Rejoindre ma classe
           </Link>
         </div>

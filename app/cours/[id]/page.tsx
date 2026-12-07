@@ -111,7 +111,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
         <div className="eq-card mx-auto max-w-xl p-8 text-center">
           <h1 className="eq-h2">{course.title}</h1>
           <p className="mt-3 text-[var(--muted)]">Ce cours est en cours d&apos;écriture.</p>
-          <Link href="/tous-les-cours" className="eq-btn eq-btn-ghost mt-6">
+          <Link prefetch={false} href="/tous-les-cours" className="eq-btn eq-btn-ghost mt-6">
             Retour aux cours
           </Link>
         </div>
@@ -181,17 +181,17 @@ export default async function CoursePage({ params }: CoursePageProps) {
         })}
         <nav className="eq-lesson-nav" aria-label="Cours voisins">
           {previousId ? (
-            <Link href={`/cours/${previousId}`} className="eq-btn eq-btn-ghost">
+            <Link prefetch={false} href={`/cours/${previousId}`} className="eq-btn eq-btn-ghost">
               Cours {previousId}
             </Link>
           ) : (
             <span />
           )}
-          <Link href="/tous-les-cours" className="eq-btn eq-btn-ghost">
+          <Link prefetch={false} href="/tous-les-cours" className="eq-btn eq-btn-ghost">
             Tous les cours
           </Link>
           {nextEntry ? (
-            <Link href={`/cours/${nextEntry.courseId}`} className="eq-btn eq-btn-ghost">
+            <Link prefetch={false} href={`/cours/${nextEntry.courseId}`} className="eq-btn eq-btn-ghost">
               Cours {nextEntry.courseId}
             </Link>
           ) : (

@@ -20,7 +20,7 @@ export function CollectionGoal({ item, status }: { item: RewardPreview; status: 
         <h2 id="home-collection-goal" className="eq-h3">{item.name}</h2>
         <p>{formatGold(item.price_gold)} · Niveau {item.required_level}</p>
         <p className={styles.goalStatus}>{status}</p>
-        <Link href={wardrobeItemHref(item.item_key)} className="eq-text-link">
+        <Link prefetch={false} href={wardrobeItemHref(item.item_key)} className="eq-text-link">
           {item.item_type === "avatar" ? "Voir le personnage" : "Voir cet objet"}
         </Link>
       </div>

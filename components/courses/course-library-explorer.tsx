@@ -101,7 +101,7 @@ export function CourseLibraryExplorer({
         <h2 className="eq-h3">Par où commencer pour {searchGuide.query.toLocaleLowerCase("fr")} ?</h2>
         <ul className="mt-2 grid gap-2">
           {searchGuide.routes.filter(route => filteredEntries.some(entry => entry.courseId === route.course)).map(route =>
-            <li key={route.course}><Link className="eq-text-link" href={`/cours/${route.course}`}>
+            <li key={route.course}><Link prefetch={false} className="eq-text-link" href={`/cours/${route.course}`}>
               {route.use} · cours {route.course}
             </Link></li>)}
         </ul>
@@ -112,7 +112,7 @@ export function CourseLibraryExplorer({
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {arcadeMatches.map((game) => (
               <li key={game.slug}>
-                <Link href={`/play/${game.slug}`} className="eq-card eq-card-link h-full gap-1 p-4">
+                <Link prefetch={false} href={`/play/${game.slug}`} className="eq-card eq-card-link h-full gap-1 p-4">
                   <h3 className="eq-h3">{game.name}</h3>
                   <p className="text-sm leading-relaxed text-[var(--muted)]">{getGamePresentation(game).hook}</p>
                 </Link>
@@ -142,7 +142,7 @@ export function CourseLibraryExplorer({
               const badge = statusLabel(entry, isRecommended, isAuthenticated);
               return (
                 <li key={entry.courseId}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/cours/${entry.courseId}`}
                     className={`eq-card eq-card-link h-full gap-2.5 p-4 ${
                       isRecommended || entry.status === "in_progress"

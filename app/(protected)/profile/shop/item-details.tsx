@@ -131,13 +131,13 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
                 : <p>Cet objet se débloque au niveau <b>{item.required_level}</b>. Tu es au niveau {state.level}.</p>
               )}
               {missingGold > 0 && !item.is_collection_reward && <p>Il te manque <b>{formatGold(missingGold)}</b>. Ta bourse contient {formatGold(state.gold)}.</p>}
-              <Link className="wardrobe-text-link" href="/quest">Continuer mon aventure</Link>
+              <Link prefetch={false} className="wardrobe-text-link" href="/quest">Continuer mon aventure</Link>
             </div>
           )}
           {!state.signedIn ? (
             <div className="eq-home-actions">
-              <Link className="eq-btn eq-btn-primary" href={withNextParam("/auth/login", wardrobeItemHref(item.item_key))}>Se connecter</Link>
-              <Link className="eq-btn eq-btn-ghost" href={withNextParam("/auth/signup", wardrobeItemHref(item.item_key))}>Créer un compte</Link>
+              <Link prefetch={false} className="eq-btn eq-btn-primary" href={withNextParam("/auth/login", wardrobeItemHref(item.item_key))}>Se connecter</Link>
+              <Link prefetch={false} className="eq-btn eq-btn-ghost" href={withNextParam("/auth/signup", wardrobeItemHref(item.item_key))}>Créer un compte</Link>
             </div>
           ) : available || canUnlock ? (
             <button type="button" onClick={applyItem} className={`eq-btn ${worn ? "eq-btn-ghost" : available ? "eq-btn-primary" : "eq-btn-gold"} wardrobe-apply`}
@@ -149,9 +149,9 @@ export function ItemDetails({ item, onClose, openAlbum, openItem }: {
           <div className="wardrobe-detail-feedback">
             {error && <p role="alert">{error}</p>}
             <p role="status" aria-live="polite">{notice}</p>
-            {worn && item.item_type === "ship_skin" && <Link className="wardrobe-text-link" href="/play/space-lex">Piloter dans Lexicon Blaster</Link>}
+            {worn && item.item_type === "ship_skin" && <Link prefetch={false} className="wardrobe-text-link" href="/play/space-lex">Piloter dans Lexicon Blaster</Link>}
             {worn && item.item_type === "avatar" && item.image_url?.startsWith("/art/personnages/") &&
-              <Link className="wardrobe-text-link" href="/play/word-run">Courir dans Word Run</Link>}
+              <Link prefetch={false} className="wardrobe-text-link" href="/play/word-run">Courir dans Word Run</Link>}
             {unlockedTitles.map(title => (
               <div key={title.id} className="wardrobe-title-gift">
                 <p role="status">Album complété ! Tu as gagné le titre <strong>{title.name}</strong>.</p>

@@ -173,11 +173,11 @@ export default async function ProfilePage({
           </p>
           <div className="eq-home-actions">
             <Link href="/profile/suivi" className="eq-btn eq-btn-primary" prefetch={false}>Mon suivi et mes conseils</Link>
-            <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-gold">
+            <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-gold">
               Ouvrir la carte
             </Link>
             {currentCourse ? (
-              <Link href={`/cours/${currentCourse.course_number}`} className="eq-btn eq-btn-ghost">
+              <Link prefetch={false} href={`/cours/${currentCourse.course_number}`} className="eq-btn eq-btn-ghost">
                 Continuer le cours
               </Link>
             ) : null}
@@ -193,8 +193,8 @@ export default async function ProfilePage({
             <ul className="eq-profile-scores">
               {bestList.map((item) => (
                 <li key={item.slug}>
-                  <Link href={`/play/${item.slug}`}>{item.name}</Link>
-                  <Link href={`/leaderboard?game=${item.slug}`} title={`Voir le classement ${item.name}`}>
+                  <Link prefetch={false} href={`/play/${item.slug}`}>{item.name}</Link>
+                  <Link prefetch={false} href={`/leaderboard?game=${item.slug}`} title={`Voir le classement ${item.name}`}>
                     <b>{item.scoreLabel}</b>
                   </Link>
                 </li>
@@ -204,7 +204,7 @@ export default async function ProfilePage({
             <p className="eq-muted">Joue une partie et ton premier record apparaîtra ici.</p>
           )}
           <div className="eq-home-actions">
-            <Link href="/leaderboard" className="eq-btn eq-btn-ghost eq-btn-sm">
+            <Link prefetch={false} href="/leaderboard" className="eq-btn eq-btn-ghost eq-btn-sm">
               Voir les classements
             </Link>
           </div>
@@ -238,18 +238,18 @@ export default async function ProfilePage({
         <p className="eq-muted text-sm">
           Tes données : pseudo, adresse e-mail si tu en as donné une, scores, progression et objets. Rien d&apos;autre.
           Tout est expliqué dans la{" "}
-          <Link href="/confidentialite" className="eq-text-link">
+          <Link prefetch={false} href="/confidentialite" className="eq-text-link">
             politique de confidentialité
           </Link>
           .
         </p>
         <div className="eq-home-actions">
           {userIsAdmin ? (
-            <Link href="/dashboard" className="eq-btn eq-btn-ghost">
+            <Link prefetch={false} href="/dashboard" className="eq-btn eq-btn-ghost">
               Tableau de bord
             </Link>
           ) : null}
-          <Link href="/contact" className="eq-btn eq-btn-ghost">
+          <Link prefetch={false} href="/contact" className="eq-btn eq-btn-ghost">
             Nous écrire
           </Link>
           <form action={logoutAction}>

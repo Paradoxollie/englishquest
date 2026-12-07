@@ -425,7 +425,7 @@ export function GrammarRushGame({
                       <b>{question.question}</b>
                       <span> · {question.options[question.correctAnswer]}</span>
                     </div>
-                    <Link href={`/cours/${question.course}`} className="eq-chip eq-chip-cyan">
+                    <Link prefetch={false} href={`/cours/${question.course}`} className="eq-chip eq-chip-cyan">
                       Cours {question.course}
                     </Link>
                   </li>

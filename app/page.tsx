@@ -1,7 +1,8 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Mascot } from "@/components/comic/mascot";
+import { AccountDeletedNotice } from "@/components/home/account-deleted-notice";
 import { GameCard } from "@/components/play/game-card";
 import { CollectionInvitation } from "@/components/rewards/collection-invitation";
 import { ART } from "@/lib/art";
@@ -11,7 +12,8 @@ import { resolveArt } from "@/lib/art-server";
 import { chapters } from "@/lib/courses/chapters";
 import { games } from "@/lib/games/config";
 import { getGamePresentation } from "@/lib/games/presentation";
-import { getServerUser } from "@/lib/supabase/auth-cache";
+
+export const dynamic = "force-static";
 
 export const metadata = publicPageMetadata({
   path: "/",
@@ -39,28 +41,15 @@ const steps = [
   },
 ] as const;
 
-export default async function PublicHomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ compte?: string }>;
-}) {
-  const params = await searchParams;
-  const user = await getServerUser();
-
-  if (user) {
-    redirect("/home");
-  }
-
+export default function PublicHomePage() {
   const coverArt = resolveArt(ART.heroHome);
 
   return (
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
-      {params.compte === "supprime" ? (
-        <p role="status" className="eq-container pt-4">
-          <span className="eq-chip eq-chip-mint">Ton compte a été supprimé. Merci d&apos;avoir joué.</span>
-        </p>
-      ) : null}
+      <Suspense fallback={null}>
+        <AccountDeletedNotice />
+      </Suspense>
 
       <section className="eq-home-hero-pro">
         <div className="eq-container eq-home-hero-grid">
@@ -77,22 +66,22 @@ export default async function PublicHomePage({
               <Link href="/quest/atlas" prefetch={false} className="eq-btn eq-btn-primary eq-btn-xl">
                 Suivre l’aventure de Maya et Sam
               </Link>
-              <Link href="/cours/1" className="eq-btn eq-btn-ghost eq-btn-xl">
+              <Link prefetch={false} href="/cours/1" className="eq-btn eq-btn-ghost eq-btn-xl">
                 Commencer le cours 1
               </Link>
-              <Link href="/play" className="eq-text-link">
+              <Link prefetch={false} href="/play" className="eq-text-link">
                 Choisir un jeu d’anglais
               </Link>
             </div>
             <p className="eq-home-note eq-slam eq-slam-4">
               Gratuit, sans publicité.{" "}
-              <Link href="/test-de-niveau" className="eq-text-link">
+              <Link prefetch={false} href="/test-de-niveau" className="eq-text-link">
                 Tester mon niveau
               </Link>{" · "}
-              <Link href="/essayer" className="eq-text-link">
+              <Link prefetch={false} href="/essayer" className="eq-text-link">
                 Essayer un défi sans compte
               </Link>{" · "}
-              <Link href="/auth/login" className="eq-text-link">
+              <Link prefetch={false} href="/auth/login" className="eq-text-link">
                 J&apos;ai déjà un compte
               </Link>
             </p>
@@ -172,7 +161,7 @@ export default async function PublicHomePage({
                 Des cours d’anglais du niveau A1 au B2+
               </h2>
             </div>
-            <Link href="/tous-les-cours/parcours" className="eq-text-link">
+            <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-text-link">
               Voir la carte des missions
             </Link>
           </div>
@@ -181,7 +170,7 @@ export default async function PublicHomePage({
               const cover = chapter.artSrc;
               return (
                 <li key={chapter.id} className="eq-reveal">
-                  <Link href={`/tous-les-cours/parcours#chapitre-${chapter.id}`} className="eq-issue">
+                  <Link prefetch={false} href={`/tous-les-cours/parcours#chapitre-${chapter.id}`} className="eq-issue">
                     <span className="eq-issue-cover">
                       {cover ? (
                         <Image
@@ -219,7 +208,7 @@ export default async function PublicHomePage({
                 {games.length} jeux pour pratiquer l’anglais
               </h2>
             </div>
-            <Link href="/play" className="eq-text-link">
+            <Link prefetch={false} href="/play" className="eq-text-link">
               Tous les jeux
             </Link>
           </div>
@@ -242,7 +231,7 @@ export default async function PublicHomePage({
               <h2 className="eq-h3">Vous êtes enseignant ?</h2>
               <p>Créez une classe, donnez des missions en devoir et suivez la progression de vos élèves.</p>
             </div>
-            <Link href="/profs" className="eq-btn eq-btn-ghost">
+            <Link prefetch={false} href="/profs" className="eq-btn eq-btn-ghost">
               Découvrir l&apos;espace prof
             </Link>
           </div>

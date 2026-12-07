@@ -79,7 +79,7 @@ export function BlasterShipPicker({ ships, selected, onChange, isLoggedIn }: {
             </button>
           ))}
         </form>
-        {isLoggedIn && <Link className="launch-text-action" href="/recompenses?categorie=vaisseaux">Tous les vaisseaux</Link>}
+        {isLoggedIn && <Link prefetch={false} className="launch-text-action" href="/recompenses?categorie=vaisseaux">Tous les vaisseaux</Link>}
       </LaunchDialog>
     </div>
   );

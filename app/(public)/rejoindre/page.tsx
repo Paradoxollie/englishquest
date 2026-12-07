@@ -43,19 +43,19 @@ export default async function JoinClassPage({ searchParams }: { searchParams: Pr
         <div className="eq-card eq-class-join-page mx-auto grid max-w-xl gap-4 p-6">
           {!resume && params.acces === "expire" && <p role="status">Entre ton code pour ouvrir ta participation sur cet appareil. Autorise les cookies du site pour pouvoir reprendre.</p>}
           {resume ? <>
-            <Link href={`/direct/${resume.classId}`} className="eq-btn eq-btn-gold">Reprendre le direct</Link>
+            <Link prefetch={false} href={`/direct/${resume.classId}`} className="eq-btn eq-btn-gold">Reprendre le direct</Link>
             <h2 className="eq-h3">Travail donné par le professeur</h2>
             {work.length ? <ul className="grid gap-3">{work.map(a => <li key={a.id}>
-              <Link href={`/rejoindre/devoir/${a.id}`} className="eq-text-link">{a.title}</Link>
+              <Link prefetch={false} href={`/rejoindre/devoir/${a.id}`} className="eq-text-link">{a.title}</Link>
               {a.note && <p>{a.note}</p>}{a.due && <small>Pour le {new Date(a.due + "T12:00:00Z").toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })}</small>}
             </li>)}</ul> : <p className="eq-muted">Aucun devoir pour le moment.</p>}
             <form action={leaveGuestClass}><button className="eq-btn eq-btn-ghost">Quitter cet appareil ou changer de joueur</button></form>
           </> : <GuestEntryForm code={prefill} attempt={randomUUID()} firstName={Boolean(prefill && params.prenom === "1")} />}
           <p className="eq-muted text-sm">Tu peux reprendre sur cet appareil pendant quatre heures. Ton prof peut revoir ta participation pendant dix jours.
             Ton pseudo peut apparaître sur le podium de la classe.
-            {" "}<Link href="/confidentialite#classe-invite" className="eq-text-link">Tes données en classe</Link></p>
-          <p className="text-sm"><Link className="eq-text-link" href={withNextParam("/auth/login",next)}>Utiliser mon compte</Link>
-            {" · "}<Link className="eq-text-link" href={withNextParam("/auth/signup",next)}>Créer un compte</Link></p>
+            {" "}<Link prefetch={false} href="/confidentialite#classe-invite" className="eq-text-link">Tes données en classe</Link></p>
+          <p className="text-sm"><Link prefetch={false} className="eq-text-link" href={withNextParam("/auth/login",next)}>Utiliser mon compte</Link>
+            {" · "}<Link prefetch={false} className="eq-text-link" href={withNextParam("/auth/signup",next)}>Créer un compte</Link></p>
         </div>
       </div>
     </div>;
@@ -73,7 +73,7 @@ export default async function JoinClassPage({ searchParams }: { searchParams: Pr
           <p className="eq-muted text-sm">Tu pourras quitter la classe à tout moment depuis ton profil.</p>
           <JoinClassForm initialCode={prefill} showNextSteps studentLive={viewer.role === "student"} />
           <p className="text-sm">
-            <Link href="/profile#classe" className="eq-text-link">
+            <Link prefetch={false} href="/profile#classe" className="eq-text-link">
               Voir mes classes
             </Link>
           </p>

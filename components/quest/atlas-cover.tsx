@@ -21,11 +21,11 @@ export async function AtlasCover() {
         <h1 id="atlas-name">L’Atlas des <em>passages</em></h1>
         <p>{current ? chapterIntro : featured.ending}{" "}
           {userId ? "Tu peux t’arrêter et reprendre à la même case." : "Tu peux jouer sans compte et reprendre à la même case sur cet appareil."}</p>
-        <Link className="atlas-cta" href={`/quest/atlas/${current?.id ?? passages[0].id}`}>
+        <Link prefetch={false} className="atlas-cta" href={`/quest/atlas/${current?.id ?? passages[0].id}`}>
           {!current ? "Revoir la première escale" : stages.some(Boolean) ? "Reprendre l’aventure" : "Commencer l’aventure"} <span aria-hidden="true">→</span>
         </Link>
         <span className="atlas-cover-progress">{explored.length} / {passages.length} mondes explorés</span>
-        {!userId && <Link className="atlas-login" href="/auth/login?next=/quest/atlas">Continuer sur plusieurs appareils avec un compte</Link>}
+        {!userId && <Link prefetch={false} className="atlas-login" href="/auth/login?next=/quest/atlas">Continuer sur plusieurs appareils avec un compte</Link>}
       </div>
       <div className="atlas-cover-art">
         <Image src={passageArt[featured.art]} alt={featured.alt} placeholder="blur" fill sizes="(max-width: 760px) 100vw, 60vw" priority />
@@ -48,7 +48,7 @@ export async function AtlasCover() {
           </details>;
         })}
       </details>}
-      <Link href="/tous-les-cours/parcours" className="atlas-course-map">Retrouver ma carte des 70 cours <span aria-hidden="true">→</span></Link>
+      <Link prefetch={false} href="/tous-les-cours/parcours" className="atlas-course-map">Retrouver ma carte des 70 cours <span aria-hidden="true">→</span></Link>
     </div>
     {atlasChapters.map((chapter, i) => {
       const stops = passages.filter(p => p.id >= chapter.first && p.id <= chapter.last);

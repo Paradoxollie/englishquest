@@ -53,7 +53,7 @@ export default async function ContactPage({ searchParams }: {
               <li>Mot de passe oublié : indique ton pseudo, je réinitialise ton accès.</li>
               <li>Un bug : précise sur quelle page et avec quel appareil si possible.</li>
               <li>{user ? "Pour demander l’accès professeur, écris-nous ici depuis ton compte."
-                : <>Pour demander l’accès professeur, <Link className="underline" href="/auth/signup?next=/contact">crée ton compte</Link>, puis écris ici avec ton pseudo.</>}</li>
+                : <>Pour demander l’accès professeur, <Link prefetch={false} className="underline" href="/auth/signup?next=/contact">crée ton compte</Link>, puis écris ici avec ton pseudo.</>}</li>
             </ul>
             {profile ? (
               <p className="eq-inset p-3 text-sm eq-muted">

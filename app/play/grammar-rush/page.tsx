@@ -78,7 +78,7 @@ export default async function GrammarRushPage({
       mission={mission}
       isLoggedIn={Boolean(user)}
     >
-      {practiceCourseId && <Link className="eq-text-link eq-game-course-link" href={`/cours/${practiceCourseId}#entrainement`}>← Reprendre le cours {practiceCourseId}</Link>}
+      {practiceCourseId && <Link prefetch={false} className="eq-text-link eq-game-course-link" href={`/cours/${practiceCourseId}#entrainement`}>← Reprendre le cours {practiceCourseId}</Link>}
       <GrammarRushGame
         queue={queue}
         bankChapter={selectedChapter}

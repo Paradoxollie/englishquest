@@ -26,7 +26,7 @@ export default function DashboardError({
           <button type="button" onClick={reset} className="eq-btn eq-btn-primary">
             Réessayer
           </button>
-          <Link href="/dashboard" className="eq-btn eq-btn-ghost text-center">
+          <Link prefetch={false} href="/dashboard" className="eq-btn eq-btn-ghost text-center">
             Retour au dashboard
           </Link>
         </div>

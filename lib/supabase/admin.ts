@@ -1,5 +1,8 @@
 import "server-only";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+let cachedKey: string | null = null;
+let cachedClient: SupabaseClient | null = null;
 
 /**
  * Service role helper for privileged operations (server-only).
@@ -15,11 +18,18 @@ export function createSupabaseAdminClient() {
     );
   }
 
-  return createClient(supabaseUrl, serviceRoleKey, {
+  const key = `${supabaseUrl}\0${serviceRoleKey}`;
+  if (cachedClient && cachedKey === key) {
+    return cachedClient;
+  }
+
+  cachedKey = key;
+  cachedClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
     },
   });
+  return cachedClient;
 }
 

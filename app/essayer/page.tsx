@@ -84,7 +84,7 @@ export default async function TryPage(props: PageProps) {
       </header>
       <nav className={styles.tabs} aria-label="Choisir un défi">
         {tabs.map((item) => (
-          <Link key={item.id} href={item.href} scroll={false} aria-current={item.id === tab.id ? "page" : undefined}>
+          <Link prefetch={false} key={item.id} href={item.href} scroll={false} aria-current={item.id === tab.id ? "page" : undefined}>
             {item.label}
           </Link>
         ))}
@@ -100,8 +100,8 @@ export default async function TryPage(props: PageProps) {
       </section>
       <footer className={styles.footer}>
         <CopyTrialLink key={tab.id} url={new URL(tab.href, SITE_URL).href} />
-        <Link href="/play/brewmaster" className="eq-text-link">Essayer Brewmaster</Link>
-        <Link href="/play" className="eq-text-link">Découvrir tous les jeux</Link>
+        <Link prefetch={false} href="/play/brewmaster" className="eq-text-link">Essayer Brewmaster</Link>
+        <Link prefetch={false} href="/play" className="eq-text-link">Découvrir tous les jeux</Link>
       </footer>
     </div>
   );

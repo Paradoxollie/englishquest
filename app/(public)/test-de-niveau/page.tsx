@@ -64,7 +64,7 @@ export default async function PlacementPage() {
                 maîtrises déjà.
               </p>
               <div className="eq-home-actions">
-                <Link href="/tous-les-cours/parcours" className="eq-btn eq-btn-primary">
+                <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-primary">
                   Voir la carte
                 </Link>
               </div>

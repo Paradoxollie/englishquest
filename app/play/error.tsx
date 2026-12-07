@@ -32,7 +32,7 @@ export default function PlayError({
           >
             Réessayer
           </button>
-          <Link
+          <Link prefetch={false}
             href="/play"
             className="eq-btn eq-btn-ghost text-center"
           >

@@ -107,7 +107,7 @@ export function SignupForm({ next = null, placementChapter = null }: { next?: st
           {next ? (
             <>
               {" "}
-              <Link href={`/auth/login?next=${encodeURIComponent(next)}`} className="underline">
+              <Link prefetch={false} href={`/auth/login?next=${encodeURIComponent(next)}`} className="underline">
                 Se connecter et continuer
               </Link>
             </>

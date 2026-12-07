@@ -77,7 +77,7 @@ export function JoinClassForm({ initialCode = "", showNextSteps = false, student
       <ActionFeedback result={result} />
       {joinedId ? (
         <div className="eq-home-actions">
-          {showNextSteps ? <Link href="/home" className="eq-btn eq-btn-gold">Voir mes devoirs</Link> : null}
+          {showNextSteps ? <Link prefetch={false} href="/home" className="eq-btn eq-btn-gold">Voir mes devoirs</Link> : null}
           {studentLive ? <Link href={`/direct/${joinedId}`} prefetch={false} className="eq-btn eq-btn-ghost">Attendre une séance en direct</Link> : null}
         </div>
       ) : null}
