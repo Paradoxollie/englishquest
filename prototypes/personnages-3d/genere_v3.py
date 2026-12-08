@@ -156,7 +156,7 @@ def matiere_bd_peint(nom, image, ombre=(0.62, 0.63, 0.78), seuil=0.04, douceur=0
 
 # ------------------------------------------------------------------ import & remesh haute précision
 
-def _solidifier_volume_bipede(obj, step=0.0024):
+def _solidifier_volume_bipede(obj, step=0.0024, coupe_voxel_fn=None):
     """Transforme n'importe quelle statuette bipède TRELLIS 2 (même percée d'un micro-trou reliant peau externe
     et paroi interne creuse, comme Maya/Sora/Atlas) en un volume 100 % PLEIN à paroi unique extérieure :
     - 0 cavité interne, 0 double paroi sombre sur cuisses/bottes, 0 triangle gaspillé à l'intérieur !
@@ -222,6 +222,12 @@ def _solidifier_volume_bipede(obj, step=0.0024):
             break
     solid = ~ext
 
+    if coupe_voxel_fn is not None:
+        gx = bmin[0] + np.arange(shape[0], dtype=np.float32) * step
+        gy = bmin[1] + np.arange(shape[1], dtype=np.float32) * step
+        gz = bmin[2] + np.arange(shape[2], dtype=np.float32) * step
+        coupe_voxel_fn(solid, gx, gy, gz)
+
     sx, sy, sz = shape
     faces_chunks = []
 
@@ -273,7 +279,8 @@ def _solidifier_volume_bipede(obj, step=0.0024):
 
 def importer_v3(chemin, hauteur=1.70, tourner=0.0, refaire=0.0023, joint=0.0018,
                 quadriflow_faces=15000, triangles_max=30000, echelle_tete=1.0, z_cou=1.28,
-                mains=1.0, poignet_rep=None, coude_rep=None):
+                mains=1.0, poignet_rep=None, coude_rep=None, coupe_voxel_fn=None,
+                sculpt_brut_fn=None, accepter_inverses=False):
     """Importe la statuette TRELLIS 2, ajuste finement tête/mains si demandé, capture le brut + texture
     native 360°, puis reconstruit un volume plein ultra-précis préservant la finesse du visage et des 5 doigts."""
     avant = set(bpy.data.objects)
@@ -340,6 +347,9 @@ def importer_v3(chemin, hauteur=1.70, tourner=0.0, refaire=0.0023, joint=0.0018,
             f_main = G.lisse(-0.030, 0.025, proj) * G.lisse(0.23, 0.17, dist_po) * sur_cote
             co = co + (po - co) * ((1.0 - mains) * f_main[:, None])
 
+    if sculpt_brut_fn is not None:
+        co = sculpt_brut_fn(co)
+
     obj.data.vertices.foreach_set("co", co.ravel())
     obj.data.update()
 
@@ -378,7 +388,7 @@ def importer_v3(chemin, hauteur=1.70, tourner=0.0, refaire=0.0023, joint=0.0018,
         # Solidification 6 axes volume plein : comble 100 % des cavités creuses & micro-trous TRELLIS 2
         # en UNE SEULE peau extérieure étanche (0 paroi interne sombre, 0 fusion des 5 doigts !).
         step_sol = max(float(refaire), float(hauteur) / 860.0)
-        _solidifier_volume_bipede(obj, step=step_sol)
+        _solidifier_volume_bipede(obj, step=step_sol, coupe_voxel_fn=coupe_voxel_fn)
 
         # OpenVDB VOXEL REMESH fin (1,8 mm sur Maya/Sora, 2,4 mm sur Atlas) -> surface 100 % MANIFOLD ultra-fine !
         mod_v = obj.modifiers.new("Voxel", "REMESH")
@@ -434,8 +444,8 @@ def importer_v3(chemin, hauteur=1.70, tourner=0.0, refaire=0.0023, joint=0.0018,
         obj.data.vertices.foreach_get("co", co_cur)
         co_cur = co_cur.reshape(-1, 3)
         w_al = np.ones(n_v_cur, dtype=np.float32)
-        # Protège fortement la tête, le visage, les lunettes/yeux et les cheveux !
-        w_al[co_cur[:, 2] > z_cou - 0.03] = 0.04
+        # Protège au maximum la tête, le visage, les lunettes/yeux, le nez fin et les cheveux !
+        w_al[co_cur[:, 2] > z_cou - 0.03] = 0.02
         # Protège la ceinture + boucle 3D (`z ~ 0.52..0.61 * hauteur`) et les bottes/revers/semelles (`z < 0.24 * hauteur`) !
         w_al[(co_cur[:, 2] > hauteur * 0.52) & (co_cur[:, 2] < hauteur * 0.61)] = 0.10
         w_al[co_cur[:, 2] < hauteur * 0.24] = 0.10
@@ -461,9 +471,35 @@ def importer_v3(chemin, hauteur=1.70, tourner=0.0, refaire=0.0023, joint=0.0018,
         if "_Alleg" in obj.vertex_groups:
             obj.vertex_groups.remove(obj.vertex_groups["_Alleg"])
 
-    # Recalage externe chirurgical BVH SANS PLI (vérifie la normale externe `nh·nr > 0.35` et borne le pas
-    # à `0.55 * plus_courte_arête` -> impossible de plier un triangle ou d'inverser une normale sur le corps !).
-    _recaler_bvh_sans_pli(obj, raw_verts, raw_tris)
+    # Garde anti-pic universel : tout sommet échappé hors de la boîte brute (±1,2 cm) est ramené sur ses voisins !
+    rb_min = raw_verts.min(axis=0) - 0.012
+    rb_max = raw_verts.max(axis=0) + 0.012
+    bm_sp = bmesh.new()
+    bm_sp.from_mesh(obj.data)
+    pics = [
+        v for v in bm_sp.verts
+        if (v.co.x < rb_min[0] or v.co.x > rb_max[0]
+            or v.co.y < rb_min[1] or v.co.y > rb_max[1]
+            or v.co.z < rb_min[2] or v.co.z > rb_max[2])
+    ]
+    if pics:
+        pics_set = set(pics)
+        for v in pics:
+            ok_n = [e.other_vert(v).co for e in v.link_edges if e.other_vert(v) not in pics_set]
+            if ok_n:
+                v.co = sum(ok_n, Vector((0.0, 0.0, 0.0))) / len(ok_n)
+            else:
+                v.co = Vector((
+                    min(max(v.co.x, float(rb_min[0])), float(rb_max[0])),
+                    min(max(v.co.y, float(rb_min[1])), float(rb_max[1])),
+                    min(max(v.co.z, float(rb_min[2])), float(rb_max[2])),
+                ))
+        bm_sp.to_mesh(obj.data)
+        print("ANTI-PIC : %d sommet(s) hors-boîte corrigé(s)" % len(pics))
+    bm_sp.free()
+
+    # Recalage externe chirurgical BVH SANS PLI (n'accepte `|nh·nr|` que si `accepter_inverses=True` pour maillage à faces inversées).
+    _recaler_bvh_sans_pli(obj, raw_verts, raw_tris, accepter_inverses=accepter_inverses)
 
     bpy.data.objects.remove(raw_copy, do_unlink=True)
 
@@ -483,40 +519,52 @@ def importer_v3(chemin, hauteur=1.70, tourner=0.0, refaire=0.0023, joint=0.0018,
     return obj, raw_ref
 
 
-def _recaler_bvh_sans_pli(obj, raw_verts, raw_tris):
-    """Recale les sommets sur la peau externe brute TRELLIS 2 sans jamais plier ni inverser un seul triangle :
+def _recaler_bvh_sans_pli(obj, raw_verts, raw_tris, accepter_inverses=False):
+    """Recale les sommets au dixième de millimètre sur la peau externe brute TRELLIS 2 sans jamais plier un triangle :
     - Vérifie `nh · nr > 0.35` (ignore 100 % les parois internes / envers de trous TRELLIS 2).
-    - Limite le déplacement à `min(2.2 mm, 0.55 * arête_min)` pour préserver une topologie convexe sans repli.
-    - Applique 2 passes de lissage doux (`0.22`) puis détend localement tout triangle résiduel plié (`dot < 0.25`)."""
+    - Double passe : snap -> détente légère (`0.16`) -> micro-snap final pour garder les arêtes nettes (lunettes, nez fin, cols, plis)
+      sans aucun retrait ni ondulation de voxélisation !
+    - Détend localement tout triangle résiduel plié (`dot < 0.25`)."""
     bvh_snap = BVHTree.FromPolygons([Vector(p) for p in raw_verts], [tuple(int(i) for i in t) for t in raw_tris])
-    bm_s = bmesh.new()
-    bm_s.from_mesh(obj.data)
-    bm_s.normal_update()
     snap_rc = bvh_snap.ray_cast
-    cibles = []
-    for v in bm_s.verts:
-        nr = v.normal
-        if nr.length < 1e-5 or not v.link_edges:
-            cibles.append(v.co.copy())
-            continue
-        nr = nr.normalized()
-        min_e = min((v.co - e.other_vert(v).co).length for e in v.link_edges)
-        max_step = min(0.0022, 0.55 * min_e)
-        hit, nh, fi, _ = snap_rc(v.co + nr * 0.0045, -nr, 0.009)
-        if fi is not None and nh.dot(nr) > 0.35 and (hit - v.co).length < max_step:
-            cibles.append(hit.copy())
-        else:
-            cibles.append(v.co.copy())
-    for v, pos in zip(bm_s.verts, cibles):
-        v.co = pos
-    bm_s.to_mesh(obj.data)
-    bm_s.free()
+
+    def _passe_snap(max_d, ray_off, ray_len, edge_ratio):
+        bm_s = bmesh.new()
+        bm_s.from_mesh(obj.data)
+        bm_s.normal_update()
+        cibles = []
+        for v in bm_s.verts:
+            nr = v.normal
+            if nr.length < 1e-5 or not v.link_edges:
+                cibles.append(v.co.copy())
+                continue
+            nr = nr.normalized()
+            min_e = min((v.co - e.other_vert(v).co).length for e in v.link_edges)
+            max_step = min(max_d, edge_ratio * min_e)
+            hit, nh, fi, _ = snap_rc(v.co + nr * ray_off, -nr, ray_len)
+            if fi is not None and nh is not None:
+                ok_dir = (abs(nh.dot(nr)) > 0.35) if accepter_inverses else (nh.dot(nr) > 0.35)
+                if ok_dir and (hit - v.co).length < max_step:
+                    cibles.append(hit.copy())
+                else:
+                    cibles.append(v.co.copy())
+            else:
+                cibles.append(v.co.copy())
+        for v, pos in zip(bm_s.verts, cibles):
+            v.co = pos
+        bm_s.to_mesh(obj.data)
+        bm_s.free()
+
+    _passe_snap(0.0036, 0.0060, 0.012, 0.62)
 
     sm = obj.modifiers.new("Lisser", "SMOOTH")
-    sm.factor = 0.22
-    sm.iterations = 2
+    sm.factor = 0.16
+    sm.iterations = 1
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.modifier_apply(modifier=sm.name)
+
+    # Micro-snap final : recolle proprement les sommets sur la vraie géométrie droite/nette sans re-flouter !
+    _passe_snap(0.0018, 0.0035, 0.007, 0.48)
 
     # Passe de détente ciblée sur tout triangle localement replié (`f.normal · avg_v_normal < 0.25`) -> 0 pli !
     bm_r = bmesh.new()
@@ -1106,14 +1154,20 @@ def _creer_coque_partie(obj, mat_trait, verts_mask, epaisseur, faire_cavite=True
                     np.add.at(compte, edges_bm[:, a], 1.0)
                 ouvert = somme / compte
 
-    # Masque doux des traits internes du visage de face (`normal.y < -0.32`) : garde 100 % du contour silhouette
-    # autour des joues/mâchoire/oreilles/cheveux, mais empêche l'encre de zébrer yeux, lunettes, nez et lèvres !
+    # Masque doux des traits internes du visage de face (`normal.y < -0.32`, et `normal.y < -0.05` au cœur nez/yeux/lunettes) :
+    # garde 100 % du contour silhouette autour des joues/mâchoire/oreilles/cheveux, mais empêche totalement l'encre
+    # de zébrer les narines, le pont du nez, les lunettes rondes dorées, les yeux ou les lèvres !
     if visage_masque is not None:
         vx_m, vy_m, vz0_m, vz1_m = visage_masque
         for idx, v in enumerate(bm.verts):
-            if (vz0_m < v.co.z < vz1_m) and (abs(v.co.x) < vx_m) and (v.co.y < vy_m) and (v.normal.y < -0.32):
-                f_in = min(1.0, max(0.0, (-v.normal.y - 0.32) / 0.34))
-                ouvert[idx] *= (1.0 - 0.92 * f_in)
+            if (vz0_m < v.co.z < vz1_m) and (abs(v.co.x) < vx_m) and (v.co.y < vy_m):
+                en_coeur = (abs(v.co.x) < vx_m * 0.72) and (v.co.y < vy_m - 0.022) and (v.co.z > vz0_m + 0.015) and (v.co.z < vz1_m - 0.015)
+                if en_coeur and (v.normal.y < -0.04):
+                    f_in = min(1.0, max(0.0, (-v.normal.y - 0.04) / 0.22))
+                    ouvert[idx] *= (1.0 - 0.94 * f_in)
+                elif v.normal.y < -0.32:
+                    f_in = min(1.0, max(0.0, (-v.normal.y - 0.32) / 0.34))
+                    ouvert[idx] *= (1.0 - 0.92 * f_in)
 
     # Lisse les normales de déplacement (3 passes) pour pousser la coque en enveloppe convexe douce (0 croisement en pli !).
     disp_n = verts_n.copy()
@@ -1127,9 +1181,24 @@ def _creer_coque_partie(obj, mat_trait, verts_mask, epaisseur, faire_cavite=True
             disp_n = sn / cn
             disp_n /= np.maximum(np.linalg.norm(disp_n, axis=1, keepdims=True), 1e-6)
 
-    # Déplace chaque sommet le long de sa normale lissée, puis ÉLAGUE 100 % des faces repliées/internes/coplanaires !
+    # Déplace chaque sommet le long de sa normale lissée, puis lisse tangentiellement la silhouette de coque
+    # (2 passes purement tangentielles -> traits d'encre droits et soyeux sans jamais rentrer dans le corps !),
+    # puis ÉLAGUE 100 % des faces repliées/internes/coplanaires !
+    ext_co = verts_co + disp_n * (epaisseur * ouvert)[:, None]
+    if len(edges_bm):
+        for _ in range(2):
+            som_e = ext_co.copy()
+            cpt_e = np.ones((n, 1), dtype=np.float32)
+            for a, b in ((0, 1), (1, 0)):
+                np.add.at(som_e, edges_bm[:, a], ext_co[edges_bm[:, b]])
+                np.add.at(cpt_e, edges_bm[:, a], 1.0)
+            delta = (som_e / cpt_e) - ext_co
+            # Retire toute composante vers l'intérieur (`delta · disp_n < 0`) pour ne JAMAIS provoquer de Z-fighting !
+            proj_n = np.sum(delta * disp_n, axis=1, keepdims=True)
+            delta_tan = delta - np.minimum(proj_n, 0.0) * disp_n
+            ext_co = ext_co + 0.42 * delta_tan
     for idx, v in enumerate(bm.verts):
-        v.co += Vector(disp_n[idx]) * float(epaisseur * ouvert[idx])
+        v.co = Vector(ext_co[idx])
     bm.normal_update()
 
     a_elaguer = []
@@ -1275,7 +1344,9 @@ class GenereV3(Humain):
                  refaire=0.0023, joint=0.0018, quadriflow_faces=15000, echelle_tete=1.0, mains=1.0,
                  visage_zone=None, embleme_zone=None, frange=0.008, ecart_bras_course=15.0,
                  taille_texture=2048, ratio_coque=0.65,
-                 mode_natif_bd=False, retouche_peinture_fn=None, style_anim="heros"):
+                 mode_natif_bd=False, retouche_peinture_fn=None, style_anim="heros",
+                 coupe_voxel_fn=None, ecart_bras_repos_g=0.0, ecart_bras_repos_d=0.0,
+                 sculpt_brut_fn=None, accepter_inverses=False):
         super().__init__(nom, {}, sortie, taille=reperes["crane"], encre=encre)
         self.modele = modele
         self.hauteur = hauteur
@@ -1300,6 +1371,11 @@ class GenereV3(Humain):
         self.mode_natif_bd = mode_natif_bd
         self.retouche_peinture_fn = retouche_peinture_fn
         self.style_anim = style_anim
+        self.coupe_voxel_fn = coupe_voxel_fn
+        self.ecart_bras_repos_g = ecart_bras_repos_g
+        self.ecart_bras_repos_d = ecart_bras_repos_d
+        self.sculpt_brut_fn = sculpt_brut_fn
+        self.accepter_inverses = accepter_inverses
 
         self.raw_ref = None
         self.cape_obj = None
@@ -1377,6 +1453,9 @@ class GenereV3(Humain):
             mains=self.mains,
             poignet_rep=tuple(self.J["poignet"]),
             coude_rep=tuple(self.J["coude"]),
+            coupe_voxel_fn=self.coupe_voxel_fn,
+            sculpt_brut_fn=self.sculpt_brut_fn,
+            accepter_inverses=self.accepter_inverses,
         )
         self.corps.name = self.nom
 
@@ -1662,14 +1741,14 @@ class GenereV3(Humain):
         #   0 = CHEVEUX, BRAS, JAMBES, BOTTES                                -> ~825×995 px !
         z_cou_s = self.nuque[0] if self.nuque else (self.J["menton"] - 0.02)
         vx, vy_arr, vz0, vz1 = self.visage_zone or (0.120, 0.015, self.J["menton"] - 0.02, self.J["tete"].z + 0.06)
-        # ZONE A (`groupe == 1`, ~850×980 px) STRICTEMENT dédiée au VISAGE DE FACE (`fnrm.y < -0.18`) :
-        # exclut chignon afro, queue de cheval, oreilles & côtés des montures -> 6× plus de pixels sur yeux/lunettes/bouche !
+        # ZONE A (`groupe == 1`, ~850×980 px) dédiée au VISAGE (face + 3/4 + profils de joues/nez/lunettes) :
+        # Smart UV 66° déplie chaque facette selon sa propre normale -> visage ultra-HD de face ET de profil !
         zone_A = (
             (fcent[:, 2] > vz0 - 0.010)
             & (fcent[:, 2] < vz1 + 0.005)
             & (fcent[:, 1] < vy_arr)
             & (np.abs(fcent[:, 0]) < vx)
-            & (fnrm[:, 1] < -0.18)
+            & (fnrm[:, 1] < -0.06)
         )
         ex, ey_arr, ez0, ez1 = self.embleme_zone or (0.16, 0.02, self.J["hanche"].z - 0.03, self.J["epaule"].z + 0.04)
         zone_B = (
@@ -1894,9 +1973,12 @@ class GenereV3(Humain):
                     (-nx_, -ny_, -nz_),
                     0.0095,
                 )
-                # Départ rapproché (+3,2 mm dehors) + vérification de normale externe (`n_hit · N > 0.15`) :
-                # touche TOUJOURS la vraie peau externe sans jamais frapper l'envers d'un doigt/griffe/sangle/lunettes !
-                if fi is not None and hit_dist < 0.0075 and (n_hit.x * nx_ + n_hit.y * ny_ + n_hit.z * nz_) > 0.15:
+                # Départ rapproché (+3,2 mm dehors) + vérification d'orientation de surface (`dot > 0.15`, ou `|dot| > 0.20` si inversé)
+                ok_hit = False
+                if fi is not None and n_hit is not None and hit_dist < 0.0075:
+                    dot_n = n_hit.x * nx_ + n_hit.y * ny_ + n_hit.z * nz_
+                    ok_hit = (abs(dot_n) > 0.20) if self.accepter_inverses else (dot_n > 0.15)
+                if ok_hit:
                     n_ray_hit += 1
                 else:
                     loc, _, fi, _ = find_n((px_, py_, pz_))
@@ -2227,21 +2309,20 @@ class GenereV3(Humain):
 
         ao_t = tex_ao[ys_ok, xs_ok]
         curv_t = tex_curv[ys_ok, xs_ok]
-        # Protège le blanc des yeux, les dents et l'emblème blanc pour qu'ils restent frais et éclatants,
-        # adoucit en fondu continu sur le visage devant et les mèches hautes (0 tache boueuse sur la mèche frontale !),
-        # et applique plein relief tactile sur le corps/bottes/ceinture/doigts !
+        # Protège le blanc des yeux, les dents et la peau du visage (0 ombre « moustache » ni pli vieillissant !),
+        # tout en gardant un beau relief tactile sur le corps, les vêtements, les bottes et les doigts.
         z_m = self.J["menton"]
         w_vis_av = (
-            G.lisse(z_m - 0.03, z_m + 0.02, P_ok[:, 2])
-            * (1.0 - G.lisse(z_m + 0.18, z_m + 0.25, P_ok[:, 2]))
-            * (1.0 - G.lisse(0.075, 0.115, np.abs(P_ok[:, 0])))
+            G.lisse(z_m - 0.03, z_m + 0.015, P_ok[:, 2])
+            * (1.0 - G.lisse(z_m + 0.21, z_m + 0.27, P_ok[:, 2]))
+            * (1.0 - G.lisse(0.085, 0.125, np.abs(P_ok[:, 0])))
             * (1.0 - G.lisse(-0.045, -0.005, P_ok[:, 1]))
         )
-        w_chevelure = G.lisse(z_m + 0.14, z_m + 0.20, P_ok[:, 2])
+        w_chevelure = G.lisse(z_m + 0.16, z_m + 0.22, P_ok[:, 2])
         est_blanc_pur = (col_final.min(axis=-1) > 0.80)
         force_rel = np.where(
-            est_blanc_pur, 0.08,
-            np.minimum(1.0 - 0.56 * w_vis_av, 1.0 - 0.45 * w_chevelure)
+            est_blanc_pur, 0.06,
+            np.minimum(1.0 - 0.88 * w_vis_av, 1.0 - 0.48 * w_chevelure)
         ).astype(np.float32)
 
         # Ombre d'AO légèrement bleutée/chaude (jamais gris terne !) + crêtes éclaircies / creux creusés

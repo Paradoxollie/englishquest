@@ -888,7 +888,7 @@ const CHARACTERS = [
     comboMul: 1.12,
   },
   {
-    id: "nora", name: "Nora", role: "Apothicaire de la serre",
+    id: "nora", name: "Laura", role: "Apothicaire de la serre",
     perk: "Commence la course avec un bouclier.", accent: "#2f855a",
     face: "/art/personnages/nora-visage.webp",
     startShield: true,

@@ -173,7 +173,7 @@ const ORIGINAL_HEROES = [
   },
   {
     id: "nora",
-    name: "Nora",
+    name: "Laura",
     season: 2,
     roleFr: "Alchimiste des Serres",
     perkId: "vital-chord",

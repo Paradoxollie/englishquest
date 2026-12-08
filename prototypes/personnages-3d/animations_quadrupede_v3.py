@@ -137,20 +137,31 @@ def pose_course_q3(q, i, n):
     c_reg = math.cos(a - 0.50)
     s_reg = math.sin(a - 0.50)
     if style == "chef":
-        # Ollie Maître-Chef : galop fier et relevé qui garde la toque blanche bien droite en équilibre !
-        dos_x = -4.2 * c_reg - 4.0
-        poit_x = -5.0 * c_reg - 5.0
-        bass_x = -8.5 * c_reg - 1.0
-        pose["dos"] = rx(dos_x) @ ry(2.4 * math.sin(a)) @ rz(2.0 * math.sin(a + 0.6))
-        pose["poitrail"] = rx(poit_x) @ rz(-1.8 * math.sin(a + 0.6))
-        pose["bassin"] = rx(bass_x) @ ry(-2.2 * math.sin(a))
-        comp_tete = -(dos_x + poit_x) * 0.85
-        pose["cou"] = rx(comp_tete * 0.50 - 3.5)
-        pose["tete"] = rx(comp_tete * 0.50 - 2.0) @ ry(-1.0 * math.sin(a)) @ rz(1.0 * math.sin(a))
-        _oreilles(q, pose, recul=11.0 + 7.0 * math.sin(a - 1.0), ecart=6.0 + 2.5 * c_reg, asym=1.8 * s_reg)
-        _queue(q, pose, bases=(16.0, 10.0, 6.0, 4.0), ondes_x=(4.5, 6.0, 7.5, 9.0),
-               ondes_z=(10.0, 14.0, 18.0, 22.0), phase=a - 0.75)
-        pose["vol"] = 0.080 * q.k * (max(0.0, -c_reg) ** 1.45)
+        # Ollie Maître-Chef : petit galop-trot guilleret de grand chef qui lève très haut les pattes avant tout en gardant la toque droite !
+        for sfx, c, dec in (("G", 1.0, 0.00), ("D", -1.0, 0.50)):
+            ep, av, pi = _courbe_cyclique(_CYCLE_AVANT, t + dec)
+            pose["epaule." + sfx] = rx((ep * 0.85 - 10.0) * foulee) @ ry(-c * 6.0)
+            pose["avant." + sfx] = rx(min(92.0, av * 1.38 + 14.0))
+            pose["pied_av." + sfx] = rx(pi + 8.0)
+        for sfx, c, dec in (("G", 1.0, 0.50), ("D", -1.0, 0.00)):
+            cu, ja, pi = _courbe_cyclique(_CYCLE_ARRIERE, t + dec)
+            pose["cuisse." + sfx] = rx(cu * 0.90 * foulee) @ ry(-c * 4.5)
+            pose["jarret." + sfx] = rx(ja * 1.10)
+            pose["pied_ar." + sfx] = rx(pi)
+        reb2 = math.sin(2.0 * a)
+        dos_x = -6.5 + 3.0 * reb2
+        poit_x = -11.0 + 2.5 * reb2
+        bass_x = 3.0 - 3.5 * reb2
+        pose["dos"] = rx(dos_x) @ ry(4.0 * math.sin(a)) @ rz(3.5 * math.cos(a))
+        pose["poitrail"] = rx(poit_x) @ rz(-3.0 * math.cos(a))
+        pose["bassin"] = rx(bass_x) @ ry(-3.5 * math.sin(a))
+        comp_tete = -(dos_x + poit_x) * 0.90
+        pose["cou"] = rx(comp_tete * 0.45 - 4.0) @ rz(-2.5 * math.cos(a))
+        pose["tete"] = rx(comp_tete * 0.55 - 2.0) @ ry(5.0 * math.sin(a)) @ rz(4.0 * math.sin(a))
+        _oreilles(q, pose, recul=8.0 + 6.0 * reb2, ecart=7.0 + 3.0 * reb2, asym=3.5 * math.sin(a))
+        _queue(q, pose, bases=(10.0, 6.0, 4.0, 3.0), ondes_x=(3.5, 4.5, 6.0, 7.5),
+               ondes_z=(18.0, 24.0, 28.0, 32.0), phase=a)
+        pose["vol"] = 0.068 * q.k * (max(0.0, reb2) ** 1.35)
         return pose
 
     if style == "renard":
@@ -329,18 +340,56 @@ _SAUT_RENARD_Q3 = [
 ]
 
 
+# Bond pirouette joyeux de petit chef (Ollie Maître-Chef — `chef`) : pattes avant repliées sous le menton + ruade ballet arrière + twist joyeux !
+_SAUT_CHEF_Q3 = [
+    (0.00, {
+        "dos": rx(-14), "poitrail": rx(-12), "bassin": rx(10), "cou": rx(10), "tete": rx(6),
+        "epaule.G": rx(-24) @ ry(-6), "avant.G": rx(76), "pied_av.G": rx(24),
+        "epaule.D": rx(-24) @ ry(6),  "avant.D": rx(76), "pied_av.D": rx(24),
+        "cuisse.G": rx(38) @ ry(-8),  "jarret.G": rx(20), "pied_ar.G": rx(24),
+        "cuisse.D": rx(38) @ ry(8),   "jarret.D": rx(20), "pied_ar.D": rx(24),
+    }),
+    (0.32, {
+        "dos": rx(-16) @ ry(14) @ rz(12), "poitrail": rx(-14) @ rz(-6), "bassin": rx(18) @ ry(-10), "cou": rx(12) @ rz(-6), "tete": rx(8) @ ry(-10),
+        "epaule.G": rx(-18) @ ry(-14), "avant.G": rx(92), "pied_av.G": rx(28),
+        "epaule.D": rx(-18) @ ry(14),  "avant.D": rx(92), "pied_av.D": rx(28),
+        "cuisse.G": rx(64) @ ry(-16),  "jarret.G": rx(28), "pied_ar.G": rx(34),
+        "cuisse.D": rx(54) @ ry(16),   "jarret.D": rx(24), "pied_ar.D": rx(30),
+    }),
+    (0.62, {
+        "dos": rx(-6) @ ry(-14) @ rz(-10), "poitrail": rx(-8) @ rz(6), "bassin": rx(4) @ ry(8), "cou": rx(4) @ rz(4), "tete": rx(2) @ ry(10),
+        "epaule.G": rx(-34) @ ry(-12), "avant.G": rx(66), "pied_av.G": rx(20),
+        "epaule.D": rx(-34) @ ry(12),  "avant.D": rx(66), "pied_av.D": rx(20),
+        "cuisse.G": rx(28) @ ry(-12),  "jarret.G": rx(-16), "pied_ar.G": rx(24),
+        "cuisse.D": rx(24) @ ry(12),   "jarret.D": rx(-16), "pied_ar.D": rx(24),
+    }),
+    (0.86, {
+        "dos": rx(12), "poitrail": rx(4), "bassin": rx(-10), "cou": rx(-12), "tete": rx(-8),
+        "epaule.G": rx(-36) @ ry(-6), "avant.G": rx(14), "pied_av.G": rx(16),
+        "epaule.D": rx(-34) @ ry(6),  "avant.D": rx(14), "pied_av.D": rx(16),
+        "cuisse.G": rx(-22) @ ry(-6), "jarret.G": rx(-26), "pied_ar.G": rx(20),
+        "cuisse.D": rx(-20) @ ry(6),  "jarret.D": rx(-26), "pied_ar.D": rx(20),
+    }),
+    (1.00, {
+        "dos": rx(6), "poitrail": rx(6), "bassin": rx(-4), "cou": rx(-8), "tete": rx(-6),
+        "epaule.G": rx(-22) @ ry(-6), "avant.G": rx(28), "pied_av.G": rx(-4),
+        "epaule.D": rx(-20) @ ry(6),  "avant.D": rx(26), "pied_av.D": rx(-4),
+        "cuisse.G": rx(-16) @ ry(-5), "jarret.G": rx(-16), "pied_ar.G": rx(8),
+        "cuisse.D": rx(-14) @ ry(5),  "jarret.D": rx(-16), "pied_ar.D": rx(8),
+    }),
+]
+
+
 def pose_saut_q3(q, i, n):
     u = i / max(n - 1, 1)
     style = getattr(q, "style_anim", "chiot")
     u_air = min(u / 0.94, 1.0)
     if style == "chef":
-        # Bond joyeux de petit chef : arc franc en gardant la toque fièrement dressée !
-        pose = _interpoler(_SAUT_Q3, u)
-        pose["vol"] = 4.0 * 0.60 * q.k * u_air * (1.0 - u_air)
-        pose["cou"] = rx(-4.0) @ pose.get("cou", rx(0))
-        _oreilles(q, pose, recul=10.0 + 18.0 * math.sin(math.pi * u_air), ecart=9.0 + 3.0 * math.sin(math.pi * u_air))
-        _queue(q, pose, bases=(18.0 + 10.0 * math.sin(math.pi * u_air), 12.0 + 5.0 * u, 8.0, 5.0),
-               ondes_x=(3.5, 4.5, 6.0, 7.5), ondes_z=(8.0, 11.0, 14.0, 17.0), phase=TAU * u)
+        pose = _interpoler(_SAUT_CHEF_Q3, u)
+        pose["vol"] = 4.0 * 0.64 * q.k * u_air * (1.0 - u_air)
+        _oreilles(q, pose, recul=8.0 + 16.0 * math.sin(math.pi * u_air), ecart=10.0 + 4.0 * math.sin(math.pi * u_air))
+        _queue(q, pose, bases=(14.0 + 8.0 * math.sin(math.pi * u_air), 10.0, 6.0, 4.0),
+               ondes_x=(3.5, 4.5, 6.0, 7.5), ondes_z=(14.0, 18.0, 22.0, 26.0), phase=TAU * u)
         return pose
 
     if style == "renard":
@@ -370,25 +419,26 @@ def pose_glissade_q3(q, i, n):
     c1 = math.cos(o)
     s2 = math.sin(2.0 * o)
     if getattr(q, "style_anim", "chiot") == "chef":
-        # Glissade rapide de cuisine : corps bas qui file droit tout en gardant la tête fière et la toque droite !
+        # Glissade rigolote sur le derrière sur le carrelage de cuisine : assise sur l'arrière-train, poitrail relevé,
+        # pattes avant levées en équilibre et toque blanche bien droite vers le ciel !
         pose = {
-            "dos": rx(4.0 + 1.5 * s2) @ ry(4.0 * s1) @ rz(3.0 * c1),
-            "poitrail": rx(10.0 + 1.2 * s2) @ rz(-2.5 * c1),
-            "bassin": rx(-10.0 - 1.5 * s2) @ ry(-3.5 * s1),
-            "cou": rx(-24.0 - 1.5 * s2) @ rz(-2.0 * c1),
-            "tete": rx(-14.0 + 1.5 * s2) @ ry(-3.0 * s1) @ rz(2.0 * s1),
-            "epaule.G": rx(-68.0 + 3.0 * s1) @ ry(-14.0),
-            "avant.G": rx(12.0), "pied_av.G": rx(22.0 + 3.0 * s1),
-            "epaule.D": rx(-64.0 - 3.0 * s1) @ ry(14.0),
-            "avant.D": rx(14.0), "pied_av.D": rx(22.0 - 3.0 * s1),
-            "cuisse.G": rx(58.0 - 3.0 * s1) @ ry(-14.0),
-            "jarret.G": rx(22.0), "pied_ar.G": rx(26.0),
-            "cuisse.D": rx(54.0 + 3.0 * s1) @ ry(14.0),
-            "jarret.D": rx(22.0), "pied_ar.D": rx(26.0),
+            "dos": rx(-22.0 + 2.0 * s2) @ ry(5.0 * s1) @ rz(4.0 * c1),
+            "poitrail": rx(-14.0 + 1.5 * s2) @ rz(-3.0 * c1),
+            "bassin": rx(-28.0 - 1.5 * s2) @ ry(-4.0 * s1),
+            "cou": rx(18.0 - 1.5 * s2) @ rz(-2.0 * c1),
+            "tete": rx(14.0 + 1.5 * s2) @ ry(-5.0 * s1) @ rz(3.0 * s1),
+            "epaule.G": rx(-54.0 + 6.0 * s1) @ ry(-22.0),
+            "avant.G": rx(32.0 + 4.0 * c1), "pied_av.G": rx(18.0),
+            "epaule.D": rx(-54.0 - 6.0 * s1) @ ry(22.0),
+            "avant.D": rx(32.0 - 4.0 * c1), "pied_av.D": rx(18.0),
+            "cuisse.G": rx(-58.0 - 2.0 * s1) @ ry(-16.0),
+            "jarret.G": rx(-14.0), "pied_ar.G": rx(-12.0),
+            "cuisse.D": rx(-54.0 + 2.0 * s1) @ ry(16.0),
+            "jarret.D": rx(-14.0), "pied_ar.D": rx(-12.0),
         }
-        _oreilles(q, pose, recul=28.0 + 4.0 * s2, ecart=12.0 + 2.5 * c1, asym=2.5 * s1)
-        _queue(q, pose, bases=(18.0, 12.0, 8.0, 5.0), ondes_x=(3.0, 4.0, 5.5, 7.0),
-               ondes_z=(12.0, 16.0, 20.0, 24.0), phase=2.0 * o)
+        _oreilles(q, pose, recul=16.0 + 4.0 * s2, ecart=14.0 + 3.0 * c1, asym=4.0 * s1)
+        _queue(q, pose, bases=(10.0, 8.0, 6.0, 4.0), ondes_x=(3.0, 4.0, 5.5, 7.0),
+               ondes_z=(16.0, 22.0, 26.0, 30.0), phase=2.0 * o)
         return pose
     if getattr(q, "style_anim", "chiot") == "renard":
         pose = {

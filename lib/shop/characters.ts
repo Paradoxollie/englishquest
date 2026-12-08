@@ -18,6 +18,23 @@ export function starterReplacementKey(itemKey?: string | null) {
   return null;
 }
 
+const RENAMED_SHOP_ITEMS: Record<string, { name: string; description: string }> = {
+  eq_enquete_nora: {
+    name: "Laura, l’apothicaire",
+    description: "Fioles botaniques et tablier d’atelier, Laura concocte les meilleures potions d’anglais dans la serre secrète.",
+  },
+};
+
+export function normalizeShopItemCopy<T extends { item_key?: string | null; name?: string | null; description?: string | null }>(item: T): T {
+  const renamed = item.item_key ? RENAMED_SHOP_ITEMS[item.item_key] : null;
+  if (!renamed) return item;
+  return {
+    ...item,
+    ...(typeof item.name === "string" ? { name: renamed.name } : {}),
+    ...(typeof item.description === "string" ? { description: renamed.description } : {}),
+  };
+}
+
 export function characterFaceUrl(item?: { item_key?: string | null; image_url?: string | null } | null): string {
   const replacement = starterReplacementKey(item?.item_key);
   if (replacement) return replacement === "eq_depart_sam" ? SAM_FACE : DEFAULT_CHARACTER_FACE;

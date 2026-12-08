@@ -192,7 +192,7 @@ const HEROES = [
   },
   {
     id: "nora",
-    name: "Nora",
+    name: "Laura",
     roleFr: "Apothicaire",
     roleEn: "Greenhouse Alchemist",
     accent: "#15803d",
@@ -459,7 +459,7 @@ const ORIGINAL_HEROES = [
   },
   {
     id: "nora",
-    name: "Nora",
+    name: "Laura",
     season: 2,
     roleFr: "Alchimiste des Serres",
     perkId: "vital-chord",

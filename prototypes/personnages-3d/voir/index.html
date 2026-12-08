@@ -72,22 +72,50 @@ import * as T from "/public/essais/word-run/vendor/three.module.js";
 import { lirePersonnage, LUMIERE } from "./lire-glb.mjs";
 import { attacherOrnement3D, ORNEMENTS_CATALOGUE } from "/public/art/heros-3d/ornements-3d.mjs";
 
-const HEROS = { alma: "Alma", "alma-v3": "Alma v3", atlas: "Atlas", "atlas-v3": "Atlas v3", basile: "Basile", "basile-v3": "Basile v3", brune: "Brune", griff: "Griff", iona: "Iona", juno: "Juno",
-  k7: "K7", leo: "Leo", "leo-v3": "Leo v3", maya: "Maya", "maya-v3": "Maya v3", milo: "Milo", nora: "Nora", "nora-v3": "Nora v3", ollie: "Ollie", "ollie-v3": "Ollie v3", "ollie-chef": "Ollie chef", "ollie-chef-v3": "Ollie chef v3", rowan: "Rowan",
-  sam: "Sam", "sam-v3": "Sam v3", silex: "Silex", sora: "Sora", "sora-v3": "Sora v3", toby: "Toby", "toby-v3": "Toby v3", vega: "Vega", yuki: "Yuki", zenith: "Zenith" };
+const HEROS_V3_LOT2 = [
+  ["leo-v3", "Léo v3 (Lot 2 · skateur)"],
+  ["ollie-chef-v3", "Ollie chef v3 (Lot 2 · quadrupède)"],
+  ["alma-v3", "Alma v3 (Lot 2 · messagère)"],
+  ["basile-v3", "Basile v3 (Lot 2 · limier)"],
+  ["nora-v3", "Laura v3 (Lot 2 · apothicaire)"],
+];
+const HEROS_V3_LOT1 = [
+  ["sam-v3", "Sam v3 (Lot 1)"],
+  ["ollie-v3", "Ollie v3 (Lot 1 · quadrupède)"],
+  ["maya-v3", "Maya v3 (Lot 1)"],
+  ["sora-v3", "Sora v3 (Lot 1)"],
+  ["atlas-v3", "Atlas v3 (Lot 1)"],
+  ["toby-v3", "Toby v3 (Lot 1 · quadrupède)"],
+];
+const HEROS = {
+  ...Object.fromEntries(HEROS_V3_LOT2),
+  ...Object.fromEntries(HEROS_V3_LOT1),
+  alma: "Alma (ancien)", atlas: "Atlas (ancien)", basile: "Basile (ancien)", brune: "Brune", griff: "Griff", iona: "Iona", juno: "Juno",
+  k7: "K7", leo: "Leo (ancien)", maya: "Maya (ancien)", milo: "Milo", nora: "Nora (ancien)", ollie: "Ollie (ancien)", "ollie-chef": "Ollie chef (ancien)", rowan: "Rowan",
+  sam: "Sam (ancien)", silex: "Silex", sora: "Sora (ancien)", toby: "Toby (ancien)", vega: "Vega", yuki: "Yuki", zenith: "Zenith",
+};
 const demande = new URLSearchParams(location.search);
 // `?marionnette=sam` montre le héros dessiné et animé (marionnette.py) au lieu du modèle 3D.
 const MARIONNETTE = HEROS[demande.get("marionnette")] ? demande.get("marionnette") : null;
 // `?genere=sam` ou `?genere=sam-v3` montre le héros tiré d'une statuette générée et peint avec ses dessins.
 const GENERE = HEROS[demande.get("genere")] ? demande.get("genere") : null;
-const PERSO = MARIONNETTE || GENERE || (HEROS[demande.get("perso")] ? demande.get("perso") : "sam");
+const PERSO = MARIONNETTE || GENERE || (HEROS[demande.get("perso")] ? demande.get("perso") : "leo-v3");
+const EST_V3 = PERSO.endsWith("-v3");
 const REF_ID = PERSO.replace(/-v\d+$/, "");
 const MODELE = demande.get("modele") || (MARIONNETTE ? `/output/personnages-3d/marionnettes/${PERSO}/${PERSO}.glb`
-  : GENERE ? `/output/personnages-3d/generes/${PERSO}/${PERSO}.glb` : `/output/personnages-3d/${PERSO}/${PERSO}.glb`);
+  : (GENERE || EST_V3) ? `/output/personnages-3d/generes/${PERSO}/${PERSO}.glb` : `/output/personnages-3d/${PERSO}/${PERSO}.glb`);
 const toile = document.getElementById("scene");
 const etat = document.getElementById("etat");
 const choix = document.getElementById("perso");
-for (const [cle, nom] of Object.entries(HEROS)) choix.add(new Option(nom, cle, false, cle === PERSO));
+const ajouterGroupe = (label, entries) => {
+  const og = document.createElement("optgroup");
+  og.label = label;
+  for (const [cle, nom] of entries) og.append(new Option(nom, cle, false, cle === PERSO));
+  choix.append(og);
+};
+ajouterGroupe("Nouveaux modèles 3D HD v3 — Lot 2", HEROS_V3_LOT2);
+ajouterGroupe("Modèles 3D HD v3 — Lot 1", HEROS_V3_LOT1);
+ajouterGroupe("Anciens prototypes", Object.entries(HEROS).filter(([k]) => !k.endsWith("-v3")));
 choix.addEventListener("change", () => {
   demande.delete("modele"); demande.delete("marionnette"); demande.delete("genere"); demande.delete("perso");
   if (choix.value.endsWith("-v3")) demande.set("genere", choix.value);

@@ -11,13 +11,14 @@ const HAUT_PAPIER = 98 / 48;
 const TROIS_QUARTS = 1.0;
 const borne = (v, a, b) => Math.min(b, Math.max(a, v));
 
+const GLB_VERSION = "20261208";
 const fichiers = new Map();
 function octets(id) {
   if (!HEROS_DISPOS.has(id)) return Promise.resolve(null);
   if (!fichiers.has(id)) {
     fichiers.set(
       id,
-      fetch(`/art/heros-3d/${id}.glb`)
+      fetch(`/art/heros-3d/${id}.glb?v=${GLB_VERSION}`)
         .then((r) => (r.ok ? r.arrayBuffer() : null))
         .then((b) => (b ? new Uint8Array(b) : null))
         .catch(() => null),

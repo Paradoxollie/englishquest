@@ -197,7 +197,7 @@ const originalKits = [
   },
   {
     id: "nora",
-    name: "Nora",
+    name: "Laura",
     season: 2,
     arenaArt: "run",
     roleFr: "Alchimiste des Serres",

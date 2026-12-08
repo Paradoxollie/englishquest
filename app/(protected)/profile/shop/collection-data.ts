@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { isCustomItemKey } from "@/lib/shop/visibility";
-import { starterReplacementKey } from "@/lib/shop/characters";
+import { normalizeShopItemCopy, starterReplacementKey } from "@/lib/shop/characters";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { ShopItem, ShopItemType } from "@/types/shop";
 
@@ -30,7 +30,7 @@ const getCachedPublicShopCatalogue = unstable_cache(
     }
     return (data ?? []) as ShopItem[];
   },
-  ["public-shop-catalogue-v1"],
+  ["public-shop-catalogue-v2"],
   { revalidate: 3600, tags: ["shop-catalogue"] }
 );
 
@@ -71,13 +71,15 @@ export async function loadProfileCollection(userId: string | null): Promise<Prof
   const byKey = new Map<string, ShopItem>();
   for (const item of catalogue.data ?? []) {
     if (!isCustomItemKey(item.item_key)) {
-      items.set(item.id, item);
-      byKey.set(item.item_key, item);
+      const normalized = normalizeShopItemCopy(item);
+      items.set(normalized.id, normalized);
+      byKey.set(normalized.item_key, normalized);
     }
   }
   function currentEdition(item: ShopItem | null | undefined) {
     const replacement = starterReplacementKey(item?.item_key);
-    return (replacement && byKey.get(replacement)) || item;
+    const resolved = (replacement && byKey.get(replacement)) || item;
+    return resolved ? normalizeShopItemCopy(resolved) : resolved;
   }
   const ownedIds = new Set<string>();
   for (const row of ownership?.data ?? []) {

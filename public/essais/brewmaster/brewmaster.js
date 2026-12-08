@@ -195,7 +195,7 @@ const HEROES = [
   },
   {
     id: "nora",
-    name: "Nora",
+    name: "Laura",
     roleFr: "Apothicaire",
     roleEn: "Greenhouse Alchemist",
     accent: "#15803d",

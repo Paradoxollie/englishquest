@@ -17,12 +17,13 @@ export function heroIdFromFaceUrl(imageUrl?: string | null): string | null {
   return id && HEROES_3D.has(id) ? id : null;
 }
 
+const GLB_VERSION = "20261208";
 const glbCache = new Map<string, Promise<Uint8Array | null>>();
 function fetchHeroGlb(heroId: string): Promise<Uint8Array | null> {
   if (!HEROES_3D.has(heroId)) return Promise.resolve(null);
   let p = glbCache.get(heroId);
   if (!p) {
-    p = fetch(`/art/heros-3d/${heroId}.glb`)
+    p = fetch(`/art/heros-3d/${heroId}.glb?v=${GLB_VERSION}`)
       .then((r) => (r.ok ? r.arrayBuffer() : null))
       .then((buf) => (buf ? new Uint8Array(buf) : null))
       .catch(() => null);
