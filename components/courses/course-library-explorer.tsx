@@ -1,5 +1,6 @@
 "use client";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { CourseIllustration } from "./course-illustration";
 
 import Link from "next/link";
@@ -104,7 +105,7 @@ export function CourseLibraryExplorer({
         <ul className="mt-2 grid gap-2">
           {searchGuide.routes.filter(route => filteredEntries.some(entry => entry.courseId === route.course)).map(route =>
             <li key={route.course}><Link prefetch={false} className="eq-text-link" href={`/cours/${route.course}`}>
-              {route.use} · cours {route.course}
+              {route.use} · cours {courseNumberForDisplay(route.course)}
             </Link></li>)}
         </ul>
       </section>}
@@ -154,7 +155,7 @@ export function CourseLibraryExplorer({
                   >
                     <div className="flex items-start justify-between gap-3">
                       <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
-                        #{String(entry.courseId).padStart(2, "0")} · {palier.level}
+                        #{String(courseNumberForDisplay(entry.courseId)).padStart(2, "0")} · {palier.level}
                       </span>
                       {badge ? <span className={`eq-chip ${badge.className}`}>{badge.text}</span> : null}
                     </div>

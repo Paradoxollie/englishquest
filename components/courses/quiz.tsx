@@ -1,5 +1,6 @@
 "use client";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { adjacentCourseId } from "@/lib/courses/data";
@@ -336,7 +337,7 @@ export function Quiz({ questions }: QuizProps) {
           {maxCombo >= 5 ? ` Meilleure série : ${maxCombo} bonnes réponses d'affilée.` : ""}
         </p>
         {recallResult && <p className="eq-quiz-sync">
-          {recallResult.correct ? "Rappel réussi" : "Rappel à reprendre"} · <Link prefetch={false} className="eq-text-link" href={`/cours/${recallResult.course}#lecon`}>Revoir le cours {recallResult.course}</Link>
+          {recallResult.correct ? "Rappel réussi" : "Rappel à reprendre"} · <Link prefetch={false} className="eq-text-link" href={`/cours/${recallResult.course}#lecon`}>Revoir le cours {courseNumberForDisplay(recallResult.course)}</Link>
         </p>}
         {syncMessage ? <p className="eq-quiz-sync" role="status">{syncMessage}</p> : null}
         {mission?.isAuthenticated && saveState === "saved" && <Link prefetch={false} href="/profile/suivi" className="eq-text-link">Voir mon suivi</Link>}
@@ -366,7 +367,7 @@ export function Quiz({ questions }: QuizProps) {
             <>
               {nextCourse ? (
                 <Link prefetch={false} href={`/cours/${nextCourse}`} className="eq-btn eq-btn-gold">
-                  Continuer vers la mission {nextCourse}
+                  Continuer vers la mission {courseNumberForDisplay(nextCourse)}
                 </Link>
               ) : null}
               <Link prefetch={false} href="/auth/signup?next=/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">

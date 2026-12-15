@@ -32,8 +32,8 @@ export const paliers: Palier[] = [
     level: "A1 - Débutant",
     courses: [
       { id: 1, title: "Être et Avoir (Les Fondamentaux)", publicTitle: "Être et avoir en anglais (be et have)", type: "grammar" },
-      { id: 2, title: "L'Action en direct (Present Continuous)", publicTitle: "Le présent continu en anglais (be + -ing)", type: "grammar" },
       { id: 3, title: "La Routine et les Faits (Present Simple)", publicTitle: "Le présent simple en anglais", type: "grammar" },
+      { id: 2, title: "L'Action en direct (Present Continuous)", publicTitle: "Le présent continu en anglais (be + -ing)", type: "grammar" },
       { id: 4, title: "Le Duel du Présent (I do vs I am doing)", publicTitle: "Présent simple ou présent continu ?", type: "grammar" },
       { id: 5, title: "L'Art de la Question (Inversion & Do/Does)", publicTitle: "Comment poser une question en anglais ?", type: "grammar" },
       { id: 6, title: "La Négation (Don't / Doesn't / Not)", publicTitle: "Former une phrase négative en anglais", type: "grammar" },

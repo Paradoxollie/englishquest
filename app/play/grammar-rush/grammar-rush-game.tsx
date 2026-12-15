@@ -1,4 +1,5 @@
 "use client";
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { recordClassAnswer } from "@/components/classes/live-activity-events";
 import { recentGameItems, rememberGameItem } from "@/lib/games/recent-items";
 import { AdventureGameResult, type AdventureRound } from "@/components/quest/adventure-game-result";
@@ -364,7 +365,7 @@ export function GrammarRushGame({
             : "À la fin, chaque question ratée renvoie vers sa fiche de cours.",
           ...(focusCourseId && isLoggedIn
             ? [
-                `Étoile d'entraînement : ${PRACTICE_STAR_TARGET} bonnes réponses sur les questions du cours ${focusCourseId} dans une même partie.`,
+                `Étoile d'entraînement : ${PRACTICE_STAR_TARGET} bonnes réponses sur les questions du cours ${courseNumberForDisplay(focusCourseId)} dans une même partie.`,
               ]
             : []),
         ]}
@@ -426,7 +427,7 @@ export function GrammarRushGame({
                       <span> · {question.options[question.correctAnswer]}</span>
                     </div>
                     <Link prefetch={false} href={`/cours/${question.course}`} className="eq-chip eq-chip-cyan">
-                      Cours {question.course}
+                      Cours {courseNumberForDisplay(question.course)}
                     </Link>
                   </li>
                 ))}
@@ -471,7 +472,7 @@ export function GrammarRushGame({
       >
         <div className="eq-card-top">
           <p className="eq-game-prompt-kicker">
-            {adventure ? `Signal ${Math.min(state.index + (feedback ? 0 : 1), queue.length)} sur ${queue.length}` : `Cours ${question.course} · ${question.options.length} choix`}
+            {adventure ? `Signal ${Math.min(state.index + (feedback ? 0 : 1), queue.length)} sur ${queue.length}` : `Cours ${courseNumberForDisplay(question.course)} · ${question.options.length} choix`}
           </p>
           {!adventure && <button
             type="button"

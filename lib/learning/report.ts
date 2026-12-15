@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { getCourseById } from "@/lib/courses/data";
 import { getCourseMetadata } from "@/lib/courses/metadata";
 import { decodeCourseMissionTelemetry, isCoursePlacementSkip } from "@/lib/courses/mission-telemetry";
@@ -57,7 +58,7 @@ export function getHistoryKind(value?: string): HistoryKind {
 }
 export function courseName(id: number) {
   const course = getCourseById(id);
-  return course?.publicTitle ?? course?.title ?? `Cours ${id}`;
+  return course?.publicTitle ?? course?.title ?? `Cours ${courseNumberForDisplay(id)}`;
 }
 export function gameName(slug: string) {
   return getGameBySlug(slug)?.name ?? slug;

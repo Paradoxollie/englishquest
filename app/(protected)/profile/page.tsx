@@ -1,5 +1,6 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import type { Metadata } from "next";
-import { courseCount } from "@/lib/courses/data";
+import { courseCount, guidedCourseIds } from "@/lib/courses/data";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { loginForCurrentPage } from "@/lib/navigation/login-return";
@@ -93,7 +94,11 @@ export default async function ProfilePage({
   ]);
   const userIsAdmin = profile.role === "admin";
 
-  const progressRows = (courseProgress ?? []) as CourseProgressRow[];
+  const position = (row: CourseProgressRow) => {
+    const index = guidedCourseIds.indexOf(relatedCourse(row)?.course_number ?? 0);
+    return index < 0 ? courseCount : index;
+  };
+  const progressRows = [...((courseProgress ?? []) as CourseProgressRow[])].sort((a, b) => position(a) - position(b));
   const completedCourses = progressRows.filter((row) => row.status === "completed").length;
   const currentRow = progressRows.find((row) => row.status === "in_progress") ?? progressRows.find((row) => row.status === "unlocked");
   const currentCourse = currentRow ? relatedCourse(currentRow) : null;
@@ -163,7 +168,7 @@ export default async function ProfilePage({
           <span className="eq-caption">Parcours des cours</span>
           <h2 id="profile-progress" className="eq-h3">
             {currentCourse
-              ? `Mission ${currentCourse.course_number} · ${lessons[currentCourse.course_number]?.title ?? currentCourse.title}`
+              ? `Mission ${courseNumberForDisplay(currentCourse.course_number)} · ${lessons[currentCourse.course_number]?.title ?? currentCourse.title}`
               : completedCourses >= courseCount
                 ? "Les 70 missions sont validées."
                 : "Aucune mission lancée"}

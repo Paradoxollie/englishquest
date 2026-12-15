@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { CourseIllustration } from "./course-illustration";
 import { ReactNode } from "react";
 import { SpeakSelection } from "@/components/courses/speak-selection";
@@ -133,7 +134,7 @@ export function LessonLayout({
       <div className="eq-container eq-lesson-grid">
         <article className="eq-lesson-article">
           <p className="eq-lesson-kicker">
-            Cours {courseNumber}
+            Cours {courseNumberForDisplay(courseNumber)}
             {levelLabel ? ` · ${levelLabel}` : ""}
             {typeLabel ? ` · ${typeLabel}` : ""}
           </p>

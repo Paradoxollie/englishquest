@@ -1,5 +1,6 @@
 "use client";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import Link from "next/link";
 import { Burst } from "@/components/comic/burst";
 import { Mascot } from "@/components/comic/mascot";
@@ -539,8 +540,8 @@ export function GameEnd({
           if (dailyBonusXp > 0 || dailyBonusGold > 0) {
             parts.push(`Défi du jour : + ${dailyBonusXp} XP, + ${dailyBonusGold} or`);
           }
-          if (missionXp > 0 || missionGold > 0) {
-            parts.push(`Mission ${rewards.courseCompleted?.courseNumber} : + ${missionXp} XP, + ${missionGold} or`);
+          if (rewards.courseCompleted && (missionXp > 0 || missionGold > 0)) {
+            parts.push(`Mission ${courseNumberForDisplay(rewards.courseCompleted.courseNumber)} : + ${missionXp} XP, + ${missionGold} or`);
           }
           const baseXpForGoldHint = breakdown?.base ?? rewards.xpEarned;
           const xpMissingForGold =
@@ -611,14 +612,14 @@ export function GameEnd({
       {rewards?.practice ? (
         <p className={`eq-game-practice${rewards.practice.starReached ? " is-earned" : ""}`}>
           {rewards.practice.starReached
-            ? `Étoile d'entraînement gagnée pour le cours ${rewards.practice.courseId}.`
-            : `Cours ${rewards.practice.courseId} : ${rewards.practice.focusCorrect} bonne${rewards.practice.focusCorrect > 1 ? "s" : ""} réponse${rewards.practice.focusCorrect > 1 ? "s" : ""} sur ses questions. Il en faut ${rewards.practice.target} dans une partie pour l'étoile d'entraînement.`}
+            ? `Étoile d'entraînement gagnée pour le cours ${courseNumberForDisplay(rewards.practice.courseId)}.`
+            : `Cours ${courseNumberForDisplay(rewards.practice.courseId)} : ${rewards.practice.focusCorrect} bonne${rewards.practice.focusCorrect > 1 ? "s" : ""} réponse${rewards.practice.focusCorrect > 1 ? "s" : ""} sur ses questions. Il en faut ${rewards.practice.target} dans une partie pour l'étoile d'entraînement.`}
         </p>
       ) : null}
 
       {rewards?.courseCompleted ? (
         <div className="eq-game-mission-done">
-          <b>Mission {rewards.courseCompleted.courseNumber} validée.</b> {rewards.courseCompleted.courseTitle} :
+          <b>Mission {courseNumberForDisplay(rewards.courseCompleted.courseNumber)} validée.</b> {rewards.courseCompleted.courseTitle} :
           + {rewards.courseCompleted.rewards.xp} XP, + {rewards.courseCompleted.rewards.gold} or. La mission suivante est
           ouverte.
           <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-gold eq-btn-sm">

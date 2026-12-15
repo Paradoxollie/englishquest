@@ -8,11 +8,14 @@ const filename = path.resolve(__dirname, "../../components/courses/quiz.tsx");
 const compiled = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
 }).outputText;
-const exerciseCheck = (() => {
-  const file = path.resolve(__dirname, "../../lib/courses/exercise-check.ts");
+function loadCourseModule(name) {
+  const file = path.resolve(__dirname, "../../lib/courses/" + name + ".ts");
   const out = ts.transpileModule(fs.readFileSync(file, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
   const m = new Module(file, module); m._compile(out, file); return m.exports;
-})();
+}
+const exerciseCheck = loadCourseModule("exercise-check");
+const courseData = loadCourseModule("data");
+const courseNumbers = loadCourseModule("number");
 const questions = [1, 2, 3].map((id) => ({ id, question: `Question ${id}`, options: ["Right", "Wrong"], correctAnswer: 0, explanation: "Explanation" }));
 
 function harness(items = questions, mission = null) {
@@ -35,7 +38,8 @@ function harness(items = questions, mission = null) {
   const element = (type, props) => ({ type, props });
   const mod = new Module(filename, module);
   mod.require = (name) => {
-    if (name === "@/lib/courses/data") return { adjacentCourseId: (n, d) => n + d <= 70 && n + d >= 1 ? n + d : undefined };
+    if (name === "@/lib/courses/data") return courseData;
+    if (name === "@/lib/courses/number") return courseNumbers;
     if (name === "@/lib/courses/review") return { rememberReview: () => {} };
     if (name === "react") return react;
     if (name === "react/jsx-runtime") return { jsx: element, jsxs: element, Fragment: "fragment" };
@@ -218,7 +222,8 @@ async function test(name, run) { await run(); cases += 1; console.log(`PASS ${na
     const done = h.render();
     assert.deepEqual(calls[0], calls[1]);
     assert.match(content(done), /gardée sur cet appareil/);
-    assert.ok(find(done, (n) => n.type === "a" && n.props.href === "/cours/2"));
+    assert.ok(find(done, (n) => n.type === "a" && n.props.href === "/cours/3"));
+    assert.match(content(done), /Continuer vers la mission 2/);
     assert.ok(find(done, (n) => n.type === "a" && n.props.href === "/auth/signup?next=/tous-les-cours/parcours"));
   });
   await test("The last guest mission reports blocked storage and returns to the map", async () => {

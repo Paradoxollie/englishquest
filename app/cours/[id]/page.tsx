@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { getGuestRoadmap } from "@/lib/courses/guest-progress-server";
 import { createHash } from "node:crypto";
 import schoolNews from "@/lib/courses/school-news.json";
@@ -193,7 +194,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
         <nav className="eq-lesson-nav" aria-label="Cours voisins">
           {previousId ? (
             <Link prefetch={false} href={`/cours/${previousId}`} className="eq-btn eq-btn-ghost">
-              Cours {previousId}
+              Cours {courseNumberForDisplay(previousId)}
             </Link>
           ) : (
             <span />
@@ -203,7 +204,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
           </Link>
           {nextEntry ? (
             <Link prefetch={false} href={`/cours/${nextEntry.courseId}`} className="eq-btn eq-btn-ghost">
-              Cours {nextEntry.courseId}
+              Cours {courseNumberForDisplay(nextEntry.courseId)}
             </Link>
           ) : (
             <span />

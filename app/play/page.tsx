@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { publicPageMetadata } from "@/lib/site/metadata";
 import { getGuestRoadmap } from "@/lib/courses/guest-progress-server";
 import Link from "next/link";
@@ -75,7 +76,7 @@ export default async function PlayPage() {
             <div>
               <p className="eq-chip eq-chip-gold w-fit">Mission en cours</p>
               <h2 className="eq-h2 mt-3">
-                Cours {activeCourse.courseId} : {activeCourse.title}
+                Cours {courseNumberForDisplay(activeCourse.courseId)} : {activeCourse.title}
               </h2>
               <p className="mt-2 text-[var(--muted)]">
                 Objectif ciblé sur cette notion : {missionLabel} dans {missionGame.name}.

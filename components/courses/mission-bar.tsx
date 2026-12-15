@@ -1,5 +1,6 @@
 "use client";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import Link from "next/link";
 import { ResponsiveDetails } from "@/components/ui/responsive-details";
 import { useCourseMission } from "@/components/courses/course-mission-provider";
@@ -70,7 +71,7 @@ export function MissionBar({ entry, mission, chapterLabel, nextEntry, practiceBe
       : "Tu peux avancer sans compte. Réussis le quiz pour garder cette mission sur cet appareil.";
   } else if (completed) {
     note = nextEntry
-      ? `Mission validée. La suivante t'attend : cours ${nextEntry.courseId}.`
+      ? `Mission validée. La suivante t'attend : cours ${courseNumberForDisplay(nextEntry.courseId)}.`
       : "Mission validée. C'était la dernière de la carte.";
   } else if (!tracking) {
     note = "En entraînement libre, le quiz compte dans Mon suivi. La carte indique les missions qui donnent des récompenses.";
@@ -89,11 +90,11 @@ export function MissionBar({ entry, mission, chapterLabel, nextEntry, practiceBe
   return (
     <div className="eq-mission-bar">
       <div className="eq-container">
-        <ResponsiveDetails className="eq-mission-details" summary={`Suivi et liens de la mission ${entry.courseId}`}>
+        <ResponsiveDetails className="eq-mission-details" summary={`Suivi et liens de la mission ${courseNumberForDisplay(entry.courseId)}`}>
           <div className="eq-mission-row">
             <p className="eq-mission-where">
               <span>{chapterLabel}</span>
-              <b>Mission {entry.courseId}</b>
+              <b>Mission {courseNumberForDisplay(entry.courseId)}</b>
             </p>
             <ol className="eq-mission-steps" aria-label="Étapes de la mission">
               <Step label={hasVideos ? "Regarder ou lire" : "Lire"} state={readingState} />

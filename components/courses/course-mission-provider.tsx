@@ -1,5 +1,6 @@
 "use client";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import {
   createContext,
   useContext,
@@ -145,7 +146,7 @@ export function CourseMissionProvider({
             newLevel: result.courseCompleted?.newLevel ?? null,
             badges: newBadges,
             stars: (result.courseCompleted ? 1 : 0) + perfectStar,
-            label: result.courseCompleted ? `Mission ${courseNumber} validée` : undefined,
+            label: result.courseCompleted ? `Mission ${courseNumberForDisplay(courseNumber)} validée` : undefined,
           });
         }
         setMissionState(result.missionState);

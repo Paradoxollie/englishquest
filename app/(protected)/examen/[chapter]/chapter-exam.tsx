@@ -1,5 +1,6 @@
 "use client";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import type { ExamQuestion } from "@/lib/exams/exams";
@@ -119,7 +120,7 @@ export function ChapterExam({
                   </div>
                   <span>{item.answer}</span>
                   <p>{item.explanation}</p>
-                  <Link prefetch={false} href={`/cours/${item.course}#lecon`}>Revoir le cours {item.course}</Link>
+                  <Link prefetch={false} href={`/cours/${item.course}#lecon`}>Revoir le cours {courseNumberForDisplay(item.course)}</Link>
                 </li>
               ))}
             </ul>

@@ -1,5 +1,6 @@
 "use client";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import type { PlacementStep } from "@/lib/placement/placement";
@@ -20,7 +21,7 @@ function ReviewPlacement({ result }: { result: PlacementStepResult }) {
     <ul className="mt-2 grid gap-3">
       {result.corrections.map(item => <li key={item.id}>
         <p>{item.question}</p><p><strong>{item.answer}</strong> · {item.explanation}</p>
-        <Link prefetch={false} className="eq-text-link" href={`/cours/${item.course}#lecon`}>Revoir le cours {item.course}</Link>
+        <Link prefetch={false} className="eq-text-link" href={`/cours/${item.course}#lecon`}>Revoir le cours {courseNumberForDisplay(item.course)}</Link>
       </li>)}
     </ul>
   </details>}</>;
@@ -148,7 +149,7 @@ export function PlacementTest({
         <ReviewPlacement result={result} />
         <div className="eq-home-actions mt-5">
           <Link prefetch={false} href={`/cours/${placed.firstCourseId}`} className="eq-btn eq-btn-gold">
-            Ouvrir le cours {placed.firstCourseId}
+            Ouvrir le cours {courseNumberForDisplay(placed.firstCourseId)}
           </Link>
           {kept ? <Link prefetch={false} href="/tous-les-cours/parcours" className="eq-btn eq-btn-ghost">Voir ma carte</Link> : null}
           <Link prefetch={false} href="/auth/signup?next=/tous-les-cours/parcours" className="eq-text-link">{kept ? "Garder mon résultat avec un compte" : "Créer un compte"}</Link>

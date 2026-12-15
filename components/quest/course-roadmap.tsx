@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { GuestMissionTransfer } from "@/components/quest/guest-mission-transfer";
 import { getGuestProgress } from "@/lib/courses/guest-progress-server";
 import { RecoverGuestPlacement } from "@/components/quest/recover-guest-placement";
@@ -205,7 +206,7 @@ export async function CourseRoadmap() {
               {currentCourse ? (
                 <>
                   <b>
-                    Mission {currentCourse.courseId} ·{" "}
+                    Mission {courseNumberForDisplay(currentCourse.courseId)} ·{" "}
                     {getCourseShortName(lessons[currentCourse.courseId]?.title ?? currentCourse.title)}
                   </b>
                   <br />
@@ -251,7 +252,7 @@ export async function CourseRoadmap() {
       {justCompleted ? (
         <div className="eq-container">
           <div className="eq-quest-toast eq-pop" role="status">
-            <b>Mission {justCompleted.courseId} validée.</b> {lessons[justCompleted.courseId]?.title ?? justCompleted.title} :
+            <b>Mission {courseNumberForDisplay(justCompleted.courseId)} validée.</b> {lessons[justCompleted.courseId]?.title ?? justCompleted.title} :
             {" "}+{justCompleted.rewardXp} XP et +{justCompleted.rewardGold} or.
             {justCompleted.courseId === roadmap.totalCourses ? " Tu as atteint la dernière mission." : " La mission suivante est ouverte."}
             {" "}<Link prefetch={false} href="/recompenses?vue=mes-objets" className="eq-text-link">Voir mes objets</Link>

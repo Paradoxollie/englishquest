@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { publicPageMetadata } from "@/lib/site/metadata";
 import { PageHead } from "@/components/comic/page-head";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -19,7 +20,7 @@ export default async function ContactPage({ searchParams }: {
   const { cours, exercice, escale } = await searchParams;
   const quizSubject = typeof cours === "string" && /^(?:[1-9]|[1-4][0-9]|50)$/.test(cours)
     && typeof exercice === "string" && /^x?[0-9]{1,3}$/.test(exercice)
-    ? `Question du cours ${cours} (exercice ${exercice})` : undefined;
+    ? `Question du cours ${courseNumberForDisplay(Number(cours))} (exercice ${exercice})` : undefined;
   const episode = passages.find(p => String(p.id) === escale);
   const initialSubject = quizSubject ?? (episode ? `Avis sur l’aventure BD · Escale ${episode.id} · ${episode.title}` : undefined);
   const supabase = await createSupabaseServerClient();

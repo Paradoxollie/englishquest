@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { unstable_cache } from "next/cache";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getGameBySlug } from "@/lib/games/config";
@@ -151,7 +152,7 @@ async function ensureCourseCatalog(): Promise<DbCourseRecord[]> {
 
 const getCachedCourseCatalog = unstable_cache(
   async () => ensureCourseCatalog(),
-  ["course-catalog-A1-B2plus"],
+  ["course-catalog-A1-B2plus-20261215"],
   {
     revalidate: 3600,
     tags: [COURSE_CATALOG_TAG],
@@ -341,7 +342,7 @@ function buildStudyPlan(
 
   if (recommendedCourse) {
     steps.push(
-      `Lire le cours ${recommendedCourse.courseId}: ${recommendedCourse.title}`
+      `Lire le cours ${courseNumberForDisplay(recommendedCourse.courseId)}: ${recommendedCourse.title}`
     );
   }
 
@@ -350,7 +351,7 @@ function buildStudyPlan(
   }
 
   if (roadmap.nextCourse && roadmap.nextCourse.courseId !== recommendedCourse?.courseId) {
-    steps.push(`Preparer la suite avec le cours ${roadmap.nextCourse.courseId}`);
+    steps.push(`Preparer la suite avec le cours ${courseNumberForDisplay(roadmap.nextCourse.courseId)}`);
   } else {
     steps.push(
       `Faire progresser le parcours (${roadmap.completedCount}/${roadmap.totalCourses} cours termines)`
@@ -428,9 +429,7 @@ export async function getUserCourseRoadmap(userId: string): Promise<CourseRoadma
         ? entries.find((entry) => entry.courseId === adjacentCourseId(recommendedCourse.courseId, 1)) ?? null
         : null;
     const reviewCourse =
-      [...entries]
-        .filter((entry) => entry.status === "completed")
-        .sort((left, right) => right.courseId - left.courseId)[0] ?? null;
+      entries.filter((entry) => entry.status === "completed").at(-1) ?? null;
     const completedCount = entries.filter((entry) => entry.status === "completed").length;
     const completionRate = entries.length === 0 ? 0 : Math.round((completedCount / entries.length) * 100);
 
@@ -586,7 +585,7 @@ export async function completeCourseAndGrantRewards(userId: string, courseNumber
   if (!targetCourse) throw new Error("Course not found");
   const progressEntry = progressRows.find((row) => row.course_id === targetCourse.id);
   if (!progressEntry) throw new Error("Progress entry not found");
-  const courseTitle = getCourseById(courseNumber)?.title ?? `Cours ${courseNumber}`;
+  const courseTitle = getCourseById(courseNumber)?.title ?? `Cours ${courseNumberForDisplay(courseNumber)}`;
   if (progressEntry.status === "completed") {
     return { courseTitle, rewards: { xp: 0, gold: 0 }, newLevel: null };
   }

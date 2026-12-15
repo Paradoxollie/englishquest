@@ -1,5 +1,6 @@
 "use client";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -130,7 +131,7 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
   useEffect(() => {
     if (!currentNode || typeof window === "undefined") return;
     // Au tout début du parcours, l'en-tête montre déjà la mission et son bouton : on ne bouge pas.
-    if (currentNode.courseId <= 2) return;
+    if (courseNumberForDisplay(currentNode.courseId) <= 2) return;
     if (window.location.hash !== "#mission-courante") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = window.setTimeout(() => {
@@ -229,7 +230,7 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
                       onClick={() => showMission(node.courseId)}
                       aria-pressed={isSelected}
                       aria-controls={isSelected ? `detail-mission-${node.courseId}` : undefined}
-                      aria-label={`Mission ${node.courseId}, ${node.title}, ${statusLabel(node)}${
+                      aria-label={`Mission ${courseNumberForDisplay(node.courseId)}, ${node.title}, ${statusLabel(node)}${
                         showStars && node.stars ? `, ${describeMissionStars(node.stars)}` : ""
                       }`}
                     >
@@ -240,7 +241,7 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
                         </span>
                       ) : null}
                       <span className={styles.stampFace}><CourseIllustration course={node.courseId} /></span>
-                      <span className={styles.number} aria-hidden="true">{node.status === "completed" ? "✓ " : ""}{node.courseId}</span>
+                      <span className={styles.number} aria-hidden="true">{node.status === "completed" ? "✓ " : ""}{courseNumberForDisplay(node.courseId)}</span>
                       {showStars && node.stars ? (
                         <span className="eq-node-stars" aria-hidden="true">
                           <MissionStarsRow stars={node.stars} />
@@ -278,9 +279,9 @@ export function AdventureMap({ chapters, mission, playerFaceUrl, playerOrnament,
             {hasSelectedHere && selected ? (
               <div className="px-4 pb-5 md:px-6">
                 <div className="eq-map-card mx-auto" role="region" tabIndex={-1}
-                  id={`detail-mission-${selected.courseId}`} aria-label={`Détail de la mission ${selected.courseId}`}>
+                  id={`detail-mission-${selected.courseId}`} aria-label={`Détail de la mission ${courseNumberForDisplay(selected.courseId)}`}>
                   <p className="eq-map-card-kicker">
-                    Mission {selected.courseId} · {statusLabel(selected)}
+                    Mission {courseNumberForDisplay(selected.courseId)} · {statusLabel(selected)}
                   </p>
                   <p className="eq-map-card-title">{selected.title}</p>
                   <p className="eq-map-card-note">{selected.objective}</p>

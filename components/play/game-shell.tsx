@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -34,7 +35,7 @@ export function GameShell({ game, mission, isLoggedIn, children }: GameShellProp
           <div className="launch-page-tools">
             <CatalogueReturnLink className="eq-game-back">Tous les jeux</CatalogueReturnLink>
             {mission && (
-              <LaunchDialog label={`Suivi de la mission ${mission.courseId}`} title={`Mission ${mission.courseId}`}>
+              <LaunchDialog label={`Suivi de la mission ${courseNumberForDisplay(mission.courseId)}`} title={`Mission ${courseNumberForDisplay(mission.courseId)}`}>
                 <p><b>{mission.courseTitle}</b></p>
                 <p>
                   {mission.quizPassed ? "Quiz réussi." : `Lis le cours et réussis son quiz à 80 % pour gagner ${mission.rewardXp} XP et ${mission.rewardGold} pièces d’or.`}

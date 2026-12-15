@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import Image from "next/image";
 import Link from "next/link";
 import { HomeClassCard } from "@/components/classes/home-class-card";
@@ -175,7 +176,7 @@ export function HomeView({
             <>
               <span className="eq-caption eq-caption-red">Ton prochain cours</span>
               <p className="eq-muted text-xs font-bold uppercase tracking-wider">
-                Mission {currentCourse.courseId}
+                Mission {courseNumberForDisplay(currentCourse.courseId)}
                 {chapter ? ` · Chapitre ${chapter.id}, ${chapter.name}` : ""}
               </p>
               <h2 id="home-mission" className="eq-h2">

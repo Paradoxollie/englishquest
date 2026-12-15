@@ -68,6 +68,12 @@ const STRING_PROPERTY_WITH_ENTITY = /^\s*(?:objective|title|question|explanation
 
 const { chapters, getChapterForCourse } = loadSource(path.join(root, "lib/courses/chapters.ts"));
 const { paliers } = loadSource(path.join(root, "lib/courses/data.ts"));
+const { courseSearchTerms, matchesCourseSearch } = loadSource(path.join(root, "lib/courses/library-search.ts"));
+const courseMatches = (text) => paliers.flatMap(palier => palier.courses)
+  .filter(c => matchesCourseSearch({courseId: c.id, title: c.publicTitle ?? c.title, summary: "", focusTags: [], learningGoals: []}, "", courseSearchTerms(text)))
+  .map(c => c.id);
+assert.deepEqual(courseMatches("cours 2"), [3]);
+assert.deepEqual(courseMatches("mission 03"), [2]);
 const { buildRushPool, buildRushQueue } = loadSource(path.join(root, "lib/games/grammar-rush-server.ts"));
 const { GRAMMAR_RUSH_MAX_QUESTIONS, weaveRushQueue } = loadSource(path.join(root, "lib/games/grammar-rush.ts"));
 const bank = JSON.parse(fs.readFileSync(path.join(root, "lib/placement/questions.json"), "utf8"));
@@ -95,6 +101,14 @@ const courseIds = chapters.flatMap((chapter) => chapter.courseIds);
 assert.equal(new Set(courseIds).size, courseIds.length, "Every course belongs to one chapter");
 assert.deepEqual([...courseIds].sort((a, b) => a - b), Array.from({ length: 70 }, (_, index) => index + 1));
 assert.equal(chapters.length, paliers.length);
+assert.deepEqual(chapters[0].courseIds, [1,3,2,4,5,6,7,8,9,10]);
+const { courseNumberForDisplay } = loadSource(path.join(root, "lib/courses/number.ts"));
+assert.deepEqual(chapters[0].courseIds.map(courseNumberForDisplay), [1,2,3,4,5,6,7,8,9,10]);
+const { adjacentCourseId } = loadSource(path.join(root, "lib/courses/data.ts"));
+for (let index = 0; index < courseIds.length; index += 1) {
+  assert.equal(adjacentCourseId(courseIds[index], 1), courseIds[index + 1]);
+  assert.equal(adjacentCourseId(courseIds[index], -1), courseIds[index - 1]);
+}
 assert.deepEqual(chapters[4].courseIds, [44,41,42,43,45,46,47,48,49,50]);
 const { buildChapterExam, gradeChapterExam } = loadSource(path.join(root, "lib/exams/exams.ts"));
 const { buildPlacementStep, gradePlacementStep } = loadSource(path.join(root, "lib/placement/placement.ts"));

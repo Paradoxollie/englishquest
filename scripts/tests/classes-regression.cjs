@@ -36,6 +36,7 @@ function loadTs(relativePath, resolve) {
 
 function pureResolver(name) {
   if (name === "@/lib/courses/data") return loadTs("lib/courses/data.ts", pureResolver);
+  if (name === "@/lib/courses/number") return loadTs("lib/courses/number.ts", pureResolver);
   throw new Error(`Unexpected import ${name}`);
 }
 
@@ -251,6 +252,7 @@ function loadServer(db, session) {
     "./classes": "lib/classes/classes.ts",
     "./classes-data": "lib/classes/classes-data.ts",
     "@/lib/courses/data": "lib/courses/data.ts",
+    "@/lib/courses/number": "lib/courses/number.ts",
     "@/lib/courses/chapters": "lib/courses/chapters.ts",
     "@/lib/courses/mission-state": "lib/courses/mission-state.ts",
     "@/lib/courses/mission-telemetry": "lib/courses/mission-telemetry.ts",
@@ -733,7 +735,7 @@ function inDays(days) {
     assert.equal(fox.username, "renardgris");
     assert.equal(fox.completedCount, 2, "placement credit is distinct from a mission played to completion");
     assert.equal(fox.currentCourseId, 3);
-    assert.match(fox.currentCourseLabel, /^Mission 3 · /);
+    assert.equal(fox.currentCourseLabel, "Mission 2 · Present Simple");
     assert.equal(fox.quizAverage, 73);
     assert.equal(fox.quizCount, 3);
     assert.equal(fox.xp, 420);

@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { chapters, getChapterForCourse, getCourseShortName } from "@/lib/courses/chapters";
 import { getCourseById } from "@/lib/courses/data";
 import { getGameBySlug } from "@/lib/games/config";
@@ -13,7 +14,7 @@ export function describeRound(round: LiveRound) {
   const course = getCourseById(round.courseId)!;
   const chapter = getChapterForCourse(course.id);
   return {
-    title: `Mission ${course.id} · ${getCourseShortName(course.title)}`,
+    title: `Mission ${courseNumberForDisplay(course.id)} · ${getCourseShortName(course.title)}`,
     image: chapter.artSrc,
     detail: course.title,
     category: `Cours · ${chapter.level.split(" ")[0]}`,

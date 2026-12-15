@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import type { CourseRoadmapEntry } from "./progress";
 import { getGameBySlug } from "@/lib/games/config";
 
@@ -88,7 +89,9 @@ function hasTerm(haystack: string[], term: string) {
 
 export function matchesCourseSearch(entry: CourseRoadmapEntry, objective: string | undefined, terms: string[]) {
   if (!terms.length) return true;
+  const number = String(courseNumberForDisplay(entry.courseId));
   const searchable = words([
+    "cours mission", number, number.padStart(2, "0"),
     entry.title, entry.summary, objective, ...entry.focusTags, ...entry.learningGoals,
     courseSearchPhrases[entry.courseId],
   ].join(" "));

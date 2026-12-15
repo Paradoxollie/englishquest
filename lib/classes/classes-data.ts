@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { courseCount, guidedCourseIds } from "@/lib/courses/data";
 import "server-only";
 
@@ -118,11 +119,11 @@ async function courseNumbersByUuid() {
 
 export function courseLabel(courseId: number) {
   const course = getCourseById(courseId);
-  return course ? `Mission ${courseId} · ${getCourseShortName(course.title)}` : `Mission ${courseId}`;
+  return course ? `Mission ${courseNumberForDisplay(courseId)} · ${getCourseShortName(course.title)}` : `Mission ${courseNumberForDisplay(courseId)}`;
 }
 
 export function courseTitle(courseId: number) {
-  return getCourseById(courseId)?.title ?? `Cours ${courseId}`;
+  return getCourseById(courseId)?.title ?? `Cours ${courseNumberForDisplay(courseId)}`;
 }
 
 /** Les missions, rangées par chapitre, pour la liste « Donner en devoir ». */
@@ -132,7 +133,7 @@ export function buildMissionOptionGroups(assignedCourseIds: number[]) {
     label: `Chapitre ${chapter.id} · ${chapter.name} (${chapter.level.split(" ")[0]})`,
     options: chapter.courseIds.map((courseId) => ({
       value: courseId,
-      label: `${courseId}. ${courseTitle(courseId)}`,
+      label: `${courseNumberForDisplay(courseId)}. ${courseTitle(courseId)}`,
       assigned: assigned.has(courseId),
     })),
   }));

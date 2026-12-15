@@ -149,8 +149,8 @@ const metadataRules: MetadataRule[] = [
 
 const courseSummaries: Record<number, string> = {
   1: "Am, is, are, have got, has got : les deux verbes qu'on utilise dans presque chaque phrase, et le piège de l'âge et de la faim.",
-  2: "Be + verbe en -ing pour dire ce qui se passe en ce moment : I'm reading, she's sleeping.",
-  3: "Le present simple pour les habitudes et les vérités, avec le fameux -s de la troisième personne.",
+  2: "Décris une action en cours ou une activité temporaire avec be et un verbe en -ing.",
+  3: "Parle de tes habitudes au présent simple. Apprends à placer le -s et à poser une question avec do ou does.",
   4: "Choisir entre I do et I am doing : ce qui est habituel contre ce qui est en train de se passer.",
   5: "Poser une question avec do, does, am, is, are, et dans le bon ordre.",
   6: "Dire non sans se tromper : don't, doesn't, isn't, aren't, et où placer not.",

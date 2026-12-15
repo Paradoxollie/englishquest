@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import Image from "next/image";
 import { publicPageMetadata } from "@/lib/site/metadata";
 import { getGuestProgress } from "@/lib/courses/guest-progress-server";
@@ -43,7 +44,7 @@ export default async function TousLesCoursPage() {
           {(isLoggedIn || guest?.placementChapter || roadmap.completedCount > 0) && recommendedCourse ? (
             <>
               <Link prefetch={false} href={`/cours/${recommendedCourse.courseId}`} className="eq-text-link">
-                Reprendre le cours {recommendedCourse.courseId}
+                Reprendre le cours {courseNumberForDisplay(recommendedCourse.courseId)}
               </Link>
               <span className="text-sm font-bold">
                 {placedCount ? `${roadmap.completedCount - placedCount} cours validés par quiz · ${placedCount} acquis au test de niveau` : `${roadmap.completedCount} / ${roadmap.totalCourses} validés`}

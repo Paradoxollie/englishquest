@@ -1,5 +1,6 @@
 "use server";
 
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { revalidatePath } from "next/cache";
 import { getCourseById } from "@/lib/courses/data";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -259,7 +260,7 @@ export async function assignMission(
   if ((existing ?? []).some((row) => row.course_id === course.value)) {
     return {
       ok: false,
-      error: `La mission ${course.value} est déjà en devoir dans cette classe. Supprimez l'ancien devoir pour changer sa date.`,
+      error: `La mission ${courseNumberForDisplay(course.value)} est déjà en devoir dans cette classe. Supprimez l'ancien devoir pour changer sa date.`,
     };
   }
   if ((existing ?? []).length >= MAX_ASSIGNMENTS_PER_CLASS) {
@@ -286,7 +287,7 @@ export async function assignMission(
   );
 
   teacherPaths(context.record.id);
-  return { ok: true, message: `Mission ${course.value} donnée en devoir.` };
+  return { ok: true, message: `Mission ${courseNumberForDisplay(course.value)} donnée en devoir.` };
 }
 
 export async function deleteAssignment(assignmentId: unknown): Promise<ClassActionResult> {

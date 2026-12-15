@@ -213,7 +213,7 @@ export const course5: LessonContent = {
           <p lang="en">At ten.</p>
           <p>La réponse donne une heure. Tu sais toujours que le club ouvre samedi. Reconstruis la question qui permet de retrouver uniquement cette heure.</p>
           <details><summary>Comparer ma réponse</summary><p lang="en">What time does the club open on Saturday?</p><p>What time appelle une heure. Saturday reste dans ta question puisque le jour est déjà connu.</p></details>
-          <details className="mt-3"><summary>Rappel d’un autre cours</summary><p>Repars du cours 3. Lee opens the club. Quelle partie change lorsque tu introduis does ?</p><details><summary>Vérifier mon rappel</summary><p>Does Lee open the club? Does porte la marque de la troisième personne.</p></details></details>
+          <details className="mt-3"><summary>Rappel d’un autre cours</summary><p>Reprends le présent simple du cours 2. Lee opens the club. Quelle partie change lorsque tu introduis does ?</p><details><summary>Vérifier mon rappel</summary><p>Does Lee open the club? Does porte la marque de la troisième personne.</p></details></details>
         </div>
       ),
     },

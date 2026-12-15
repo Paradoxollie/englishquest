@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { gameMetadata } from "@/lib/site/metadata";
 import { GameShell } from "@/components/play/game-shell";
 import { chapters, getChapterForCourse } from "@/lib/courses/chapters";
@@ -78,7 +79,7 @@ export default async function GrammarRushPage({
       mission={mission}
       isLoggedIn={Boolean(user)}
     >
-      {practiceCourseId && <Link prefetch={false} className="eq-text-link eq-game-course-link" href={`/cours/${practiceCourseId}#entrainement`}>← Reprendre le cours {practiceCourseId}</Link>}
+      {practiceCourseId && <Link prefetch={false} className="eq-text-link eq-game-course-link" href={`/cours/${practiceCourseId}#entrainement`}>← Reprendre le cours {courseNumberForDisplay(practiceCourseId)}</Link>}
       <GrammarRushGame
         queue={queue}
         bankChapter={selectedChapter}

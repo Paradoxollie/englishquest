@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 import { courseCount } from "@/lib/courses/data";
 import type { CourseMissionPlan } from "@/lib/courses/campaign";
 import { getCoursePracticeHref } from "@/lib/courses/practice";
@@ -36,7 +37,7 @@ export function buildMissionSummary(params: {
       gameDone: false,
       gameLabel,
       note: "Ta carte garde les quiz réussis sur cet appareil. Connecte-toi pour retrouver ta progression ailleurs.",
-      cta: { href: `/cours/${entry.courseId}`, label: `Continuer vers la mission ${entry.courseId}`, tone: "gold" },
+      cta: { href: `/cours/${entry.courseId}`, label: `Continuer vers la mission ${courseNumberForDisplay(entry.courseId)}`, tone: "gold" },
       secondary: null,
     };
   }

@@ -139,7 +139,7 @@
       "La personne explique à quelle fréquence elle fait réparer son vélo."
     ],
     "correctAnswer": 1,
-    "explanation": "Am, is ou are porte la personne et le verbe prend -ing. Sit donne sitting, avec un t doublé. Dans fix → fixing, on garde un seul x."
+    "explanation": "Now veut dire « maintenant ». Liv est en train de réparer son vélo pendant l’appel."
   },
   {
     "id": "2-2",
@@ -152,7 +152,7 @@
       "is watch"
     ],
     "correctAnswer": 0,
-    "explanation": "Look! et right now : action en cours. She (3e pers.) + is + watching."
+    "explanation": "Look! signifie « Regarde ! » et right now signifie « en ce moment même ». Avec she, choisis is, puis ajoute watching."
   },
   {
     "id": "2-3",
@@ -165,7 +165,7 @@
       "Runeing"
     ],
     "correctAnswer": 1,
-    "explanation": "Run est court et finit par CVC ➔ On double le N ➔ Running."
+    "explanation": "Run a une seule syllabe. Le u bref est suivi d’un seul n. On double ce n avant d’ajouter -ing, ce qui donne running."
   },
   {
     "id": "2-4",
@@ -178,7 +178,7 @@
       "We making a cake"
     ],
     "correctAnswer": 1,
-    "explanation": "Make finit par E. On enlève le E avant d'ajouter ING ➔ Making. Et We 'are'."
+    "explanation": "Avec we, choisis are. Enlève le e muet de make avant d’ajouter -ing. Tu obtiens « We are making a cake. »"
   },
   {
     "id": "2-5",
@@ -191,7 +191,7 @@
       "I already have a camera."
     ],
     "correctAnswer": 1,
-    "explanation": "Want exprime ici un souhait actuel. Own annonce une possession et use une activité."
+    "explanation": "I want a camera signifie « Je veux un appareil photo ». Want exprime un souhait. Own indique une possession et use une activité."
   },
   {
     "id": "2-6",
@@ -204,7 +204,7 @@
       "Are / sleep"
     ],
     "correctAnswer": 1,
-    "explanation": "Pour poser une question au continu : Auxiliaire BE (Are) + Sujet + V-ing."
+    "explanation": "Avec you, choisis are. Place are devant le sujet et garde sleeping après lui. Tu obtiens « Are you sleeping? »"
   },
   {
     "id": "2-7",
@@ -217,7 +217,7 @@
       "They isn't working"
     ],
     "correctAnswer": 1,
-    "explanation": "They are not ➔ They aren't working."
+    "explanation": "Place not après are. They are not working se raccourcit en They aren’t working."
   },
   {
     "id": "2-8",
@@ -230,7 +230,7 @@
       "Parce que am doit toujours être suivi de a"
     ],
     "correctAnswer": 0,
-    "explanation": "En anglais standard, pour un sentiment durable, on dit 'I love you'. Le continu peut exister dans des emplois très contextuels comme 'I'm loving this', mais ce n'est pas la forme de base."
+    "explanation": "Pour un sentiment durable, on dit généralement « I love you ». Dans « I’m loving this! », on insiste sur le plaisir que l’on prend en ce moment."
   },
   {
     "id": "2-9",
@@ -243,7 +243,7 @@
       "Elle a terminé le livre avant le début du mois."
     ],
     "correctAnswer": 1,
-    "explanation": "Le mois fournit le cadre d’une activité temporaire."
+    "explanation": "This month signifie « ce mois-ci ». Nina a commencé le livre et elle peut faire une pause avant de le reprendre."
   },
   {
     "id": "2-10",
@@ -256,7 +256,7 @@
       "I finished the novel last month."
     ],
     "correctAnswer": 1,
-    "explanation": "I’m reading a novel this month désigne un projet en cours sur plusieurs semaines. Liv peut faire une pause pendant l’appel."
+    "explanation": "A novel signifie « un roman ». This month situe la lecture sur une période plus longue que l’appel."
   },
   {
     "id": "3-1",
@@ -269,7 +269,7 @@
       "Lee donne la date d’une fermeture exceptionnelle ce mercredi."
     ],
     "correctAnswer": 1,
-    "explanation": "Une habitude se décrit au présent simple. L’adverbe sometimes peut ouvrir la phrase ou se placer devant le verbe principal."
+    "explanation": "Lee désigne une seule personne. Dans cette affirmation, close prend un s. On Wednesdays indique une habitude."
   },
   {
     "id": "3-2",
@@ -282,7 +282,7 @@
       "boiling"
     ],
     "correctAnswer": 1,
-    "explanation": "C'est une vérité scientifique générale. Water = It ➔ Boils."
+    "explanation": "Water se reprend par it. Pour énoncer un fait général, ajoute un s à boil. Water boils signifie « L’eau bout »."
   },
   {
     "id": "3-3",
@@ -295,7 +295,7 @@
       "am not"
     ],
     "correctAnswer": 0,
-    "explanation": "Négation au present simple avec 'I' ➔ Don't."
+    "explanation": "Avec I, place don’t devant usually et garde wake up à sa base. « En général, je ne me réveille pas tôt. »"
   },
   {
     "id": "3-4",
@@ -308,7 +308,7 @@
       "He watch"
     ],
     "correctAnswer": 2,
-    "explanation": "Watch finit par CH (son chuintant) ➔ on ajoute ES pour la prononciation ➔ Watches."
+    "explanation": "Watch se termine par -ch. À l’affirmatif avec he, ajoute -es. He watches signifie « Il regarde »."
   },
   {
     "id": "3-5",
@@ -321,7 +321,7 @@
       "Is"
     ],
     "correctAnswer": 1,
-    "explanation": "Pour poser une question au present simple (sauf BE), on utilise l'auxiliaire DO."
+    "explanation": "Pour demander « Parles-tu anglais ? », utilise Do avec you. Le verbe speak garde sa forme de base."
   },
   {
     "id": "3-6",
@@ -334,7 +334,7 @@
       "trying"
     ],
     "correctAnswer": 1,
-    "explanation": "Try finit par consonne + Y. Le Y devient IES ➔ Tries."
+    "explanation": "Juste avant le y de try, on trouve une consonne. Avec he, remplace le y par -ies. He tries very hard signifie « Il fait beaucoup d’efforts »."
   },
   {
     "id": "3-7",
@@ -347,7 +347,7 @@
       "are"
     ],
     "correctAnswer": 1,
-    "explanation": "She est une 3e personne. L'auxiliaire DO prend le S et devient DOES."
+    "explanation": "Where signifie « où ». Avec she, place does avant le sujet et garde live à sa base. « Où habite-t-elle ? »"
   },
   {
     "id": "3-8",
@@ -360,7 +360,7 @@
       "go"
     ],
     "correctAnswer": 0,
-    "explanation": "Piège ! Late est un adjectif. Il faut le verbe Être. I AM late. Never se place après BE."
+    "explanation": "« Je ne suis jamais en retard » se dit I am never late. Avec le verbe be, never se place après am."
   },
   {
     "id": "3-9",
@@ -373,7 +373,7 @@
       "What does Lee watch on Sundays?"
     ],
     "correctAnswer": 0,
-    "explanation": "Does porte la marque de la troisième personne. Lee reste l’observateur."
+    "explanation": "Lee observe les oiseaux le dimanche. Pour vérifier cette habitude, commence par Does Lee et garde watch à sa base."
   },
   {
     "id": "3-10",

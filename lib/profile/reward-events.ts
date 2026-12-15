@@ -1,3 +1,4 @@
+import { courseNumberForDisplay } from "@/lib/courses/number";
 /**
  * Événement « eq:reward » : une récompense vient d'être versée.
  *
@@ -88,7 +89,7 @@ export function buildGameRewardDetail(rewards: GameRewardLike): RewardEventDetai
     badges: rewards.newBadges ?? [],
     stars: (course ? 1 : 0) + (rewards.practice?.newlyEarned ? 1 : 0),
     label: course
-      ? `Mission ${course.courseNumber} validée`
+      ? `Mission ${courseNumberForDisplay(course.courseNumber)} validée`
       : daily
         ? "Partie enregistrée, défi du jour réussi"
         : "Partie enregistrée",

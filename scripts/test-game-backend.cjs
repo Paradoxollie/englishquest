@@ -16,6 +16,8 @@ function loadTs(relativePath, imports = {}) {
   return loadedModule.exports;
 }
 
+const { adjacentCourseId, guidedCourseIds } = loadTs("lib/courses/data.ts");
+
 class Query {
   constructor(db, table) { this.db = db; this.table = table; this.filters = []; this.orders = []; }
   select(columns, options) { if (options?.count) this.countOptions = options; return this; }
@@ -97,7 +99,7 @@ function atomicRewardRpc(db) {
       const progress = db.user_course_progress.find((row) => row.user_id === params.p_user_id && row.course_id === params.p_course_id);
       const course = db.courses.find((row) => row.id === params.p_course_id);
       if (progress.status === "completed") return { data: { granted: false, level: profile.level, previousLevel }, error: null };
-      const previousCourse = db.courses.find((row) => row.course_number === course.course_number - 1);
+      const previousCourse = db.courses.find((row) => row.course_number === adjacentCourseId(course.course_number, -1));
       const previousProgress = db.user_course_progress.find((row) => row.course_id === previousCourse?.id && row.user_id === params.p_user_id);
       if (progress.status === "locked" && course.course_number !== 1 && previousProgress?.status !== "completed") return { data: null, error: new Error("Course is locked") };
       profile.xp += params.p_reward_xp;
@@ -105,7 +107,7 @@ function atomicRewardRpc(db) {
       profile.level = 1 + Math.floor(profile.xp / 200);
       progress.status = "completed";
       progress.completed_at = new Date().toISOString();
-      const nextCourse = db.courses.find((row) => row.course_number === course.course_number + 1);
+      const nextCourse = db.courses.find((row) => row.course_number === adjacentCourseId(course.course_number, 1));
       const nextProgress = db.user_course_progress.find((row) => row.course_id === nextCourse?.id && row.user_id === params.p_user_id);
       if (nextProgress?.status === "locked") nextProgress.status = "unlocked";
       return { data: { granted: true, level: profile.level, previousLevel }, error: null };
@@ -293,7 +295,7 @@ async function main() {
   assert.equal(bestMap["spell-strike"], 1_200, "desc keeps highest Spell Strike score");
 
   function courseFixture() {
-    const courses = [1, 2, 3].map((number) => ({ id: `course-${number}`, course_number: number, title: `Course ${number}`, description: `Summary ${number}`, reward_xp: 80, reward_gold: 6, required_xp: (number - 1) * 30 }));
+    const courses = guidedCourseIds.slice(0, 3).map((number, index) => ({ id: `course-${number}`, course_number: number, title: `Course ${number}`, description: `Summary ${number}`, reward_xp: 80, reward_gold: 6, required_xp: index * 30 }));
     const db = {
       courses,
       profiles: [{ id: "user", xp: 180, gold: 5, level: 1 }],
@@ -301,6 +303,7 @@ async function main() {
     };
     db.rpc = atomicRewardRpc(db);
     const progress = loadTs("lib/courses/progress.ts", {
+      "@/lib/courses/number": loadTs("lib/courses/number.ts"),
       "next/cache": { unstable_cache: (callback) => callback },
       "@/lib/supabase/admin": { createSupabaseAdminClient: () => clientFor(db) },
       "@/lib/profile/economy-server": server,
@@ -350,6 +353,10 @@ async function main() {
   assert.equal(simultaneous.db.profiles[0].gold, 11);
   assert.equal(simultaneous.db.user_course_progress[0].status, "completed");
   assert.equal(simultaneous.db.user_course_progress[1].status, "unlocked");
+  assert.equal(simultaneous.db.user_course_progress[1].course_id, "course-3");
+  const afterFirst = await simultaneous.progress.getUserCourseRoadmap("user");
+  assert.equal(afterFirst.recommendedCourse?.courseId, 3);
+  assert.equal(afterFirst.nextCourse?.courseId, 2);
 
   const mixed = courseFixture();
   await Promise.all([
@@ -360,7 +367,7 @@ async function main() {
   assert.equal(mixed.db.profiles[0].gold, 13);
 
   const blocked = courseFixture();
-  await assert.rejects(blocked.progress.completeCourseAndGrantRewards("user", 3), /Course is locked/);
+  await assert.rejects(blocked.progress.completeCourseAndGrantRewards("user", 2), /Course is locked/);
   assert.equal(blocked.db.profiles[0].xp, 180);
   assert.equal(blocked.db.user_course_progress[2].status, "locked");
 
@@ -607,6 +614,7 @@ async function main() {
 
     // buildGameRewardDetail merges daily challenge XP, gold and level-up.
     const rewardEvents = loadTs("lib/profile/reward-events.ts", {
+      "@/lib/courses/number": loadTs("lib/courses/number.ts"),
       "@/lib/profile/daily-challenge": dailyMod,
       "@/lib/courses/mission-auto-complete": {},
     });
