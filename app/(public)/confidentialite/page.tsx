@@ -144,6 +144,24 @@ export default function PrivacyPage() {
         </section>
 
         <section>
+          <h2 className="eq-h2" id="videos">Vidéos YouTube</h2>
+          <p>
+            Les couvertures sont hébergées par English Quest. Tu peux consulter les chapitres, lire
+            la leçon et faire le quiz sans charger le lecteur YouTube. Seul le bouton « Activer YouTube »
+            active le lecteur intégré de Google, en mode de confidentialité avancé, pour la vidéo choisie.
+          </p>
+          <p>
+            Google reçoit alors des informations de connexion, comme ton adresse IP, et peut utiliser
+            des traceurs pour mesurer les vues et afficher des publicités. Ferme le lecteur pour le
+            désactiver. Ton choix ne sera pas mémorisé. Si tu ouvres un lien vers YouTube, tu quittes
+            le site. Tu peux consulter les{" "}
+            <a href="https://policies.google.com/privacy?hl=fr" rel="noopener noreferrer">
+              règles de confidentialité de Google
+            </a>.
+          </p>
+        </section>
+
+        <section>
           <h2 className="eq-h2">Tes droits</h2>
           <p>
             Tu peux consulter, corriger ou effacer tes données à tout moment. Pour effacer, va sur ta page{" "}
@@ -173,7 +191,7 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <p className="eq-muted text-sm">Dernière mise à jour en novembre 2026.</p>
+        <p className="eq-muted text-sm">Dernière mise à jour le 15 décembre 2026.</p>
       </article>
       </div>
     </div>

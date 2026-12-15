@@ -108,6 +108,7 @@ interface LessonLayoutProps {
   typeLabel?: string;
   aside?: ReactNode;
   topBar?: ReactNode;
+  videoLesson?: ReactNode;
   children: ReactNode;
 }
 
@@ -119,6 +120,7 @@ export function LessonLayout({
   typeLabel,
   aside,
   topBar,
+  videoLesson,
   children,
 }: LessonLayoutProps) {
   const match = title.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
@@ -143,8 +145,9 @@ export function LessonLayout({
             </h1>
           </div>
           {objective ? <p className="eq-lesson-objective">{objective}</p> : null}
-          <nav className="eq-course-parts" aria-label="Les trois parties du cours">
-            <a href="#lecon"><small>Partie 1</small>Le cours</a>
+          {videoLesson}
+          <nav className="eq-course-parts" aria-label={videoLesson ? "Après la leçon" : "Les trois parties du cours"}>
+            {!videoLesson && <a href="#lecon"><small>Partie 1</small>Le cours</a>}
             <a href="#entrainement"><small>Partie 2</small>S’entraîner</a>
             <a href="#validation"><small>Partie 3</small>Le quiz</a>
           </nav>

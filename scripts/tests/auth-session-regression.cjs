@@ -105,6 +105,7 @@ async function navigation() {
     react: header.react,
     "next/navigation": nav,
     "next/link": { __esModule: true, default: "a" },
+    "next/image": { __esModule: true, default: "img" },
     "@/components/auth/auth-provider": { useAuth: () => auth },
     "@/app/(protected)/actions": { logoutAction() {} },
     "@/components/layout/theme-toggle": { ThemeToggle: "theme-toggle" },

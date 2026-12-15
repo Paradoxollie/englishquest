@@ -7,6 +7,7 @@ import { isCoursePlacementSkip } from "@/lib/courses/mission-telemetry";
 import Link from "next/link";
 import { PageHead } from "@/components/comic/page-head";
 import { CourseLibraryExplorer } from "@/components/courses/course-library-explorer";
+import { lessonVideos } from "@/lib/courses/lesson-videos";
 import { getResolvedCourseMissionPlans } from "@/lib/courses/campaign-server";
 import { getCachedUserCourseRoadmap } from "@/lib/courses/roadmap-cache";
 import { getServerUser } from "@/lib/supabase/auth-cache";
@@ -58,6 +59,7 @@ export default async function TousLesCoursPage() {
 
       <section className="eq-container eq-section">
         <CourseLibraryExplorer
+          videoCourseIds={Object.keys(lessonVideos).map(Number)}
           entries={roadmap.entries}
           missionPlans={missionPlans}
           recommendedCourseId={recommendedCourse?.courseId ?? null}

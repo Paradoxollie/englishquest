@@ -4,6 +4,8 @@ import schoolNews from "@/lib/courses/school-news.json";
 import { EditorialReading } from "@/components/courses/editorial-reading";
 import { LessonPractice } from "@/components/courses/lesson-practice";
 import { LessonListening } from "@/components/courses/lesson-listening";
+import { LessonVideoPlayer } from "@/components/courses/lesson-video-player";
+import { lessonVideos } from "@/lib/courses/lesson-videos";
 import { getCoursePracticeHref } from "@/lib/courses/practice";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -56,12 +58,13 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
   }
 
   const chapter = getChapterForCourse(course.id);
+  const videos = lessonVideos[course.id];
   return publicPageMetadata({
     path: `/cours/${course.id}`,
     title: course.publicTitle ?? lessons[course.id]?.title ?? course.title,
     description: `${getCourseMetadata(course.id).summary} Entraîne-toi avec les exercices et le quiz.`,
-    image: chapter.artSrc,
-    imageAlt: `Illustration du chapitre « ${chapter.name} » d’English Quest.`,
+    image: videos?.lesson.poster ?? chapter.artSrc,
+    imageAlt: videos ? `Cours en vidéo · ${course.publicTitle ?? course.title}` : `Illustration du chapitre « ${chapter.name} » d’English Quest.`,
   });
 }
 
@@ -123,10 +126,12 @@ export default async function CoursePage({ params }: CoursePageProps) {
   const prompt = lessonPrompts[courseId];
   const article = schoolNews[String(courseId) as keyof typeof schoolNews];
   const articleSection = { id: "section-le-journal-du-lycee", title: "Le journal du lycée" };
+  const videos = lessonVideos[courseId];
   const contents = sectionAnchors.flatMap(section => /^quiz\b/i.test(section.title)
     ? [...(article ? [articleSection] : []), { id: "ecoute", title: "À l’écoute ou à l’écrit" }, ...(prompt ? [{ id: "entrainement", title: "À toi de jouer" }] : []), section]
     : [section]);
   const mission = roadmapEntry ? missionPlan ?? getCourseMissionPlan(roadmapEntry) : null;
+  if (videos) contents.unshift({ id: "videos", title: "Le cours en vidéo" });
   const practiceHref = mission?.primaryGameSlug && (!user || roadmapEntry?.status !== "locked") ? getCoursePracticeHref(courseId) : null;
   const reader = user ? createHash("sha256").update(user.id).digest("hex").slice(0, 20) : "guest";
 
@@ -147,9 +152,11 @@ export default async function CoursePage({ params }: CoursePageProps) {
         objective={lesson.objective}
         levelLabel={palier?.level}
         typeLabel={roadmapEntry?.typeLabel}
+        videoLesson={videos && <LessonVideoPlayer key={courseId} videos={videos} />}
         topBar={
           roadmapEntry && mission ? (
             <MissionBar
+              hasVideos={Boolean(videos)}
               entry={roadmapEntry}
               mission={mission}
               chapterLabel={chapterLabel}
@@ -167,7 +174,11 @@ export default async function CoursePage({ params }: CoursePageProps) {
         {lesson.sections.map((section, index) => {
           const quiz = /^quiz\b/i.test(section.title);
           return <div key={sectionAnchors[index].id}>
-            {index === 0 && <h2 className="eq-course-part" id="lecon"><small>Partie 1</small> Le cours</h2>}
+            {index === 0 && (
+              <h2 className="eq-course-part" id="lecon">
+                <small>Partie 1</small> {videos ? "Le cours écrit" : "Le cours"}
+              </h2>
+            )}
             {quiz && <>
               {article && <LessonSection id={articleSection.id} title={articleSection.title} sectionIndex={index}>
                 <EditorialReading {...article} />

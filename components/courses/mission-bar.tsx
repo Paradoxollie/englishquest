@@ -11,6 +11,7 @@ import type { CourseRoadmapEntry } from "@/lib/courses/progress";
 import { computeMissionStars, getMissionStars } from "@/lib/courses/stars";
 
 type MissionBarProps = {
+  hasVideos?: boolean;
   entry: CourseRoadmapEntry;
   mission: CourseMissionPlan;
   chapterLabel: string;
@@ -32,7 +33,7 @@ function Step({ label, state }: { label: string; state: StepState }) {
   );
 }
 
-export function MissionBar({ entry, mission, chapterLabel, nextEntry, practiceBest = 0 }: MissionBarProps) {
+export function MissionBar({ entry, mission, chapterLabel, nextEntry, practiceBest = 0, hasVideos }: MissionBarProps) {
   const context = useCourseMission();
   const isAuthenticated = context?.isAuthenticated ?? false;
   const tracking = context?.isMissionTrackingEnabled ?? false;
@@ -75,6 +76,10 @@ export function MissionBar({ entry, mission, chapterLabel, nextEntry, practiceBe
     note = "En entraînement libre, le quiz compte dans Mon suivi. La carte indique les missions qui donnent des récompenses.";
   } else if (quizDone) {
     note = "Quiz réussi : la mission est validée.";
+  } else if (hasVideos) {
+    note = readingDone
+      ? "Il te reste à obtenir 80 % au quiz pour valider la mission."
+      : "Regarde ou lis le cours, puis obtiens 80 % au quiz pour valider la mission.";
   } else if (readingDone) {
     note = "Cours lu. Il reste le quiz : 80 % pour valider la mission.";
   } else {
@@ -91,7 +96,7 @@ export function MissionBar({ entry, mission, chapterLabel, nextEntry, practiceBe
               <b>Mission {entry.courseId}</b>
             </p>
             <ol className="eq-mission-steps" aria-label="Étapes de la mission">
-              <Step label="Lire" state={readingState} />
+              <Step label={hasVideos ? "Regarder ou lire" : "Lire"} state={readingState} />
               <Step label={quizLabel} state={quizState} />
             </ol>
             {isAuthenticated ? <MissionStarsRow stars={stars} className="eq-mission-stars" /> : null}

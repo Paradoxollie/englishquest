@@ -51,7 +51,9 @@ export default function LegalNoticePage() {
         <section>
           <h2 className="eq-h2">Publicité</h2>
           <p>
-            Le site English Quest n&apos;affiche aucune publicité et n&apos;intègre aucun traceur publicitaire.
+            English Quest ne diffuse pas de publicité dans ses leçons écrites, ses quiz ou ses jeux.
+            Le <Link href="/confidentialite#videos" prefetch={false}>lecteur YouTube facultatif</Link>{" "}
+            peut afficher des annonces après son activation.
           </p>
         </section>
 
@@ -79,7 +81,7 @@ export default function LegalNoticePage() {
           </p>
         </section>
 
-        <p className="eq-muted text-sm">Dernière mise à jour : octobre 2026.</p>
+        <p className="eq-muted text-sm">Dernière mise à jour le 15 décembre 2026.</p>
       </article>
       </div>
     </div>

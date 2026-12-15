@@ -1,5 +1,15 @@
 # Reprendre English Quest Omega
 
+## Vidéos du cours 1 · 15 décembre 2026
+
+Le [cours 1](https://englishquest-omega.vercel.app/cours/1#videos) propose le choix entre vidéo et texte, puis le même entraînement et le même quiz. La [chaîne English Quest](https://www.youtube.com/@EnglishQuestFR) présente d’abord [Les Fondations](https://www.youtube.com/playlist?list=PLVaPlQ9QTgE4). Le cours de 10 min 13, la révision de 3 min et le mini-défi vertical de 59 s sont publics, chacun avec ses sous-titres français et ses répliques en anglais. Le lien du profil revient au cours.
+
+Les [trois références](lib/courses/lesson-videos.ts) ne sont ajoutées qu’après publication. Le lecteur YouTube est facultatif. Il se charge sur demande et la lecture démarre avec le bouton de YouTube. Aucun visionnage ne valide la mission. Voir les [contrôles avant et après publication](scripts/README.md#vidéos-des-cours).
+
+**Vérifié en local et sur YouTube.** Compilation de production, TypeScript, analyse des fichiers modifiés et contrôles du catalogue réussis. En invité, vérification des trois lecteurs, du choix de chapitre, du refus, de la fermeture et des liens vers la leçon et le quiz sur ordinateur et en largeur mobile. Le cours 2 reste sans vidéo. La régression hors ligne de connexion passe pour les rôles élève et professeur. La série générale reste arrêtée par la taille minimale attendue dans Atlas pour un enregistrement court déjà présent. Les dix MP3 d’Atlas se décodent. Les autres scripts de régression passent séparément. L’analyse générale signale aussi des erreurs dans des fichiers inchangés.
+
+**À vérifier après déploiement.** Contrôler la révision de l’alias et les trois lecteurs publics. Reste à observer un essai en classe et le trafic externe réel dans YouTube Studio. Les miniatures importées et le lien vidéo associée du Short dépendent des validations de la chaîne. Les couvertures locales sont indépendantes de ces options.
+
 **Mise à jour du lundi 7 décembre 2026, heure de Paris.** Le lien de classe permet de faire un devoir et de participer au direct avec un pseudo. Aventure compte 25 escales, Cours rassemble les 70 missions guidées de A1 à B2+, et le catalogue compte 15 jeux dont Soundcaster, Mind the Track! et Hero Surge. Le déploiement d’Omega suit la branche `main`. [English Quest Omega](https://englishquest-omega.vercel.app)
 
 ## Réduction du Fluid Active CPU Vercel (plan gratuit Hobby) · 7 décembre 2026

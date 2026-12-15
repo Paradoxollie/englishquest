@@ -20,12 +20,13 @@ export function SiteShell({
             <div>
               <p className="eq-footer-title">English Quest</p>
               <p className="eq-footer-sub">
-                Un site de Pierre Marienne, professeur d&apos;anglais. Gratuit et sans publicité.
+                Un site gratuit de Pierre Marienne, professeur d&apos;anglais.
               </p>
             </div>
           </div>
           <nav className="eq-footer-links" aria-label="Pied de page">
             <Link href="/tous-les-cours" prefetch={false}>Cours</Link>
+            <a href="https://www.youtube.com/@EnglishQuestFR" target="_blank" rel="noopener noreferrer">YouTube</a>
             <Link href="/play" prefetch={false}>Jeux</Link>
             <Link href="/recompenses" prefetch={false}>Récompenses</Link>
             <Link href="/leaderboard" prefetch={false}>Classements</Link>

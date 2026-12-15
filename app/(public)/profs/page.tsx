@@ -29,8 +29,8 @@ const features = [
     copy: "Vous donnez une mission à faire pour une date. Chaque élève la voit en haut de son accueil. Vous voyez qui l'a faite, qui est en retard.",
   },
   {
-    title: "Gratuit, sans publicité dans les cours",
-    copy: "Pas d'abonnement, pas de version payante. Les cours et les jeux restent sans publicité, pour vous comme pour vos élèves.",
+    title: "Gratuit pour toute la classe",
+    copy: "Vous pouvez utiliser les leçons écrites, les quiz et les jeux sans publicité. Les vidéos sont facultatives et YouTube peut y diffuser des annonces.",
   },
 ] as const;
 

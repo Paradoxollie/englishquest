@@ -74,7 +74,7 @@ export default function PublicHomePage() {
               </Link>
             </div>
             <p className="eq-home-note eq-slam eq-slam-4">
-              Gratuit, sans publicité.{" "}
+              Cours et quiz gratuits.{" "}
               <Link prefetch={false} href="/test-de-niveau" className="eq-text-link">
                 Tester mon niveau
               </Link>{" · "}
@@ -118,7 +118,7 @@ export default function PublicHomePage() {
           </li>
           <li>
             <b>0 €</b>
-            <span>gratuit et sans publicité</span>
+            <span>sans abonnement</span>
           </li>
         </ul>
       </section>

@@ -412,9 +412,10 @@ html[data-theme="dark"] .eq-text-link {
 }
 
 .eq-brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
   flex-shrink: 0;
   border: 0 !important;
   background: transparent !important;
@@ -447,7 +448,7 @@ html[data-theme="dark"] .eq-text-link {
 @media (max-width: 479px) {
   .eq-header .eq-header-row { column-gap: 4px; padding-inline: clamp(8px, 3vw, 14px); }
   .eq-header .eq-brand { gap: 5px; }
-  .eq-header .eq-brand-mark svg { width: 26px; height: 26px; }
+  .eq-header .eq-brand-mark { width: 32px; height: 32px; }
   .eq-header .eq-brand-text { font-size: 1rem !important; }
   .eq-header-actions { gap: 4px; }
   .eq-header .eq-burger { gap: 4px; padding-inline: 7px; }
@@ -516,10 +517,12 @@ html[data-theme="dark"] .eq-text-link {
 }
 
 @media (max-width: 359px) {
-  .eq-header .eq-header-row { column-gap: 8px; }
-  .eq-header .eq-brand-text { font-size: .875rem !important; }
+  .eq-header .eq-header-row { column-gap: 4px; padding-inline: 6px; }
+  .eq-header .eq-brand-mark { width: 26px; height: 26px; }
+  .eq-header .eq-brand-text { font-size: .84rem !important; }
+  .eq-header .eq-login-shortcut, .eq-header .eq-staff-shortcut { padding-inline: 4px; }
   .eq-header .eq-nav { gap: 0; }
-  .eq-header .eq-nav-link { padding-inline: 1.5px !important; font-size: clamp(.8125rem, 4vw, .875rem) !important; }
+  .eq-header .eq-nav-link { padding-inline: 1.5px !important; font-size: clamp(.77rem, 3.84vw, .875rem) !important; }
 }
 
 .eq-theme-toggle,
@@ -3506,6 +3509,7 @@ html .cahier .lesson-section-content [class*="line-through"] .opacity-50 {
   color: var(--pro-text);
 }
 .eq-course-parts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; margin: 1.15rem 0; }
+.eq-lesson #videos + .eq-course-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .eq-course-parts a { display: block; border: 1.5px solid var(--ink, #202633); border-radius: .6rem; padding: .55rem .65rem; background: #fff9e9; color: #192c51; font-weight: 750; line-height: 1.2; text-decoration: none; }
 .eq-course-parts a:hover, .eq-course-parts a:focus-visible { background: #ffdf7a; }
 .eq-course-parts small, .eq-course-part small, .eq-lesson-practice h2 small { display: block; font-size: .75rem; font-weight: 700; margin-bottom: .18rem; color: #214b86; letter-spacing: .015em; }

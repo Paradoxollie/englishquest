@@ -23,6 +23,13 @@ Exécuter les commandes depuis la racine du dépôt. `npm test` lance les régre
 
 Les captures et journaux du poste sont dans `output/playwright/`, en particulier `navigation-omega`, `atlas-omega`, `atlas-coast`, `lexicon-visee` et `suivi-contact`. Les essais automatisés de classe utilisent des données fictives. L’écoute en salle, le tactile sur iPhone physique et le comportement d’un groupe réel sont des essais humains à part. [État des essais](../REPRISE.md)
 
+## Vidéos des cours
+
+1. Utiliser la chaîne [English Quest](https://www.youtube.com/@EnglishQuestFR). Avant un nouvel import, chercher le cours dans les vidéos, les Shorts et les brouillons de Studio. Conserver les liens déjà publiés. Ranger le cours, la révision puis le défi vertical dans la playlist du niveau. Vérifier les sous-titres avec minutage, les chapitres, la visibilité publique, l’intégration et le lien vers la bonne leçon.
+2. Ajouter le numéro et les trois vidéos au [catalogue](../lib/courses/lesson-videos.ts). Les durées et les débuts de chapitre sont en secondes. Les couvertures WebP 640 × 360 vont dans `public/art/cours`. Les fichiers vidéo restent hors du dépôt.
+3. Lancer `node scripts/tests/lesson-videos.cjs`. Pour vérifier le cours 1 avec le serveur local et les métadonnées publiques de YouTube, lancer `node scripts/tests/lesson-videos.cjs --public 1 http://127.0.0.1:3000`. Après déploiement, lancer `node scripts/tests/lesson-videos.cjs --public 1` en remplaçant le numéro par celui du cours concerné.
+4. Sur ordinateur et téléphone, tester le choix vidéo ou texte, le refus, un chapitre, les trois formats et le retour au quiz. Le lecteur ne se charge qu’après accord. La lecture reste manuelle. Vérifier la révision Vercel sur l’alias public.
+
 ## update-word-lists.js
 
 Script pour télécharger et mettre à jour automatiquement les listes de mots depuis des sources libres de droits.

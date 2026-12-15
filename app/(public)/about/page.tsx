@@ -39,7 +39,8 @@ export default function AboutPage() {
 
           <section>
             <h2 className="eq-h2">Ce que ça coûte</h2>
-            <p>Rien. Le site est 100 % gratuit et sans publicité. Aucune donnée n&apos;est vendue.</p>
+            <p>Tout est gratuit. Les vidéos sont facultatives et YouTube peut y diffuser des annonces.
+              English Quest ne vend aucune donnée.</p>
           </section>
 
           <section>

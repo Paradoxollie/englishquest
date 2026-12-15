@@ -12,6 +12,7 @@ import { courseSearchGuides, courseSearchTerms, findArcadeSearchMatches, matches
 import { getGamePresentation } from "@/lib/games/presentation";
 
 type CourseLibraryExplorerProps = {
+  videoCourseIds: number[];
   entries: CourseRoadmapEntry[];
   missionPlans: Record<number, CourseMissionPlan>;
   recommendedCourseId: number | null;
@@ -37,6 +38,7 @@ function statusLabel(entry: CourseRoadmapEntry, isRecommended: boolean, isAuthen
 }
 
 export function CourseLibraryExplorer({
+  videoCourseIds,
   entries,
   missionPlans,
   recommendedCourseId,
@@ -163,6 +165,9 @@ export function CourseLibraryExplorer({
                     <p className="text-sm leading-relaxed text-[var(--muted)]">{entry.summary}</p>
                     <p className="mt-auto pt-2 text-xs font-bold text-[var(--muted)]">
                       {entry.estimatedMinutes} min
+                      {videoCourseIds.includes(entry.courseId) && (
+                        <span className="text-[var(--pro-info)]"> · 3 vidéos</span>
+                      )}
                       {isAuthenticated ? (
                         <span className="text-[var(--gold)]">
                           {" "}
