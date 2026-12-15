@@ -46,7 +46,7 @@ async function run() {
     assert.equal((await status(returning, 2)).status, "unlocked");
     await db.query("update user_course_progress set status='in_progress',best_score=10010007 from courses c where c.id=course_id and user_id=$1 and c.course_number=2", [returning]);
     await db.exec("reset role");
-    await migrate("20261215190630_present_simple_before_continuous.sql");
+    await migrate("20261215193037_present_simple_before_continuous.sql");
     await db.exec("set role service_role");
     const order = (await one("select array_agg(course_number order by course_guided_position(course_number)) ids from courses")).ids;
     assert.deepEqual(order.slice(0, 5), [1, 3, 2, 4, 5]);

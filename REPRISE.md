@@ -1,10 +1,18 @@
 # Reprendre English Quest Omega
 
+## Présent continu en vidéo · 15 décembre 2026
+
+Le [cours 3 du parcours](https://englishquest-omega.vercel.app/cours/2#videos) garde l’adresse `/cours/2`. La chaîne [English Quest](https://www.youtube.com/@EnglishQuestFR) propose le [cours complet](https://www.youtube.com/watch?v=uQSNoHe1u0Y) de 11 min, la [révision express](https://www.youtube.com/watch?v=NWLoOHQYxNI) de 3 min et le [défi vertical](https://www.youtube.com/shorts/yoFxznUE4sE) de 55 s dans [Les Fondations](https://www.youtube.com/playlist?list=PLVaPlQ9QTgE4). Le [présent simple](https://englishquest-omega.vercel.app/cours/3) reste au deuxième rang, à l’écrit en attendant sa propre capsule. Pour les prochains épisodes, utiliser l’identifiant permanent de la page comme clé du lecteur.
+
+L’ordre du parcours est visible en production depuis la révision `8b82597`. La base renvoie 70 positions distinctes avec les droits de la fonction inchangés. Le fichier SQL reprend la version effectivement enregistrée par Supabase. Studio indique les trois vidéos publiques, avec intégration autorisée et sous-titres importés. Les contrôles de publication n’ont signalé aucun problème de droits. La fonction « Vidéo similaire » du Short attend la validation avancée de la chaîne. Le QR code et le lien de profil « Présent continu et quiz » restent utilisables.
+
+La compilation et les six vérifications vidéo avec les métadonnées publiques de YouTube passent en local. Essais invités dans Chrome sur ordinateur et à 390 px de large, chapitres à 6 min 43 et 1 min 45, puis passage du mini-défi au quiz. À tester sur un téléphone physique et en classe pour apprécier le rythme, les temps de réponse et l’écoute. Les vues retenues par YouTube se contrôlent dans Studio.
+
 ## Ordre du niveau 1 · 15 décembre 2026
 
 Le parcours commence par **Être et avoir → présent simple → présent continu → choix entre les deux présents**. Le [cours 2 écrit](https://englishquest-omega.vercel.app/cours/3) garde l’identifiant 3 et le [cours 3](https://englishquest-omega.vercel.app/cours/2) l’identifiant 2. Les recherches, libellés, liens de navigation et retours du quiz suivent cet ordre. Les anciens liens, devoirs, résultats et exercices gardent leur identifiant. Aucune vidéo du présent continu ne doit figurer sur le présent simple. Sa capsule sera produite séparément.
 
-[Ordre guidé](lib/courses/data.ts) et [position SQL](supabase/migrations/20261215190630_present_simple_before_continuous.sql) évoluent ensemble. Le chapitre 5 garde le 44 avant le 41. Une mission entamée reste ouverte. Le présent simple propose la règle, le vocabulaire en contexte, les affirmations, les négations, les questions et un essai à l’oral avant d’afficher la correction.
+[Ordre guidé](lib/courses/data.ts) et [position SQL](supabase/migrations/20261215193037_present_simple_before_continuous.sql) évoluent ensemble. Le chapitre 5 garde le 44 avant le 41. Une mission entamée reste ouverte. Le présent simple propose la règle, le vocabulaire en contexte, les affirmations, les négations, les questions et un essai à l’oral avant d’afficher la correction.
 
 Compilation locale, contrôle des liens invités 1 à 4, quiz, simulation de classe et PostgreSQL isolé validés. Les tests couvrent les scores antérieurs, la première inscription, l’import invité et les récompenses uniques. La suite générale s’arrête encore sur la taille de certains enregistrements Atlas, déjà signalée avant cette modification. À vérifier en classe avec un débutant et un élève ayant déjà commencé le présent continu.
 

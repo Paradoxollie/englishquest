@@ -26,8 +26,8 @@ Les captures et journaux du poste sont dans `output/playwright/`, en particulier
 ## Vidéos des cours
 
 1. Utiliser la chaîne [English Quest](https://www.youtube.com/@EnglishQuestFR). Avant un nouvel import, chercher le cours dans les vidéos, les Shorts et les brouillons de Studio. Conserver les liens déjà publiés. Ranger le cours, la révision puis le défi vertical dans la playlist du niveau. Vérifier les sous-titres avec minutage, les chapitres, la visibilité publique, l’intégration et le lien vers la bonne leçon.
-2. Ajouter le numéro et les trois vidéos au [catalogue](../lib/courses/lesson-videos.ts). Les durées et les débuts de chapitre sont en secondes. Les couvertures WebP 640 × 360 vont dans `public/art/cours`. Les fichiers vidéo restent hors du dépôt.
-3. Lancer `node scripts/tests/lesson-videos.cjs`. Pour vérifier le cours 1 avec le serveur local et les métadonnées publiques de YouTube, lancer `node scripts/tests/lesson-videos.cjs --public 1 http://127.0.0.1:3000`. Après déploiement, lancer `node scripts/tests/lesson-videos.cjs --public 1` en remplaçant le numéro par celui du cours concerné.
+2. Ajouter les trois vidéos au [catalogue](../lib/courses/lesson-videos.ts) avec l’identifiant permanent de l’adresse. Le cours 2 sur le présent simple garde la clé 3 et le cours 3 sur le présent continu la clé 2. Les durées affichées par Studio et les débuts de chapitre sont en secondes. Les couvertures WebP 640 × 360 vont dans `public/art/cours`. Les fichiers vidéo restent hors du dépôt.
+3. Lancer `node scripts/tests/lesson-videos.cjs`. Pour vérifier le présent continu avec le serveur local et les métadonnées publiques de YouTube, lancer `node scripts/tests/lesson-videos.cjs --public 2 http://127.0.0.1:3000`. Après déploiement, lancer `node scripts/tests/lesson-videos.cjs --public 2` en utilisant toujours l’identifiant du lien.
 4. Sur ordinateur et téléphone, tester le choix vidéo ou texte, le refus, un chapitre, les trois formats et le retour au quiz. Le lecteur ne se charge qu’après accord. La lecture reste manuelle. Vérifier la révision Vercel sur l’alias public.
 
 ## update-word-lists.js
